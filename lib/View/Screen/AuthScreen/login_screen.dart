@@ -27,7 +27,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
-    log('USERTYPE----------- ${preferences.getString(SharedPreference.userType)}');
     return GetBuilder<AuthController>(
       builder: (controller) {
         return Container(

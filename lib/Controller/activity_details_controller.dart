@@ -20,7 +20,7 @@ class ActivityDetailsController extends GetxController {
     super.onInit();
   }
 
-  getActivityData() async {
+  Future<dynamic> getActivityData() async {
     if (constData.screen == 'flat') {
       flatData = constData.data;
       await getActivityChecklistController(
@@ -41,7 +41,8 @@ class ActivityDetailsController extends GetxController {
   ApiResponse get getActivityChecklistApiResponse =>
       _getActivityChecklistApiResponse;
 
-  Future getActivityChecklistController({Map<String, dynamic>? body}) async {
+  Future<dynamic> getActivityChecklistController(
+      {Map<String, dynamic>? body}) async {
     _getActivityChecklistApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {

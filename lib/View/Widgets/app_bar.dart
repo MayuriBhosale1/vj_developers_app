@@ -6,6 +6,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? action;
   final bool centerTitle;
   final Widget? title;
+  final Widget? leadingIcon;
   final bool? leading;
 
   const AppBarWidget({
@@ -14,6 +15,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = true,
     this.leading,
     this.title,
+    this.leadingIcon,
   });
 
   @override
@@ -22,23 +24,24 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       actions: action,
       backgroundColor: backGroundColor,
-      elevation: 3,
+      elevation: 2.2,
       centerTitle: centerTitle,
       title: title,
       titleSpacing: 0,
       leadingWidth: leading == false ? w * 0.06 : w * 0.15,
       leading: leading == false
           ? Container()
-          : IconButton(
-              onPressed: () {
-                Get.back();
-              },
-              icon: Padding(
-                padding: EdgeInsets.only(left: w * 0.03),
-                child: const Icon(Icons.arrow_back_ios,
-                    size: 22, color: Colors.black),
+          : leadingIcon ??
+              IconButton(
+                onPressed: () {
+                  Get.back();
+                },
+                icon: Padding(
+                  padding: EdgeInsets.only(left: w * 0.03),
+                  child: const Icon(Icons.arrow_back_ios,
+                      size: 22, color: Colors.black),
+                ),
               ),
-            ),
     );
   }
 

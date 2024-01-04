@@ -31,7 +31,7 @@ class ProjectScreenController extends GetxController {
 
   ApiResponse get getAssignedProjectResponse => _getAssignedProjectResponse;
 
-  Future getAssignedProjectController() async {
+  Future<dynamic> getAssignedProjectController() async {
     _getAssignedProjectResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {

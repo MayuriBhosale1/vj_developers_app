@@ -37,11 +37,11 @@ class SearchAndFilterRow extends StatelessWidget {
                 filled: true,
                 suffixIcon: assetImage(AppAssets.searchIcon, scale: 2.5),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Colors.transparent),
+                  borderSide: BorderSide(color: const Color(0xffE6E6E6)),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Colors.transparent),
+                  borderSide: BorderSide(color: const Color(0xffE6E6E6)),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -54,6 +54,7 @@ class SearchAndFilterRow extends StatelessWidget {
           margin: EdgeInsets.only(left: w * 0.03),
           decoration: BoxDecoration(
             color: containerColor,
+            border: Border.all(color: const Color(0xffE6E6E6)),
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Icon(Icons.tune),

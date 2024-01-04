@@ -23,7 +23,7 @@ class ProjectRepo {
         'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
-  /// GET PROJECT
+  /// GET PROJECT ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getAssignedProjectRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -43,7 +43,7 @@ class ProjectRepo {
     return projectScreenResponseModel;
   }
 
-  /// GET PROJECT DETAILS
+  /// GET PROJECT DETAILS ::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> projectDetailsRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -63,7 +63,7 @@ class ProjectRepo {
     return projectDetailsResponseModel;
   }
 
-  /// GET TOWER INFO
+  /// GET TOWER INFO :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> towerInfoChecklistRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -83,7 +83,7 @@ class ProjectRepo {
     return getTowerInfoChecklistResponseModel;
   }
 
-  /// GET FLAT FLOOR DETAILS
+  /// GET FLAT FLOOR DETAILS :::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getFlatFloorRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -103,7 +103,7 @@ class ProjectRepo {
     return getFlatFloorDataResponseModel;
   }
 
-  /// GET FLOOR DETAILS
+  /// GET FLOOR DETAILS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getFloorRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -123,7 +123,7 @@ class ProjectRepo {
     return getFloorDataResponseModel;
   }
 
-  /// GET FLAT DETAILS
+  /// GET FLAT DETAILS :::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getFlatRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -143,7 +143,7 @@ class ProjectRepo {
     return getFlatDataResponseModel;
   }
 
-  /// GET ACTIVITY CHECKLIST
+  /// GET ACTIVITY CHECKLIST :::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getActivityChecklistRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -163,7 +163,7 @@ class ProjectRepo {
     return getActivityChecklistResponseModel;
   }
 
-  /// UPLOAD CHECKER DATA
+  /// UPLOAD CHECKER DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> uploadCheckerDataRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -183,7 +183,7 @@ class ProjectRepo {
     return successDataResponseModel;
   }
 
-  /// UPLOAD MAKER DATA
+  /// UPLOAD DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> updateChecklistRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
@@ -192,6 +192,28 @@ class ProjectRepo {
           : preferences.getString(SharedPreference.userType) == "approver"
               ? ApiRouts.updateApproverData
               : ApiRouts.updateMakerData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $response');
+
+    return successDataResponseModel;
+  }
+
+  /// REJECT DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> rejectChecklistRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: preferences.getString(SharedPreference.userType) == "approver"
+          ? ApiRouts.rejectCheckerData
+          : ApiRouts.rejectMakerData,
       apiType: APIType.aPost,
       body: body,
       header: header1,

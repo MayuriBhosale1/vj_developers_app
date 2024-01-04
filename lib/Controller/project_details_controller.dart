@@ -28,7 +28,7 @@ class ProjectDetailsController extends GetxController {
 
   ApiResponse get getTowerChecklistResponse => _getTowerChecklistResponse;
 
-  Future getTowerChecklistController() async {
+  Future<dynamic> getTowerChecklistController() async {
     _getTowerChecklistResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {

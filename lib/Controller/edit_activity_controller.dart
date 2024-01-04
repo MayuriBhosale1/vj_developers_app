@@ -40,7 +40,7 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  getActivityFloorFlatData() async {
+  getActivityFloorFlatData() {
     activityId = constData.activityId.toString();
     activityData = constData.activityData;
     if (constData.floorFlatData.runtimeType.toString() == "ListFloorData") {
@@ -57,18 +57,19 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  ApiResponse _makerUploadDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
-
-  ApiResponse get makerUploadDataApiResponse => _makerUploadDataApiResponse;
-
   /// API
 
-  Future uploadCheckListController() async {
-    _makerUploadDataApiResponse = ApiResponse.loading(message: 'Loading');
+  /// UPLOAD DATA
+
+  ApiResponse _uploadDataApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
+
+  Future<dynamic> uploadCheckListController() async {
+    _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     List<Map<String, dynamic>> checkListData = [];
-    // List<Map<String, dynamic>> imageData = [];
     List imageData = [];
 
     activityData?.lineData?.forEach((element) {
@@ -80,7 +81,6 @@ class EditActivityController extends GetxController {
           List<int> fileBytes = path.readAsBytesSync();
           base64String = base64Encode(fileBytes);
         }
-        // imageData.add({"image_binary": base64String});
         imageData.add(base64String);
       }
 
@@ -106,15 +106,44 @@ class EditActivityController extends GetxController {
     try {
       SuccessDataResponseModel response =
           await ProjectRepo().updateChecklistRepo(body: body);
-      _makerUploadDataApiResponse = ApiResponse.complete(response);
+      _uploadDataApiResponse = ApiResponse.complete(response);
 
       if (response.status == "SUCCESS") {
-        showAppSnackBar('Checklist data updated successfully');
+        successSnackBar('Checklist data updated successfully');
       }
       log("_makerUploadDataApiResponse==>$response");
     } catch (e) {
-      _makerUploadDataApiResponse = ApiResponse.error(message: e.toString());
+      _uploadDataApiResponse = ApiResponse.error(message: e.toString());
       log("_makerUploadDataApiResponse=ERROR=>$e");
+    }
+    update();
+  }
+
+  /// REJECT DATA
+
+  ApiResponse _rejectDataApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get rejectDataApiResponse => _rejectDataApiResponse;
+
+  Future<dynamic> rejectCheckListController() async {
+    _rejectDataApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    Map<String, dynamic> body = {"activity_type_id": activityId};
+
+    try {
+      SuccessDataResponseModel response =
+          await ProjectRepo().rejectChecklistRepo(body: body);
+      _rejectDataApiResponse = ApiResponse.complete(response);
+
+      if (response.status == "SUCCESS") {
+        successSnackBar('Checklist data rejected successfully');
+      }
+      log("_rejectDataApiResponse==>$response");
+    } catch (e) {
+      _rejectDataApiResponse = ApiResponse.error(message: e.toString());
+      log("_rejectDataApiResponse=ERROR=>$e");
     }
     update();
   }

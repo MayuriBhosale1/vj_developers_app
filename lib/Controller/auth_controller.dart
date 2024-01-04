@@ -12,9 +12,8 @@ import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class AuthController extends GetxController {
-  final loginEmailController =
-      TextEditingController(text: 'ronit@dreamwarez.in');
-  final passwordController = TextEditingController(text: 'ronit');
+  final loginEmailController = TextEditingController(text: 'maker');
+  final passwordController = TextEditingController(text: 'maker');
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final mobileNOController = TextEditingController();
@@ -47,16 +46,18 @@ class AuthController extends GetxController {
 
   ApiResponse get loginApiResponse => _loginApiResponse;
 
-  Future userLogin() async {
+  Future<dynamic> userLogin() async {
     hideKeyBoard(Get.overlayContext!);
     if (loginEmailController.text.isEmpty && passwordController.text.isEmpty) {
-      showERRORSnackBar('Please enter login details');
+      errorSnackBar('Please enter login details');
     } else if (loginEmailController.text.isEmpty) {
-      showERRORSnackBar('Please enter email address');
-    } else if (!loginEmailController.text.isValidEmail()) {
-      showERRORSnackBar('Please enter valid email address');
-    } else if (passwordController.text.isEmpty) {
-      showERRORSnackBar('Please enter password');
+      errorSnackBar('Please enter email address');
+    }
+    // else if (!loginEmailController.text.isValidEmail()) {
+    //   showERRORSnackBar('Please enter valid email address');
+    // }
+    else if (passwordController.text.isEmpty) {
+      errorSnackBar('Please enter password');
     } else {
       _loginApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -77,14 +78,14 @@ class AuthController extends GetxController {
               SharedPreference.userLoginData, jsonEncode(response));
           preferences.putString(
               SharedPreference.userType, response.userType ?? "");
-          log('USERTYPE----------- ${preferences.getString(SharedPreference.userType)}');
+          log('USERTYPE-----LOGIN_BUTTON------ ${preferences.getString(SharedPreference.userType)}');
 
-          Get.offAllNamed(Routes.homeScreen);
+          Get.offAllNamed(Routes.bottomBar);
           Future.delayed(
             const Duration(milliseconds: 500),
-          ).then((value) => showAppSnackBar('Welcome, Login successfully'));
+          ).then((value) => successSnackBar('Welcome, Login successfully'));
         } else {
-          showERRORSnackBar('Please enter correct username and password');
+          errorSnackBar('Please enter correct username and password');
         }
 
         log("_loginApiResponse==>$response");
@@ -104,23 +105,25 @@ class AuthController extends GetxController {
 
   ApiResponse get registerApiResponse => _registerApiResponse;
 
-  Future userRegister() async {
+  Future<dynamic> userRegister() async {
     hideKeyBoard(Get.overlayContext!);
     if (nameController.text.isEmpty &&
         emailController.text.isEmpty &&
         passWordController.text.isEmpty &&
         selectType == "Select Type") {
-      showERRORSnackBar('Please enter sign up details');
+      errorSnackBar('Please enter sign up details');
     } else if (nameController.text.isEmpty) {
-      showERRORSnackBar('Please enter name');
+      errorSnackBar('Please enter name');
     } else if (emailController.text.isEmpty) {
-      showERRORSnackBar('Please enter email address');
-    } else if (!emailController.text.isValidEmail()) {
-      showERRORSnackBar('Please enter valid email address');
-    } else if (selectType == "Select Type") {
-      showERRORSnackBar('Please select user type');
+      errorSnackBar('Please enter email address');
+    }
+    // else if (!emailController.text.isValidEmail()) {
+    //   showERRORSnackBar('Please enter valid email address');
+    // }
+    else if (selectType == "Select Type") {
+      errorSnackBar('Please select user type');
     } else if (passWordController.text.isEmpty) {
-      showERRORSnackBar('Please enter password');
+      errorSnackBar('Please enter password');
     } else {
       _registerApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -140,10 +143,10 @@ class AuthController extends GetxController {
 
         if (response.status == "SUCCESS") {
           Future.delayed(const Duration(milliseconds: 500)).then((value) =>
-              showAppSnackBar('Register successfully, Please login'));
+              successSnackBar('Register successfully, Please login'));
           Get.offAllNamed(Routes.loginScreen);
         } else {
-          showAppSnackBar('${response.message}');
+          successSnackBar('${response.message}');
         }
 
         log("_registerApiResponse==>$response");

@@ -18,7 +18,7 @@ class FlatFloorActivityController extends GetxController {
 
   ApiResponse get getFlatApiResponse => _getFlatApiResponse;
 
-  Future getFlatController({Map<String, dynamic>? body}) async {
+  Future<dynamic> getFlatController({Map<String, dynamic>? body}) async {
     _getFlatApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
@@ -41,7 +41,7 @@ class FlatFloorActivityController extends GetxController {
 
   ApiResponse get getFloorApiResponse => _getFloorApiResponse;
 
-  Future getFloorController({Map<String, dynamic>? body}) async {
+  Future<dynamic> getFloorController({Map<String, dynamic>? body}) async {
     _getFloorApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/activity_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/edit_activity_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/home_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/floor_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/image_capture_screen.dart';
@@ -9,17 +10,17 @@ import 'package:vj_developers_app/View/Screen/Admin/admin_project_details_screen
 import 'package:vj_developers_app/View/Screen/AuthScreen/forgot_password_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/login_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/register_screen.dart';
-import 'package:vj_developers_app/View/Screen/HomeScreen/home_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/project_checklist_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/project_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/intro_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/splash_screen.dart';
 import 'package:vj_developers_app/View/Screen/TowerScreen/tower_details_screen.dart';
-import 'package:vj_developers_app/View/Screen/bottom_screen.dart';
+import 'package:vj_developers_app/View/Screen/bottom_bar.dart';
 
 class Routes {
   static String splashScreen = "/";
-  static String bottomBarScreen = "/bottomBarScreen";
+  static String bottomBar = "/bottomBar";
+
   static String introScreen = "/introScreen";
   static String loginScreen = "/loginScreen";
   static String homeScreen = "/homeScreen";
@@ -42,8 +43,8 @@ class Routes {
         page: () => const SplashScreen(),
         transition: Transition.fadeIn),
     GetPage(
-        name: bottomBarScreen,
-        page: () => const BottomBarScreen(),
+        name: bottomBar,
+        page: () => const BottomBar(),
         transition: Transition.fadeIn),
     GetPage(
         name: introScreen,

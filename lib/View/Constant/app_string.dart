@@ -23,6 +23,9 @@ class AppString {
   static const search = "Search";
   static const projectsChecklist = "Project Checklist";
   static const projects = "Projects";
+  static const profile = "Profile";
+  static const dashBoard = "Dashboard";
+  static const notification = "Notification";
   static const searchParameter = "Search Parameter";
   static const dashboard = "Dashboard";
   static const userCurrentLocation = "Use My Current Location";
@@ -44,6 +47,8 @@ class AppString {
   static const writeHere = "Write here";
   static const capturePhoto = "Add Photo";
   static const submit = "Submit";
+  static const reject = "Reject";
+  static const logOut = "Logout";
   static const capturePhotos = "Capture\nPhoto";
   static const penRemark = "Pen\nRemark";
   static const dummyActivityDesc =
@@ -100,7 +105,7 @@ List<String> bottomBarIcon = [
   AppAssets.bottom2,
   AppAssets.bottom3,
   AppAssets.bottom4,
-  AppAssets.bottom5,
+  AppAssets.bottom4,
 ];
 
 List<String> dummyTowerList = [

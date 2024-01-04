@@ -35,7 +35,7 @@ class TowerController extends GetxController {
 
   ApiResponse get getFlatFlorApiResponse => _getFlatFlorApiResponse;
 
-  Future getFlatFloorController() async {
+  Future<dynamic> getFlatFloorController() async {
     _getFlatFlorApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {

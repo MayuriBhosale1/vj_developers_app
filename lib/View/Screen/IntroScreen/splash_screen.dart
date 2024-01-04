@@ -5,6 +5,7 @@ import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Screen/bottom_bar.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -23,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
   _onInit() {
     Future.delayed(const Duration(seconds: 3), () {
       if (preferences.getString(SharedPreference.isLogin) == "true") {
-        Get.offAllNamed(Routes.homeScreen);
+        Get.offAllNamed(Routes.bottomBar);
       } else {
         Get.offAllNamed(Routes.introScreen);
       }

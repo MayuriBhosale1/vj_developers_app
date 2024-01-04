@@ -19,11 +19,10 @@ class AppAssets {
 
   /// bottom bar
 
-  static const bottom1 = "${imagePath}search.png";
-  static const bottom2 = "${imagePath}graph.png";
-  static const bottom3 = "${imagePath}home-2.png";
-  static const bottom4 = "${imagePath}clock.png";
-  static const bottom5 = "${imagePath}user.png";
+  static const bottom1 = "${imagePath}home.svg";
+  static const bottom2 = "${imagePath}graph.svg";
+  static const bottom3 = "${imagePath}clock.svg";
+  static const bottom4 = "${imagePath}user.svg";
 
   /// project home screen
 

@@ -7,6 +7,7 @@ import 'package:vj_developers_app/Controller/edit_activity_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/Widgets/bottom_bar.dart';
@@ -37,7 +38,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
             appBar: AppBarWidget(
               title: controller.constData.activityName
                   .toString()
-                  .boldRobotoTextStyle(fontSize: 20),
+                  .capitalizeFirst
+                  ?.boldRobotoTextStyle(fontSize: 20),
             ),
             body: Padding(
               padding: EdgeInsets.symmetric(horizontal: w * 0.06),
@@ -47,17 +49,14 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    (h * 0.02).addHSpace(),
+                    (h * 0.03).addHSpace(),
                     Container(
                       padding: EdgeInsets.symmetric(
                           horizontal: w * 0.06, vertical: w * 0.026),
                       decoration: BoxDecoration(
-                        color: containerColor,
-                        border: Border.all(
-                          color: const Color(0xffE6E6E6),
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                          color: containerColor,
+                          border: Border.all(color: const Color(0xffE6E6E6)),
+                          borderRadius: BorderRadius.circular(16)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -308,33 +307,81 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               child: Text(AppString.noChecklistData),
                             ),
                           ),
-                    controller.activityData?.lineData?.isNotEmpty ?? false
-                        ? controller.makerUploadDataApiResponse.status ==
-                                Status.LOADING
-                            ? Padding(
-                                padding:
-                                    EdgeInsets.symmetric(vertical: h * 0.04),
-                                child: showCircular())
-                            : Padding(
-                                padding:
-                                    EdgeInsets.symmetric(vertical: h * 0.025),
-                                child: MaterialButton(
-                                  onPressed: () async {
-                                    controller.uploadCheckListController();
-                                  },
-                                  color: Colors.black,
-                                  height: h * 0.058,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Center(
-                                    child: AppString.submit.boldRobotoTextStyle(
-                                        fontSize: 16,
-                                        fontColor: backGroundColor),
-                                  ),
-                                ),
-                              )
-                        : const SizedBox(),
+                    Row(
+                      children: [
+                        if (preferences.getString(SharedPreference.userType) !=
+                            "maker") ...[
+                          Expanded(
+                            child: controller
+                                        .activityData?.lineData?.isNotEmpty ??
+                                    false
+                                ? controller.rejectDataApiResponse.status ==
+                                        Status.LOADING
+                                    ? Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.03),
+                                        child: showCircular())
+                                    : Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.025),
+                                        child: MaterialButton(
+                                          onPressed: () async {
+                                            await controller
+                                                .rejectCheckListController();
+                                          },
+                                          color: redColor,
+                                          height: h * 0.058,
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10)),
+                                          child: Center(
+                                            child: AppString.reject
+                                                .boldRobotoTextStyle(
+                                                    fontSize: 16,
+                                                    fontColor: backGroundColor),
+                                          ),
+                                        ),
+                                      )
+                                : const SizedBox(),
+                          ),
+                          (w * 0.03).addWSpace(),
+                        ],
+                        Expanded(
+                          child: controller
+                                      .activityData?.lineData?.isNotEmpty ??
+                                  false
+                              ? controller.uploadDataApiResponse.status ==
+                                      Status.LOADING
+                                  ? Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.03),
+                                      child: showCircular())
+                                  : Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.025),
+                                      child: MaterialButton(
+                                        onPressed: () async {
+                                          await controller
+                                              .uploadCheckListController();
+                                        },
+                                        color: Colors.black,
+                                        height: h * 0.058,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Center(
+                                          child: AppString.submit
+                                              .boldRobotoTextStyle(
+                                                  fontSize: 16,
+                                                  fontColor: backGroundColor),
+                                        ),
+                                      ),
+                                    )
+                              : const SizedBox(),
+                        ),
+                      ],
+                    ),
                     (h * 0.02).addHSpace(),
                   ],
                 ),

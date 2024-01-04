@@ -69,7 +69,7 @@ class APIService {
 
         if (url.contains('login')) {
           if (result.statusCode == 403) {
-            showERRORSnackBar("Please enter correct username and password");
+            errorSnackBar("Please enter correct username and password");
           }
           log("resp>>>>>result.headers>>>>>>${result.headers}");
 

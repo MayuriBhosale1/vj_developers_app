@@ -30,8 +30,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
@@ -49,9 +47,8 @@ dependencies:
   html: ^0.15.4
   shimmer: ^3.0.0
   cached_network_image: ^3.3.0
-  google_nav_bar: ^5.0.6
-  requests: ^4.7.0
-  cookie_jar: ^4.0.8
+  animated_notch_bottom_bar: ^1.0.0
+  flutter_svg: ^2.0.9
 
 
 dev_dependencies:

@@ -14,4 +14,6 @@ class ApiRouts {
   static String updateCheckerData = '${baseUrl}auth/checker/checklist/update';
   static String updateMakerData = '${baseUrl}auth/maker/checklist/update';
   static String updateApproverData = '${baseUrl}auth/approver/checklist/update';
+  static String rejectMakerData = '${baseUrl}auth/checker/checklist/reject';
+  static String rejectCheckerData = '${baseUrl}auth/approver/checklist/reject';
 }

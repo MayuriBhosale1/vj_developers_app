@@ -68,12 +68,16 @@ class ChecklistData {
 
 class ListChecklistDataByAc {
   String? name;
+  String? activityStatus;
   int? checklistId;
+  int? activityTypeId;
   List<LineData>? lineData;
 
   ListChecklistDataByAc({
     this.name,
+    this.activityStatus,
     this.checklistId,
+    this.activityTypeId,
     this.lineData,
   });
 
@@ -81,6 +85,8 @@ class ListChecklistDataByAc {
       ListChecklistDataByAc(
         name: json["name"],
         checklistId: json["checklist_id"],
+        activityTypeId: json["activity_type_id"],
+        activityStatus: json["activity_status"],
         lineData: json["line_data"] == null
             ? []
             : List<LineData>.from(
@@ -89,7 +95,9 @@ class ListChecklistDataByAc {
 
   Map<String, dynamic> toJson() => {
         "name": name,
+        "activity_status": activityStatus,
         "checklist_id": checklistId,
+        "activity_type_id": activityTypeId,
         "line_data": lineData == null
             ? []
             : List<dynamic>.from(lineData!.map((x) => x.toJson())),

@@ -208,11 +208,12 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                       fontSize: 20),
                                             ),
                                             (w * 0.03).addWSpace(),
-                                            "(0/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                            "(${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst})"
+                                                // "(0/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
                                                 .toString()
-                                                .toUpperCase()
                                                 .boldRobotoTextStyle(
-                                                    fontSize: 22),
+                                                    fontColor: appColor,
+                                                    fontSize: 16),
                                           ],
                                         ),
                                       ),

@@ -3,35 +3,36 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 
-showAppSnackBar(
+successSnackBar(
   String tittle,
 ) {
   return Get.showSnackbar(GetSnackBar(
-      messageText: Text(
-        tittle,
-        style: const TextStyle(color: Colors.white),
-      ),
-      borderRadius: 0,
-      snackPosition: SnackPosition.TOP,
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-      shouldIconPulse: false,
-      icon: Container(
-        height: 25,
-        width: 25,
-        decoration:
-            const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-        child: const Center(
-          child: Icon(
-            Icons.close_rounded,
-            color: appColor,
-          ),
+    messageText: Text(
+      tittle,
+      style: const TextStyle(color: Colors.white),
+    ),
+    borderRadius: 0,
+    snackPosition: SnackPosition.TOP,
+    margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+    shouldIconPulse: false,
+    icon: Container(
+      height: 25,
+      width: 25,
+      decoration:
+          const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+      child: const Center(
+        child: Icon(
+          Icons.close_rounded,
+          color: appColor,
         ),
       ),
-      backgroundColor: appColor,
-      duration: const Duration(seconds: 3)));
+    ),
+    backgroundColor: appColor,
+    duration: const Duration(seconds: 3),
+  ));
 }
 
-showERRORSnackBar(
+errorSnackBar(
   String tittle,
 ) {
   return Get.showSnackbar(GetSnackBar(
