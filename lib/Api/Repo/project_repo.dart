@@ -1,0 +1,209 @@
+import 'dart:developer';
+import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_tower_checklist_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/project_details_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/project_screen_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
+import 'package:vj_developers_app/Api/Services/api_service.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+
+import '../Services/base_service.dart';
+
+class ProjectRepo {
+  Map<String, String> header = {
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+  };
+  Map<String, String> header1 = {
+    'Content-Type': 'application/json',
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+  };
+
+  /// GET PROJECT
+
+  Future<dynamic> getAssignedProjectRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getAssignedProject,
+      apiType: APIType.aPost,
+      body: {},
+      header: header,
+    );
+
+    log('projectScreenResponseModel --- response>> $response');
+
+    AssignedProjectResponseModel projectScreenResponseModel =
+        AssignedProjectResponseModel.fromJson(response);
+
+    log('projectScreenResponseModel --- response>> $response');
+
+    return projectScreenResponseModel;
+  }
+
+  /// GET PROJECT DETAILS
+
+  Future<dynamic> projectDetailsRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.projectDetails,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('projectDetailsResponseModel --- response>> $response');
+
+    ProjectDetailsResponseModel projectDetailsResponseModel =
+        ProjectDetailsResponseModel.fromJson(response);
+
+    log('projectDetailsResponseModel --- response>> $response');
+
+    return projectDetailsResponseModel;
+  }
+
+  /// GET TOWER INFO
+
+  Future<dynamic> towerInfoChecklistRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.towerInfoCheckList,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getTowerInfoChecklistResponseModel --- response>> $response');
+
+    GetTowerInfoChecklistResponseModel getTowerInfoChecklistResponseModel =
+        GetTowerInfoChecklistResponseModel.fromJson(response);
+
+    log('getTowerInfoChecklistResponseModel --- response>> $response');
+
+    return getTowerInfoChecklistResponseModel;
+  }
+
+  /// GET FLAT FLOOR DETAILS
+
+  Future<dynamic> getFlatFloorRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getFlatFloor,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getFlatFloorDataResponseModel --- response>> $response');
+
+    GetFlatFloorDataResponseModel getFlatFloorDataResponseModel =
+        GetFlatFloorDataResponseModel.fromJson(response);
+
+    log('getFlatFloorDataResponseModel --- response>> $response');
+
+    return getFlatFloorDataResponseModel;
+  }
+
+  /// GET FLOOR DETAILS
+
+  Future<dynamic> getFloorRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getFloorActivity,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getFloorDataResponseModel --- response>> $response');
+
+    GetFloorDataResponseModel getFloorDataResponseModel =
+        GetFloorDataResponseModel.fromJson(response);
+
+    log('getFloorDataResponseModel --- response>> $response');
+
+    return getFloorDataResponseModel;
+  }
+
+  /// GET FLAT DETAILS
+
+  Future<dynamic> getFlatRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getFlatActivity,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getFlatDataResponseModel --- response>> $response');
+
+    GetFlatDataResponseModel getFlatDataResponseModel =
+        GetFlatDataResponseModel.fromJson(response);
+
+    log('getFlatDataResponseModel --- response>> $response');
+
+    return getFlatDataResponseModel;
+  }
+
+  /// GET ACTIVITY CHECKLIST
+
+  Future<dynamic> getActivityChecklistRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getCheckListByActivity,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getActivityChecklistResponseModel --- response>> $response');
+
+    ChecklistByActivityResponseModel getActivityChecklistResponseModel =
+        ChecklistByActivityResponseModel.fromJson(response);
+
+    log('getActivityChecklistResponseModel --- response>> $response');
+
+    return getActivityChecklistResponseModel;
+  }
+
+  /// UPLOAD CHECKER DATA
+
+  Future<dynamic> uploadCheckerDataRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.updateCheckerData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $response');
+
+    return successDataResponseModel;
+  }
+
+  /// UPLOAD MAKER DATA
+
+  Future<dynamic> updateChecklistRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: preferences.getString(SharedPreference.userType) == "checker"
+          ? ApiRouts.updateCheckerData
+          : preferences.getString(SharedPreference.userType) == "approver"
+              ? ApiRouts.updateApproverData
+              : ApiRouts.updateMakerData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $response');
+
+    return successDataResponseModel;
+  }
+}

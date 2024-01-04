@@ -1,0 +1,140 @@
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
+
+class AppString {
+  static const skipText = "SKIP";
+  static const loginHeadingText = "Let’s Sign In You In";
+  static const registerHeadingText = "Let’s Sign up";
+  static const loginSubHeadingText = "Welcome Back You’ve Been Missed";
+  static const welcomeText = "Welcome";
+  static const emailText = "Email*";
+  static const userNameText = "Enter your username*";
+  static const emailEnterText = "Enter your email";
+  static const enterUserText = "UserName*";
+  static const nameText = "Name*";
+  static const enterNameText = "Enter your name";
+  static const passwordText = "Password*";
+  static const forgotPasswordText = "Forgot Password ?";
+  static const signInText = "Sign In";
+  static const signUpText = "Sign Up";
+  static const dontHaveAccountText = "Don’t Have an Account? ";
+  static const alreadyAccountText = "Already Have an Account? ";
+  static const emailHint = "Enter email";
+  static const passwordHint = "Enter password";
+  static const search = "Search";
+  static const projectsChecklist = "Project Checklist";
+  static const projects = "Projects";
+  static const searchParameter = "Search Parameter";
+  static const dashboard = "Dashboard";
+  static const userCurrentLocation = "Use My Current Location";
+  static const searchProject = "Search Project";
+  static const searchTower = "Search Tower";
+  static const searchActivity = "Search Activity";
+  static const projectNameTitle = "Project Name - 1";
+  static const projectName = "Project Name";
+  static const locationName = "Location";
+  static const selectTower = "Select Tower";
+  static const flat = "FLAT";
+  static const floor = "FLOOR";
+  static const towerName = "Tower A";
+  static const activities = "Activities";
+  static const lastUpdateTime = "Last Updated : ";
+  static const dummyActivityName = "Activity Name Here";
+  static const isOkayText = "Is white paper ok ?";
+  static const cmtAndRemark = "Comment / Remark";
+  static const writeHere = "Write here";
+  static const capturePhoto = "Add Photo";
+  static const submit = "Submit";
+  static const capturePhotos = "Capture\nPhoto";
+  static const penRemark = "Pen\nRemark";
+  static const dummyActivityDesc =
+      "Short description of the activity in 2-liner";
+  static const projectAddress =
+      "Address Line Number 1,\nAddress Line Number 1,";
+  static const forgotPassword = "Forgot Password";
+  static const numberText = "Mobile Number*";
+  static const userText = "UserType*";
+  static const numberTextHint = "Enter your mobile number";
+  static const usertypeTextHint = "Enter your usertype";
+  static const otpTextHint = "Enter otp";
+  static const otpText = "Send otp";
+  static const otpTextData = "Enter Otp*";
+  static const somethingWentWrongText = "somethingWentWrongText";
+  static const description = "Description";
+  static const activity = "Activity :";
+  static const towerDetails = "Tower Details";
+  static const flatActivity = "Flat Activity";
+  static const floorActivity = "Floor Activity";
+  static const activityDetails = "Activity Details";
+  static const downloadPdf = "Download Pdf";
+  static const close = "Close";
+  static const noChecklistData = "No any checklist data!";
+}
+
+List<String> onBoardTitle = [
+  'Find The Perfect Place',
+  'Find The Perfect Place',
+  'Find The Perfect Place',
+];
+
+List<String> onBoardDescription = [
+  'Find the Ideal place according to your needs and Expectations',
+  'Find t he Ideal place according to your needs and Expectations',
+  'Find the Ideal place according to your needs and Expectations'
+];
+
+List<String> onBoardImage = [
+  AppAssets.building1,
+  AppAssets.building2,
+  AppAssets.building3
+];
+
+List<Map<String, dynamic>> dataModel = [
+  {"image": AppAssets.engineer, "title": "Work Inspection"},
+  {"image": AppAssets.engineering, "title": "Safety Inspection"},
+  {"image": AppAssets.shield, "title": "Quality Inspection"},
+  {"image": AppAssets.rawMaterials, "title": "Material Inspection"},
+];
+
+List<String> bottomBarIcon = [
+  AppAssets.bottom4,
+  AppAssets.bottom2,
+  AppAssets.bottom3,
+  AppAssets.bottom4,
+  AppAssets.bottom5,
+];
+
+List<String> dummyTowerList = [
+  "Tower A",
+  "Tower B",
+  "Tower C",
+  "Tower D",
+  "Tower E",
+  "Tower F",
+];
+
+List<String> activityTitle = [
+  'PRE',
+  'DURING',
+  'POST',
+];
+
+List<String> adminProjectDetails = [
+  "NC Open",
+  "NC Close",
+  "Red Card",
+  "Green Card",
+  "Total MI",
+  "Safety NC",
+  "Quality",
+  "Quality Check",
+];
+List<String> dummyValueList = [
+  "15",
+  "25",
+  "15",
+  "25",
+  "125",
+  "15",
+  "8.5",
+  "105",
+];

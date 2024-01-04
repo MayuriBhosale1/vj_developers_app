@@ -1,0 +1,163 @@
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vj_developers_app/Api/Apis/api_response.dart';
+import 'package:vj_developers_app/Controller/auth_controller.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
+import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_routes.dart';
+import 'package:vj_developers_app/View/Widgets/text_field.dart';
+import 'package:vj_developers_app/View/utils/extension.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  AuthController authScreenController = Get.put(AuthController());
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery.of(context).size.width;
+    log('USERTYPE----------- ${preferences.getString(SharedPreference.userType)}');
+    return GetBuilder<AuthController>(
+      builder: (controller) {
+        return Container(
+          color: backGroundColor,
+          child: SafeArea(
+            child: Scaffold(
+              backgroundColor: backGroundColor,
+              body: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: w * 0.065),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: h * 0.05),
+                        child: Center(
+                          child: assetImage(AppAssets.appLogo, scale: 2.5),
+                        ),
+                      ),
+                      AppString.loginHeadingText
+                          .boldRobotoTextStyle(fontSize: 22),
+                      AppString.loginSubHeadingText
+                          .regularBarlowTextStyle(fontSize: 15),
+                      Padding(
+                        padding: EdgeInsets.only(top: h * 0.045),
+                        child: AppString.emailText
+                            .semiBoldBarlowTextStyle(
+                                fontSize: 15, fontColor: greyTextColor)
+                            .paddingSymmetric(horizontal: w * 0.015),
+                      ),
+                      AppTextField(
+                        controller: controller.loginEmailController,
+                        icon: const Icon(Icons.person),
+                        // icon: Image.asset(AppAssets.mailIcon, scale: 2),
+                        hintText: AppString.emailEnterText,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: h * 0.015),
+                        child: AppString.passwordText
+                            .semiBoldBarlowTextStyle(
+                                fontSize: 15, fontColor: greyTextColor)
+                            .paddingSymmetric(horizontal: w * 0.015),
+                      ),
+                      AppTextField(
+                        obscure: !controller.isVisible,
+                        controller: controller.passwordController,
+                        icon: GestureDetector(
+                          onTap: () {
+                            controller.isObSecure();
+                          },
+                          child: Icon(
+                            controller.isVisible
+                                ? Icons.remove_red_eye_outlined
+                                : Icons.visibility_off_outlined,
+                            color: Colors.black,
+                          ),
+                        ),
+                        hintText: AppString.passwordHint,
+                      ),
+                      Padding(
+                        padding:
+                            EdgeInsets.only(top: h * 0.015, bottom: h * 0.037),
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: GestureDetector(
+                            onTap: () {
+                              Get.toNamed(Routes.forGotPasswordScreen);
+                            },
+                            child: AppString.forgotPasswordText
+                                .semiBoldBarlowTextStyle(
+                                    fontSize: 14, fontColor: greyTextColor),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: w * 0.03)
+                            .copyWith(bottom: h * 0.14),
+                        child: controller.loginApiResponse.status ==
+                                Status.LOADING
+                            ? showCircular()
+                            : MaterialButton(
+                                onPressed: () {
+                                  controller.userLogin();
+                                },
+                                color: Colors.black,
+                                height: h * 0.058,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    SizedBox(width: w * 0.05),
+                                    AppString.signInText.boldRobotoTextStyle(
+                                        fontSize: 16,
+                                        fontColor: backGroundColor),
+                                    Padding(
+                                      padding: EdgeInsets.only(right: w * 0.03),
+                                      child: assetImage(AppAssets.arrowIcon,
+                                          height: h * 0.015),
+                                    )
+                                  ],
+                                ),
+                              ),
+                      ),
+                      Center(
+                        child: Column(
+                          children: [
+                            AppString.dontHaveAccountText
+                                .regularRobotoTextStyle(fontSize: 15),
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed(Routes.registerScreen);
+                              },
+                              child: AppString.signUpText
+                                  .boldRobotoTextStyle(fontSize: 17)
+                                  .paddingOnly(top: h * 0.0045),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,349 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
+import 'package:vj_developers_app/Api/Apis/api_response.dart';
+import 'package:vj_developers_app/Controller/edit_activity_controller.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
+import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Widgets/app_bar.dart';
+import 'package:vj_developers_app/View/Widgets/bottom_bar.dart';
+import 'package:vj_developers_app/View/utils/extension.dart';
+
+class EditActivityScreen extends StatefulWidget {
+  const EditActivityScreen({super.key});
+
+  @override
+  State<EditActivityScreen> createState() => _EditActivityScreenState();
+}
+
+class _EditActivityScreenState extends State<EditActivityScreen> {
+  EditActivityController editActivityController =
+      Get.put(EditActivityController());
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery.of(context).size.width;
+
+    return Container(
+      color: backGroundColor,
+      child: GetBuilder<EditActivityController>(
+        builder: (controller) {
+          return Scaffold(
+            backgroundColor: backGroundColor,
+            appBar: AppBarWidget(
+              title: controller.constData.activityName
+                  .toString()
+                  .boldRobotoTextStyle(fontSize: 20),
+            ),
+            body: Padding(
+              padding: EdgeInsets.symmetric(horizontal: w * 0.06),
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    (h * 0.02).addHSpace(),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: w * 0.06, vertical: w * 0.026),
+                      decoration: BoxDecoration(
+                        color: containerColor,
+                        border: Border.all(
+                          color: const Color(0xffE6E6E6),
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              controller.constData.flatFloorName
+                                  .toString()
+                                  .boldRobotoTextStyle(fontSize: 25),
+                              controller.constData.towerName
+                                  .toString()
+                                  .regularBarlowTextStyle(fontSize: 14)
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              '70%'.boldRobotoTextStyle(fontSize: 30),
+                              5.0.addHSpace(),
+                              StepProgressIndicator(
+                                totalSteps: 5,
+                                roundedEdges: const Radius.circular(10),
+                                currentStep: 2,
+                                unselectedSize: h * 0.007,
+                                size: h * 0.007,
+                                selectedColor: greenColor,
+                                unselectedColor: lightGreyColor,
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    controller.activityData?.lineData?.isNotEmpty ?? false
+                        ? ListView.separated(
+                            separatorBuilder: (context, index) {
+                              return 1.0.appDivider(color: Colors.grey);
+                            },
+                            padding: EdgeInsets.symmetric(
+                                vertical: h * 0.02, horizontal: w * 0.02),
+                            physics: const BouncingScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount:
+                                controller.activityData?.lineData?.length ?? 0,
+                            itemBuilder: (context, index) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: h * 0.012),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Expanded(
+                                          child:
+                                              "${controller.activityData?.lineData?[index].name}"
+                                                  .capitalizeFirst
+                                                  .toString()
+                                                  .regularBarlowTextStyle(
+                                                      fontSize: 16,
+                                                      maxLine: 10,
+                                                      textOverflow: TextOverflow
+                                                          .ellipsis),
+                                        ),
+                                        (w * 0.02).addWSpace(),
+                                        DropdownButton(
+                                          hint: controller.activityData
+                                              ?.lineData?[index].value
+                                              .toString()
+                                              .capitalizeFirst
+                                              ?.regularBarlowTextStyle(
+                                                  fontSize: 16),
+                                          icon: const Icon(
+                                              Icons.keyboard_arrow_down),
+                                          items: ["Yes", "No", "Not Applicable"]
+                                              .map((String items) {
+                                            return DropdownMenuItem(
+                                              value: items,
+                                              child: Text(items),
+                                            );
+                                          }).toList(),
+                                          onChanged: (newValue) {
+                                            controller.changeDropDownValue(
+                                              index,
+                                              controller.activityData!,
+                                              newValue.toString(),
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (controller
+                                          .activityData?.lineData?[index].value
+                                          .toString()
+                                          .toLowerCase() ==
+                                      "no") ...[
+                                    AppString.cmtAndRemark
+                                        .boldRobotoTextStyle(fontSize: 16),
+                                    (h * 0.015).addHSpace(),
+                                    TextFormField(
+                                      controller: controller.activityData!
+                                          .lineData?[index].controller,
+                                      style: textFieldTextStyle,
+                                      cursorWidth: 2,
+                                      minLines: 5,
+                                      maxLines: 5,
+                                      decoration: InputDecoration(
+                                        filled: true,
+                                        fillColor: containerColor,
+                                        hintText: AppString.writeHere,
+                                        hintStyle: textFieldHintTextStyle,
+                                        contentPadding: EdgeInsets.symmetric(
+                                                horizontal: w * 0.045)
+                                            .copyWith(top: h * 0.03),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          borderSide: const BorderSide(
+                                            color: Color(0xffE6E6E6),
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          borderSide: const BorderSide(
+                                            color: Color(0xffE6E6E6),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    if (controller
+                                        .activityData!
+                                        .lineData![index]
+                                        .imageList
+                                        .isNotEmpty) ...[
+                                      (h * 0.03).addHSpace(),
+                                      GridView.builder(
+                                        itemCount: controller.activityData
+                                            ?.lineData?[index].imageList.length,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                                crossAxisCount: 3,
+                                                crossAxisSpacing: w * 0.04,
+                                                mainAxisSpacing: h * 0.018,
+                                                childAspectRatio: 1.3),
+                                        itemBuilder: (context, index1) {
+                                          return Stack(
+                                            clipBehavior: Clip.none,
+                                            children: [
+                                              Container(
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: blackColor,
+                                                      width: 1.2),
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  image: DecorationImage(
+                                                      image: controller
+                                                              .activityData
+                                                              ?.lineData?[index]
+                                                              .imageList[index1]
+                                                              .contains('http')
+                                                          ? NetworkImage(controller
+                                                              .activityData
+                                                              ?.lineData?[index]
+                                                              .imageList[index1])
+                                                          : FileImage(
+                                                              File(controller
+                                                                      .activityData
+                                                                      ?.lineData?[
+                                                                          index]
+                                                                      .imageList[index1] ??
+                                                                  ""),
+                                                            ) as ImageProvider,
+                                                      fit: BoxFit.fill),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                right: -w * 0.015,
+                                                top: -h * 0.008,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    controller.removeImage(
+                                                        index1, index);
+                                                  },
+                                                  child: assetImage(
+                                                      AppAssets.closeIcon,
+                                                      height: h * 0.025),
+                                                ),
+                                              )
+                                            ],
+                                          );
+                                        },
+                                      )
+                                    ],
+                                    (h * 0.03).addHSpace(),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: w * 0.18),
+                                      child: MaterialButton(
+                                        onPressed: () {
+                                          controller.capturePhoto(index: index);
+                                        },
+                                        color: Colors.black,
+                                        height: h * 0.058,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Padding(
+                                              padding: EdgeInsets.only(
+                                                  right: w * 0.04),
+                                              child: assetImage(
+                                                  AppAssets.cameraIcon,
+                                                  scale: 2),
+                                            ),
+                                            AppString.capturePhoto
+                                                .boldRobotoTextStyle(
+                                                    fontSize: 16,
+                                                    fontColor: backGroundColor),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    (h * 0.018).addHSpace(),
+                                  ]
+                                ],
+                              );
+                            },
+                          )
+                        : SizedBox(
+                            height: h * 0.65,
+                            child: const Center(
+                              child: Text(AppString.noChecklistData),
+                            ),
+                          ),
+                    controller.activityData?.lineData?.isNotEmpty ?? false
+                        ? controller.makerUploadDataApiResponse.status ==
+                                Status.LOADING
+                            ? Padding(
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.04),
+                                child: showCircular())
+                            : Padding(
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.025),
+                                child: MaterialButton(
+                                  onPressed: () async {
+                                    controller.uploadCheckListController();
+                                  },
+                                  color: Colors.black,
+                                  height: h * 0.058,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Center(
+                                    child: AppString.submit.boldRobotoTextStyle(
+                                        fontSize: 16,
+                                        fontColor: backGroundColor),
+                                  ),
+                                ),
+                              )
+                        : const SizedBox(),
+                    (h * 0.02).addHSpace(),
+                  ],
+                ),
+              ),
+            ),
+            bottomNavigationBar: const AppBottomBar(),
+          );
+        },
+      ),
+    );
+  }
+}

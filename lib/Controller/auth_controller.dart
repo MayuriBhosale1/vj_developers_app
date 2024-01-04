@@ -1,0 +1,158 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:vj_developers_app/Api/Apis/api_response.dart';
+import 'package:vj_developers_app/Api/Repo/auth_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/login_response_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/register_response_model.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_routes.dart';
+import 'package:vj_developers_app/View/Utils/extension.dart';
+
+class AuthController extends GetxController {
+  final loginEmailController =
+      TextEditingController(text: 'ronit@dreamwarez.in');
+  final passwordController = TextEditingController(text: 'ronit');
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final mobileNOController = TextEditingController();
+  final userTypeController = TextEditingController();
+  final passWordController = TextEditingController();
+  String selectType = 'Select Type';
+  bool isVisible = false;
+
+  changeUserType(String value) {
+    selectType = value;
+    update();
+  }
+
+  isObSecure() {
+    isVisible = !isVisible;
+    update();
+  }
+
+  bool isResVisible = false;
+
+  resIsObSecure() {
+    isResVisible = !isResVisible;
+    update();
+  }
+
+  /// LOGIN VIEW MODEl
+
+  ApiResponse _loginApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get loginApiResponse => _loginApiResponse;
+
+  Future userLogin() async {
+    hideKeyBoard(Get.overlayContext!);
+    if (loginEmailController.text.isEmpty && passwordController.text.isEmpty) {
+      showERRORSnackBar('Please enter login details');
+    } else if (loginEmailController.text.isEmpty) {
+      showERRORSnackBar('Please enter email address');
+    } else if (!loginEmailController.text.isValidEmail()) {
+      showERRORSnackBar('Please enter valid email address');
+    } else if (passwordController.text.isEmpty) {
+      showERRORSnackBar('Please enter password');
+    } else {
+      _loginApiResponse = ApiResponse.loading(message: 'Loading');
+      update();
+      try {
+        Map<String, dynamic> body = {
+          "db": "qualityapp",
+          "login": loginEmailController.text.toString().trim(),
+          "password": passwordController.text.toString().trim(),
+        };
+        LoginResponseModel response = await AuthRepo().loginRepo(body: body);
+        _loginApiResponse = ApiResponse.complete(response);
+
+        if (response.uid != null) {
+          preferences.putString(SharedPreference.isLogin, "true");
+          preferences.putBool(
+              SharedPreference.isAdmin, response.isAdmin ?? false);
+          preferences.putString(
+              SharedPreference.userLoginData, jsonEncode(response));
+          preferences.putString(
+              SharedPreference.userType, response.userType ?? "");
+          log('USERTYPE----------- ${preferences.getString(SharedPreference.userType)}');
+
+          Get.offAllNamed(Routes.homeScreen);
+          Future.delayed(
+            const Duration(milliseconds: 500),
+          ).then((value) => showAppSnackBar('Welcome, Login successfully'));
+        } else {
+          showERRORSnackBar('Please enter correct username and password');
+        }
+
+        log("_loginApiResponse==>$response");
+      } catch (e) {
+        _loginApiResponse = ApiResponse.error(message: e.toString());
+        log("_loginApiResponse=ERROR=>$e");
+      }
+    }
+
+    update();
+  }
+
+  /// REGISTER VIEW MODEl
+
+  ApiResponse _registerApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get registerApiResponse => _registerApiResponse;
+
+  Future userRegister() async {
+    hideKeyBoard(Get.overlayContext!);
+    if (nameController.text.isEmpty &&
+        emailController.text.isEmpty &&
+        passWordController.text.isEmpty &&
+        selectType == "Select Type") {
+      showERRORSnackBar('Please enter sign up details');
+    } else if (nameController.text.isEmpty) {
+      showERRORSnackBar('Please enter name');
+    } else if (emailController.text.isEmpty) {
+      showERRORSnackBar('Please enter email address');
+    } else if (!emailController.text.isValidEmail()) {
+      showERRORSnackBar('Please enter valid email address');
+    } else if (selectType == "Select Type") {
+      showERRORSnackBar('Please select user type');
+    } else if (passWordController.text.isEmpty) {
+      showERRORSnackBar('Please enter password');
+    } else {
+      _registerApiResponse = ApiResponse.loading(message: 'Loading');
+      update();
+      try {
+        Map<String, dynamic> body = {
+          "name": nameController.text,
+          "email": emailController.text,
+          "password": passWordController.text,
+          if (selectType == "Maker") "maker": 1,
+          if (selectType == "Checker") "checker": 1,
+          if (selectType == "Approver") "approver": 1,
+        };
+        RegisterResponseModel response =
+            await AuthRepo().registerRepo(body: body);
+
+        _registerApiResponse = ApiResponse.complete(response);
+
+        if (response.status == "SUCCESS") {
+          Future.delayed(const Duration(milliseconds: 500)).then((value) =>
+              showAppSnackBar('Register successfully, Please login'));
+          Get.offAllNamed(Routes.loginScreen);
+        } else {
+          showAppSnackBar('${response.message}');
+        }
+
+        log("_registerApiResponse==>$response");
+      } catch (e) {
+        _registerApiResponse = ApiResponse.error(message: e.toString());
+        log("_registerApiResponse=ERROR=>$e");
+      }
+    }
+
+    update();
+  }
+}

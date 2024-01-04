@@ -1,0 +1,53 @@
+import 'dart:developer';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vj_developers_app/Api/Apis/api_response.dart';
+import 'package:vj_developers_app/Api/Repo/project_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
+
+class TowerController extends GetxController {
+  String towerId = Get.arguments;
+
+  final searchController = TextEditingController();
+
+  @override
+  void onInit() {
+    getFlatFloorController();
+    super.onInit();
+  }
+
+  @override
+  void dispose() {
+    select = 0;
+    super.dispose();
+  }
+
+  int select = 0;
+  selectFlatFloor(int index) {
+    select = index;
+    update();
+  }
+
+  /// API
+
+  ApiResponse _getFlatFlorApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getFlatFlorApiResponse => _getFlatFlorApiResponse;
+
+  Future getFlatFloorController() async {
+    _getFlatFlorApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+    try {
+      GetFlatFloorDataResponseModel response =
+          await ProjectRepo().getFlatFloorRepo(body: {"tower_id": towerId});
+      _getFlatFlorApiResponse = ApiResponse.complete(response);
+
+      log("_getFlatFlorApiResponse==>$response");
+    } catch (e) {
+      _getFlatFlorApiResponse = ApiResponse.error(message: e.toString());
+      log("_getFlatFlorApiResponse=ERROR=>$e");
+    }
+    update();
+  }
+}

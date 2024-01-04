@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
+import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Utils/extension.dart';
+
+class SearchAndFilterRow extends StatelessWidget {
+  final String? hintText;
+  final TextEditingController? controller;
+  final void Function(String)? onChanged;
+
+  const SearchAndFilterRow(
+      {super.key, this.hintText, this.controller, this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery.of(context).size.width;
+    return Row(
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: h * 0.058,
+            child: TextField(
+              onChanged: onChanged,
+              controller: controller,
+              style: textFieldTextStyle,
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(horizontal: w * 0.05)
+                    .copyWith(bottom: h * 0.025),
+                hintStyle: textFieldHintTextStyle.copyWith(
+                    fontFamily: 'Barlow',
+                    fontWeight: FontWeight.normal,
+                    fontSize: 15,
+                    color: Colors.black),
+                hintText: hintText ?? "",
+                fillColor: containerColor,
+                filled: true,
+                suffixIcon: assetImage(AppAssets.searchIcon, scale: 2.5),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.transparent),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.transparent),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Container(
+          height: h * 0.058,
+          width: h * 0.058,
+          margin: EdgeInsets.only(left: w * 0.03),
+          decoration: BoxDecoration(
+            color: containerColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Icon(Icons.tune),
+        )
+      ],
+    );
+  }
+}
