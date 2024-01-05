@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/activity_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/edit_activity_screen.dart';
@@ -31,7 +33,7 @@ class Routes {
   static String floorActivityScreen = "/floorActivityScreen";
   static String activityDetailsScreen = "/activityDetailsScreen";
   static String editActivityScreen = "/editActivityScreen";
-  static String imageCaptureScreen = "/imageCaptureScreen";
+  // static String imageCaptureScreen = "/imageCaptureScreen";
   static String adminDashboardScreen = "/adminDashboardScreen";
   static String adminProjectDetailsScreen = "/adminProjectDetailsScreen";
   static String forGotPasswordScreen = "/forGotPasswordScreen";
@@ -86,10 +88,11 @@ class Routes {
         name: editActivityScreen,
         page: () => const EditActivityScreen(),
         transition: Transition.fadeIn),
-    GetPage(
-        name: imageCaptureScreen,
-        page: () => const ImageCaptureScreen(),
-        transition: Transition.fadeIn),
+
+    // GetPage(
+    //     name: imageCaptureScreen,
+    //     page: () => ImageCaptureScreen(),
+    //     transition: Transition.fadeIn),
     GetPage(
         name: adminDashboardScreen,
         page: () => const AdminDashBoardScreen(),

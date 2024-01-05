@@ -49,8 +49,11 @@ class AppString {
   static const submit = "Submit";
   static const reject = "Reject";
   static const logOut = "Logout";
+  static const edit = "Edit";
   static const capturePhotos = "Capture\nPhoto";
-  static const penRemark = "Pen\nRemark";
+  static const sameImage = "Save Photo";
+  static const penRemark = "Pen Remark";
+  static const cancel = "Cancel";
   static const dummyActivityDesc =
       "Short description of the activity in 2-liner";
   static const projectAddress =

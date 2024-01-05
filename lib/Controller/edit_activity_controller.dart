@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
@@ -10,6 +11,7 @@ import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_re
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/image_capture_screen.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 
 class EditActivityController extends GetxController {
@@ -18,6 +20,7 @@ class EditActivityController extends GetxController {
   ListChecklistDataByAc? activityData;
   String? activityId;
   ActivityDataConstModel constData = Get.arguments;
+  String? imgFile;
 
   @override
   void onInit() {
@@ -25,13 +28,36 @@ class EditActivityController extends GetxController {
     super.onInit();
   }
 
-  capturePhoto({required int index}) async {
+  capturePhoto({
+    required int index,
+    required BuildContext context,
+  }) async {
     final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(
-      imageQuality: 80,
-      source: ImageSource.gallery,
+    XFile? image = await picker
+        .pickImage(imageQuality: 80, source: ImageSource.gallery)
+        .then(
+      (value) {
+        if (value != null) {
+          return Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ImageCaptureScreen(
+                  image: File(value.path.toString()),
+                  title: constData.flatFloorName.toString()),
+            ),
+          ).then(
+            (value1) {
+              if (value1 != true) {
+                activityData!.lineData?[index].imageList.add(imgFile);
+              }
+              return;
+            },
+          );
+        } else {
+          return value;
+        }
+      },
     );
-    activityData!.lineData?[index].imageList.add(image!.path);
     update();
   }
 
@@ -75,13 +101,15 @@ class EditActivityController extends GetxController {
     activityData?.lineData?.forEach((element) {
       imageData = [];
       for (var element1 in element.imageList) {
-        String base64String = '';
-        File path = File(element1);
-        if (path.existsSync()) {
-          List<int> fileBytes = path.readAsBytesSync();
-          base64String = base64Encode(fileBytes);
+        if (!element1.contains('http')) {
+          String base64String = '';
+          File path = File(element1);
+          if (path.existsSync()) {
+            List<int> fileBytes = path.readAsBytesSync();
+            base64String = base64Encode(fileBytes);
+          }
+          imageData.add(base64String);
         }
-        imageData.add(base64String);
       }
 
       checkListData.add(
@@ -89,11 +117,13 @@ class EditActivityController extends GetxController {
           "line_id": element.lineId,
           "is_pass": element.value == "Yes" || element.value == "yes"
               ? 'yes'
-              : element.value == "No"
+              : element.value == "No" || element.value == "no"
                   ? 'no'
                   : 'nop',
-          if (element.value == "No") "reason": element.controller.text,
-          if (element.value == "No") "image_data": imageData,
+          if (element.value == "No" || element.value == "no")
+            "reason": element.controller.text,
+          if (element.value == "No" || element.value == "no")
+            "image_data": imageData,
         },
       );
     });
@@ -103,6 +133,8 @@ class EditActivityController extends GetxController {
       "checklist_line": checkListData,
     };
 
+    log("vcxvcvcxvcxvcxvxvcxvxvcx${body}");
+    print(body);
     try {
       SuccessDataResponseModel response =
           await ProjectRepo().updateChecklistRepo(body: body);

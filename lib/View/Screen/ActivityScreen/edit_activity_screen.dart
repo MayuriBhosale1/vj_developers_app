@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -211,11 +212,62 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                 crossAxisCount: 3,
                                                 crossAxisSpacing: w * 0.04,
                                                 mainAxisSpacing: h * 0.018,
-                                                childAspectRatio: 1.3),
+                                                childAspectRatio: 1.2),
                                         itemBuilder: (context, index1) {
                                           return Stack(
                                             clipBehavior: Clip.none,
                                             children: [
+                                              // GestureDetector(
+                                              // onTap: () {
+                                              //   showDialog(
+                                              //     context: context,
+                                              //     builder: (context) {
+                                              //       return Dialog(
+                                              //         backgroundColor:
+                                              //             Colors.white,
+                                              //         child: Container(
+                                              //           height: h * 0.52,
+                                              //           child: Column(
+                                              //             children: [
+                                              //               Align(
+                                              //                 alignment: Alignment
+                                              //                     .centerRight,
+                                              //                 child: IconButton(
+                                              //                         onPressed: () {
+                                              //                           Get.back();
+                                              //                         },
+                                              //                         icon: const Icon(Icons.close, color: Colors.black))
+                                              //                     .paddingAll(10),
+                                              //               ),
+                                              //               Container(
+                                              //                 decoration:
+                                              //                     BoxDecoration(
+                                              //                   border: Border.all(
+                                              //                       color:
+                                              //                           blackColor,
+                                              //                       width:
+                                              //                           1.2),
+                                              //                   borderRadius:
+                                              //                       BorderRadius
+                                              //                           .circular(
+                                              //                               10),
+                                              //                   image: DecorationImage(
+                                              //                       image: controller.activityData?.lineData?[index].imageList[index1].contains('http')
+                                              //                           ? NetworkImage(controller.activityData?.lineData?[index].imageList[index1])
+                                              //                           : FileImage(
+                                              //                               File(controller.activityData?.lineData?[index].imageList[index1] ?? ""),
+                                              //                             ) as ImageProvider,
+                                              //                       fit: BoxFit.fill),
+                                              //                 ),
+                                              //               )
+                                              //             ],
+                                              //           ),
+                                              //         ),
+                                              //       );
+                                              //     },
+                                              //   );
+                                              // },
+                                              // child:
                                               Container(
                                                 decoration: BoxDecoration(
                                                   border: Border.all(
@@ -244,6 +296,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       fit: BoxFit.fill),
                                                 ),
                                               ),
+                                              // ),
                                               Positioned(
                                                 right: -w * 0.015,
                                                 top: -h * 0.008,
@@ -256,7 +309,45 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       AppAssets.closeIcon,
                                                       height: h * 0.025),
                                                 ),
-                                              )
+                                              ),
+                                              // Positioned(
+                                              //   right: 0,
+                                              //   left: 0,
+                                              //   bottom: 0,
+                                              //   child: GestureDetector(
+                                              //     onTap: () {},
+                                              //     child: Container(
+                                              //       height: h * 0.027,
+                                              //       decoration: const BoxDecoration(
+                                              //           color: appColor,
+                                              //           borderRadius:
+                                              //               BorderRadius.only(
+                                              //                   bottomLeft: Radius
+                                              //                       .circular(
+                                              //                           10),
+                                              //                   bottomRight: Radius
+                                              //                       .circular(
+                                              //                           10))),
+                                              //       child: Row(
+                                              //         mainAxisAlignment:
+                                              //             MainAxisAlignment
+                                              //                 .center,
+                                              //         children: [
+                                              //           AppString.edit
+                                              //               .semiBoldBarlowTextStyle(
+                                              //                   fontSize: 14,
+                                              //                   fontColor:
+                                              //                       Colors
+                                              //                           .white),
+                                              //           5.0.addWSpace(),
+                                              //           const Icon(Icons.edit,
+                                              //               color: Colors.white,
+                                              //               size: 15),
+                                              //         ],
+                                              //       ),
+                                              //     ),
+                                              //   ),
+                                              // )
                                             ],
                                           );
                                         },
@@ -268,7 +359,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           horizontal: w * 0.18),
                                       child: MaterialButton(
                                         onPressed: () {
-                                          controller.capturePhoto(index: index);
+                                          controller.capturePhoto(
+                                              index: index, context: context);
                                         },
                                         color: Colors.black,
                                         height: h * 0.058,
