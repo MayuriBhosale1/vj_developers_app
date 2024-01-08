@@ -75,6 +75,7 @@ extension RobotoTextStyle on String {
     return Text(
       this,
       overflow: textOverflow,
+      maxLines: maxLine,
       style: TextStyle(
         color: fontColor ?? Colors.black,
         fontSize: fontSize ?? 12,

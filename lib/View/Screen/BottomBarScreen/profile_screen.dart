@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vj_developers_app/Controller/profile_screen_controller.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
@@ -13,6 +16,9 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  ProfileScreenController profileScreenController =
+      Get.put(ProfileScreenController());
+
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
@@ -27,32 +33,125 @@ class _ProfileScreenState extends State<ProfileScreen> {
           centerTitle: false,
           title: AppString.profile.boldRobotoTextStyle(fontSize: 20),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: w * 0.06),
-              child: MaterialButton(
-                onPressed: () async {
-                  preferences.logOut();
-                },
-                color: Colors.black,
-                height: h * 0.058,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+        body: GetBuilder<ProfileScreenController>(
+          builder: (controller) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: h * 0.2,
+                  width: h * 0.2,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey.shade500),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    image: DecorationImage(
+                        image: NetworkImage(
+                            controller.profileData?.profileImage ?? ""),
+                        fit: BoxFit.fill),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(20)),
+                    child: controller.profileData?.profileImage == "" ||
+                            controller.profileData!.profileImage!.isEmpty
+                        ? assetImage(AppAssets.profileImage)
+                        : const SizedBox(),
+                  ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AppString.logOut.boldRobotoTextStyle(
-                        fontSize: 16, fontColor: backGroundColor),
-                    (w * 0.02).addWSpace(),
-                    const Icon(Icons.exit_to_app, color: Colors.white),
-                  ],
+                (w * 0.12).addHSpace(),
+                Container(
+                  width: w * 0.8,
+                  padding: EdgeInsets.symmetric(
+                      vertical: h * 0.02, horizontal: w * 0.02),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(1, 5),
+                        blurRadius: 5,
+                        color: Colors.grey.shade300,
+                      ),
+                    ],
+                    color: Colors.white,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(10),
+                    ),
+                  ),
+                  child: Center(
+                      child: "Name : ${controller.profileData?.name ?? ""}"
+                          .boldRobotoTextStyle(fontSize: 18)),
                 ),
-              ),
-            ),
-          ],
+                Container(
+                  width: w * 0.8,
+                  margin: EdgeInsets.symmetric(vertical: h * 0.022),
+                  padding: EdgeInsets.symmetric(
+                      vertical: h * 0.02, horizontal: w * 0.02),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(1, 5),
+                        blurRadius: 5,
+                        color: Colors.grey.shade300,
+                      ),
+                    ],
+                    color: Colors.white,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(10),
+                    ),
+                  ),
+                  child: Center(
+                      child:
+                          "Username : ${controller.profileData?.username ?? ""}"
+                              .boldRobotoTextStyle(fontSize: 18)),
+                ),
+                Container(
+                  width: w * 0.8,
+                  padding: EdgeInsets.symmetric(
+                      vertical: h * 0.02, horizontal: w * 0.02),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(1, 5),
+                        blurRadius: 5,
+                        color: Colors.grey.shade300,
+                      ),
+                    ],
+                    color: Colors.white,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(10),
+                    ),
+                  ),
+                  child: Center(
+                    child:
+                        "User type : ${controller.profileData?.userType ?? ""}"
+                            .boldRobotoTextStyle(fontSize: 18),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: w * 0.18)
+                      .copyWith(top: w * 0.1, bottom: h * 0.085),
+                  child: MaterialButton(
+                    onPressed: () async {
+                      preferences.logOut();
+                    },
+                    color: Colors.black,
+                    height: h * 0.058,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AppString.logOut.boldRobotoTextStyle(
+                            fontSize: 16, fontColor: backGroundColor),
+                        (w * 0.02).addWSpace(),
+                        const Icon(Icons.exit_to_app, color: Colors.white),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

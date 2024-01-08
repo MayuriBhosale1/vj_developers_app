@@ -47,6 +47,7 @@ class AppString {
   static const writeHere = "Write here";
   static const capturePhoto = "Add Photo";
   static const submit = "Submit";
+  static const submitted = "You have already submitted this checklist";
   static const reject = "Reject";
   static const logOut = "Logout";
   static const edit = "Edit";
@@ -71,11 +72,15 @@ class AppString {
   static const activity = "Activity :";
   static const towerDetails = "Tower Details";
   static const flatActivity = "Flat Activity";
+  static const viewPdf = "View Pdf";
   static const floorActivity = "Floor Activity";
   static const activityDetails = "Activity Details";
-  static const downloadPdf = "Download Pdf";
+  static const downloadPdf = "View Pdf";
   static const close = "Close";
   static const noChecklistData = "No any checklist data!";
+  static const dummyText =
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
+  static const dummyTitle = "Lorem title";
 }
 
 List<String> onBoardTitle = [

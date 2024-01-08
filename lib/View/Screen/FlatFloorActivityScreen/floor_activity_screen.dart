@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:html/parser.dart';
@@ -8,9 +7,9 @@ import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 import 'package:vj_developers_app/Controller/flat_floor_activity_controller.dart';
-import 'package:vj_developers_app/Controller/project_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/pdf_view_screen.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -277,6 +276,12 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                       (context) {
                                                                     return [
                                                                       PopupMenuItem(
+                                                                        onTap:
+                                                                            () {
+                                                                          Get.toNamed(
+                                                                              Routes.viewPdf,
+                                                                              arguments: res.activityData!.listFloorData![index].name!.toString());
+                                                                        },
                                                                         child:
                                                                             Row(
                                                                           children: [

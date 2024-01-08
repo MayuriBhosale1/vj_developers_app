@@ -12,8 +12,8 @@ import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class AuthController extends GetxController {
-  final loginEmailController = TextEditingController(text: 'maker');
-  final passwordController = TextEditingController(text: 'maker');
+  final loginEmailController = TextEditingController();
+  final passwordController = TextEditingController();
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final mobileNOController = TextEditingController();

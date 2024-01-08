@@ -29,6 +29,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
+    print(
+        "DATAAAAAAAAAAAAAAAAAAA${preferences.getString(SharedPreference.offlineData)}");
 
     return Container(
       color: backGroundColor,
@@ -219,9 +221,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
             ),
+            (h * 0.09).addHSpace(),
           ],
         ),
-        // bottomNavigationBar: const AppBottomBar(),
       ),
     );
   }

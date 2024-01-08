@@ -9,6 +9,7 @@ import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart
 import 'package:vj_developers_app/Controller/flat_floor_activity_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/pdf_view_screen.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -266,6 +267,14 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                     (context) {
                                                                   return [
                                                                     PopupMenuItem(
+                                                                      onTap:
+                                                                          () {
+                                                                        Get.toNamed(
+                                                                            Routes
+                                                                                .viewPdf,
+                                                                            arguments:
+                                                                                res.activityData!.listFlatData![index].name!.toString());
+                                                                      },
                                                                       child:
                                                                           Row(
                                                                         children: [

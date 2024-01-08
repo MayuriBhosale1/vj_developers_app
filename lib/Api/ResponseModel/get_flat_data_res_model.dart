@@ -68,7 +68,7 @@ class ActivityData {
 
 class ListFlatData {
   String? name;
-  String? desc;
+  dynamic desc;
   int? activityId;
   DateTime? writeDate;
 
@@ -81,7 +81,7 @@ class ListFlatData {
 
   factory ListFlatData.fromJson(Map<String, dynamic> json) => ListFlatData(
         name: json["name"],
-        desc: json["desc"],
+        desc: json["desc"].toString(),
         activityId: json["activity_id"],
         writeDate: json["write_date"] == null
             ? null

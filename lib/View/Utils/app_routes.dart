@@ -12,6 +12,7 @@ import 'package:vj_developers_app/View/Screen/Admin/admin_project_details_screen
 import 'package:vj_developers_app/View/Screen/AuthScreen/forgot_password_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/login_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/register_screen.dart';
+import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/pdf_view_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/project_checklist_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/project_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/intro_screen.dart';
@@ -38,6 +39,7 @@ class Routes {
   static String adminProjectDetailsScreen = "/adminProjectDetailsScreen";
   static String forGotPasswordScreen = "/forGotPasswordScreen";
   static String registerScreen = "/registerScreen";
+  static String viewPdf = "/viewPdf";
 
   static List<GetPage> routes = [
     GetPage(
@@ -108,6 +110,10 @@ class Routes {
     GetPage(
         name: registerScreen,
         page: () => const RegisterScreen(),
+        transition: Transition.fadeIn),
+    GetPage(
+        name: viewPdf,
+        page: () => const PdfViewScreen(),
         transition: Transition.fadeIn),
   ];
 }

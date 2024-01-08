@@ -16,6 +16,7 @@ class AppAssets {
   static const cameraIcon = "${imagePath}camera.png";
   static const closeIcon = "${imagePath}closeIcon.png";
   static const editIcon = "${imagePath}edit.png";
+  static const profileImage = "${imagePath}profile.jpg";
 
   /// bottom bar
 
