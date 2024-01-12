@@ -1,12 +1,9 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
-import 'package:vj_developers_app/Api/ResponseModel/offline_data_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/project_screen_res_model.dart';
-import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 
 class ProjectScreenController extends GetxController {
   final searchController = TextEditingController();

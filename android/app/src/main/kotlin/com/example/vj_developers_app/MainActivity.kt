@@ -1,4 +1,4 @@
-package com.example.vj_developers_app
+package com.dreamwarez.vjdevlopers
 
 import io.flutter.embedding.android.FlutterActivity
 
