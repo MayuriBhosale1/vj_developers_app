@@ -49,15 +49,15 @@ class AuthController extends GetxController {
   Future<dynamic> userLogin() async {
     hideKeyBoard(Get.overlayContext!);
     if (loginEmailController.text.isEmpty && passwordController.text.isEmpty) {
-      errorSnackBar('Please enter login details');
+      errorSnackBar("Required Field", 'Please enter login details');
     } else if (loginEmailController.text.isEmpty) {
-      errorSnackBar('Please enter email address');
+      errorSnackBar("Required Field", 'Please enter email address');
     }
     // else if (!loginEmailController.text.isValidEmail()) {
     //   showERRORSnackBar('Please enter valid email address');
     // }
     else if (passwordController.text.isEmpty) {
-      errorSnackBar('Please enter password');
+      errorSnackBar("Required Field", 'Please enter password');
     } else {
       _loginApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -83,9 +83,11 @@ class AuthController extends GetxController {
           Get.offAllNamed(Routes.bottomBar);
           Future.delayed(
             const Duration(milliseconds: 500),
-          ).then((value) => successSnackBar('Welcome, Login successfully'));
+          ).then((value) =>
+              successSnackBar("Success", 'Welcome, Login successfully'));
         } else {
-          errorSnackBar('Please enter correct username and password');
+          errorSnackBar(
+              "Login Failed", 'Please enter correct username and password');
         }
 
         log("_loginApiResponse==>$response");
@@ -111,19 +113,19 @@ class AuthController extends GetxController {
         emailController.text.isEmpty &&
         passWordController.text.isEmpty &&
         selectType == "Select Type") {
-      errorSnackBar('Please enter sign up details');
+      errorSnackBar("Required Field", 'Please enter sign up details');
     } else if (nameController.text.isEmpty) {
-      errorSnackBar('Please enter name');
+      errorSnackBar("Required Field", 'Please enter name');
     } else if (emailController.text.isEmpty) {
-      errorSnackBar('Please enter email address');
+      errorSnackBar("Required Field", 'Please enter email address');
     }
     // else if (!emailController.text.isValidEmail()) {
     //   showERRORSnackBar('Please enter valid email address');
     // }
     else if (selectType == "Select Type") {
-      errorSnackBar('Please select user type');
+      errorSnackBar("Required Field", 'Please select user type');
     } else if (passWordController.text.isEmpty) {
-      errorSnackBar('Please enter password');
+      errorSnackBar("Required Field", 'Please enter password');
     } else {
       _registerApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -143,10 +145,11 @@ class AuthController extends GetxController {
 
         if (response.status == "SUCCESS") {
           Future.delayed(const Duration(milliseconds: 500)).then((value) =>
-              successSnackBar('Register successfully, Please login'));
+              successSnackBar(
+                  "Register Success", 'Register successfully, Please login'));
           Get.offAllNamed(Routes.loginScreen);
         } else {
-          successSnackBar('${response.message}');
+          errorSnackBar("Register Failed", '${response.message}');
         }
 
         log("_registerApiResponse==>$response");

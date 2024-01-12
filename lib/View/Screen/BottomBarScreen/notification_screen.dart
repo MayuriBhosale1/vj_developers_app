@@ -4,8 +4,6 @@ import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
-import '../../Constant/app_assets.dart';
-
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 

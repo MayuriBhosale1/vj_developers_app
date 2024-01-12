@@ -1,8 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
-
-import '../theme/app_layout.dart';
 
 final preferences = SharedPreference();
 
@@ -24,7 +23,7 @@ class SharedPreference {
     // await AuthRepo().logOut();
     await _preferences!.clear();
     Get.offAllNamed(Routes.loginScreen);
-    successSnackBar("You've been logged out");
+    successSnackBar("Success", "You've been logged out");
   }
 
   Future<bool?> putString(String key, String value) async {

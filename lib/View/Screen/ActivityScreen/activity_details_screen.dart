@@ -159,7 +159,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                     .listChecklistData![index]
                                                     .activityStatus ==
                                                 "draft") {
-                                          successSnackBar(
+                                          errorSnackBar("Stay Connected",
                                               'Please wait, until maker submit checklist!');
 
                                           return;
@@ -172,7 +172,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                     .listChecklistData![index]
                                                     .activityStatus ==
                                                 "submit") {
-                                          successSnackBar(
+                                          errorSnackBar("Stay Connected",
                                               'Please wait, until checker submit checklist!');
                                           return;
                                         } else {

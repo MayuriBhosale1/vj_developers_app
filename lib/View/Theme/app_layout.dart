@@ -4,60 +4,59 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 
 successSnackBar(
-  String tittle,
+  String title,
+  String message,
 ) {
-  return Get.showSnackbar(GetSnackBar(
-    messageText: Text(
-      tittle,
-      style: const TextStyle(color: Colors.white),
-    ),
-    borderRadius: 0,
-    snackPosition: SnackPosition.TOP,
-    margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-    shouldIconPulse: false,
-    icon: Container(
-      height: 25,
-      width: 25,
-      decoration:
-          const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-      child: const Center(
-        child: Icon(
-          Icons.close_rounded,
-          color: appColor,
-        ),
+  return Get.showSnackbar(
+    GetSnackBar(
+      titleText: Text(
+        title.toString(),
+        style: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
       ),
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+      borderRadius: 8,
+      backgroundColor: Colors.blueGrey,
+      messageText: Text(
+        message,
+        style: const TextStyle(
+            color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
+      ),
+      borderWidth: 2,
+      borderColor: Colors.white,
+      duration: const Duration(seconds: 2),
+      barBlur: 10,
     ),
-    backgroundColor: appColor,
-    duration: const Duration(seconds: 3),
-  ));
+  );
 }
 
 errorSnackBar(
-  String tittle,
+  String title,
+  String error,
 ) {
-  return Get.showSnackbar(GetSnackBar(
+  return Get.showSnackbar(
+    GetSnackBar(
+      titleText: Text(
+        title.toString(),
+        style: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+      ),
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+      borderRadius: 8,
+      backgroundColor: Colors.red,
       messageText: Text(
-        tittle,
-        style: const TextStyle(color: Colors.white),
+        error,
+        style: const TextStyle(
+            color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
       ),
-      borderRadius: 0,
-      snackPosition: SnackPosition.TOP,
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-      shouldIconPulse: false,
-      icon: Container(
-        height: 25,
-        width: 25,
-        decoration:
-            const BoxDecoration(color: Colors.red, shape: BoxShape.circle),
-        child: const Center(
-          child: Icon(
-            Icons.close_rounded,
-            color: Colors.white,
-          ),
-        ),
-      ),
-      backgroundColor: redColor,
-      duration: const Duration(seconds: 3)));
+      borderWidth: 2,
+      borderColor: Colors.white,
+      duration: const Duration(seconds: 2),
+      barBlur: 10,
+    ),
+  );
 }
 
 showCircular() {

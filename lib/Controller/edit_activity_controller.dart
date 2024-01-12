@@ -122,13 +122,14 @@ class EditActivityController extends GetxController {
             element.controller.text.isEmpty &&
             (element.value == "No" || element.value == "no")) ==
         true) {
-      successSnackBar("Please enter description for 'No' selected checkpoints");
+      errorSnackBar("Required Field",
+          "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
     } else if (activityData?.lineData?.any((element) =>
             element.imageList.isEmpty &&
             (element.value == "No" || element.value == "no")) ==
         true) {
-      successSnackBar(
+      errorSnackBar("Required Field",
           "Please enter at least one image for 'No' selected checkpoints");
     } else {
       _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
@@ -179,7 +180,7 @@ class EditActivityController extends GetxController {
         _uploadDataApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS") {
-          successSnackBar('Checklist data updated successfully');
+          successSnackBar("Success", 'Checklist data updated successfully');
         }
         log("_makerUploadDataApiResponse==>$response");
       } catch (e) {
@@ -211,7 +212,7 @@ class EditActivityController extends GetxController {
       _rejectDataApiResponse = ApiResponse.complete(response);
 
       if (response.status == "SUCCESS") {
-        successSnackBar('Checklist data rejected successfully');
+        successSnackBar("Success", 'Checklist data rejected successfully');
       }
       log("_rejectDataApiResponse==>$response");
     } catch (e) {
