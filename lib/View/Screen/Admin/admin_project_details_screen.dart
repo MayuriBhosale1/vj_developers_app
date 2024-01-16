@@ -143,9 +143,9 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-                              if (index == 0) {
-                                Get.toNamed(Routes.towerDetailsScreen);
-                              }
+                              // if (index == 0) {
+                              //   Get.toNamed(Routes.towerDetailsScreen);
+                              // }
                             },
                             child: Container(
                               padding:

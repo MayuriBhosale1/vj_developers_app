@@ -6,13 +6,14 @@ class ActivityDataConstModel {
   String? towerName;
   String? activityId;
 
-  ActivityDataConstModel(
-      {this.floorFlatData,
-      this.activityData,
-      this.activityName,
-      this.flatFloorName,
-      this.towerName,
-      this.activityId});
+  ActivityDataConstModel({
+    this.floorFlatData,
+    this.activityData,
+    this.activityName,
+    this.flatFloorName,
+    this.towerName,
+    this.activityId,
+  });
 }
 
 class ConstDataModel {

@@ -16,4 +16,5 @@ class ApiRouts {
   static String updateApproverData = '${baseUrl}auth/approver/checklist/update';
   static String rejectMakerData = '${baseUrl}auth/checker/checklist/reject';
   static String rejectCheckerData = '${baseUrl}auth/approver/checklist/reject';
+  static String oneSignal = 'http://167.71.233.13:8069/onesignal/my_endpoint';
 }

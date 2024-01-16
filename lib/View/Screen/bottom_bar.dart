@@ -60,7 +60,7 @@ class _BottomBarState extends State<BottomBar> {
         showLabel: false,
         notchColor: Colors.black87,
         removeMargins: false,
-        bottomBarWidth: 500,
+        bottomBarWidth: MediaQuery.of(context).size.width,
         durationInMilliSeconds: 300,
         bottomBarItems: [
           const BottomBarItem(

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:html/parser.dart';
@@ -30,289 +32,358 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
     final w = MediaQuery.of(context).size.width;
     return Container(
       color: backGroundColor,
-      child: SafeArea(
-        child: Scaffold(
-          appBar: AppBarWidget(
-              title:
-                  AppString.activityDetails.boldRobotoTextStyle(fontSize: 20)),
-          backgroundColor: backGroundColor,
-          body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: w * 0.06),
-            child: Column(
-              children: [
-                GetBuilder<ActivityDetailsController>(builder: (controller) {
-                  return Expanded(
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      child: Column(
-                        children: [
-                          (h * 0.03).addHSpace(),
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: w * 0.05),
-                            decoration: BoxDecoration(
-                              color: containerColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+      child: Scaffold(
+        appBar: AppBarWidget(
+            title: AppString.activityDetails.boldRobotoTextStyle(fontSize: 20)),
+        backgroundColor: backGroundColor,
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: w * 0.06),
+          child: Column(
+            children: [
+              GetBuilder<ActivityDetailsController>(builder: (controller) {
+                return Expanded(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: [
+                        (h * 0.03).addHSpace(),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                          decoration: BoxDecoration(
+                            color: containerColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.02),
+                                child: CircleAvatar(
+                                  backgroundColor: greenColor,
+                                  radius: 8,
+                                ),
+                              ),
+                              (w * 0.04).addWSpace(),
+                              Padding(
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.075),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        controller.constData.screen == 'flat'
+                                            ? controller.flatData?.name ?? ""
+                                            : controller.floorData?.name ?? "",
+                                        style: black15Bold),
+                                    (h * 0.005).addHSpace(),
+                                    Builder(
+                                      builder: (context) {
+                                        var document = parse(
+                                            controller.constData.screen ==
+                                                    'flat'
+                                                ? controller.flatData?.desc
+                                                        .toString() ??
+                                                    ""
+                                                : controller.floorData?.desc
+                                                        .toString() ??
+                                                    "");
+                                        return Text(
+                                            document.body!.text.toString(),
+                                            style: black11Bold);
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                              top: h * 0.016, bottom: h * 0.017),
+                          child: Align(
+                            alignment: Alignment.centerRight,
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(vertical: h * 0.02),
-                                  child: CircleAvatar(
-                                    backgroundColor: greenColor,
-                                    radius: 8,
-                                  ),
-                                ),
-                                (w * 0.04).addWSpace(),
-                                Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(vertical: h * 0.075),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                          controller.constData.screen == 'flat'
-                                              ? controller.flatData?.name ?? ""
-                                              : controller.floorData?.name ??
-                                                  "",
-                                          style: black15Bold),
-                                      (h * 0.005).addHSpace(),
-                                      Builder(
-                                        builder: (context) {
-                                          var document = parse(controller
-                                                      .constData.screen ==
-                                                  'flat'
-                                              ? controller.flatData?.desc
-                                                      .toString() ??
-                                                  ""
-                                              : controller.floorData?.desc
-                                                      .toString() ??
-                                                  "");
-                                          return Text(
-                                              document.body!.text.toString(),
-                                              style: black11Bold);
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                AppString.lastUpdateTime
+                                    .semiBoldBarlowTextStyle(fontSize: 11),
+                                DateFormat('dd/MM/yyyy hh:mm')
+                                    .format(
+                                        controller.constData.screen == 'flat'
+                                            ? controller.flatData?.writeDate ??
+                                                DateTime.now()
+                                            : controller.floorData?.writeDate ??
+                                                DateTime.now())
+                                    .regularRobotoTextStyle(fontSize: 11),
                               ],
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                                top: h * 0.016, bottom: h * 0.017),
-                            child: Align(
-                              alignment: Alignment.centerRight,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  AppString.lastUpdateTime
-                                      .semiBoldBarlowTextStyle(fontSize: 11),
-                                  DateFormat('dd/MM/yyyy hh:mm')
-                                      .format(controller.constData.screen ==
-                                              'flat'
-                                          ? controller.flatData?.writeDate ??
-                                              DateTime.now()
-                                          : controller.floorData?.writeDate ??
-                                              DateTime.now())
-                                      .regularRobotoTextStyle(fontSize: 11),
-                                ],
-                              ),
-                            ),
-                          ),
-                          (h * 0.015).addHSpace(),
-                          Builder(
-                            builder: (context) {
-                              if (controller
-                                      .getActivityChecklistApiResponse.status ==
-                                  Status.LOADING) {
-                                return SizedBox(
-                                  child: showCircular(),
-                                  height: h * 0.425,
-                                );
-                              } else if (controller
-                                      .getActivityChecklistApiResponse.status ==
-                                  Status.COMPLETE) {
-                                ChecklistByActivityResponseModel res =
-                                    controller
-                                        .getActivityChecklistApiResponse.data;
+                        ),
+                        (h * 0.015).addHSpace(),
+                        Builder(
+                          builder: (context) {
+                            if (controller
+                                    .getActivityChecklistApiResponse.status ==
+                                Status.LOADING) {
+                              return SizedBox(
+                                child: showCircular(),
+                                height: h * 0.425,
+                              );
+                            } else if (controller
+                                    .getActivityChecklistApiResponse.status ==
+                                Status.COMPLETE) {
+                              ChecklistByActivityResponseModel res = controller
+                                  .getActivityChecklistApiResponse.data;
 
-                                return ListView.builder(
-                                  itemCount: res
-                                      .checklistData?.listChecklistData?.length,
-                                  shrinkWrap: true,
-                                  physics: const BouncingScrollPhysics(),
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                      onTap: () async {
-                                        if (preferences.getString(
-                                                    SharedPreference
-                                                        .userType) ==
-                                                "checker" &&
+                              return ListView.builder(
+                                itemCount: res
+                                    .checklistData?.listChecklistData?.length,
+                                shrinkWrap: true,
+                                physics: const BouncingScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      /// Maker
+
+                                      if (preferences.getString(
+                                              SharedPreference.userType) ==
+                                          "maker") {
+                                        if (index + 1 > 1
+                                            ? res
+                                                    .checklistData
+                                                    ?.listChecklistData![
+                                                        index - 1]
+                                                    .activityStatus ==
+                                                "draft"
+                                            : res
+                                                        .checklistData
+                                                        ?.listChecklistData?[
+                                                            index]
+                                                        .activityStatus ==
+                                                    "draft" &&
+                                                index > 0) {
+                                          errorSnackBar("Oops!",
+                                              'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+
+                                          return;
+                                        }
+                                      }
+
+                                      /// Checker
+
+                                      if (preferences.getString(
+                                              SharedPreference.userType) ==
+                                          "checker") {
+                                        if (res
+                                                .checklistData!
+                                                .listChecklistData![index]
+                                                .activityStatus ==
+                                            "draft") {
+                                          errorSnackBar("Stay Connected",
+                                              'Please wait, until maker submit checklist!');
+                                          return;
+                                        } else if (index <= 0) {
+                                        } else if (index + 1 > 1
+                                            ? res
+                                                    .checklistData
+                                                    ?.listChecklistData![
+                                                        index - 1]
+                                                    .activityStatus ==
+                                                "submit"
+                                            : res
+                                                    .checklistData
+                                                    ?.listChecklistData?[index]
+                                                    .activityStatus ==
+                                                "submit") {
+                                          errorSnackBar("Oops!",
+                                              'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+                                          return;
+                                        }
+                                      }
+
+                                      /// Approver
+
+                                      if (preferences.getString(
+                                              SharedPreference.userType) ==
+                                          "approver") {
+                                        if (res
+                                                    .checklistData!
+                                                    .listChecklistData![index]
+                                                    .activityStatus ==
+                                                "submit" ||
                                             res
                                                     .checklistData!
                                                     .listChecklistData![index]
                                                     .activityStatus ==
                                                 "draft") {
                                           errorSnackBar("Stay Connected",
-                                              'Please wait, until maker submit checklist!');
-
+                                              'Please wait, until maker and checker submit checklist!');
                                           return;
-                                        } else if (preferences.getString(
-                                                    SharedPreference
-                                                        .userType) ==
-                                                "approver" &&
-                                            res
-                                                    .checklistData!
-                                                    .listChecklistData![index]
-                                                    .activityStatus ==
-                                                "submit") {
+                                        } else if (res
+                                                .checklistData!
+                                                .listChecklistData![index]
+                                                .activityStatus ==
+                                            "submit") {
                                           errorSnackBar("Stay Connected",
                                               'Please wait, until checker submit checklist!');
                                           return;
-                                        } else {
-                                          final data = ActivityDataConstModel(
-                                              towerName: controller.constData.towerName ??
-                                                  "",
-                                              flatFloorName: controller
-                                                      .constData
-                                                      .flatFloorName ??
-                                                  "",
-                                              activityName: controller.constData.screen == 'flat'
-                                                  ? controller.flatData?.name ??
-                                                      ""
-                                                  : controller.floorData?.name ??
-                                                      "",
-                                              activityData: res.checklistData!
-                                                  .listChecklistData?[index],
-                                              floorFlatData:
-                                                  controller.constData.screen == 'flat'
-                                                      ? controller.flatData
-                                                      : controller.floorData,
-                                              activityId: controller.constData.screen == 'flat'
-                                                  ? controller.flatData?.activityId
-                                                      .toString()
-                                                  : controller
-                                                      .floorData?.activityId
-                                                      .toString());
-
-                                          await Get.toNamed(
-                                              Routes.editActivityScreen,
-                                              arguments: data);
-                                          controller.getActivityData();
+                                        } else if (index <= 0) {
+                                        } else if (index + 1 > 1
+                                            ? res
+                                                    .checklistData
+                                                    ?.listChecklistData![
+                                                        index - 1]
+                                                    .activityStatus ==
+                                                "checked"
+                                            : res
+                                                    .checklistData
+                                                    ?.listChecklistData?[index]
+                                                    .activityStatus ==
+                                                "checked") {
+                                          errorSnackBar("Oops!",
+                                              'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+                                          return;
                                         }
-                                      },
-                                      child: Container(
-                                        margin:
-                                            EdgeInsets.only(bottom: h * 0.028),
-                                        decoration: BoxDecoration(
-                                          color: containerColor,
-                                          border: Border.all(
-                                            color: const Color(0xffE6E6E6),
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                      }
+
+                                      final data = ActivityDataConstModel(
+                                        towerName:
+                                            controller.constData.towerName ??
+                                                "",
+                                        flatFloorName: controller
+                                                .constData.flatFloorName ??
+                                            "",
+                                        activityName: controller
+                                                    .constData.screen ==
+                                                'flat'
+                                            ? controller.flatData?.name ?? ""
+                                            : controller.floorData?.name ?? "",
+                                        activityData: res.checklistData!
+                                            .listChecklistData?[index],
+                                        floorFlatData:
+                                            controller.constData.screen ==
+                                                    'flat'
+                                                ? controller.flatData
+                                                : controller.floorData,
+                                        activityId: controller
+                                                    .constData.screen ==
+                                                'flat'
+                                            ? controller.flatData?.activityId
+                                                .toString()
+                                            : controller.floorData?.activityId
+                                                .toString(),
+                                      );
+
+                                      await Get.toNamed(
+                                          Routes.editActivityScreen,
+                                          arguments: data);
+                                      controller.getActivityData();
+                                    },
+                                    child: Container(
+                                      margin:
+                                          EdgeInsets.only(bottom: h * 0.028),
+                                      decoration: BoxDecoration(
+                                        color: containerColor,
+                                        border: Border.all(
+                                          color: const Color(0xffE6E6E6),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.03,
-                                                  horizontal: w * 0.06),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: res
-                                                        .checklistData!
-                                                        .listChecklistData![
-                                                            index]
-                                                        .name
-                                                        .toString()
-                                                        .toUpperCase()
-                                                        .boldRobotoTextStyle(
-                                                            textOverflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            maxLine: 2,
-                                                            fontSize: 20),
-                                                  ),
-                                                  (w * 0.03).addWSpace(),
-                                                  "(0/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: h * 0.03,
+                                                horizontal: w * 0.06),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Expanded(
+                                                  child: res
+                                                      .checklistData!
+                                                      .listChecklistData![index]
+                                                      .name
                                                       .toString()
+                                                      .toUpperCase()
                                                       .boldRobotoTextStyle(
-                                                          fontColor:
-                                                              Colors.black,
-                                                          fontSize: 18),
-                                                ],
+                                                          textOverflow:
+                                                              TextOverflow
+                                                                  .ellipsis,
+                                                          maxLine: 2,
+                                                          fontSize: 20),
+                                                ),
+                                                (w * 0.03).addWSpace(),
+                                                "(0/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                                    .toString()
+                                                    .boldRobotoTextStyle(
+                                                        fontColor: Colors.black,
+                                                        fontSize: 18),
+                                              ],
+                                            ),
+                                          ),
+                                          Container(
+                                            width: w,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: w * 0.06,
+                                                vertical: h * 0.0072),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  const BorderRadius.only(
+                                                bottomLeft: Radius.circular(10),
+                                                bottomRight:
+                                                    Radius.circular(10),
+                                              ),
+                                              border: Border.all(
+                                                color: Colors.grey.shade300,
                                               ),
                                             ),
-                                            Container(
-                                              width: w,
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: w * 0.06,
-                                                  vertical: h * 0.0072),
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    const BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(10),
-                                                  bottomRight:
-                                                      Radius.circular(10),
-                                                ),
-                                                border: Border.all(
-                                                  color: Colors.grey.shade300,
-                                                ),
-                                              ),
-                                              child: (res
-                                                              .checklistData!
-                                                              .listChecklistData![
-                                                                  index]
-                                                              .activityStatus ==
-                                                          "draft"
-                                                      ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : res.checklistData!.listChecklistData![index].activityStatus == "approve" ? "Approver" : "Checker"}")
-                                                  .toString()
-                                                  .boldRobotoTextStyle(
-                                                      fontColor: appColor,
-                                                      fontSize: 14),
-                                            )
-                                          ],
-                                        ),
+                                            child: (res
+                                                            .checklistData!
+                                                            .listChecklistData![
+                                                                index]
+                                                            .activityStatus ==
+                                                        "draft"
+                                                    ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
+                                                    : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : res.checklistData!.listChecklistData![index].activityStatus == "approve" ? "Approver" : "Checker"}")
+                                                .toString()
+                                                .boldRobotoTextStyle(
+                                                    fontColor: appColor,
+                                                    fontSize: 14),
+                                          )
+                                        ],
                                       ),
-                                    );
-                                  },
-                                );
-                              } else if (controller
-                                      .getActivityChecklistApiResponse.status ==
-                                  Status.ERROR) {
-                                return const Center(
-                                  child: Text('Server Error'),
-                                );
-                              } else {
-                                return const Center(
-                                  child: Text('Something went wrong'),
-                                );
-                              }
-                            },
-                          ),
-                          (h * 0.015).addHSpace(),
-                        ],
-                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            } else if (controller
+                                    .getActivityChecklistApiResponse.status ==
+                                Status.ERROR) {
+                              return const Center(
+                                child: Text('Server Error'),
+                              );
+                            } else {
+                              return const Center(
+                                child: Text('Something went wrong'),
+                              );
+                            }
+                          },
+                        ),
+                        (h * 0.015).addHSpace(),
+                      ],
                     ),
-                  );
-                }),
-              ],
-            ),
+                  ),
+                );
+              }),
+            ],
           ),
         ),
       ),

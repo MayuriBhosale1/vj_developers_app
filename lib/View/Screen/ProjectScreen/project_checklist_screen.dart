@@ -31,189 +31,179 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
 
     return Container(
       color: backGroundColor,
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: backGroundColor,
-          appBar: AppBarWidget(
-              title: AppString.projectsChecklist
-                  .boldRobotoTextStyle(fontSize: 20)),
-          body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: w * 0.06),
-            child: Column(
-              children: [
-                (h * 0.03).addHSpace(),
-                Expanded(
-                  child: GetBuilder<ProjectCheckListController>(
-                    builder: (controller) {
-                      if (controller.projectDetailsResponse.status ==
-                          Status.LOADING) {
-                        return showCircular();
-                      } else if (controller.projectDetailsResponse.status ==
-                          Status.COMPLETE) {
-                        ProjectDetailsResponseModel res =
-                            controller.projectDetailsResponse.data;
+      child: Scaffold(
+        backgroundColor: backGroundColor,
+        appBar: AppBarWidget(
+            title:
+                AppString.projectsChecklist.boldRobotoTextStyle(fontSize: 20)),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: w * 0.06),
+          child: Column(
+            children: [
+              (h * 0.03).addHSpace(),
+              Expanded(
+                child: GetBuilder<ProjectCheckListController>(
+                  builder: (controller) {
+                    if (controller.projectDetailsResponse.status ==
+                        Status.LOADING) {
+                      return showCircular();
+                    } else if (controller.projectDetailsResponse.status ==
+                        Status.COMPLETE) {
+                      ProjectDetailsResponseModel res =
+                          controller.projectDetailsResponse.data;
 
-                        return SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(w * 0.035),
-                                margin: EdgeInsets.only(bottom: h * 0.025),
-                                decoration: BoxDecoration(
-                                  color: containerColor,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: const Color(0xffE6E6E6),
-                                  ),
+                      return SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(w * 0.035),
+                              margin: EdgeInsets.only(bottom: h * 0.025),
+                              decoration: BoxDecoration(
+                                color: containerColor,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: const Color(0xffE6E6E6),
                                 ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Stack(
-                                      children: [
-                                        Center(
-                                          child: Container(
-                                            height: h * 0.25,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Stack(
+                                    children: [
+                                      Center(
+                                        child: Container(
+                                          height: h * 0.25,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                          ),
+                                          child: networkImageShimmer(
+                                            h: h * 0.25,
+                                            w: w,
+                                            url: res.projectData!.imageUrl
+                                                .toString(),
+                                          ),
+                                        ),
+                                      ),
+                                      Positioned(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(7),
+                                          child: Align(
+                                            alignment: Alignment.topLeft,
+                                            child: CircleAvatar(
+                                              backgroundColor: greenColor,
+                                              radius: 8,
                                             ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                  Padding(
+                                      padding: EdgeInsets.only(
+                                          top: h * 0.017, bottom: h * 0.012),
+                                      child: StepProgressIndicator(
+                                        totalSteps: 5,
+                                        roundedEdges: const Radius.circular(10),
+                                        currentStep: 2,
+                                        unselectedSize: h * 0.007,
+                                        size: h * 0.007,
+                                        selectedColor: greenColor,
+                                        unselectedColor: lightGreyColor,
+                                      )),
+                                  res.projectData!.projectName
+                                      .toString()
+                                      .boldRobotoTextStyle(fontSize: 14),
+                                  AppString.locationName.regularRobotoTextStyle(
+                                      fontSize: 13, fontColor: greyTextColor)
+                                ],
+                              ),
+                            ),
+                            if (res.projectData!.checklistData!.isEmpty)
+                              SizedBox(
+                                height: h * 0.2,
+                                child: const Center(
+                                  child: Text('No Data!'),
+                                ),
+                              )
+                            else
+                              GridView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.only(bottom: h * 0.03),
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  childAspectRatio: w * 0.00365,
+                                  crossAxisSpacing: w * 0.075,
+                                  mainAxisSpacing: h * 0.03,
+                                ),
+                                shrinkWrap: true,
+                                itemCount:
+                                    res.projectData!.checklistData?.length ?? 0,
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Get.toNamed(Routes.projectDetailsScreen,
+                                          arguments: res.projectData!
+                                              .checklistData![index].checklistId
+                                              .toString());
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: const Color(0xffE6E6E6),
+                                        ),
+                                        color: containerColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          SizedBox(
+                                            width: w * 0.365,
+                                            height: h * 0.08,
                                             child: networkImageShimmer(
+                                              radius: 10,
+                                              fit: BoxFit.cover,
                                               h: h * 0.25,
                                               w: w,
-                                              url: res.projectData!.imageUrl
+                                              url: res.projectData!
+                                                  .checklistData![index].image
                                                   .toString(),
                                             ),
                                           ),
-                                        ),
-                                        Positioned(
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(7),
-                                            child: Align(
-                                              alignment: Alignment.topLeft,
-                                              child: CircleAvatar(
-                                                backgroundColor: greenColor,
-                                                radius: 8,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                    Padding(
-                                        padding: EdgeInsets.only(
-                                            top: h * 0.017, bottom: h * 0.012),
-                                        child: StepProgressIndicator(
-                                          totalSteps: 5,
-                                          roundedEdges:
-                                              const Radius.circular(10),
-                                          currentStep: 2,
-                                          unselectedSize: h * 0.007,
-                                          size: h * 0.007,
-                                          selectedColor: greenColor,
-                                          unselectedColor: lightGreyColor,
-                                        )),
-                                    res.projectData!.projectName
-                                        .toString()
-                                        .boldRobotoTextStyle(fontSize: 14),
-                                    AppString.locationName
-                                        .regularRobotoTextStyle(
-                                            fontSize: 13,
-                                            fontColor: greyTextColor)
-                                  ],
-                                ),
-                              ),
-                              if (res.projectData!.checklistData!.isEmpty)
-                                SizedBox(
-                                  height: h * 0.2,
-                                  child: const Center(
-                                    child: Text('No Data!'),
-                                  ),
-                                )
-                              else
-                                GridView.builder(
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  padding: EdgeInsets.only(bottom: h * 0.03),
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: w * 0.00365,
-                                    crossAxisSpacing: w * 0.075,
-                                    mainAxisSpacing: h * 0.03,
-                                  ),
-                                  shrinkWrap: true,
-                                  itemCount:
-                                      res.projectData!.checklistData?.length ??
-                                          0,
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        Get.toNamed(Routes.projectDetailsScreen,
-                                            arguments: res
-                                                .projectData!
-                                                .checklistData![index]
-                                                .checklistId
-                                                .toString());
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: const Color(0xffE6E6E6),
-                                          ),
-                                          color: containerColor,
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            SizedBox(
-                                              width: w * 0.365,
-                                              height: h * 0.08,
-                                              child: networkImageShimmer(
-                                                radius: 10,
-                                                fit: BoxFit.cover,
-                                                h: h * 0.25,
-                                                w: w,
-                                                url: res.projectData!
-                                                    .checklistData![index].image
-                                                    .toString(),
-                                              ),
-                                            ),
-                                            res.projectData!
-                                                .checklistData![index].name
-                                                .toString()
-                                                .semiBoldBarlowTextStyle(
-                                                  maxLine: 1,
-                                                  fontSize: 14,
-                                                  textOverflow:
-                                                      TextOverflow.ellipsis,
-                                                )
-                                          ],
-                                        ),
+                                          res.projectData!.checklistData![index]
+                                              .name
+                                              .toString()
+                                              .semiBoldBarlowTextStyle(
+                                                maxLine: 1,
+                                                fontSize: 14,
+                                                textOverflow:
+                                                    TextOverflow.ellipsis,
+                                              )
+                                        ],
                                       ),
-                                    );
-                                  },
-                                ),
-                            ],
-                          ),
-                        );
-                      } else if (controller.projectDetailsResponse.status ==
-                          Status.ERROR) {
-                        return const Center(child: Text('Server Error'));
-                      } else {
-                        return const Center(
-                            child: Text('Something went wrong'));
-                      }
-                    },
-                  ),
-                )
-              ],
-            ),
+                                    ),
+                                  );
+                                },
+                              ),
+                          ],
+                        ),
+                      );
+                    } else if (controller.projectDetailsResponse.status ==
+                        Status.ERROR) {
+                      return const Center(child: Text('Server Error'));
+                    } else {
+                      return const Center(child: Text('Something went wrong'));
+                    }
+                  },
+                ),
+              )
+            ],
           ),
-          bottomNavigationBar: const AppBottomBar(),
         ),
+        bottomNavigationBar: const AppBottomBar(),
       ),
     );
   }

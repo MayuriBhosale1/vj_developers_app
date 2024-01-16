@@ -82,12 +82,35 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              '70%'.boldRobotoTextStyle(fontSize: 30),
+                              "${double.parse(controller.activityData?.activityTypeProgress ?? "0").toStringAsFixed(1)}%"
+                                  .boldRobotoTextStyle(fontSize: 25),
                               5.0.addHSpace(),
                               StepProgressIndicator(
                                 totalSteps: 5,
                                 roundedEdges: const Radius.circular(10),
-                                currentStep: 2,
+                                currentStep: double.parse(controller
+                                                .activityData
+                                                ?.activityTypeProgress ??
+                                            "0.00") <
+                                        20
+                                    ? 0
+                                    : double.parse(controller.activityData
+                                                    ?.activityTypeProgress ??
+                                                "0.00") <
+                                            40
+                                        ? 1
+                                        : double.parse(controller.activityData
+                                                        ?.activityTypeProgress ??
+                                                    "0.00") <
+                                                60
+                                            ? 2
+                                            : double.parse(controller
+                                                            .activityData
+                                                            ?.activityTypeProgress ??
+                                                        "0.00") <
+                                                    80
+                                                ? 3
+                                                : 4,
                                 unselectedSize: h * 0.007,
                                 size: h * 0.007,
                                 selectedColor: greenColor,

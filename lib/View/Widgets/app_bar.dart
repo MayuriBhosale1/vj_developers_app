@@ -9,7 +9,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leadingIcon;
   final bool? leading;
   final Color? color;
-  final double? elevation;
+  // final double? elevation;
 
   const AppBarWidget({
     super.key,
@@ -19,7 +19,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.color,
     this.leadingIcon,
-    this.elevation,
+    // this.elevation,
   });
 
   @override
@@ -27,8 +27,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     final w = MediaQuery.of(context).size.width;
     return AppBar(
       actions: action,
-      backgroundColor: color ?? backGroundColor,
-      elevation: elevation ?? 2.2,
+      // backgroundColor: color ?? backGroundColor,
+      elevation: 2.2,
       centerTitle: centerTitle,
       title: title,
       titleSpacing: 0,

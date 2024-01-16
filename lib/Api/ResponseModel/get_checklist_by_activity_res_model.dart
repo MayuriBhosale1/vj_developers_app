@@ -71,15 +71,16 @@ class ListChecklistDataByAc {
   String? activityStatus;
   int? checklistId;
   int? activityTypeId;
+  String? activityTypeProgress;
   List<LineData>? lineData;
 
-  ListChecklistDataByAc({
-    this.name,
-    this.activityStatus,
-    this.checklistId,
-    this.activityTypeId,
-    this.lineData,
-  });
+  ListChecklistDataByAc(
+      {this.name,
+      this.activityStatus,
+      this.checklistId,
+      this.activityTypeId,
+      this.lineData,
+      this.activityTypeProgress});
 
   factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) =>
       ListChecklistDataByAc(
@@ -87,6 +88,7 @@ class ListChecklistDataByAc {
         checklistId: json["checklist_id"],
         activityTypeId: json["activity_type_id"],
         activityStatus: json["activity_status"],
+        activityTypeProgress: json["activity_type_progress"].toString(),
         lineData: json["line_data"] == null
             ? []
             : List<LineData>.from(
@@ -97,6 +99,7 @@ class ListChecklistDataByAc {
         "name": name,
         "activity_status": activityStatus,
         "checklist_id": checklistId,
+        "activity_type_progress": activityTypeProgress,
         "activity_type_id": activityTypeId,
         "line_data": lineData == null
             ? []

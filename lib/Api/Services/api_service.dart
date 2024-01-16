@@ -73,9 +73,9 @@ class APIService {
                 "Login Failed", "Please enter correct username and password");
           }
           log("resp>>>>>result.headers>>>>>>${result.headers}");
-
           String token = result.headers['set-cookie']!.split(";").first;
           preferences.putString(SharedPreference.sessionId, token);
+          await Future.delayed(const Duration(milliseconds: 500));
         }
 
         response = returnResponse(result.statusCode, result.body);

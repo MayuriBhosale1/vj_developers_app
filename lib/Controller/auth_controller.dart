@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/auth_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/login_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/register_response_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
@@ -83,8 +85,14 @@ class AuthController extends GetxController {
           Get.offAllNamed(Routes.bottomBar);
           Future.delayed(
             const Duration(milliseconds: 500),
-          ).then((value) =>
-              successSnackBar("Success", 'Welcome, Login successfully'));
+          ).then(
+            (value) =>
+                successSnackBar("Success", 'Welcome, Login successfully'),
+          );
+
+          if (response.uid != null) {
+            sendOneSignalData(response.uid);
+          }
         } else {
           errorSnackBar(
               "Login Failed", 'Please enter correct username and password');
@@ -159,6 +167,39 @@ class AuthController extends GetxController {
       }
     }
 
+    update();
+  }
+
+  /// SEND ONE SIGNAL DATA
+
+  ApiResponse _sendOneSignalDataApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get sendOneSignalDataApiResponse => _sendOneSignalDataApiResponse;
+
+  Future<dynamic> sendOneSignalData(id) async {
+    final data = OneSignal.User.pushSubscription;
+    final String playerId = data.id.toString();
+    final String token = data.token.toString();
+    print('===========ID======>${data.id}');
+    print('===========TOKEN======>${data.token}');
+
+    try {
+      Map<String, dynamic> body = {
+        "id": id.toString(),
+        "player_id": playerId.toString(),
+        "token": token.toString(),
+      };
+      SuccessDataResponseModel response =
+          await AuthRepo().sendOneSignalData(body: body);
+
+      _sendOneSignalDataApiResponse = ApiResponse.complete(response);
+
+      log("_sendOneSignalDataApiResponse==>$response");
+    } catch (e) {
+      _sendOneSignalDataApiResponse = ApiResponse.error(message: e.toString());
+      log("_sendOneSignalDataApiResponse=ERROR=>$e");
+    }
     update();
   }
 }

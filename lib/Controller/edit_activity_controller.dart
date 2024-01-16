@@ -179,7 +179,9 @@ class EditActivityController extends GetxController {
             await ProjectRepo().updateChecklistRepo(body: body);
         _uploadDataApiResponse = ApiResponse.complete(response);
 
-        if (response.status == "SUCCESS") {
+        if (response.status == "SUCCESS" || response.status == "Maker") {
+          Get.back();
+          await Future.delayed(const Duration(milliseconds: 500));
           successSnackBar("Success", 'Checklist data updated successfully');
         }
         log("_makerUploadDataApiResponse==>$response");

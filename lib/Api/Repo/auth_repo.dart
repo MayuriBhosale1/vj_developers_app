@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:vj_developers_app/Api/ResponseModel/login_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/register_response_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 import 'package:vj_developers_app/Api/Services/api_service.dart';
 
 import '../Services/base_service.dart';
@@ -55,6 +56,26 @@ class AuthRepo {
     log('registerResponseModel --- response>> $response');
 
     return registerResponseModel;
+  }
+
+  /// ONE SIGNAL NOTIFICATION
+
+  Future<dynamic> sendOneSignalData({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.oneSignal,
+      apiType: APIType.aPost,
+      body: body,
+      header: header,
+    );
+
+    log('response --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $successDataResponseModel');
+
+    return successDataResponseModel;
   }
 
   /// LOG OUT
