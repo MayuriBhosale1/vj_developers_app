@@ -49,7 +49,7 @@ class ActivityData {
   });
 
   factory ActivityData.fromJson(Map<String, dynamic> json) => ActivityData(
-        floorName: json["floor_name"],
+        floorName: json["floor_name"].toString(),
         floorId: json["floor_id"],
         listFloorData: json["list_floor_data"] == null
             ? []
@@ -80,7 +80,7 @@ class ListFloorData {
   });
 
   factory ListFloorData.fromJson(Map<String, dynamic> json) => ListFloorData(
-        name: json["name"],
+        name: json["name"].toString(),
         desc: json["desc"].toString(),
         activityId: json["activity_id"],
         writeDate: json["write_date"] == null

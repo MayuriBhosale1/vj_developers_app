@@ -17,8 +17,8 @@ class RegisterResponseModel {
 
   factory RegisterResponseModel.fromJson(Map<String, dynamic> json) =>
       RegisterResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

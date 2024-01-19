@@ -13,8 +13,8 @@ String getFlatFloorDataResponseModelToJson(
     json.encode(data.toJson());
 
 class GetFlatFloorDataResponseModel {
-  String? status;
-  String? message;
+  dynamic status;
+  dynamic message;
   TowerData? towerData;
 
   GetFlatFloorDataResponseModel({
@@ -25,8 +25,8 @@ class GetFlatFloorDataResponseModel {
 
   factory GetFlatFloorDataResponseModel.fromJson(Map<String, dynamic> json) =>
       GetFlatFloorDataResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         towerData: json["tower_data"] == null
             ? null
             : TowerData.fromJson(json["tower_data"]),
@@ -40,7 +40,7 @@ class GetFlatFloorDataResponseModel {
 }
 
 class TowerData {
-  String? towerName;
+  dynamic towerName;
   int? towerId;
   List<ListFloor>? listFloorData;
   List<ListFloor>? listFlatData;
@@ -53,7 +53,7 @@ class TowerData {
   });
 
   factory TowerData.fromJson(Map<String, dynamic> json) => TowerData(
-        towerName: json["tower_name"],
+        towerName: json["tower_name"].toString(),
         towerId: json["tower_id"],
         listFloorData: json["list_floor_data"] == null
             ? []
@@ -78,7 +78,7 @@ class TowerData {
 }
 
 class ListFloor {
-  String? name;
+  dynamic name;
   int? floorId;
 
   ListFloor({
@@ -87,7 +87,7 @@ class ListFloor {
   });
 
   factory ListFloor.fromJson(Map<String, dynamic> json) => ListFloor(
-        name: json["name"],
+        name: json["name"].toString(),
         floorId: json["floor_id"],
       );
 
@@ -96,3 +96,33 @@ class ListFloor {
         "floor_id": floorId,
       };
 }
+
+// class ListFloor {
+//   bool? name;
+//   String? desc;
+//   int? activityId;
+//   DateTime? writeDate;
+//
+//   ListFloor({
+//     this.name,
+//     this.desc,
+//     this.activityId,
+//     this.writeDate,
+//   });
+//
+//   factory ListFloor.fromJson(Map<String, dynamic> json) => ListFloor(
+//         name: json["name"],
+//         desc: json["desc"],
+//         activityId: json["activity_id"],
+//         writeDate: json["write_date"] == null
+//             ? null
+//             : DateTime.parse(json["write_date"]),
+//       );
+//
+//   Map<String, dynamic> toJson() => {
+//         "name": name,
+//         "desc": desc,
+//         "activity_id": activityId,
+//         "write_date": writeDate?.toIso8601String(),
+//       };
+// }

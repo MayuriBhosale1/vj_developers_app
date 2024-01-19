@@ -26,8 +26,8 @@ class GetTowerInfoChecklistResponseModel {
   factory GetTowerInfoChecklistResponseModel.fromJson(
           Map<String, dynamic> json) =>
       GetTowerInfoChecklistResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         projectData: json["project_data"] == null
             ? null
             : ProjectData.fromJson(json["project_data"]),
@@ -54,8 +54,8 @@ class ProjectData {
   });
 
   factory ProjectData.fromJson(Map<String, dynamic> json) => ProjectData(
-        checklistName: json["checklist_name"],
-        imageUrl: json["image_url"],
+        checklistName: json["checklist_name"].toString(),
+        imageUrl: json["image_url"].toString(),
         checklistId: json["checklist_id"],
         towerData: json["tower_data"] == null
             ? []
@@ -83,7 +83,7 @@ class TowerData {
   });
 
   factory TowerData.fromJson(Map<String, dynamic> json) => TowerData(
-        name: json["name"],
+        name: json["name"].toString(),
         towerId: json["tower_id"],
       );
 

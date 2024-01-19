@@ -26,6 +26,7 @@ class _MyAppState extends State<MyApp> {
       title: 'Vilas Javdekar Developers',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        useMaterial3: false,
         colorScheme: ColorScheme.fromSeed(seedColor: appColor),
       ),
       initialRoute: Routes.splashScreen,

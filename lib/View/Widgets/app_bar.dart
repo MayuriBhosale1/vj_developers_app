@@ -27,7 +27,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     final w = MediaQuery.of(context).size.width;
     return AppBar(
       actions: action,
-      // backgroundColor: color ?? backGroundColor,
+      backgroundColor: color ?? backGroundColor,
       elevation: 2.2,
       centerTitle: centerTitle,
       title: title,

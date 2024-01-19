@@ -23,8 +23,8 @@ class GetFlatDataResponseModel {
 
   factory GetFlatDataResponseModel.fromJson(Map<String, dynamic> json) =>
       GetFlatDataResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         activityData: json["activity_data"] == null
             ? null
             : ActivityData.fromJson(json["activity_data"]),
@@ -49,7 +49,7 @@ class ActivityData {
   });
 
   factory ActivityData.fromJson(Map<String, dynamic> json) => ActivityData(
-        flatName: json["flat_name"],
+        flatName: json["flat_name"].toString(),
         flatId: json["flat_id"],
         listFlatData: json["list_flat_data"] == null
             ? []
@@ -80,7 +80,7 @@ class ListFlatData {
   });
 
   factory ListFlatData.fromJson(Map<String, dynamic> json) => ListFlatData(
-        name: json["name"],
+        name: json["name"].toString(),
         desc: json["desc"].toString(),
         activityId: json["activity_id"],
         writeDate: json["write_date"] == null

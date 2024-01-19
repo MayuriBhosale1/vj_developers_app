@@ -17,8 +17,8 @@ class SuccessDataResponseModel {
 
   factory SuccessDataResponseModel.fromJson(Map<String, dynamic> json) =>
       SuccessDataResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

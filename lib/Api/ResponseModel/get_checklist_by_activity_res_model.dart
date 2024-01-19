@@ -23,8 +23,8 @@ class ChecklistByActivityResponseModel {
   factory ChecklistByActivityResponseModel.fromJson(
           Map<String, dynamic> json) =>
       ChecklistByActivityResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         checklistData: json["checklist_data"] == null
             ? null
             : ChecklistData.fromJson(json["checklist_data"]),
@@ -49,7 +49,7 @@ class ChecklistData {
   });
 
   factory ChecklistData.fromJson(Map<String, dynamic> json) => ChecklistData(
-        activityName: json["activity_name"],
+        activityName: json["activity_name"].toString(),
         activityId: json["activity_id"],
         listChecklistData: json["list_checklist_data"] == null
             ? []
@@ -84,10 +84,10 @@ class ListChecklistDataByAc {
 
   factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) =>
       ListChecklistDataByAc(
-        name: json["name"],
+        name: json["name"].toString(),
         checklistId: json["checklist_id"],
         activityTypeId: json["activity_type_id"],
-        activityStatus: json["activity_status"],
+        activityStatus: json["activity_status"].toString(),
         activityTypeProgress: json["activity_type_progress"].toString(),
         lineData: json["line_data"] == null
             ? []

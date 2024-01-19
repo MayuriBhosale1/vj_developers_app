@@ -87,18 +87,18 @@ class LoginResponseModel {
         userContext: json["user_context"] == null
             ? null
             : UserContext.fromJson(json["user_context"]),
-        db: json["db"],
-        serverVersion: json["server_version"],
+        db: json["db"].toString(),
+        serverVersion: json["server_version"].toString(),
         serverVersionInfo: json["server_version_info"] == null
             ? []
             : List<dynamic>.from(json["server_version_info"]!.map((x) => x)),
-        supportUrl: json["support_url"],
-        name: json["name"],
-        username: json["username"],
-        partnerDisplayName: json["partner_display_name"],
+        supportUrl: json["support_url"].toString(),
+        name: json["name"].toString(),
+        username: json["username"].toString(),
+        partnerDisplayName: json["partner_display_name"].toString(),
         companyId: json["company_id"],
         partnerId: json["partner_id"],
-        webBaseUrl: json["web.base.url"],
+        webBaseUrl: json["web.base.url"].toString(),
         activeIdsLimit: json["active_ids_limit"],
         profileSession: json["profile_session"],
         profileCollectors: json["profile_collectors"],
@@ -121,12 +121,12 @@ class LoginResponseModel {
         userId: json["user_id"] == null
             ? []
             : List<int>.from(json["user_id"]!.map((x) => x)),
-        notificationType: json["notification_type"],
+        notificationType: json["notification_type"].toString(),
         odoobotInitialized: json["odoobot_initialized"],
         session:
             json["session"] == null ? null : Session.fromJson(json["session"]),
-        profileImage: json["profile_image"],
-        userType: json["user_type"],
+        profileImage: json["profile_image"].toString(),
+        userType: json["user_type"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

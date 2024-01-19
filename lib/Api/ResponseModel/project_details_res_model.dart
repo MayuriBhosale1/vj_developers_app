@@ -23,8 +23,8 @@ class ProjectDetailsResponseModel {
 
   factory ProjectDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
       ProjectDetailsResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         projectData: json["project_data"] == null
             ? null
             : ProjectData.fromJson(json["project_data"]),
@@ -49,8 +49,8 @@ class ProjectData {
   });
 
   factory ProjectData.fromJson(Map<String, dynamic> json) => ProjectData(
-        projectName: json["project_name"],
-        imageUrl: json["image_url"],
+        projectName: json["project_name"].toString(),
+        imageUrl: json["image_url"].toString(),
         checklistData: json["checklist_data"] == null
             ? []
             : List<ChecklistData>.from(
@@ -78,8 +78,8 @@ class ChecklistData {
   });
 
   factory ChecklistData.fromJson(Map<String, dynamic> json) => ChecklistData(
-        name: json["name"],
-        image: json["image"],
+        name: json["name"].toString(),
+        image: json["image"].toString(),
         checklistId: json["checklist_id"],
       );
 

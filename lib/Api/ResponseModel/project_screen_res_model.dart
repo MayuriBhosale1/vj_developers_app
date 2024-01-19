@@ -23,8 +23,8 @@ class AssignedProjectResponseModel {
 
   factory AssignedProjectResponseModel.fromJson(Map<String, dynamic> json) =>
       AssignedProjectResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         projectData: json["project_data"] == null
             ? []
             : List<ProjectDetails>.from(
@@ -52,8 +52,8 @@ class ProjectDetails {
   });
 
   factory ProjectDetails.fromJson(Map<String, dynamic> json) => ProjectDetails(
-        name: json["name"],
-        image: json["image"],
+        name: json["name"].toString(),
+        image: json["image"].toString(),
         projectId: json["project_id"],
       );
 
