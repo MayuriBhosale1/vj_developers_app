@@ -23,8 +23,8 @@ class GetFloorDataResponseModel {
 
   factory GetFloorDataResponseModel.fromJson(Map<String, dynamic> json) =>
       GetFloorDataResponseModel(
-        status: json["status"],
-        message: json["message"],
+        status: json["status"].toString(),
+        message: json["message"].toString(),
         activityData: json["activity_data"] == null
             ? null
             : ActivityData.fromJson(json["activity_data"]),

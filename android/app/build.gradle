@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.dreamwarez.vjdevlopers"
+        namespace "com.dreamwarez.vjdevlopers"
     compileSdkVersion flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 

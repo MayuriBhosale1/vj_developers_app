@@ -228,40 +228,42 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                 CrossAxisAlignment
                                                                     .center,
                                                             children: [
-                                                              Column(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                children: [
-                                                                  res
-                                                                      .activityData!
-                                                                      .listFloorData![
-                                                                          index]
-                                                                      .name!
-                                                                      .toString()
-                                                                      .boldRobotoTextStyle(
-                                                                          maxLine:
-                                                                              2,
-                                                                          textOverflow: TextOverflow
-                                                                              .ellipsis,
-                                                                          fontSize:
-                                                                              15),
-                                                                  (h * 0.005)
-                                                                      .addHSpace(),
-                                                                  document.body!
-                                                                      .text
-                                                                      .toString()
-                                                                      .regularBarlowTextStyle(
-                                                                          maxLine:
-                                                                              3,
-                                                                          textOverflow: TextOverflow
-                                                                              .ellipsis,
-                                                                          fontSize:
-                                                                              11),
-                                                                ],
+                                                              SizedBox(
+                                                                width: w * 0.62,
+                                                                child: Column(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .center,
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .start,
+                                                                  children: [
+                                                                    res
+                                                                        .activityData!
+                                                                        .listFloorData![
+                                                                            index]
+                                                                        .name!
+                                                                        .toString()
+                                                                        .boldRobotoTextStyle(
+                                                                            maxLine:
+                                                                                2,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
+                                                                            fontSize: 15),
+                                                                    (h * 0.005)
+                                                                        .addHSpace(),
+                                                                    document
+                                                                        .body!
+                                                                        .text
+                                                                        .toString()
+                                                                        .regularBarlowTextStyle(
+                                                                            maxLine:
+                                                                                3,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
+                                                                            fontSize: 11),
+                                                                  ],
+                                                                ),
                                                               ),
                                                               const Spacer(),
                                                               SizedBox(

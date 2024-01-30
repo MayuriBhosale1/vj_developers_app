@@ -68,34 +68,39 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                               (w * 0.04).addWSpace(),
                               Padding(
                                 padding:
-                                    EdgeInsets.symmetric(vertical: h * 0.075),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                        controller.constData.screen == 'flat'
-                                            ? controller.flatData?.name ?? ""
-                                            : controller.floorData?.name ?? "",
-                                        style: black15Bold),
-                                    (h * 0.005).addHSpace(),
-                                    Builder(
-                                      builder: (context) {
-                                        var document = parse(
-                                            controller.constData.screen ==
-                                                    'flat'
-                                                ? controller.flatData?.desc
-                                                        .toString() ??
-                                                    ""
-                                                : controller.floorData?.desc
-                                                        .toString() ??
-                                                    "");
-                                        return Text(
-                                            document.body!.text.toString(),
-                                            style: black11Bold);
-                                      },
-                                    ),
-                                  ],
+                                    EdgeInsets.symmetric(vertical: h * 0.05),
+                                child: SizedBox(
+                                  width: w * 0.63,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                          controller.constData.screen == 'flat'
+                                              ? controller.flatData?.name ?? ""
+                                              : controller.floorData?.name ??
+                                                  "",
+                                          style: black15Bold),
+                                      (h * 0.005).addHSpace(),
+                                      Builder(
+                                        builder: (context) {
+                                          var document = parse(controller
+                                                      .constData.screen ==
+                                                  'flat'
+                                              ? controller.flatData?.desc
+                                                      .toString() ??
+                                                  ""
+                                              : controller.floorData?.desc
+                                                      .toString() ??
+                                                  "");
+                                          return Text(
+                                              document.body!.text.toString(),
+                                              style: black11Bold);
+                                        },
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],

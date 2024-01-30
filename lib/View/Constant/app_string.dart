@@ -24,6 +24,7 @@ class AppString {
   static const projectsChecklist = "Project Checklist";
   static const projects = "Projects";
   static const profile = "Profile";
+  static const userDetails = "User Details";
   static const dashBoard = "Dashboard";
   static const notification = "Notification";
   static const searchParameter = "Search Parameter";
@@ -55,10 +56,8 @@ class AppString {
   static const sameImage = "Save Photo";
   static const penRemark = "Pen Remark";
   static const cancel = "Cancel";
-  static const dummyActivityDesc =
-      "Short description of the activity in 2-liner";
-  static const projectAddress =
-      "Address Line Number 1,\nAddress Line Number 1,";
+  static const dummyActivityDesc = "Short description of the activity in 2-liner";
+  static const projectAddress = "Address Line Number 1,\nAddress Line Number 1,";
   static const forgotPassword = "Forgot Password";
   static const numberText = "Mobile Number*";
   static const userText = "UserType*";
@@ -78,8 +77,7 @@ class AppString {
   static const downloadPdf = "View Pdf";
   static const close = "Close";
   static const noChecklistData = "No any checklist data!";
-  static const dummyText =
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
+  static const dummyText = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
   static const dummyTitle = "Lorem title";
 }
 
@@ -95,11 +93,7 @@ List<String> onBoardDescription = [
   'Find the Ideal place according to your needs and Expectations'
 ];
 
-List<String> onBoardImage = [
-  AppAssets.building1,
-  AppAssets.building2,
-  AppAssets.building3
-];
+List<String> onBoardImage = [AppAssets.building1, AppAssets.building2, AppAssets.building3];
 
 List<Map<String, dynamic>> dataModel = [
   {"image": AppAssets.engineer, "title": "Work Inspection"},

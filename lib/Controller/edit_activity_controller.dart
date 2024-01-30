@@ -25,6 +25,7 @@ class EditActivityController extends GetxController {
   String status = '';
   bool isEdit = false;
   bool imageSaver = false;
+  int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
 
   loader(bool value) {
     imageSaver = value;
@@ -168,6 +169,7 @@ class EditActivityController extends GetxController {
       });
 
       Map<String, dynamic> body = {
+        "user_id": userId,
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
       };
@@ -205,6 +207,7 @@ class EditActivityController extends GetxController {
     update();
 
     Map<String, dynamic> body = {
+      "user_id": userId,
       "activity_type_id": activityData?.activityTypeId
     };
 

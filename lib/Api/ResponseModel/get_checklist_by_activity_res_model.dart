@@ -88,7 +88,7 @@ class ListChecklistDataByAc {
         checklistId: json["checklist_id"],
         activityTypeId: json["activity_type_id"],
         activityStatus: json["activity_status"].toString(),
-        activityTypeProgress: json["activity_type_progress"].toString(),
+        activityTypeProgress: json["activity_type_progress"],
         lineData: json["line_data"] == null
             ? []
             : List<LineData>.from(

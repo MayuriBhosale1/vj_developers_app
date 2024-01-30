@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -39,6 +40,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
       color: backGroundColor,
       child: GetBuilder<EditActivityController>(
         builder: (controller) {
+          double per = double.parse(
+              controller.activityData?.activityTypeProgress ?? "0.00");
+
           return Scaffold(
             backgroundColor: backGroundColor,
             appBar: AppBarWidget(
@@ -82,33 +86,19 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              "${double.parse(controller.activityData?.activityTypeProgress ?? "0").toStringAsFixed(1)}%"
+                              "${per.toStringAsFixed(1)}%"
                                   .boldRobotoTextStyle(fontSize: 25),
                               5.0.addHSpace(),
                               StepProgressIndicator(
                                 totalSteps: 5,
                                 roundedEdges: const Radius.circular(10),
-                                currentStep: double.parse(controller
-                                                .activityData
-                                                ?.activityTypeProgress ??
-                                            "0.00") <
-                                        20
+                                currentStep: per < 20
                                     ? 0
-                                    : double.parse(controller.activityData
-                                                    ?.activityTypeProgress ??
-                                                "0.00") <
-                                            40
+                                    : per < 40
                                         ? 1
-                                        : double.parse(controller.activityData
-                                                        ?.activityTypeProgress ??
-                                                    "0.00") <
-                                                60
+                                        : per < 60
                                             ? 2
-                                            : double.parse(controller
-                                                            .activityData
-                                                            ?.activityTypeProgress ??
-                                                        "0.00") <
-                                                    80
+                                            : per < 80
                                                 ? 3
                                                 : 4,
                                 unselectedSize: h * 0.007,
