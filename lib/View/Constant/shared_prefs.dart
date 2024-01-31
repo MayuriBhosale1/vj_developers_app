@@ -17,7 +17,9 @@ class SharedPreference {
   static const userLoginData = "userLoginData";
   static const sessionId = "sessionId";
   static const userType = "userType";
-  static const offlineData = "offlineData";
+  static const offlineAllProjectData = "offlineAllProjectData";
+  static const offlineAllTowerChecklistData = "offlineAllTowerChecklistData";
+  static const offlineFlatFloorData = "offlineFlatFloorData";
   static const userId = "userId";
 
   logOut() async {
@@ -32,9 +34,7 @@ class SharedPreference {
   }
 
   String? getString(String key, {String defValue = ""}) {
-    return _preferences == null
-        ? defValue
-        : _preferences!.getString(key) ?? defValue;
+    return _preferences == null ? defValue : _preferences!.getString(key) ?? defValue;
   }
 
   Future<bool?> putInt(String key, int value) async {
@@ -42,9 +42,7 @@ class SharedPreference {
   }
 
   int? getInt(String key, {int defValue = 0}) {
-    return _preferences == null
-        ? defValue
-        : _preferences!.getInt(key) ?? defValue;
+    return _preferences == null ? defValue : _preferences!.getInt(key) ?? defValue;
   }
 
   Future<bool?> putDouble(String key, double value) async {
@@ -52,9 +50,7 @@ class SharedPreference {
   }
 
   double getDouble(String key, {double defValue = 0.0}) {
-    return _preferences == null
-        ? defValue
-        : _preferences!.getDouble(key) ?? defValue;
+    return _preferences == null ? defValue : _preferences!.getDouble(key) ?? defValue;
   }
 
   Future<bool?> putBool(String key, bool value) async {
@@ -62,8 +58,6 @@ class SharedPreference {
   }
 
   bool? getBool(String key, {bool defValue = false}) {
-    return _preferences == null
-        ? defValue
-        : _preferences!.getBool(key) ?? defValue;
+    return _preferences == null ? defValue : _preferences!.getBool(key) ?? defValue;
   }
 }

@@ -61,16 +61,14 @@ class APIService {
       } else {
         log("REQUEST PARAMETER ======>>>>> ${json.encode(body)}");
 
-        final result = await http.post(Uri.parse(url),
-            body: jsonEncode(body), headers: header);
+        final result = await http.post(Uri.parse(url), body: jsonEncode(body), headers: header);
 
         log("resp>>>>>body>>>>>>${result.body}");
         log("resp>>>>>result.statusCode>>>>>>${result.statusCode}");
 
         if (url.contains('login')) {
           if (result.statusCode == 403) {
-            errorSnackBar(
-                "Login Failed", "Please enter correct username and password");
+            errorSnackBar("Login Failed", "Please enter correct username and password");
           }
           log("resp>>>>>result.headers>>>>>>${result.headers}");
           String token = result.headers['set-cookie']!.split(";").first;
@@ -95,11 +93,7 @@ class APIService {
         return jsonDecode(result);
 
       case 204:
-        return {
-          "status": "SUCCESS",
-          "message": "SuccessFully Query List Get",
-          "data": []
-        };
+        return {"status": "SUCCESS", "message": "SuccessFully Query List Get", "data": []};
       case 400:
         throw BadRequestException('Bad Request');
       case 401:

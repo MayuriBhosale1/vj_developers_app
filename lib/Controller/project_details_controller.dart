@@ -1,19 +1,54 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_tower_checklist_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat_floor_data_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_tower_checklist_data_model.dart';
+import 'package:vj_developers_app/Controller/network_controller.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 
 class ProjectDetailsController extends GetxController {
-  String checkListId = Get.arguments;
+  NetworkController networkController = Get.put(NetworkController());
+  var checkListId = Get.arguments['cId'];
+  var projectId = Get.arguments['pId'];
   final searchController = TextEditingController();
   bool isFavorite = true;
+  OfflineFlatFloorInfo? flatFloorInfo;
+  OfflineDetailsLine? detailsLine;
 
   @override
   void onInit() {
-    getTowerChecklistController();
+    getData();
     super.onInit();
+  }
+
+  getData() async {
+    await networkController.checkConnectivity().then(
+      (value) {
+        if (networkController.isResult == false) {
+          getTowerChecklistController();
+        }
+        String? rowData = preferences.getString(SharedPreference.offlineFlatFloorData);
+        if (rowData!.isNotEmpty) {
+          flatFloorInfo = OfflineGetAllProjectFlatFloorData.fromJson(jsonDecode(rowData))
+              .flatFloorInfo
+              ?.where((element) => element.projectId.toString() == projectId)
+              .first;
+
+          detailsLine =
+              flatFloorInfo?.detailsLine?.where((element) => element.id.toString() == checkListId).first;
+
+          log('flatFloorInfo----DATA------>>>>>> $flatFloorInfo');
+          log('flatFloorInfo----ENCODE------>>>>>> ${jsonEncode(flatFloorInfo)}');
+          log('detailsLine----DATA------>>>>>> $detailsLine');
+          log('detailsLine----ENCODE------>>>>>> ${jsonEncode(detailsLine)}');
+        }
+      },
+    );
+    update();
   }
 
   favourite() {
@@ -23,8 +58,7 @@ class ProjectDetailsController extends GetxController {
 
   /// API
 
-  ApiResponse _getTowerChecklistResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getTowerChecklistResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getTowerChecklistResponse => _getTowerChecklistResponse;
 
@@ -32,8 +66,8 @@ class ProjectDetailsController extends GetxController {
     _getTowerChecklistResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      GetTowerInfoChecklistResponseModel response = await ProjectRepo()
-          .towerInfoChecklistRepo(body: {"checklist_id": checkListId});
+      GetTowerInfoChecklistResponseModel response =
+          await ProjectRepo().towerInfoChecklistRepo(body: {"checklist_id": checkListId});
       _getTowerChecklistResponse = ApiResponse.complete(response);
 
       log("_getTowerChecklistResponse==>$response");

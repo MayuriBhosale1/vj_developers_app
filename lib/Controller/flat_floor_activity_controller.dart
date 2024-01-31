@@ -6,15 +6,13 @@ import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
-import 'package:vj_developers_app/Api/ResponseModel/project_details_res_model.dart';
 
 class FlatFloorActivityController extends GetxController {
   final searchController = TextEditingController();
 
   /// FLAT ACTIVITY API
 
-  ApiResponse _getFlatApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFlatApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFlatApiResponse => _getFlatApiResponse;
 
@@ -22,8 +20,7 @@ class FlatFloorActivityController extends GetxController {
     _getFlatApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      GetFlatDataResponseModel response =
-          await ProjectRepo().getFlatRepo(body: body);
+      GetFlatDataResponseModel response = await ProjectRepo().getFlatRepo(body: body);
       _getFlatApiResponse = ApiResponse.complete(response);
 
       log("_getFlatApiResponse==>$response");
@@ -36,8 +33,7 @@ class FlatFloorActivityController extends GetxController {
 
   ///  FLOOR ACTIVITY API
 
-  ApiResponse _getFloorApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFloorApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFloorApiResponse => _getFloorApiResponse;
 
@@ -45,8 +41,7 @@ class FlatFloorActivityController extends GetxController {
     _getFloorApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      GetFloorDataResponseModel response =
-          await ProjectRepo().getFloorRepo(body: body);
+      GetFloorDataResponseModel response = await ProjectRepo().getFloorRepo(body: body);
       _getFloorApiResponse = ApiResponse.complete(response);
 
       log("_getFlatFlorApiResponse==>$response");

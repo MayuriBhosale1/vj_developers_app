@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
-import 'package:vj_developers_app/Controller/project_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
-import 'package:vj_developers_app/View/Utils/app_routes.dart';
-import 'package:vj_developers_app/View/Widgets/app_bar.dart';
-import 'package:vj_developers_app/View/Widgets/bottom_bar.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -16,8 +11,7 @@ class AdminProjectDetailsScreen extends StatefulWidget {
   const AdminProjectDetailsScreen({super.key});
 
   @override
-  State<AdminProjectDetailsScreen> createState() =>
-      _AdminProjectDetailsScreenState();
+  State<AdminProjectDetailsScreen> createState() => _AdminProjectDetailsScreenState();
 }
 
 class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
@@ -48,9 +42,7 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                           bottomLeft: Radius.circular(25),
                           bottomRight: Radius.circular(25),
                         ),
-                        image: DecorationImage(
-                            image: AssetImage(AppAssets.building1),
-                            fit: BoxFit.fill),
+                        image: DecorationImage(image: AssetImage(AppAssets.building1), fit: BoxFit.fill),
                       ),
                     ),
                     Positioned(
@@ -58,8 +50,7 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                       left: w * 0.06,
                       right: w * 0.06,
                       child: Container(
-                        padding: EdgeInsets.symmetric(
-                            vertical: h * 0.013, horizontal: w * 0.06),
+                        padding: EdgeInsets.symmetric(vertical: h * 0.013, horizontal: w * 0.06),
                         decoration: BoxDecoration(
                           color: containerColor,
                           border: Border.all(
@@ -75,13 +66,11 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  AppString.projectName
-                                      .boldRobotoTextStyle(fontSize: 16),
+                                  AppString.projectName.boldRobotoTextStyle(fontSize: 16),
                                   (h * 0.005).addHSpace(),
                                   SizedBox(
                                     width: w * 0.42,
-                                    child: AppString.projectAddress
-                                        .regularBarlowTextStyle(fontSize: 12),
+                                    child: AppString.projectAddress.regularBarlowTextStyle(fontSize: 12),
                                   )
                                 ],
                               ),
@@ -95,8 +84,7 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                                 selectedColor: greenColor,
                                 unselectedColor: const Color(0xffBCCCBF),
                                 child: Center(
-                                  child:
-                                      '70%'.boldRobotoTextStyle(fontSize: 20),
+                                  child: '70%'.boldRobotoTextStyle(fontSize: 20),
                                 ),
                               ),
                             ],
@@ -105,14 +93,12 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: w * 0.06)
-                          .copyWith(top: h * 0.025),
+                      padding: EdgeInsets.symmetric(horizontal: w * 0.06).copyWith(top: h * 0.025),
                       child: GestureDetector(
                         onTap: () {
                           Get.back();
                         },
-                        child: const Icon(Icons.arrow_back_ios,
-                            size: 22, color: backGroundColor),
+                        child: const Icon(Icons.arrow_back_ios, size: 22, color: backGroundColor),
                       ),
                     ),
                   ],
@@ -148,8 +134,7 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                               // }
                             },
                             child: Container(
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: w * 0.05),
+                              padding: EdgeInsets.symmetric(horizontal: w * 0.05),
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: const Color(0xffE6E6E6),
@@ -158,23 +143,16 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  adminProjectDetails[index]
-                                      .toString()
-                                      .regularRobotoTextStyle(fontSize: 13),
-                                  dummyValueList[index]
-                                      .toString()
-                                      .boldRobotoTextStyle(
-                                          fontSize: 16,
-                                          fontColor: index == 0 ||
-                                                  index == 2 ||
-                                                  index == 5
-                                              ? Colors.red
-                                              : index == 1 || index == 3
-                                                  ? Colors.black
-                                                  : greenColor),
+                                  adminProjectDetails[index].toString().regularRobotoTextStyle(fontSize: 13),
+                                  dummyValueList[index].toString().boldRobotoTextStyle(
+                                      fontSize: 16,
+                                      fontColor: index == 0 || index == 2 || index == 5
+                                          ? Colors.red
+                                          : index == 1 || index == 3
+                                              ? Colors.black
+                                              : greenColor),
                                 ],
                               ),
                             ),
@@ -188,7 +166,6 @@ class _AdminProjectDetailsScreenState extends State<AdminProjectDetailsScreen> {
             ),
           ),
         ),
-        bottomNavigationBar: const AppBottomBar(),
       ),
     );
   }

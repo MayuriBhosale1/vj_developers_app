@@ -79,6 +79,7 @@ class AppString {
   static const noChecklistData = "No any checklist data!";
   static const dummyText = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
   static const dummyTitle = "Lorem title";
+  static const waitWhileGettingData = "Please wait while we getting data and store to use for offline usage.";
 }
 
 List<String> onBoardTitle = [

@@ -16,8 +16,7 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  ProfileScreenController profileScreenController =
-      Get.put(ProfileScreenController());
+  ProfileScreenController profileScreenController = Get.put(ProfileScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +26,106 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Container(
       color: backGroundColor,
       child: Scaffold(
-        backgroundColor: scaffoldColor,
         appBar: AppBarWidget(
           leading: false,
           centerTitle: false,
           title: AppString.profile.boldRobotoTextStyle(fontSize: 20),
         ),
+        backgroundColor: backGroundColor,
+        body: GetBuilder<ProfileScreenController>(
+          builder: (controller) {
+            return Stack(
+              fit: StackFit.expand,
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  top: 0,
+                  child: Container(
+                    height: h * 0.355,
+                    color: Colors.white,
+                    width: w,
+                    padding: EdgeInsets.only(bottom: h * 0.035),
+                    child: networkImageShimmer(
+                        h: h * 0.33,
+                        radius: 0,
+                        w: h,
+                        url: controller.profileData?.profileImage ?? "",
+                        fit: BoxFit.cover),
+                  ),
+                ),
+                Positioned.fill(
+                  top: h * 0.33,
+                  child: Container(
+                    margin: EdgeInsets.only(top: h * 0.02),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff888888).withOpacity(0.1),
+                      borderRadius: const BorderRadius.only(
+                        topRight: Radius.circular(35),
+                        topLeft: Radius.circular(35),
+                      ),
+                    ),
+                    width: w,
+                    child: Column(
+                      children: [
+                        (h * 0.03).addHSpace(),
+                        ListTile(
+                          leading: const Icon(Icons.account_circle_outlined),
+                          title: "Name".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                          trailing: (controller.profileData?.name ?? "").boldRobotoTextStyle(fontSize: 18),
+                        ),
+                        const Divider(),
+                        ListTile(
+                          leading: const Icon(Icons.switch_account_outlined),
+                          title: "Username"
+                              .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                          trailing:
+                              (controller.profileData?.username ?? "").boldRobotoTextStyle(fontSize: 18),
+                        ),
+                        const Divider(),
+                        ListTile(
+                          leading: const Icon(Icons.badge),
+                          title: "User type"
+                              .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                          trailing:
+                              (controller.profileData?.userType ?? "").boldRobotoTextStyle(fontSize: 18),
+                        ),
+                        (h * 0.01).addHSpace(),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.05),
+                          child: MaterialButton(
+                            onPressed: () async {
+                              preferences.logOut();
+                            },
+                            color: Colors.black,
+                            height: h * 0.058,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AppString.logOut
+                                    .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                (w * 0.02).addWSpace(),
+                                const Icon(Icons.exit_to_app, color: Colors.white),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            );
+          },
+        ),
+
+        /*  appBar: AppBarWidget(
+          leading: false,
+          centerTitle: false,
+          title: AppString.profile.boldRobotoTextStyle(fontSize: 20),
+          ),
         body: GetBuilder<ProfileScreenController>(
           builder: (controller) {
             return Column(
@@ -46,9 +139,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     image: DecorationImage(
-                        image: NetworkImage(
-                            controller.profileData?.profileImage ?? ""),
-                        fit: BoxFit.fill),
+                        image: NetworkImage(controller.profileData?.profileImage ?? ""), fit: BoxFit.fill),
                   ),
                   child: ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(20)),
@@ -61,30 +152,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 (w * 0.12).addHSpace(),
                 Container(
                   width: w * 0.8,
-                  padding: EdgeInsets.symmetric(
-                      vertical: h * 0.02, horizontal: w * 0.02),
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        offset: const Offset(1, 5),
-                        blurRadius: 5,
-                        color: Colors.grey.shade300,
-                      ),
-                    ],
-                    color: Colors.white,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(10),
-                    ),
-                  ),
-                  child: Center(
-                      child: "Name : ${controller.profileData?.name ?? ""}"
-                          .boldRobotoTextStyle(fontSize: 18)),
-                ),
-                Container(
-                  width: w * 0.8,
-                  margin: EdgeInsets.symmetric(vertical: h * 0.022),
-                  padding: EdgeInsets.symmetric(
-                      vertical: h * 0.02, horizontal: w * 0.02),
+                  padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
@@ -100,13 +168,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   child: Center(
                       child:
-                          "Username : ${controller.profileData?.username ?? ""}"
-                              .boldRobotoTextStyle(fontSize: 18)),
+                          "Name : ${controller.profileData?.name ?? ""}".boldRobotoTextStyle(fontSize: 18)),
                 ),
                 Container(
                   width: w * 0.8,
-                  padding: EdgeInsets.symmetric(
-                      vertical: h * 0.02, horizontal: w * 0.02),
+                  margin: EdgeInsets.symmetric(vertical: h * 0.022),
+                  padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
@@ -121,14 +188,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   child: Center(
-                    child:
-                        "User type : ${controller.profileData?.userType ?? ""}"
-                            .boldRobotoTextStyle(fontSize: 18),
+                      child: "Username : ${controller.profileData?.username ?? ""}"
+                          .boldRobotoTextStyle(fontSize: 18)),
+                ),
+                Container(
+                  width: w * 0.8,
+                  padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(1, 5),
+                        blurRadius: 5,
+                        color: Colors.grey.shade300,
+                      ),
+                    ],
+                    color: Colors.white,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(10),
+                    ),
+                  ),
+                  child: Center(
+                    child: "User type : ${controller.profileData?.userType ?? ""}"
+                        .boldRobotoTextStyle(fontSize: 18),
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.18)
-                      .copyWith(top: w * 0.1, bottom: h * 0.085),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: w * 0.1, bottom: h * 0.085),
                   child: MaterialButton(
                     onPressed: () async {
                       preferences.logOut();
@@ -141,8 +227,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppString.logOut.boldRobotoTextStyle(
-                            fontSize: 16, fontColor: backGroundColor),
+                        AppString.logOut.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                         (w * 0.02).addWSpace(),
                         const Icon(Icons.exit_to_app, color: Colors.white),
                       ],
@@ -152,7 +237,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             );
           },
-        ),
+        ),*/
       ),
     );
   }

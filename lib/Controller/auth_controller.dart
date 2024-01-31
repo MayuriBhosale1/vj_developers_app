@@ -43,8 +43,7 @@ class AuthController extends GetxController {
 
   /// LOGIN VIEW MODEl
 
-  ApiResponse _loginApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _loginApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get loginApiResponse => _loginApiResponse;
 
@@ -74,35 +73,30 @@ class AuthController extends GetxController {
 
         if (response.uid != null) {
           preferences.putString(SharedPreference.isLogin, "true");
-          preferences.putBool(
-              SharedPreference.isAdmin, response.isAdmin ?? false);
-          preferences.putString(
-              SharedPreference.userLoginData, jsonEncode(response));
-          preferences.putString(
-              SharedPreference.userId, response.uid.toString());
-          preferences.putString(
-              SharedPreference.userType, response.userType ?? "");
+          preferences.putBool(SharedPreference.isAdmin, response.isAdmin ?? false);
+          preferences.putString(SharedPreference.userLoginData, jsonEncode(response));
+          preferences.putString(SharedPreference.userId, response.uid.toString());
+          preferences.putString(SharedPreference.userType, response.userType ?? "");
           log('USERTYPE-----LOGIN_BUTTON------ ${preferences.getString(SharedPreference.userType)}');
 
           Get.offAllNamed(Routes.bottomBar);
           Future.delayed(
             const Duration(milliseconds: 500),
           ).then(
-            (value) =>
-                successSnackBar("Success", 'Welcome, Login successfully'),
+            (value) => successSnackBar("Success", 'Welcome, Login successfully'),
           );
 
           if (response.uid != null) {
             sendOneSignalData(response.uid);
           }
         } else {
-          errorSnackBar(
-              "Login Failed", 'Please enter correct username and password');
+          errorSnackBar("Login Failed", 'Please enter correct username and password');
         }
 
         log("_loginApiResponse==>$response");
       } catch (e) {
         _loginApiResponse = ApiResponse.error(message: e.toString());
+        errorSnackBar("Login Failed", e.toString());
         log("_loginApiResponse=ERROR=>$e");
       }
     }
@@ -112,8 +106,7 @@ class AuthController extends GetxController {
 
   /// REGISTER VIEW MODEl
 
-  ApiResponse _registerApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _registerApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get registerApiResponse => _registerApiResponse;
 
@@ -148,15 +141,13 @@ class AuthController extends GetxController {
           if (selectType == "Checker") "checker": 1,
           if (selectType == "Approver") "approver": 1,
         };
-        RegisterResponseModel response =
-            await AuthRepo().registerRepo(body: body);
+        RegisterResponseModel response = await AuthRepo().registerRepo(body: body);
 
         _registerApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS") {
-          Future.delayed(const Duration(milliseconds: 500)).then((value) =>
-              successSnackBar(
-                  "Register Success", 'Register successfully, Please login'));
+          Future.delayed(const Duration(milliseconds: 500))
+              .then((value) => successSnackBar("Register Success", 'Register successfully, Please login'));
           Get.offAllNamed(Routes.loginScreen);
         } else {
           errorSnackBar("Register Failed", '${response.message}');
@@ -165,6 +156,7 @@ class AuthController extends GetxController {
         log("_registerApiResponse==>$response");
       } catch (e) {
         _registerApiResponse = ApiResponse.error(message: e.toString());
+        errorSnackBar("Register Failed", e.toString());
         log("_registerApiResponse=ERROR=>$e");
       }
     }
@@ -174,8 +166,7 @@ class AuthController extends GetxController {
 
   /// SEND ONE SIGNAL DATA
 
-  ApiResponse _sendOneSignalDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _sendOneSignalDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get sendOneSignalDataApiResponse => _sendOneSignalDataApiResponse;
 
@@ -192,8 +183,7 @@ class AuthController extends GetxController {
         "player_id": playerId.toString(),
         "token": token.toString(),
       };
-      SuccessDataResponseModel response =
-          await AuthRepo().sendOneSignalData(body: body);
+      SuccessDataResponseModel response = await AuthRepo().sendOneSignalData(body: body);
 
       _sendOneSignalDataApiResponse = ApiResponse.complete(response);
 

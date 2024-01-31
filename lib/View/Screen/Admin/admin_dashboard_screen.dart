@@ -6,7 +6,6 @@ import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
-import 'package:vj_developers_app/View/Widgets/bottom_bar.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -91,11 +90,8 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     child: Align(
                                       alignment: Alignment.topLeft,
                                       child: CircleAvatar(
-                                        backgroundColor: index == 1 ||
-                                                index == 2 ||
-                                                index == 5
-                                            ? redColor
-                                            : greenColor,
+                                        backgroundColor:
+                                            index == 1 || index == 2 || index == 5 ? redColor : greenColor,
                                         radius: 8,
                                       ),
                                     ),
@@ -103,8 +99,7 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                 ),
                               ),
                               Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(vertical: h * 0.011),
+                                  padding: EdgeInsets.symmetric(vertical: h * 0.011),
                                   child: StepProgressIndicator(
                                     totalSteps: 5,
                                     roundedEdges: const Radius.circular(10),
@@ -114,10 +109,9 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     selectedColor: greenColor,
                                     unselectedColor: lightGreyColor,
                                   )),
-                              AppString.projectNameTitle
-                                  .boldRobotoTextStyle(fontSize: 14),
-                              AppString.locationName.regularRobotoTextStyle(
-                                  fontSize: 13, fontColor: greyTextColor)
+                              AppString.projectNameTitle.boldRobotoTextStyle(fontSize: 14),
+                              AppString.locationName
+                                  .regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
                             ],
                           ),
                         ),
@@ -128,7 +122,6 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
               ),
             ),
           ),
-          bottomNavigationBar: const AppBottomBar(),
         ),
       ),
     );

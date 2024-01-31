@@ -14,8 +14,7 @@ class AuthRepo {
 
   var headers = {
     'Content-Type': 'application/json',
-    'Cookie':
-        'Cookie_1=value; session_id=359eb373e07457b700aae01de94132091f21a336'
+    'Cookie': 'Cookie_1=value; session_id=359eb373e07457b700aae01de94132091f21a336'
   };
 
   /// LOGIN REPO
@@ -28,10 +27,9 @@ class AuthRepo {
       header: headers,
     );
 
-    log('loginResponseModel --- response>> $response');
+    log('loginResponseModel----123----response>> $response');
 
-    LoginResponseModel loginResponseModel =
-        LoginResponseModel.fromJson(response);
+    LoginResponseModel loginResponseModel = LoginResponseModel.fromJson(response);
 
     log('loginResponseModel --- response>> $loginResponseModel');
 
@@ -50,8 +48,7 @@ class AuthRepo {
 
     log('registerResponseModel --- response>> $response');
 
-    RegisterResponseModel registerResponseModel =
-        RegisterResponseModel.fromJson(response);
+    RegisterResponseModel registerResponseModel = RegisterResponseModel.fromJson(response);
 
     log('registerResponseModel --- response>> $response');
 
@@ -70,23 +67,22 @@ class AuthRepo {
 
     log('response --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel =
-        SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $successDataResponseModel');
 
     return successDataResponseModel;
   }
 
-  /// LOG OUT
-
-  Future logOut() async {
-    var response = await APIService().getResponse(
-      url: ApiRouts.logOutAPI,
-      apiType: APIType.aPost,
-      body: {},
-      header: header,
-    );
-    log('logout --- response>> $response');
-  }
+  // /// LOG OUT
+  //
+  // Future logOut() async {
+  //   var response = await APIService().getResponse(
+  //     url: ApiRouts.logOutAPI,
+  //     apiType: APIType.aPost,
+  //     body: {},
+  //     header: header,
+  //   );
+  //   log('logout --- response>> $response');
+  // }
 }
