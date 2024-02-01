@@ -16,7 +16,7 @@ class ProjectDetailsController extends GetxController {
   var projectId = Get.arguments['pId'];
   final searchController = TextEditingController();
   bool isFavorite = true;
-  OfflineFlatFloorInfo? flatFloorInfo;
+  OfflineFlatFloorInfo? flatFloorData;
   OfflineDetailsLine? detailsLine;
 
   @override
@@ -33,16 +33,18 @@ class ProjectDetailsController extends GetxController {
         }
         String? rowData = preferences.getString(SharedPreference.offlineFlatFloorData);
         if (rowData!.isNotEmpty) {
-          flatFloorInfo = OfflineGetAllProjectFlatFloorData.fromJson(jsonDecode(rowData))
-              .flatFloorInfo
-              ?.where((element) => element.projectId.toString() == projectId)
-              .first;
+          final data = OfflineGetAllProjectFlatFloorData.fromJson(jsonDecode(rowData));
+          data.flatFloorInfo?.forEach((element) {
+            if (element.projectId.toString() == projectId.toString()) {
+              flatFloorData = element;
+            }
+          });
 
           detailsLine =
-              flatFloorInfo?.detailsLine?.where((element) => element.id.toString() == checkListId).first;
+              flatFloorData?.detailsLine?.where((element) => element.id.toString() == checkListId).first;
 
-          log('flatFloorInfo----DATA------>>>>>> $flatFloorInfo');
-          log('flatFloorInfo----ENCODE------>>>>>> ${jsonEncode(flatFloorInfo)}');
+          log('flatFloorInfo----DATA------>>>>>> $flatFloorData');
+          log('flatFloorInfo----ENCODE------>>>>>> ${jsonEncode(flatFloorData)}');
           log('detailsLine----DATA------>>>>>> $detailsLine');
           log('detailsLine----ENCODE------>>>>>> ${jsonEncode(detailsLine)}');
         }

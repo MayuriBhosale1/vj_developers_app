@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -397,7 +398,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                           ],
                         ),
                         Builder(builder: (context) {
-                          int? flatIndex = controller.offlineBuildingInfo?.foorDetails!.indexWhere(
+                          int? flatIndex = controller.offlineBuildingInfo?.flatDetails!.indexWhere(
                               (element) => element.first.name
                                   .toString()
                                   .toLowerCase()
@@ -408,9 +409,9 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   .toLowerCase()
                                   .contains(controller.searchController.text.toString().toLowerCase()));
 
-                          return ((controller.offlineBuildingInfo?.foorDetails?.isNotEmpty ?? false) ||
-                                  (controller.offlineBuildingInfo?.foorDetails?.isNotEmpty ?? false))
-                              ? controller.select == 0 && flatIndex! < 0
+                          return ((controller.offlineBuildingInfo!.flatDetails!.isNotEmpty) ||
+                                  (controller.offlineBuildingInfo!.foorDetails!.isNotEmpty))
+                              ? controller.select == 0 && (flatIndex ?? 0) < 0
                                   ? SizedBox(
                                       height: h * 0.4,
                                       child: const Center(
@@ -435,16 +436,25 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                           ),
                                           shrinkWrap: true,
                                           itemCount: controller.select == 0
-                                              ? controller.offlineBuildingInfo?.foorDetails?.length
+                                              ? controller.offlineBuildingInfo?.flatDetails?.length
                                               : controller.offlineBuildingInfo?.foorDetails?.length,
                                           itemBuilder: (context, index) {
-                                            OfflineFoorDetail? responseData = controller.select == 0
-                                                ? controller.offlineBuildingInfo?.foorDetails![index].first
-                                                : controller.offlineBuildingInfo?.foorDetails![index].first;
+                                            OfflineFoorDetail? resFloor;
+                                            OfflineFlatDetail? resFlat;
+
+                                            if (controller.offlineBuildingInfo!.foorDetails!.isNotEmpty) {
+                                              resFloor =
+                                                  controller.offlineBuildingInfo?.foorDetails![index].first;
+                                            }
+
+                                            if (controller.offlineBuildingInfo!.flatDetails!.isNotEmpty) {
+                                              resFlat =
+                                                  controller.offlineBuildingInfo?.flatDetails?[index].first;
+                                            }
 
                                             if (controller.select == 0
                                                 ? controller
-                                                    .offlineBuildingInfo!.foorDetails![index].first.name
+                                                    .offlineBuildingInfo!.flatDetails![index].first.name
                                                     .toString()
                                                     .toLowerCase()
                                                     .contains(controller.searchController.text
@@ -460,7 +470,9 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                               return GestureDetector(
                                                 onTap: () {
                                                   final data = TowerIdDataModal(
-                                                      id: responseData?.id.toString(),
+                                                      id: controller.select == 0
+                                                          ? resFlat?.id.toString()
+                                                          : resFloor?.id.toString(),
                                                       towerName: controller.offlineBuildingInfo?.name);
 
                                                   Get.toNamed(
@@ -486,7 +498,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                                       children: [
                                                         (h * 0.015).addHSpace(),
                                                         const Spacer(),
-                                                        '${responseData?.name}'
+                                                        '${controller.select == 0 ? resFlat?.name : resFloor?.name}'
                                                             .toString()
                                                             .boldRobotoTextStyle(fontSize: 16),
                                                         const Spacer(),
@@ -513,7 +525,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                             }
                                           },
                                         )
-                              : ((controller.offlineBuildingInfo?.foorDetails?.isEmpty ?? false) &&
+                              : ((controller.offlineBuildingInfo!.flatDetails!.isEmpty) &&
                                       controller.select == 0)
                                   ? SizedBox(
                                       height: h * 0.4,

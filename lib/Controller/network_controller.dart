@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
 
 class NetworkController extends GetxController {
   bool isResult = false;

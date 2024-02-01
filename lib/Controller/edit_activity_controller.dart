@@ -10,22 +10,28 @@ import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/offline_data_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat_floor_data_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
+import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/image_capture_screen.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 
 class EditActivityController extends GetxController {
+  NetworkController networkController = Get.put(NetworkController());
   ListFloorData? floorData;
   ListFlatData? flatData;
   ListChecklistDataByAc? activityData;
   String? activityId;
-  ActivityDataConstModel constData = Get.arguments;
+  ActivityDataConstModel constData = Get.arguments["model"];
+  OfflineActivityDetail data = Get.arguments["data"];
   String? imgFile;
   String status = '';
   bool isEdit = false;
   bool imageSaver = false;
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
+  OfflineTypeDetail? offlineTypeDetail;
 
   loader(bool value) {
     imageSaver = value;
@@ -36,6 +42,27 @@ class EditActivityController extends GetxController {
   void onInit() {
     getActivityFloorFlatData();
     super.onInit();
+  }
+
+  getActivityFloorFlatData() {
+    if (networkController.isResult == false) {
+      activityId = constData.activityId.toString();
+      activityData = constData.activityData;
+      if (constData.floorFlatData.runtimeType.toString() == "ListFloorData") {
+        floorData = constData.floorFlatData;
+      } else {
+        flatData = constData.floorFlatData;
+      }
+    }
+    print('HELOOOO${jsonEncode(data)}');
+
+    data.typeDetails?.forEach((element) {
+      if (element.first.id.toString() == constData.activityId.toString()) {
+        offlineTypeDetail = element.first;
+      }
+    });
+
+    update();
   }
 
   changeStatus() {
@@ -59,22 +86,23 @@ class EditActivityController extends GetxController {
     required BuildContext context,
   }) async {
     final ImagePicker picker = ImagePicker();
-    XFile? image = await picker
-        .pickImage(imageQuality: 80, source: ImageSource.camera)
-        .then(
+    XFile? image = await picker.pickImage(imageQuality: 80, source: ImageSource.camera).then(
       (value) {
         if (value != null) {
           return Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => ImageCaptureScreen(
-                  image: File(value.path.toString()),
-                  title: constData.flatFloorName.toString()),
+                  image: File(value.path.toString()), title: constData.flatFloorName.toString()),
             ),
           ).then(
             (value1) {
               if (value1 != true) {
-                activityData!.lineData?[index].imageList.add(imgFile);
+                if (networkController.isResult == true) {
+                  offlineTypeDetail?.checkTemplates?[index].imageList.add(imgFile);
+                } else {
+                  activityData?.lineData?[index].imageList.add(imgFile);
+                }
               }
               return;
             },
@@ -92,20 +120,18 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  getActivityFloorFlatData() {
-    activityId = constData.activityId.toString();
-    activityData = constData.activityData;
-    if (constData.floorFlatData.runtimeType.toString() == "ListFloorData") {
-      floorData = constData.floorFlatData;
-    } else {
-      flatData = constData.floorFlatData;
-    }
+  changeDropDownValue(int index, ListChecklistDataByAc activityData, String newValue) {
+    activityData.lineData?[index].value = newValue;
     update();
   }
 
-  changeDropDownValue(
-      int index, ListChecklistDataByAc activityData, String newValue) {
-    activityData.lineData?[index].value = newValue;
+  changeOfflineDropDownValue(int index, String newValue) {
+    offlineTypeDetail?.checkTemplates?[index].isPass = newValue;
+    update();
+  }
+
+  removeOfflineImage(int id, int index) {
+    offlineTypeDetail?.checkTemplates?[index].imageList.removeAt(id);
     update();
   }
 
@@ -113,25 +139,20 @@ class EditActivityController extends GetxController {
 
   /// UPLOAD DATA
 
-  ApiResponse _uploadDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _uploadDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
 
   Future<dynamic> uploadCheckListController() async {
     if (activityData?.lineData?.any((element) =>
-            element.controller.text.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+            element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter description for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData?.any((element) =>
-            element.imageList.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData?.any(
+            (element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter at least one image for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else {
       _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -160,10 +181,8 @@ class EditActivityController extends GetxController {
                 : element.value == "No" || element.value == "no"
                     ? 'no'
                     : 'nop',
-            if (element.value == "No" || element.value == "no")
-              "reason": element.controller.text,
-            if (element.value == "No" || element.value == "no")
-              "image_data": imageData,
+            if (element.value == "No" || element.value == "no") "reason": element.controller.text,
+            if (element.value == "No" || element.value == "no") "image_data": imageData,
           },
         );
       });
@@ -177,8 +196,7 @@ class EditActivityController extends GetxController {
       log('body----------- $body');
 
       try {
-        SuccessDataResponseModel response =
-            await ProjectRepo().updateChecklistRepo(body: body);
+        SuccessDataResponseModel response = await ProjectRepo().updateChecklistRepo(body: body);
         _uploadDataApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS" || response.status == "Maker") {
@@ -197,8 +215,7 @@ class EditActivityController extends GetxController {
 
   /// REJECT DATA
 
-  ApiResponse _rejectDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _rejectDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get rejectDataApiResponse => _rejectDataApiResponse;
 
@@ -206,14 +223,10 @@ class EditActivityController extends GetxController {
     _rejectDataApiResponse = ApiResponse.loading(message: 'Loading');
     update();
 
-    Map<String, dynamic> body = {
-      "user_id": userId,
-      "activity_type_id": activityData?.activityTypeId
-    };
+    Map<String, dynamic> body = {"user_id": userId, "activity_type_id": activityData?.activityTypeId};
 
     try {
-      SuccessDataResponseModel response =
-          await ProjectRepo().rejectChecklistRepo(body: body);
+      SuccessDataResponseModel response = await ProjectRepo().rejectChecklistRepo(body: body);
       _rejectDataApiResponse = ApiResponse.complete(response);
 
       if (response.status == "SUCCESS") {
@@ -225,5 +238,47 @@ class EditActivityController extends GetxController {
       log("_rejectDataApiResponse=ERROR=>$e");
     }
     update();
+  }
+
+  StoreAllData storeAllData = StoreAllData(storeData: []);
+
+  addOfflineData() {
+    List<Map<String, dynamic>> checkListData = [];
+    List imageData = [];
+
+    offlineTypeDetail?.checkTemplates?.forEach((element) {
+      imageData = [];
+      for (var element1 in element.imageList) {
+        if (!element1.contains('http')) {
+          String base64String = '';
+          File path = File(element1);
+          if (path.existsSync()) {
+            List<int> fileBytes = path.readAsBytesSync();
+            base64String = base64Encode(fileBytes);
+          }
+          imageData.add(base64String);
+        }
+      }
+
+      checkListData.add(
+        {
+          "line_id": element.id,
+          "is_pass": element.isPass == "Yes" || element.isPass == "yes"
+              ? 'yes'
+              : element.isPass == "No" || element.isPass == "no"
+                  ? 'no'
+                  : 'nop',
+          if (element.isPass == "No" || element.isPass == "no") "reason": element.controller.text,
+          if (element.isPass == "No" || element.isPass == "no") "image_data": imageData,
+        },
+      );
+    });
+
+    Map<String, dynamic> body = {
+      "user_id": userId,
+      "activity_type_id": offlineTypeDetail?.activityId,
+      "checklist_line": checkListData,
+    };
+    storeAllData.storeData.add(StoreData.fromJson(body));
   }
 }

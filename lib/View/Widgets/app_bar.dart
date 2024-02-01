@@ -9,6 +9,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leadingIcon;
   final bool? leading;
   final Color? color;
+  final void Function()? onPressed;
   // final double? elevation;
 
   const AppBarWidget({
@@ -19,6 +20,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.color,
     this.leadingIcon,
+    this.onPressed,
     // this.elevation,
   });
 
@@ -37,13 +39,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           ? Container()
           : leadingIcon ??
               IconButton(
-                onPressed: () {
-                  Get.back();
-                },
+                onPressed: onPressed ??
+                    () {
+                      Get.back();
+                    },
                 icon: Padding(
                   padding: EdgeInsets.only(left: w * 0.03),
-                  child: const Icon(Icons.arrow_back_ios,
-                      size: 22, color: Colors.black),
+                  child: const Icon(Icons.arrow_back_ios, size: 22, color: Colors.black),
                 ),
               ),
     );

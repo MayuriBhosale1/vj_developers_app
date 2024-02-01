@@ -7,9 +7,17 @@ import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat_floor_data_model.dart';
+import 'package:vj_developers_app/Controller/network_controller.dart';
 
 class ActivityDetailsController extends GetxController {
-  ConstDataModel constData = Get.arguments;
+  NetworkController networkController = Get.put(NetworkController());
+  ConstDataModel constData = Get.arguments["model"];
+  String id = Get.arguments["id"].toString();
+
+  OfflineFlatDetail? offlineFlatDetail;
+  OfflineFoorDetail? offlineFoorDetail;
+  OfflineActivityDetail? offlineActivityDetail;
   ListFloorData? floorData;
   ListFlatData? flatData;
 
@@ -20,12 +28,33 @@ class ActivityDetailsController extends GetxController {
   }
 
   Future<dynamic> getActivityData() async {
+    if (networkController.isResult == false) {
+      if (constData.screen == 'flat') {
+        flatData = constData.data;
+        await getActivityChecklistController(body: {"activity_id": '${flatData?.activityId ?? ""}'});
+      } else {
+        floorData = constData.data;
+        await getActivityChecklistController(body: {"activity_id": '${floorData?.activityId ?? ""}'});
+      }
+    }
     if (constData.screen == 'flat') {
-      flatData = constData.data;
-      await getActivityChecklistController(body: {"activity_id": '${flatData?.activityId ?? ""}'});
+      offlineFlatDetail = Get.arguments["data"];
+      offlineFlatDetail?.activityDetails?.forEach(
+        (element) {
+          if (element.first.id.toString() == id) {
+            offlineActivityDetail = element.first;
+          }
+        },
+      );
     } else {
-      floorData = constData.data;
-      await getActivityChecklistController(body: {"activity_id": '${floorData?.activityId ?? ""}'});
+      offlineFoorDetail = Get.arguments["data"];
+      offlineFoorDetail?.activityDetails?.forEach(
+        (element) {
+          if (element.first.id.toString() == id) {
+            offlineActivityDetail = element.first;
+          }
+        },
+      );
     }
     update();
   }

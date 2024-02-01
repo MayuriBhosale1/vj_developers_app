@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+
 OfflineGetAllProjectFlatFloorData offlineGetAllProjectFlatFloorDataFromJson(String str) =>
     OfflineGetAllProjectFlatFloorData.fromJson(json.decode(str));
 
@@ -102,11 +104,13 @@ class OfflineBuildingInfo {
   String? name;
   int? id;
   List<List<OfflineFoorDetail>>? foorDetails;
+  List<List<OfflineFlatDetail>>? flatDetails;
 
   OfflineBuildingInfo({
     this.name,
     this.id,
     this.foorDetails,
+    this.flatDetails,
   });
 
   factory OfflineBuildingInfo.fromJson(Map<String, dynamic> json) => OfflineBuildingInfo(
@@ -116,6 +120,10 @@ class OfflineBuildingInfo {
             ? []
             : List<List<OfflineFoorDetail>>.from(json["foor_details"]!
                 .map((x) => List<OfflineFoorDetail>.from(x.map((x) => OfflineFoorDetail.fromJson(x))))),
+        flatDetails: json["flat_details"] == null
+            ? []
+            : List<List<OfflineFlatDetail>>.from(json["flat_details"]!
+                .map((x) => List<OfflineFlatDetail>.from(x.map((x) => OfflineFlatDetail.fromJson(x))))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -124,6 +132,9 @@ class OfflineBuildingInfo {
         "foor_details": foorDetails == null
             ? []
             : List<dynamic>.from(foorDetails!.map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+        "flat_details": foorDetails == null
+            ? []
+            : List<dynamic>.from(flatDetails!.map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
       };
 }
 
@@ -160,23 +171,53 @@ class OfflineFoorDetail {
       };
 }
 
+class OfflineFlatDetail {
+  String? name;
+  int? id;
+  int? flatNo;
+  List<List<OfflineActivityDetail>>? activityDetails;
+
+  OfflineFlatDetail({
+    this.name,
+    this.id,
+    this.flatNo,
+    this.activityDetails,
+  });
+
+  factory OfflineFlatDetail.fromJson(Map<String, dynamic> json) => OfflineFlatDetail(
+        name: json["name"].toString(),
+        id: json["id"],
+        flatNo: json["flat_no"],
+        activityDetails: json["activity_details"] == null
+            ? []
+            : List<List<OfflineActivityDetail>>.from(json["activity_details"]!.map(
+                (x) => List<OfflineActivityDetail>.from(x.map((x) => OfflineActivityDetail.fromJson(x))))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "id": id,
+        "flat_no": flatNo,
+        "activity_details": activityDetails == null
+            ? []
+            : List<dynamic>.from(activityDetails!.map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+      };
+}
+
 class OfflineActivityDetail {
   String? name;
   int? id;
   dynamic description;
+  String? writeDate;
   List<List<OfflineTypeDetail>>? typeDetails;
 
-  OfflineActivityDetail({
-    this.name,
-    this.id,
-    this.description,
-    this.typeDetails,
-  });
+  OfflineActivityDetail({this.name, this.id, this.description, this.typeDetails, this.writeDate});
 
   factory OfflineActivityDetail.fromJson(Map<String, dynamic> json) => OfflineActivityDetail(
         name: json["name"].toString(),
         id: json["id"],
         description: json["description"].toString(),
+        writeDate: json["write_date"].toString(),
         typeDetails: json["type_details"] == null
             ? []
             : List<List<OfflineTypeDetail>>.from(json["type_details"]!
@@ -187,6 +228,7 @@ class OfflineActivityDetail {
         "name": name,
         "id": id,
         "description": description,
+        "write_date": writeDate,
         "type_details": typeDetails == null
             ? []
             : List<dynamic>.from(typeDetails!.map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
@@ -196,16 +238,19 @@ class OfflineActivityDetail {
 class OfflineTypeDetail {
   String? name;
   int? id;
+  int? activityId;
+  String? activityStatus;
+  String? activityProcess;
   List<OfflineCheckTemplate>? checkTemplates;
 
-  OfflineTypeDetail({
-    this.name,
-    this.id,
-    this.checkTemplates,
-  });
+  OfflineTypeDetail(
+      {this.name, this.id, this.checkTemplates, this.activityId, this.activityProcess, this.activityStatus});
 
   factory OfflineTypeDetail.fromJson(Map<String, dynamic> json) => OfflineTypeDetail(
         name: json["name"].toString(),
+        activityId: json["activity_type_id"],
+        activityProcess: json["activity_type_progress"].toString(),
+        activityStatus: json["activity_status"].toString(),
         id: json["id"],
         checkTemplates: json["check_templates"] == null
             ? []
@@ -216,6 +261,9 @@ class OfflineTypeDetail {
   Map<String, dynamic> toJson() => {
         "name": name,
         "id": id,
+        "activity_type_id": activityId,
+        "activity_status": activityStatus,
+        "activity_type_progress": activityProcess,
         "check_templates":
             checkTemplates == null ? [] : List<dynamic>.from(checkTemplates!.map((x) => x.toJson())),
       };
@@ -231,12 +279,16 @@ class OfflineCheckTemplate {
   int? projectLineOrange;
   int? projectLineRed;
   String? projectLineCreDate;
-  dynamic isPass;
+  TextEditingController controller;
+  List imageList;
+  dynamic isPass = "Yes";
 
   OfflineCheckTemplate({
     this.id,
     this.checklistTemplateId,
+    required this.controller,
     this.checklistTemplateName,
+    required this.imageList,
     this.reason,
     this.projectLineNc,
     this.projectLineYellow,
@@ -254,13 +306,25 @@ class OfflineCheckTemplate {
             ? 0
             : json["checklist_template_id"],
         checklistTemplateName: json["checklist_template_name"].toString(),
-        reason: json["reason"].toString(),
+        reason: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+            ? ""
+            : json["reason"].toString(),
+        controller: TextEditingController(
+            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+                ? ""
+                : json["reason"].toString()),
+        imageList: json["image_url"] ?? [],
         projectLineNc: json["project_line_nc"],
         projectLineYellow: json["project_line_yellow"],
         projectLineOrange: json["project_line_orange"],
         projectLineRed: json["project_line_red"],
         projectLineCreDate: json["project_line_cre_date"].toString(),
-        isPass: json["is_pass"],
+        isPass: json["is_pass"] == null ||
+                json["is_pass"] == false ||
+                json["is_pass"].toString() == "false" ||
+                json["is_pass"].toString() == "False"
+            ? "yes"
+            : json["is_pass"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

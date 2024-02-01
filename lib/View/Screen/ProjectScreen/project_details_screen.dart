@@ -192,7 +192,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                                 "${res.projectData?.towerData?[index].towerId.toString()}"
                                                     .toString(),
                                             'data': controller.detailsLine,
-                                            'projectData': controller.flatFloorInfo
+                                            'projectData': controller.flatFloorData
                                           });
                                         },
                                         child: Container(
@@ -262,7 +262,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                 bottomRight: Radius.circular(25),
                               ),
                               child: networkImageShimmer(
-                                  h: h * 0.33, radius: 0, w: w, url: controller.flatFloorInfo?.image ?? ""),
+                                  h: h * 0.33, radius: 0, w: w, url: controller.flatFloorData?.image ?? ""),
                             ),
                           ),
                           Positioned(
@@ -394,7 +394,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                                 "${controller.detailsLine?.buildingInfo?[index].first.id}"
                                                     .toString(),
                                             'data': controller.detailsLine,
-                                            'projectData': controller.flatFloorInfo
+                                            'projectData': controller.flatFloorData
                                           });
                                         },
                                         child: Container(

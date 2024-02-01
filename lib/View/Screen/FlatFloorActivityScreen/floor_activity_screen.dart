@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -55,10 +56,11 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
     });
 
     offlineFoorDetail =
-        data.foorDetails?.first.where((element) => element.id.toString() == constData.id).first;
+        data.foorDetails?.where((element) => element.first.id.toString() == constData.id).first.first;
 
     print('======================>HELLOOOOOO$offlineFoorDetail');
     print('======================>HELLOOOOOO ENCODE${jsonEncode(offlineFoorDetail)}');
+    setState(() {});
   }
 
   @override
@@ -173,16 +175,22 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                             .contains(
                                                 controller.searchController.text.toString().toLowerCase())) {
                                           return GestureDetector(
-                                            onTap: () {
+                                            onTap: () async {
                                               final data = ConstDataModel(
                                                   towerName: constData.towerName ?? "",
                                                   flatFloorName: "${res.activityData?.floorName}",
                                                   data: res.activityData!.listFloorData![index],
                                                   screen: 'floor');
-                                              Get.toNamed(
+                                              final result = await Get.toNamed(
                                                 Routes.activityDetailsScreen,
-                                                arguments: data,
+                                                arguments: {
+                                                  "model": data,
+                                                  "data": offlineFoorDetail,
+                                                  "id": offlineFoorDetail?.activityDetails?.first[index].id
+                                                      .toString()
+                                                },
                                               );
+                                              log('result---------->>>>>> ${result}');
                                             },
                                             child: Column(
                                               children: [
@@ -322,9 +330,277 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                     ],
                   ),
                 );
+              } else if (networkController.isResult == true) {
+                return SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: w * 0.06),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            (h * 0.03).addHSpace(),
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: w * 0.06, vertical: h * 0.03),
+                              decoration: BoxDecoration(
+                                color: containerColor,
+                                border: Border.all(
+                                  color: const Color(0xffE6E6E6),
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      (offlineFoorDetail?.name ?? "").boldRobotoTextStyle(fontSize: 26),
+                                      '${constData.towerName}'.regularBarlowTextStyle(fontSize: 12),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      '70%'.boldRobotoTextStyle(fontSize: 30),
+                                      5.0.addHSpace(),
+                                      StepProgressIndicator(
+                                        totalSteps: 5,
+                                        roundedEdges: const Radius.circular(10),
+                                        currentStep: 2,
+                                        unselectedSize: h * 0.007,
+                                        size: h * 0.007,
+                                        selectedColor: greenColor,
+                                        unselectedColor: lightGreyColor,
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: h * 0.016),
+                              child: SearchAndFilterRow(
+                                onChanged: (p0) {
+                                  setState(() {});
+                                },
+                                controller: controller.searchController,
+                                hintText: AppString.searchActivity,
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                Expanded(child: 1.0.appDivider(color: Colors.black)),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                                  child: AppString.activities.boldRobotoTextStyle(fontSize: 16),
+                                ),
+                                Expanded(child: 1.0.appDivider(color: Colors.black)),
+                              ],
+                            ),
+                            Builder(builder: (context) {
+                              int? index = offlineFoorDetail?.activityDetails?.indexWhere((element) => element
+                                  .first.name
+                                  .toString()
+                                  .toLowerCase()
+                                  .contains(controller.searchController.text.toString().toLowerCase()));
+
+                              return ((offlineFoorDetail?.activityDetails?.isNotEmpty ?? true) &&
+                                          (offlineFoorDetail?.activityDetails?.first.isNotEmpty ?? true)) ||
+                                      index! > 0
+                                  ? ListView.builder(
+                                      padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      shrinkWrap: true,
+                                      itemCount: offlineFoorDetail?.activityDetails?.first.length ?? 0,
+                                      itemBuilder: (context, index) {
+                                        var document = parse(offlineFoorDetail
+                                            ?.activityDetails?.first[index].description
+                                            .toString());
+
+                                        if ((offlineFoorDetail?.activityDetails?.first[index].name ?? "")
+                                            .toString()
+                                            .toLowerCase()
+                                            .contains(
+                                                controller.searchController.text.toString().toLowerCase())) {
+                                          return GestureDetector(
+                                            onTap: () async {
+                                              final data = ConstDataModel(
+                                                  towerName: constData.towerName ?? "",
+                                                  flatFloorName: offlineFoorDetail?.name ?? "",
+                                                  data: offlineFoorDetail,
+                                                  screen: 'floor');
+
+                                              final result = await Get.toNamed(
+                                                Routes.activityDetailsScreen,
+                                                arguments: {
+                                                  "model": data,
+                                                  "data": offlineFoorDetail,
+                                                  "id": offlineFoorDetail?.activityDetails?.first[index].id
+                                                      .toString()
+                                                },
+                                              );
+
+                                              if (!result) {
+                                                getFloorData();
+                                              }
+                                            },
+                                            child: Column(
+                                              children: [
+                                                Container(
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.015, horizontal: w * 0.035),
+                                                  decoration: BoxDecoration(
+                                                    color: containerColor,
+                                                    borderRadius: BorderRadius.circular(10),
+                                                  ),
+                                                  child: Center(
+                                                    child: Row(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Expanded(
+                                                          flex: 1,
+                                                          child: CircleAvatar(
+                                                            backgroundColor: greenColor,
+                                                            radius: 12,
+                                                          ),
+                                                        ),
+                                                        (w * 0.03).addWSpace(),
+                                                        Expanded(
+                                                          flex: 20,
+                                                          child: Row(
+                                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                                            children: [
+                                                              SizedBox(
+                                                                width: w * 0.62,
+                                                                child: Column(
+                                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment.start,
+                                                                  children: [
+                                                                    (offlineFoorDetail?.activityDetails
+                                                                                ?.first[index].name ??
+                                                                            "")
+                                                                        .toString()
+                                                                        .boldRobotoTextStyle(
+                                                                            maxLine: 2,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
+                                                                            fontSize: 15),
+                                                                    (h * 0.005).addHSpace(),
+                                                                    document.body!.text
+                                                                        .toString()
+                                                                        .regularBarlowTextStyle(
+                                                                            maxLine: 3,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
+                                                                            fontSize: 11),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              const Spacer(),
+                                                              SizedBox(
+                                                                width: w * 0.075,
+                                                                child: PopupMenuButton(
+                                                                  icon: const Icon(Icons.more_vert_rounded),
+                                                                  itemBuilder: (context) {
+                                                                    return [
+                                                                      PopupMenuItem(
+                                                                        onTap: () {
+                                                                          Get.toNamed(Routes.viewPdf,
+                                                                              arguments: offlineFoorDetail
+                                                                                  ?.activityDetails
+                                                                                  ?.first[index]
+                                                                                  .name!
+                                                                                  .toString());
+                                                                        },
+                                                                        child: Row(
+                                                                          children: [
+                                                                            const Icon(Icons.download,
+                                                                                color: appColor),
+                                                                            (w * 0.02).addWSpace(),
+                                                                            AppString.downloadPdf
+                                                                                .regularRobotoTextStyle(
+                                                                                    fontSize: 16),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                      PopupMenuItem(
+                                                                        child: Row(
+                                                                          children: [
+                                                                            Icon(Icons.cancel_outlined,
+                                                                                color: redColor),
+                                                                            (w * 0.02).addWSpace(),
+                                                                            AppString.close
+                                                                                .regularRobotoTextStyle(
+                                                                                    fontSize: 16),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ];
+                                                                  },
+                                                                ),
+                                                              )
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                                Padding(
+                                                  padding: EdgeInsets.only(top: h * 0.008, bottom: h * 0.017),
+                                                  child: Align(
+                                                    alignment: Alignment.centerRight,
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.end,
+                                                      children: [
+                                                        AppString.lastUpdateTime
+                                                            .semiBoldBarlowTextStyle(fontSize: 11),
+                                                        DateFormat('dd/MM/yyyy hh:mm')
+                                                            .format(
+                                                              offlineFoorDetail!.activityDetails?.first[index]
+                                                                          .writeDate ==
+                                                                      "null"
+                                                                  ? DateTime.now()
+                                                                  : DateTime.parse(offlineFoorDetail!
+                                                                          .activityDetails
+                                                                          ?.first[index]
+                                                                          .writeDate ??
+                                                                      ""),
+                                                            )
+                                                            .regularRobotoTextStyle(fontSize: 11),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        } else {
+                                          return const SizedBox();
+                                        }
+                                      },
+                                    )
+                                  : SizedBox(
+                                      height: h * 0.45,
+                                      child: const Center(
+                                        child: Text('No activity data available!'),
+                                      ),
+                                    );
+                            })
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                );
               } else if (controller.getFloorApiResponse.status == Status.ERROR) {
                 return const Center(child: Text('Server Error'));
               } else {
+                getFloorData();
                 return const Center(child: Text('Something went wrong'));
               }
             },
