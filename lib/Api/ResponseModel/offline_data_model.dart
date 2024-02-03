@@ -1,30 +1,57 @@
 import 'package:flutter/material.dart';
 
-class StoreAllData {
+class DataModelOffline {
   List<StoreData> storeData;
-  StoreAllData({required this.storeData});
+  DataModelOffline({required this.storeData});
 
-  factory StoreAllData.fromJson(Map<String, dynamic> json) => StoreAllData(
+  factory DataModelOffline.fromJson(Map<String, dynamic> json) => DataModelOffline(
         storeData: json["storeData"] == null
             ? []
             : List<StoreData>.from(json["storeData"]!.map((x) => StoreData.fromJson(x))),
       );
-
-  Map<String, dynamic> toJson() => {"storeData": List<dynamic>.from(storeData.map((x) => x.toJson()))};
+  Map<String, dynamic> toJson() => {
+        "storeData": List<dynamic>.from(
+          storeData.map(
+            (x) => x.toJson(),
+          ),
+        ),
+      };
 }
 
 class StoreData {
+  String? name;
+  int? id;
+
+  String? activityStatus;
+  String? activityProcess;
+
+  ///
+
   int? userId;
   int? activityTypeId;
   List<OfflineChecklistData>? checkListData;
 
   StoreData({
+    this.name,
+    this.id,
+    this.activityProcess,
+    this.activityStatus,
+
+    ///
     this.userId,
     this.activityTypeId,
     this.checkListData,
   });
 
   factory StoreData.fromJson(Map<String, dynamic> json) => StoreData(
+        name: json["name"].toString(),
+
+        activityProcess: json["activity_type_progress"].toString(),
+        activityStatus: json["activity_status"].toString(),
+        id: json["id"],
+
+        ///
+
         userId: json["user_id"],
         activityTypeId: json["activity_type_id"],
         checkListData: json["checklist_line"] == null
@@ -34,6 +61,13 @@ class StoreData {
       );
 
   Map<String, dynamic> toJson() => {
+        "name": name,
+        "id": id,
+        "activity_status": activityStatus,
+        "activity_type_progress": activityProcess,
+
+        ///
+
         "user_id": userId,
         "activity_type_id": activityTypeId,
         "checklist_line":

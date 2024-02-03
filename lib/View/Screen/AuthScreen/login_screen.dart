@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
@@ -7,7 +5,6 @@ import 'package:vj_developers_app/Controller/auth_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
-import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Theme/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/text_field.dart';
@@ -46,15 +43,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: assetImage(AppAssets.appLogo, scale: 2.5),
                         ),
                       ),
-                      AppString.loginHeadingText
-                          .boldRobotoTextStyle(fontSize: 22),
-                      AppString.loginSubHeadingText
-                          .regularBarlowTextStyle(fontSize: 15),
+                      AppString.loginHeadingText.boldRobotoTextStyle(fontSize: 22),
+                      AppString.loginSubHeadingText.regularBarlowTextStyle(fontSize: 15),
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.045),
                         child: AppString.emailText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -66,8 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.015),
                         child: AppString.passwordText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -87,8 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintText: AppString.passwordHint,
                       ),
                       Padding(
-                        padding:
-                            EdgeInsets.only(top: h * 0.015, bottom: h * 0.037),
+                        padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.037),
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: GestureDetector(
@@ -96,16 +88,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               Get.toNamed(Routes.forGotPasswordScreen);
                             },
                             child: AppString.forgotPasswordText
-                                .semiBoldBarlowTextStyle(
-                                    fontSize: 14, fontColor: greyTextColor),
+                                .semiBoldBarlowTextStyle(fontSize: 14, fontColor: greyTextColor),
                           ),
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: w * 0.03)
-                            .copyWith(bottom: h * 0.14),
-                        child: controller.loginApiResponse.status ==
-                                Status.LOADING
+                        padding: EdgeInsets.symmetric(horizontal: w * 0.03).copyWith(bottom: h * 0.14),
+                        child: controller.loginApiResponse.status == Status.LOADING
                             ? showCircular()
                             : MaterialButton(
                                 onPressed: () {
@@ -117,17 +106,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(width: w * 0.05),
-                                    AppString.signInText.boldRobotoTextStyle(
-                                        fontSize: 16,
-                                        fontColor: backGroundColor),
+                                    AppString.signInText
+                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                     Padding(
                                       padding: EdgeInsets.only(right: w * 0.03),
-                                      child: assetImage(AppAssets.arrowIcon,
-                                          height: h * 0.015),
+                                      child: assetImage(AppAssets.arrowIcon, height: h * 0.015),
                                     )
                                   ],
                                 ),
@@ -136,8 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Center(
                         child: Column(
                           children: [
-                            AppString.dontHaveAccountText
-                                .regularRobotoTextStyle(fontSize: 15),
+                            AppString.dontHaveAccountText.regularRobotoTextStyle(fontSize: 15),
                             GestureDetector(
                               onTap: () {
                                 Get.toNamed(Routes.registerScreen);

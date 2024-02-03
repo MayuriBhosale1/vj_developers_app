@@ -17,6 +17,7 @@ class AppAssets {
   static const closeIcon = "${imagePath}closeIcon.png";
   static const editIcon = "${imagePath}edit.png";
   static const profileImage = "${imagePath}profile.jpg";
+  static const noInternet = "${imagePath}no_internet.PNG";
 
   /// bottom bar
 
@@ -33,8 +34,7 @@ class AppAssets {
   static const rawMaterials = "${imagePath}raw-materials.png";
 }
 
-Widget assetImage(String image,
-    {double? height, double? width, Color? color, double? scale}) {
+Widget assetImage(String image, {double? height, double? width, Color? color, double? scale}) {
   return Image.asset(
     image,
     height: height,
@@ -44,8 +44,7 @@ Widget assetImage(String image,
   );
 }
 
-Widget networkImage(String image,
-    {double? height, double? width, Color? color, double? scale}) {
+Widget networkImage(String image, {double? height, double? width, Color? color, double? scale}) {
   return Image.network(
     image,
     height: height,
@@ -55,11 +54,7 @@ Widget networkImage(String image,
 }
 
 Widget networkImageShimmer(
-    {required double h,
-    required double w,
-    required String url,
-    double? radius,
-    BoxFit? fit}) {
+    {required double h, required double w, required String url, double? radius, BoxFit? fit}) {
   return ClipRRect(
     borderRadius: BorderRadius.circular(radius ?? 10),
     child: CachedNetworkImage(

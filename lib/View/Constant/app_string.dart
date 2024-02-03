@@ -30,6 +30,7 @@ class AppString {
   static const searchParameter = "Search Parameter";
   static const dashboard = "Dashboard";
   static const userCurrentLocation = "Use My Current Location";
+  static const syncData = "Sync Data";
   static const searchProject = "Search Project";
   static const searchTower = "Search Tower";
   static const searchActivity = "Search Activity";
@@ -51,6 +52,7 @@ class AppString {
   static const submitted = "You have already submitted this checklist";
   static const reject = "Reject";
   static const logOut = "Logout";
+  static const refresh = "Refresh";
   static const edit = "Edit";
   static const capturePhotos = "Capture\nPhoto";
   static const sameImage = "Save Photo";
@@ -80,6 +82,7 @@ class AppString {
   static const dummyText = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
   static const dummyTitle = "Lorem title";
   static const waitWhileGettingData = "Please wait while we getting data and store to use for offline usage.";
+  static const waitWhileSyncingData = "Please wait while we syncing your data.";
 }
 
 List<String> onBoardTitle = [

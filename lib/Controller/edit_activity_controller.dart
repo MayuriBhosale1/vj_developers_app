@@ -24,14 +24,16 @@ class EditActivityController extends GetxController {
   ListFlatData? flatData;
   ListChecklistDataByAc? activityData;
   String? activityId;
-  ActivityDataConstModel constData = Get.arguments["model"];
-  OfflineActivityDetail data = Get.arguments["data"];
+  ActivityDataConstModel? constData;
+  OfflineActivityDetail? data;
+  String screen = Get.arguments["screen"];
   String? imgFile;
   String status = '';
   bool isEdit = false;
   bool imageSaver = false;
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
   OfflineTypeDetail? offlineTypeDetail;
+  DataModelOffline dataModelOffline = DataModelOffline(storeData: []);
 
   loader(bool value) {
     imageSaver = value;
@@ -45,22 +47,60 @@ class EditActivityController extends GetxController {
   }
 
   getActivityFloorFlatData() {
-    if (networkController.isResult == false) {
-      activityId = constData.activityId.toString();
-      activityData = constData.activityData;
-      if (constData.floorFlatData.runtimeType.toString() == "ListFloorData") {
-        floorData = constData.floorFlatData;
-      } else {
-        flatData = constData.floorFlatData;
+    if (screen == "activity") {
+      constData = Get.arguments["model"];
+      data = Get.arguments["data"];
+      if (networkController.isResult == false) {
+        activityId = constData?.activityId.toString();
+        activityData = constData?.activityData;
+        if (constData?.floorFlatData.runtimeType.toString() == "ListFloorData") {
+          floorData = constData?.floorFlatData;
+        } else {
+          flatData = constData?.floorFlatData;
+        }
       }
-    }
-    print('HELOOOO${jsonEncode(data)}');
 
-    data.typeDetails?.forEach((element) {
-      if (element.first.id.toString() == constData.activityId.toString()) {
-        offlineTypeDetail = element.first;
+      String rowData = preferences.getString(SharedPreference.checkPointData).toString();
+
+      if (rowData.isNotEmpty && networkController.isResult == true) {
+        dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
+
+        for (var element in dataModelOffline.storeData) {
+          if (element.activityTypeId.toString() == constData?.activityId) {
+            offlineTypeDetail?.activityStatus = element.activityStatus;
+            offlineTypeDetail?.id = element.id;
+            offlineTypeDetail?.activityProcess = element.activityProcess;
+            offlineTypeDetail?.name = element.name;
+
+            for (var i = 0; i < (offlineTypeDetail?.checkTemplates?.length ?? 0); i++) {
+              offlineTypeDetail!.checkTemplates?[i].id = element.checkListData?[i].lineId;
+              offlineTypeDetail!.checkTemplates?[i].controller = element.checkListData![i].controller;
+              offlineTypeDetail!.checkTemplates?[i].isPass = element.checkListData![i].value;
+              offlineTypeDetail!.checkTemplates?[i].reason = element.checkListData?[i].reason;
+            }
+          } else {
+            data?.typeDetails?.forEach(
+              (element) {
+                if (element.first.id.toString() == constData?.activityId.toString()) {
+                  offlineTypeDetail = element.first;
+                }
+              },
+            );
+          }
+        }
+      } else {
+        data?.typeDetails?.forEach(
+          (element) {
+            if (element.first.id.toString() == constData?.activityId.toString()) {
+              offlineTypeDetail = element.first;
+            }
+          },
+        );
       }
-    });
+    } else {
+      int id = Get.arguments["activity_type_id"];
+      log('activity_type_id==========>$id');
+    }
 
     update();
   }
@@ -93,7 +133,7 @@ class EditActivityController extends GetxController {
             context,
             MaterialPageRoute(
               builder: (context) => ImageCaptureScreen(
-                  image: File(value.path.toString()), title: constData.flatFloorName.toString()),
+                  image: File(value.path.toString()), title: (constData?.flatFloorName ?? "").toString()),
             ),
           ).then(
             (value1) {
@@ -112,6 +152,9 @@ class EditActivityController extends GetxController {
         }
       },
     );
+
+    log('image---------->>>>>> $image');
+
     update();
   }
 
@@ -240,45 +283,85 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  StoreAllData storeAllData = StoreAllData(storeData: []);
-
   addOfflineData() {
-    List<Map<String, dynamic>> checkListData = [];
-    List imageData = [];
+    if (offlineTypeDetail?.checkTemplates?.any((element) =>
+            element.controller.text.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
+        true) {
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
+      log('Hello description validation');
+    } else if (offlineTypeDetail?.checkTemplates?.any(
+            (element) => element.imageList.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
+        true) {
+      errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
+    } else {
+      String rowData = preferences.getString(SharedPreference.checkPointData).toString();
 
-    offlineTypeDetail?.checkTemplates?.forEach((element) {
-      imageData = [];
-      for (var element1 in element.imageList) {
-        if (!element1.contains('http')) {
-          String base64String = '';
-          File path = File(element1);
-          if (path.existsSync()) {
-            List<int> fileBytes = path.readAsBytesSync();
-            base64String = base64Encode(fileBytes);
-          }
-          imageData.add(base64String);
-        }
+      if (rowData.isNotEmpty) {
+        dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
       }
 
-      checkListData.add(
-        {
-          "line_id": element.id,
-          "is_pass": element.isPass == "Yes" || element.isPass == "yes"
-              ? 'yes'
-              : element.isPass == "No" || element.isPass == "no"
-                  ? 'no'
-                  : 'nop',
-          if (element.isPass == "No" || element.isPass == "no") "reason": element.controller.text,
-          if (element.isPass == "No" || element.isPass == "no") "image_data": imageData,
-        },
-      );
-    });
+      List<Map<String, dynamic>> checkListData = [];
+      List imageData = [];
 
-    Map<String, dynamic> body = {
-      "user_id": userId,
-      "activity_type_id": offlineTypeDetail?.activityId,
-      "checklist_line": checkListData,
-    };
-    storeAllData.storeData.add(StoreData.fromJson(body));
+      offlineTypeDetail?.checkTemplates?.forEach((element) {
+        imageData = [];
+        for (var element1 in element.imageList) {
+          if (!element1.contains('http')) {
+            String base64String = '';
+            File path = File(element1);
+            if (path.existsSync()) {
+              List<int> fileBytes = path.readAsBytesSync();
+              base64String = base64Encode(fileBytes);
+            }
+            imageData.add(base64String);
+          }
+        }
+
+        checkListData.add(
+          {
+            "line_id": element.id,
+            "is_pass": element.isPass == "Yes" || element.isPass == "yes"
+                ? 'yes'
+                : element.isPass == "No" || element.isPass == "no"
+                    ? 'no'
+                    : 'nop',
+            if (element.isPass == "No" || element.isPass == "no") "reason": element.controller.text,
+            if (element.isPass == "No" || element.isPass == "no") "image_data": imageData,
+          },
+        );
+      });
+
+      String status = (preferences.getString(SharedPreference.userType) == "maker" &&
+                  offlineTypeDetail?.activityStatus == "draft" ||
+              offlineTypeDetail?.activityStatus == "checker_reject")
+          ? "submit"
+          : (preferences.getString(SharedPreference.userType) == "maker" &&
+                      offlineTypeDetail?.activityStatus == "submit" ||
+                  offlineTypeDetail?.activityStatus == "approver_reject")
+              ? "checked"
+              : "approver";
+
+      Map<String, dynamic> body = {
+        "user_id": userId,
+        "activity_type_id": offlineTypeDetail?.activityId,
+        "checklist_line": checkListData,
+        "activity_type_progress": offlineTypeDetail?.activityProcess,
+        "id": offlineTypeDetail?.id,
+        "activity_status": status,
+        "name": offlineTypeDetail?.name,
+      };
+
+      dataModelOffline.storeData
+          .removeWhere((element) => element.activityTypeId == offlineTypeDetail?.activityId);
+
+      dataModelOffline.storeData.add(StoreData.fromJson(body));
+
+      preferences.putString(SharedPreference.checkPointData, jsonEncode(dataModelOffline));
+
+      successSnackBar(
+          "Data saved", "Checklist data saved but please sync data when you have internet connection!");
+    }
+
+    update();
   }
 }

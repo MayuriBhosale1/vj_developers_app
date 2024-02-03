@@ -31,7 +31,7 @@ class OfflineDataRepo {
     return offlineGetAllProjectData;
   }
 
-  /// GET TOWER INFO :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  /// GET OFFLINE PROJECT CHECKLIST DETAILS :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> offlineGetAllProjectChecklistRepo() async {
     var response = await APIService().getResponse(
@@ -51,7 +51,7 @@ class OfflineDataRepo {
     return offlineGetAllProjectChecklistData;
   }
 
-  /// GET TOWER INFO :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  /// GET OFFLINE PROJECT FLAT FLOOR DETAILS :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> offlineGetAllProjectFlatFloorRepo() async {
     var response = await APIService().getResponse(

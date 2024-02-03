@@ -58,8 +58,6 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
     offlineFoorDetail =
         data.foorDetails?.where((element) => element.first.id.toString() == constData.id).first.first;
 
-    print('======================>HELLOOOOOO$offlineFoorDetail');
-    print('======================>HELLOOOOOO ENCODE${jsonEncode(offlineFoorDetail)}');
     setState(() {});
   }
 
@@ -186,7 +184,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                 arguments: {
                                                   "model": data,
                                                   "data": offlineFoorDetail,
-                                                  "id": offlineFoorDetail?.activityDetails?.first[index].id
+                                                  "id": offlineFoorDetail?.activityDetails?[index].first.id
                                                       .toString()
                                                 },
                                               );
@@ -408,19 +406,19 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                   .contains(controller.searchController.text.toString().toLowerCase()));
 
                               return ((offlineFoorDetail?.activityDetails?.isNotEmpty ?? true) &&
-                                          (offlineFoorDetail?.activityDetails?.first.isNotEmpty ?? true)) ||
+                                          (offlineFoorDetail?.activityDetails?.isNotEmpty ?? true)) ||
                                       index! > 0
                                   ? ListView.builder(
                                       padding: EdgeInsets.symmetric(vertical: h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
-                                      itemCount: offlineFoorDetail?.activityDetails?.first.length ?? 0,
+                                      itemCount: offlineFoorDetail?.activityDetails?.length ?? 0,
                                       itemBuilder: (context, index) {
                                         var document = parse(offlineFoorDetail
-                                            ?.activityDetails?.first[index].description
+                                            ?.activityDetails?[index].first.description
                                             .toString());
 
-                                        if ((offlineFoorDetail?.activityDetails?.first[index].name ?? "")
+                                        if ((offlineFoorDetail?.activityDetails?[index].first.name ?? "")
                                             .toString()
                                             .toLowerCase()
                                             .contains(
@@ -438,7 +436,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                 arguments: {
                                                   "model": data,
                                                   "data": offlineFoorDetail,
-                                                  "id": offlineFoorDetail?.activityDetails?.first[index].id
+                                                  "id": offlineFoorDetail?.activityDetails?[index].first.id
                                                       .toString()
                                                 },
                                               );
@@ -480,15 +478,19 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                   crossAxisAlignment:
                                                                       CrossAxisAlignment.start,
                                                                   children: [
-                                                                    (offlineFoorDetail?.activityDetails
-                                                                                ?.first[index].name ??
-                                                                            "")
-                                                                        .toString()
-                                                                        .boldRobotoTextStyle(
-                                                                            maxLine: 2,
-                                                                            textOverflow:
-                                                                                TextOverflow.ellipsis,
-                                                                            fontSize: 15),
+                                                                    Builder(builder: (context) {
+                                                                      return (offlineFoorDetail
+                                                                                  ?.activityDetails?[index]
+                                                                                  .first
+                                                                                  .name ??
+                                                                              "")
+                                                                          .toString()
+                                                                          .boldRobotoTextStyle(
+                                                                              maxLine: 2,
+                                                                              textOverflow:
+                                                                                  TextOverflow.ellipsis,
+                                                                              fontSize: 15);
+                                                                    }),
                                                                     (h * 0.005).addHSpace(),
                                                                     document.body!.text
                                                                         .toString()
@@ -511,8 +513,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                         onTap: () {
                                                                           Get.toNamed(Routes.viewPdf,
                                                                               arguments: offlineFoorDetail
-                                                                                  ?.activityDetails
-                                                                                  ?.first[index]
+                                                                                  ?.activityDetails?[index]
+                                                                                  .first
                                                                                   .name!
                                                                                   .toString());
                                                                         },
@@ -561,13 +563,13 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                             .semiBoldBarlowTextStyle(fontSize: 11),
                                                         DateFormat('dd/MM/yyyy hh:mm')
                                                             .format(
-                                                              offlineFoorDetail!.activityDetails?.first[index]
+                                                              offlineFoorDetail!.activityDetails?[index].first
                                                                           .writeDate ==
                                                                       "null"
                                                                   ? DateTime.now()
                                                                   : DateTime.parse(offlineFoorDetail!
-                                                                          .activityDetails
-                                                                          ?.first[index]
+                                                                          .activityDetails?[index]
+                                                                          .first
                                                                           .writeDate ??
                                                                       ""),
                                                             )

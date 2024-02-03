@@ -96,7 +96,10 @@ class AuthController extends GetxController {
         log("_loginApiResponse==>$response");
       } catch (e) {
         _loginApiResponse = ApiResponse.error(message: e.toString());
-        errorSnackBar("Login Failed", e.toString());
+        if (e.toString() == "Error During Communication:No Internet access") {
+          errorSnackBar("Login Failed", "Please turn on your internet!");
+        }
+
         log("_loginApiResponse=ERROR=>$e");
       }
     }
@@ -156,7 +159,11 @@ class AuthController extends GetxController {
         log("_registerApiResponse==>$response");
       } catch (e) {
         _registerApiResponse = ApiResponse.error(message: e.toString());
-        errorSnackBar("Register Failed", e.toString());
+
+        if (e.toString() == "Error During Communication:No Internet access") {
+          errorSnackBar("Register Failed", "Please turn on your internet!");
+        }
+
         log("_registerApiResponse=ERROR=>$e");
       }
     }

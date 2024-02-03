@@ -16,6 +16,12 @@ class ProjectScreenController extends GetxController {
   List<OfflineProjectData> searchDataList = [];
   List<ProjectDetails> projectDataOnline = [];
   List<ProjectDetails> searchDataListOnline = [];
+  bool sync = false;
+
+  updateSync(value) {
+    sync = value;
+    update();
+  }
 
   @override
   void onInit() {

@@ -22,7 +22,9 @@ class ApiRouts {
   static String rejectMakerData = '$baseUrl/checker/checklist/reject';
   static String rejectCheckerData = '$baseUrl/approver/checklist/reject';
   static String oneSignal = '${base}onesignal/my_endpoint';
+  static String notification = '${base}get/user/notifications';
   static String offlineGetAllProject = '${base}get/all/projects';
   static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
   static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
+  static String projectChecklistByAc = '${base}NAVI API';
 }

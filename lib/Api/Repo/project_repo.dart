@@ -14,13 +14,11 @@ import '../Services/base_service.dart';
 
 class ProjectRepo {
   Map<String, String> header = {
-    'Cookie':
-        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie':
-        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// GET PROJECT ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -35,8 +33,7 @@ class ProjectRepo {
 
     log('projectScreenResponseModel --- response>> $response');
 
-    AssignedProjectResponseModel projectScreenResponseModel =
-        AssignedProjectResponseModel.fromJson(response);
+    AssignedProjectResponseModel projectScreenResponseModel = AssignedProjectResponseModel.fromJson(response);
 
     log('projectScreenResponseModel --- response>> $response');
 
@@ -55,8 +52,7 @@ class ProjectRepo {
 
     log('projectDetailsResponseModel --- response>> $response');
 
-    ProjectDetailsResponseModel projectDetailsResponseModel =
-        ProjectDetailsResponseModel.fromJson(response);
+    ProjectDetailsResponseModel projectDetailsResponseModel = ProjectDetailsResponseModel.fromJson(response);
 
     log('projectDetailsResponseModel --- response>> $response');
 
@@ -115,8 +111,7 @@ class ProjectRepo {
 
     log('getFloorDataResponseModel --- response>> $response');
 
-    GetFloorDataResponseModel getFloorDataResponseModel =
-        GetFloorDataResponseModel.fromJson(response);
+    GetFloorDataResponseModel getFloorDataResponseModel = GetFloorDataResponseModel.fromJson(response);
 
     log('getFloorDataResponseModel --- response>> $response');
 
@@ -135,8 +130,7 @@ class ProjectRepo {
 
     log('getFlatDataResponseModel --- response>> $response');
 
-    GetFlatDataResponseModel getFlatDataResponseModel =
-        GetFlatDataResponseModel.fromJson(response);
+    GetFlatDataResponseModel getFlatDataResponseModel = GetFlatDataResponseModel.fromJson(response);
 
     log('getFlatDataResponseModel --- response>> $response');
 
@@ -175,8 +169,7 @@ class ProjectRepo {
 
     log('successDataResponseModel --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel =
-        SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $response');
 
@@ -199,8 +192,7 @@ class ProjectRepo {
 
     log('successDataResponseModel --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel =
-        SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $response');
 
@@ -221,8 +213,26 @@ class ProjectRepo {
 
     log('successDataResponseModel --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel =
-        SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $response');
+
+    return successDataResponseModel;
+  }
+
+  /// GET CHECKLIST BY ACTIVITY_TYPE_ID DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> getChecklistByActivityType({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.projectChecklistByAc,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $response');
 

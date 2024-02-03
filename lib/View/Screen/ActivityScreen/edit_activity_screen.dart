@@ -40,11 +40,10 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
           double per = controller.networkController.isResult == true
               ? double.parse(controller.offlineTypeDetail?.activityProcess ?? "0.00")
               : double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
-
           return Scaffold(
             backgroundColor: backGroundColor,
             appBar: AppBarWidget(
-              title: controller.constData.activityName
+              title: controller.constData?.activityName
                   .toString()
                   .capitalizeFirst
                   ?.boldRobotoTextStyle(fontSize: 20),
@@ -71,8 +70,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              controller.constData.flatFloorName.toString().boldRobotoTextStyle(fontSize: 25),
-                              controller.constData.towerName.toString().regularBarlowTextStyle(fontSize: 14)
+                              (controller.constData?.flatFloorName ?? "")
+                                  .toString()
+                                  .boldRobotoTextStyle(fontSize: 25),
+                              (controller.constData?.towerName ?? "")
+                                  .toString()
+                                  .regularBarlowTextStyle(fontSize: 14)
                             ],
                           ),
                           Column(
@@ -92,7 +95,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             ? 2
                                             : per < 80
                                                 ? 3
-                                                : 4,
+                                                : per == 100
+                                                    ? 5
+                                                    : 4,
                                 unselectedSize: h * 0.007,
                                 size: h * 0.007,
                                 selectedColor: greenColor,
@@ -430,9 +435,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                               child: MaterialButton(
                                                 onPressed: () async {
                                                   if (controller.networkController.isResult == true) {
-                                                    errorSnackBar("Check connection",
-                                                        "Please turn on your internet connection !");
-                                                    // controller.addOfflineData();
+                                                    controller.addOfflineData();
                                                   } else {
                                                     await controller.uploadCheckListController();
                                                   }

@@ -21,12 +21,17 @@ class SharedPreference {
   static const offlineAllTowerChecklistData = "offlineAllTowerChecklistData";
   static const offlineFlatFloorData = "offlineFlatFloorData";
   static const userId = "userId";
+  static const checkPointData = "checkPointData";
 
   logOut() async {
     // await AuthRepo().logOut();
     await _preferences!.clear();
     Get.offAllNamed(Routes.loginScreen);
     successSnackBar("Success", "You've been logged out");
+  }
+
+  removeCheckPointData() async {
+    _preferences?.remove(SharedPreference.checkPointData);
   }
 
   Future<bool?> putString(String key, String value) async {
