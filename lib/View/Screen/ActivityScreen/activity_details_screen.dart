@@ -195,6 +195,12 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until checker submit checklist!');
                                             return;
+                                          } else if (res
+                                                  .checklistData!.listChecklistData![index].activityStatus ==
+                                              "checker_reject") {
+                                            errorSnackBar("Stay Connected",
+                                                'Please wait, checker rejected this checklist!');
+                                            return;
                                           } else if (index <= 0) {
                                           } else if (index + 1 > 1
                                               ? res.checklistData?.listChecklistData![index - 1]
@@ -261,7 +267,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                             fontSize: 20),
                                                   ),
                                                   (w * 0.03).addWSpace(),
-                                                  "(0/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                                  "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no" && element.value.toLowerCase() != "nop").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
                                                       .toString()
                                                       .boldRobotoTextStyle(
                                                           fontColor: Colors.black, fontSize: 18),
@@ -285,7 +291,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               .activityStatus ==
                                                           "draft"
                                                       ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : res.checklistData!.listChecklistData![index].activityStatus == "approve" ? "Approver" : "Checker"}")
+                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" || res.checklistData!.listChecklistData![index].activityStatus == "approver_reject") ? "Approver" : "Checker"}")
                                                   .toString()
                                                   .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
                                             )
@@ -431,7 +437,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                             fontSize: 20),
                                                   ),
                                                   (w * 0.03).addWSpace(),
-                                                  "(0/${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates?.length.toString()})"
+                                                  "(${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates?.where((element) => element.isPass.toLowerCase() != "no" && element.isPass.toLowerCase() != "nop").length.toString()}/${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates?.length.toString()})"
                                                       .toString()
                                                       .boldRobotoTextStyle(
                                                           fontColor: Colors.black, fontSize: 18),
@@ -455,7 +461,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               .first.activityStatus ==
                                                           "draft"
                                                       ? "Status : ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" ? "Approver" : "Checker"}")
+                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : (controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" || controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approver_reject") ? "Approver" : "Checker"}")
                                                   .toString()
                                                   .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
                                             )

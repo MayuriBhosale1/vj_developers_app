@@ -10,18 +10,15 @@ class AppAssets {
   static const building1 = "${imagePath}building1.png";
   static const building2 = "${imagePath}building2.png";
   static const building3 = "${imagePath}building3.png";
-  static const mailIcon = "${imagePath}mail.png";
   static const arrowIcon = "${imagePath}arrow.png";
   static const searchIcon = "${imagePath}search.png";
   static const cameraIcon = "${imagePath}camera.png";
   static const closeIcon = "${imagePath}closeIcon.png";
   static const editIcon = "${imagePath}edit.png";
-  static const profileImage = "${imagePath}profile.jpg";
   static const noInternet = "${imagePath}no_internet.PNG";
 
   /// bottom bar
 
-  static const bottom1 = "${imagePath}home.svg";
   static const bottom2 = "${imagePath}graph.svg";
   static const bottom3 = "${imagePath}clock.svg";
   static const bottom4 = "${imagePath}user.svg";

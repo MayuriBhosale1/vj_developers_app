@@ -8,6 +8,7 @@ import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_checkpoint_details_by_activity_type_id.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/offline_data_model.dart';
@@ -45,6 +46,8 @@ class EditActivityController extends GetxController {
     getActivityFloorFlatData();
     super.onInit();
   }
+
+  bool isNotification = false;
 
   getActivityFloorFlatData() {
     if (screen == "activity") {
@@ -98,7 +101,23 @@ class EditActivityController extends GetxController {
         );
       }
     } else {
+      isNotification = true;
+      update();
+
       int id = Get.arguments["activity_type_id"];
+      getCheckpointDataController(id).then(
+        (value) {
+          if (getCheckpointDataApiResponse.status == Status.COMPLETE) {
+            GetCheckPointDetailsByActivityTypeId res = getCheckpointDataApiResponse.data;
+            activityData = res.activityData;
+            isNotification = false;
+            update();
+          } else if (getCheckpointDataApiResponse.status == Status.COMPLETE) {
+            isNotification = false;
+            update();
+          }
+        },
+      );
       log('activity_type_id==========>$id');
     }
 
@@ -106,9 +125,9 @@ class EditActivityController extends GetxController {
   }
 
   changeStatus() {
-    status = activityData?.activityStatus == "draft"
+    status = activityData?.activityStatus == "draft" || activityData?.activityStatus == "checker_reject"
         ? 'maker'
-        : activityData?.activityStatus == "submit"
+        : activityData?.activityStatus == "submit" || activityData?.activityStatus == "approver_reject"
             ? 'checker'
             : 'approver';
 
@@ -117,7 +136,6 @@ class EditActivityController extends GetxController {
     } else {
       isEdit = false;
     }
-
     update();
   }
 
@@ -219,13 +237,13 @@ class EditActivityController extends GetxController {
         checkListData.add(
           {
             "line_id": element.lineId,
-            "is_pass": element.value == "Yes" || element.value == "yes"
+            "is_pass": element.value.toLowerCase() == "yes"
                 ? 'yes'
-                : element.value == "No" || element.value == "no"
+                : element.value.toLowerCase() == "no"
                     ? 'no'
                     : 'nop',
-            if (element.value == "No" || element.value == "no") "reason": element.controller.text,
-            if (element.value == "No" || element.value == "no") "image_data": imageData,
+            if (element.value.toLowerCase() == "no") "reason": element.controller.text,
+            if (element.value.toLowerCase() == "no") "image_data": imageData,
           },
         );
       });
@@ -273,6 +291,8 @@ class EditActivityController extends GetxController {
       _rejectDataApiResponse = ApiResponse.complete(response);
 
       if (response.status == "SUCCESS") {
+        Get.back();
+        await Future.delayed(const Duration(milliseconds: 500));
         successSnackBar("Success", 'Checklist data rejected successfully');
       }
       log("_rejectDataApiResponse==>$response");
@@ -320,13 +340,13 @@ class EditActivityController extends GetxController {
         checkListData.add(
           {
             "line_id": element.id,
-            "is_pass": element.isPass == "Yes" || element.isPass == "yes"
+            "is_pass": element.isPass.toString().toLowerCase() == "yes"
                 ? 'yes'
-                : element.isPass == "No" || element.isPass == "no"
+                : element.isPass.toString().toLowerCase() == "no"
                     ? 'no'
                     : 'nop',
-            if (element.isPass == "No" || element.isPass == "no") "reason": element.controller.text,
-            if (element.isPass == "No" || element.isPass == "no") "image_data": imageData,
+            if (element.isPass.toString().toLowerCase() == "no") "reason": element.controller.text,
+            if (element.isPass.toString().toLowerCase() == "no") "image_data": imageData,
           },
         );
       });
@@ -362,6 +382,31 @@ class EditActivityController extends GetxController {
           "Data saved", "Checklist data saved but please sync data when you have internet connection!");
     }
 
+    update();
+  }
+
+  /// REJECT DATA
+
+  ApiResponse _getCheckpointDataApiResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getCheckpointDataApiResponse => _getCheckpointDataApiResponse;
+
+  Future<dynamic> getCheckpointDataController(int id) async {
+    _getCheckpointDataApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    Map<String, dynamic> body = {"id": id};
+
+    try {
+      GetCheckPointDetailsByActivityTypeId response =
+          await ProjectRepo().getChecklistByActivityTypeId(body: body);
+      _getCheckpointDataApiResponse = ApiResponse.complete(response);
+
+      log("_getCheckpointDataApiResponse==>$response");
+    } catch (e) {
+      _getCheckpointDataApiResponse = ApiResponse.error(message: e.toString());
+      log("_getCheckpointDataApiResponse=ERROR=>$e");
+    }
     update();
   }
 }

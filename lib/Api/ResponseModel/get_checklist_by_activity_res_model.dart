@@ -67,16 +67,41 @@ class ListChecklistDataByAc {
   int? activityTypeId;
   String? activityTypeProgress;
   List<LineData>? lineData;
+  String? projectId;
+  String? projectName;
+  String? flat;
+  String? flatName;
+  String? towerId;
+  String? towerName;
+  String? floodId;
+  String? flooName;
 
-  ListChecklistDataByAc(
-      {this.name,
-      this.activityStatus,
-      this.checklistId,
-      this.activityTypeId,
-      this.lineData,
-      this.activityTypeProgress});
+  ListChecklistDataByAc({
+    this.name,
+    this.activityStatus,
+    this.checklistId,
+    this.activityTypeId,
+    this.lineData,
+    this.activityTypeProgress,
+    this.projectId,
+    this.towerName,
+    this.flat,
+    this.flatName,
+    this.floodId,
+    this.flooName,
+    this.projectName,
+    this.towerId,
+  });
 
   factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) => ListChecklistDataByAc(
+        projectId: json["project_id"].toString(),
+        projectName: json["project_name"].toString(),
+        flat: json["flat"].toString(),
+        flatName: json["flat_name"].toString(),
+        towerId: json["tower_id"].toString(),
+        towerName: json["tower_name"].toString(),
+        floodId: json["floor_id"].toString(),
+        flooName: json["floor_name"].toString(),
         name: json["name"].toString(),
         checklistId: json["checklist_id"],
         activityTypeId: json["activity_type_id"],
@@ -88,6 +113,14 @@ class ListChecklistDataByAc {
       );
 
   Map<String, dynamic> toJson() => {
+        "project_id": projectId,
+        "project_name": projectName,
+        "flat": flat,
+        "flat_name": flatName,
+        "tower_id": towerId,
+        "tower_name": towerName,
+        "floor_id": floodId,
+        "floor_name": flooName,
         "name": name,
         "activity_status": activityStatus,
         "checklist_id": checklistId,
@@ -120,7 +153,7 @@ class LineData {
             text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
-        imageList: json["image_url"],
+        imageList: json["image_url"] ?? [],
         value: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),

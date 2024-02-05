@@ -112,10 +112,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 return GestureDetector(
                                   onTap: () async {
                                     if (res.notificationData![index].redirectId!.isNotEmpty) {
-                                      await Get.toNamed(Routes.editActivityScreen, arguments: {
-                                        "screen": "notification",
-                                        "activity_type_id": res.notificationData?[index].id
-                                      });
+                                      await Get.toNamed(
+                                        Routes.editActivityScreen,
+                                        arguments: {
+                                          "screen": "notification",
+                                          "activity_type_id": res.notificationData?[index].id
+                                        },
+                                      );
                                     }
                                   },
                                   child: Container(

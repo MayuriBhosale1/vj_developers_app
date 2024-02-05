@@ -26,5 +26,5 @@ class ApiRouts {
   static String offlineGetAllProject = '${base}get/all/projects';
   static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
   static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
-  static String projectChecklistByAc = '${base}NAVI API';
+  static String projectChecklistByAc = '${base}get/activity/details';
 }

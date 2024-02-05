@@ -50,6 +50,7 @@ class AppString {
   static const capturePhoto = "Add Photo";
   static const submit = "Submit";
   static const submitted = "You have already submitted this checklist";
+  static const rejected = "You have rejected this checklist";
   static const reject = "Reject";
   static const logOut = "Logout";
   static const refresh = "Refresh";
@@ -104,14 +105,6 @@ List<Map<String, dynamic>> dataModel = [
   {"image": AppAssets.engineering, "title": "Safety Inspection"},
   {"image": AppAssets.shield, "title": "Quality Inspection"},
   {"image": AppAssets.rawMaterials, "title": "Material Inspection"},
-];
-
-List<String> bottomBarIcon = [
-  AppAssets.bottom4,
-  AppAssets.bottom2,
-  AppAssets.bottom3,
-  AppAssets.bottom4,
-  AppAssets.bottom4,
 ];
 
 List<String> dummyTowerList = [

@@ -17,8 +17,7 @@ import 'package:vj_developers_app/View/utils/extension.dart';
 class ImageCaptureScreen extends StatefulWidget {
   final File image;
   final String title;
-  const ImageCaptureScreen(
-      {super.key, required this.image, required this.title});
+  const ImageCaptureScreen({super.key, required this.image, required this.title});
 
   @override
   State<ImageCaptureScreen> createState() => _ImageCaptureScreenState();
@@ -68,8 +67,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
               },
               icon: Padding(
                 padding: EdgeInsets.only(left: w * 0.03),
-                child: const Icon(Icons.arrow_back_ios,
-                    size: 22, color: Colors.black),
+                child: const Icon(Icons.arrow_back_ios, size: 22, color: Colors.black),
               ),
             ),
             centerTitle: true,
@@ -85,8 +83,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                 children: [
                   Container(
                     height: h * 0.65,
-                    margin: EdgeInsets.symmetric(
-                        vertical: h * 0.03, horizontal: w * 0.04),
+                    margin: EdgeInsets.symmetric(vertical: h * 0.03, horizontal: w * 0.04),
                     decoration: BoxDecoration(
                       color: containerColor,
                     ),
@@ -113,11 +110,9 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             Container(
                               height: h * 0.075,
                               width: h * 0.075,
-                              decoration: const BoxDecoration(
-                                  color: appColor, shape: BoxShape.circle),
+                              decoration: const BoxDecoration(color: appColor, shape: BoxShape.circle),
                               child: Center(
-                                child:
-                                    assetImage(AppAssets.cameraIcon, scale: 2),
+                                child: assetImage(AppAssets.cameraIcon, scale: 2),
                               ),
                             ),
                             8.0.addHSpace(),
@@ -139,13 +134,11 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             Container(
                               height: h * 0.075,
                               width: h * 0.075,
-                              decoration: const BoxDecoration(
-                                  color: appColor, shape: BoxShape.circle),
+                              decoration: const BoxDecoration(color: appColor, shape: BoxShape.circle),
                               child: Center(
                                 child: !isEdit
                                     ? assetImage(AppAssets.editIcon, scale: 2)
-                                    : const Icon(Icons.cancel_outlined,
-                                        color: Colors.white),
+                                    : const Icon(Icons.cancel_outlined, color: Colors.white),
                               ),
                             ),
                             8.0.addHSpace(),
@@ -174,8 +167,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             height: 40,
                             width: 40,
                             decoration: BoxDecoration(
-                              border:
-                                  Border.all(color: Colors.black, width: 0.5),
+                              border: Border.all(color: Colors.black, width: 0.5),
                               color: Colors.black,
                               borderRadius: BorderRadius.circular(5),
                             ),

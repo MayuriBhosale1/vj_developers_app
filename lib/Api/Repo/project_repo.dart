@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_checkpoint_details_by_activity_type_id.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
@@ -222,7 +223,7 @@ class ProjectRepo {
 
   /// GET CHECKLIST BY ACTIVITY_TYPE_ID DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-  Future<dynamic> getChecklistByActivityType({Map<String, dynamic>? body}) async {
+  Future<dynamic> getChecklistByActivityTypeId({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
       url: ApiRouts.projectChecklistByAc,
       apiType: APIType.aPost,
@@ -230,12 +231,13 @@ class ProjectRepo {
       header: header1,
     );
 
-    log('successDataResponseModel --- response>> $response');
+    log('getCheckPointDetailsByActivityTypeId --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
+    GetCheckPointDetailsByActivityTypeId getCheckPointDetailsByActivityTypeId =
+        GetCheckPointDetailsByActivityTypeId.fromJson(response);
 
-    log('successDataResponseModel --- response>> $response');
+    log('getCheckPointDetailsByActivityTypeId --- response>> $response');
 
-    return successDataResponseModel;
+    return getCheckPointDetailsByActivityTypeId;
   }
 }
