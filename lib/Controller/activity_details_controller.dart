@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
@@ -10,7 +8,6 @@ import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat_floor_data_model.dart';
 import 'package:vj_developers_app/Controller/network_controller.dart';
-import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 
 import '../Api/ResponseModel/offline_data_model.dart';
 

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart' as dio;
 import 'package:http/http.dart' as http;
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import '../apis/app_exception.dart';
 
 enum APIType { aPost, aGet, aPut, aDelete, aFileUpload }

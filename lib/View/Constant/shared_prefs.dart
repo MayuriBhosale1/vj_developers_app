@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 
 final preferences = SharedPreference();

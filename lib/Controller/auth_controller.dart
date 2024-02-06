@@ -9,7 +9,7 @@ import 'package:vj_developers_app/Api/ResponseModel/login_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/register_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
 

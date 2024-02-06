@@ -11,7 +11,7 @@ import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat
 import 'package:vj_developers_app/Controller/tower_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';

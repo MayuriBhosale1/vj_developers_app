@@ -17,7 +17,7 @@ import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart'
 import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/image_capture_screen.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 
 class EditActivityController extends GetxController {
   NetworkController networkController = Get.put(NetworkController());
@@ -56,50 +56,14 @@ class EditActivityController extends GetxController {
       if (networkController.isResult == false) {
         activityId = constData?.activityId.toString();
         activityData = constData?.activityData;
+        changeStatus();
         if (constData?.floorFlatData.runtimeType.toString() == "ListFloorData") {
           floorData = constData?.floorFlatData;
         } else {
           flatData = constData?.floorFlatData;
         }
       }
-
-      String rowData = preferences.getString(SharedPreference.checkPointData).toString();
-
-      if (rowData.isNotEmpty && networkController.isResult == true) {
-        dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
-
-        for (var element in dataModelOffline.storeData) {
-          if (element.activityTypeId.toString() == constData?.activityId) {
-            offlineTypeDetail?.activityStatus = element.activityStatus;
-            offlineTypeDetail?.id = element.id;
-            offlineTypeDetail?.activityProcess = element.activityProcess;
-            offlineTypeDetail?.name = element.name;
-
-            for (var i = 0; i < (offlineTypeDetail?.checkTemplates?.length ?? 0); i++) {
-              offlineTypeDetail!.checkTemplates?[i].id = element.checkListData?[i].lineId;
-              offlineTypeDetail!.checkTemplates?[i].controller = element.checkListData![i].controller;
-              offlineTypeDetail!.checkTemplates?[i].isPass = element.checkListData![i].value;
-              offlineTypeDetail!.checkTemplates?[i].reason = element.checkListData?[i].reason;
-            }
-          } else {
-            data?.typeDetails?.forEach(
-              (element) {
-                if (element.first.id.toString() == constData?.activityId.toString()) {
-                  offlineTypeDetail = element.first;
-                }
-              },
-            );
-          }
-        }
-      } else {
-        data?.typeDetails?.forEach(
-          (element) {
-            if (element.first.id.toString() == constData?.activityId.toString()) {
-              offlineTypeDetail = element.first;
-            }
-          },
-        );
-      }
+      setOfflineData();
     } else {
       isNotification = true;
       update();
@@ -123,12 +87,90 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  changeStatus() {
-    log('activityData?.activityStatus---------->>>>>> ${activityData?.activityStatus}');
+  void setOfflineData() {
+    String rowData = preferences.getString(SharedPreference.checkPointData).toString();
 
-    status = activityData?.activityStatus == "draft" /*|| activityData?.activityStatus == "checker_reject"*/
+    log('rowData---------->>>>>> ${rowData}');
+
+    if (rowData.isNotEmpty && networkController.isResult == true) {
+      dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
+
+      log('dataModelOffline---------->>>>>> $dataModelOffline');
+
+      log(' constData?.activityId---------->>>>>> ${constData?.activityId}');
+
+      for (var element in dataModelOffline.storeData) {
+        if (element.activityTypeId.toString() == constData?.activityId) {
+          print('HELLO');
+
+          offlineTypeDetail?.activityStatus = element.activityStatus;
+          offlineDataChangeStatus();
+          offlineTypeDetail?.id = element.id;
+          offlineTypeDetail?.activityProcess = element.activityProcess;
+          offlineTypeDetail?.name = element.name;
+
+          log('element.checkListData---------->>>>>> ${element.checkListData}');
+
+          List<OfflineCheckTemplate> checkTemplates = [];
+
+          element.checkListData?.forEach((data) {
+            checkTemplates.add(OfflineCheckTemplate(
+                controller: data.controller,
+                imageList: data.imageList,
+                id: data.lineId,
+                isPass: data.value,
+                reason: data.reason));
+          });
+
+          log('offlineTypeDetail---------->>>>>> $offlineTypeDetail');
+
+          // for (var i = 0; i < element.checkListData!.length; i++) {
+          //   offlineTypeDetail?.checkTemplates?[i].id = element.checkListData![i].lineId;
+          //   offlineTypeDetail?.checkTemplates?[i].controller = element.checkListData![i].controller;
+          //   offlineTypeDetail?.checkTemplates?[i].isPass = element.checkListData![i].value;
+          //   offlineTypeDetail?.checkTemplates?[i].reason = element.checkListData?[i].reason;
+          // }
+        } else {
+          data?.typeDetails?.forEach(
+            (element) {
+              if (element.first.id.toString() == constData?.activityId.toString()) {
+                offlineTypeDetail = element.first;
+                offlineDataChangeStatus();
+              }
+            },
+          );
+        }
+      }
+    } else {
+      data?.typeDetails?.forEach(
+        (element) {
+          if (element.first.id.toString() == constData?.activityId.toString()) {
+            offlineTypeDetail = element.first;
+            offlineDataChangeStatus();
+          }
+        },
+      );
+    }
+  }
+
+  changeStatus() {
+    status = activityData?.activityStatus == "draft"
         ? 'maker'
-        : activityData?.activityStatus == "submit" /*|| activityData?.activityStatus == "approver_reject"*/
+        : activityData?.activityStatus == "submit"
+            ? 'checker'
+            : 'approver';
+    if (preferences.getString(SharedPreference.userType) == status) {
+      isEdit = true;
+    } else {
+      isEdit = false;
+    }
+    // update();
+  }
+
+  offlineDataChangeStatus() {
+    status = offlineTypeDetail?.activityStatus == "draft"
+        ? 'maker'
+        : offlineTypeDetail?.activityStatus == "submit"
             ? 'checker'
             : 'approver';
 
@@ -137,8 +179,7 @@ class EditActivityController extends GetxController {
     } else {
       isEdit = false;
     }
-
-    update();
+    // update();
   }
 
   capturePhoto({
@@ -305,7 +346,32 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  addOfflineData() {
+  /// REJECT DATA
+
+  ApiResponse _getCheckpointDataApiResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getCheckpointDataApiResponse => _getCheckpointDataApiResponse;
+
+  Future<dynamic> getCheckpointDataController(int id) async {
+    _getCheckpointDataApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    Map<String, dynamic> body = {"id": id};
+
+    try {
+      GetCheckPointDetailsByActivityTypeId response =
+          await ProjectRepo().getChecklistByActivityTypeId(body: body);
+      _getCheckpointDataApiResponse = ApiResponse.complete(response);
+
+      log("_getCheckpointDataApiResponse==>$response");
+    } catch (e) {
+      _getCheckpointDataApiResponse = ApiResponse.error(message: e.toString());
+      log("_getCheckpointDataApiResponse=ERROR=>$e");
+    }
+    update();
+  }
+
+  addOfflineData() async {
     if (offlineTypeDetail?.checkTemplates?.any((element) =>
             element.controller.text.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
         true) {
@@ -384,35 +450,13 @@ class EditActivityController extends GetxController {
 
       preferences.putString(SharedPreference.checkPointData, jsonEncode(dataModelOffline));
 
+      Get.back();
+      await Future.delayed(const Duration(milliseconds: 500));
+      setOfflineData();
       successSnackBar(
           "Data saved", "Checklist data saved but please sync data when you have internet connection!");
     }
 
-    update();
-  }
-
-  /// REJECT DATA
-
-  ApiResponse _getCheckpointDataApiResponse = ApiResponse.initial(message: 'Initialization');
-
-  ApiResponse get getCheckpointDataApiResponse => _getCheckpointDataApiResponse;
-
-  Future<dynamic> getCheckpointDataController(int id) async {
-    _getCheckpointDataApiResponse = ApiResponse.loading(message: 'Loading');
-    update();
-
-    Map<String, dynamic> body = {"id": id};
-
-    try {
-      GetCheckPointDetailsByActivityTypeId response =
-          await ProjectRepo().getChecklistByActivityTypeId(body: body);
-      _getCheckpointDataApiResponse = ApiResponse.complete(response);
-
-      log("_getCheckpointDataApiResponse==>$response");
-    } catch (e) {
-      _getCheckpointDataApiResponse = ApiResponse.error(message: e.toString());
-      log("_getCheckpointDataApiResponse=ERROR=>$e");
-    }
     update();
   }
 }

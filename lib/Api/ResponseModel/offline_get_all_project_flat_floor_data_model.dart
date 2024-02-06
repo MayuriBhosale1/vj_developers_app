@@ -241,10 +241,15 @@ class OfflineTypeDetail {
   int? activityId;
   String? activityStatus;
   String? activityProcess;
-  List<OfflineCheckTemplate>? checkTemplates;
+  List<OfflineCheckTemplate> checkTemplates;
 
   OfflineTypeDetail(
-      {this.name, this.id, this.checkTemplates, this.activityId, this.activityProcess, this.activityStatus});
+      {this.name,
+      this.id,
+      required this.checkTemplates,
+      this.activityId,
+      this.activityProcess,
+      this.activityStatus});
 
   factory OfflineTypeDetail.fromJson(Map<String, dynamic> json) => OfflineTypeDetail(
         name: json["name"].toString(),

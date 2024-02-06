@@ -5,7 +5,7 @@ import 'package:vj_developers_app/Controller/auth_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Widgets/text_field.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -33,8 +33,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               backgroundColor: backGroundColor,
               body: SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.065)
-                      .copyWith(top: h * 0.026, bottom: h * 0.01),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: w * 0.065).copyWith(top: h * 0.026, bottom: h * 0.01),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -47,13 +47,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       AppString.registerHeadingText
                           .boldRobotoTextStyle(fontSize: 22)
                           .paddingOnly(top: h * 0.05),
-                      AppString.welcomeText
-                          .regularBarlowTextStyle(fontSize: 15),
+                      AppString.welcomeText.regularBarlowTextStyle(fontSize: 15),
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.045),
                         child: AppString.nameText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -64,8 +62,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.015),
                         child: AppString.emailText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -90,8 +87,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.015),
                         child: AppString.userText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       InnerShadowContainer(
@@ -105,14 +101,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       ? textFieldTextStyle
                                       : textFieldHintTextStyle),
                               underline: const SizedBox(),
-                              icon: Icon(Icons.keyboard_arrow_down,
-                                  color: blackColor),
-                              items: ["Maker", "Checker", "Approver"]
-                                  .map((String items) {
+                              icon: Icon(Icons.keyboard_arrow_down, color: blackColor),
+                              items: ["Maker", "Checker", "Approver"].map((String items) {
                                 return DropdownMenuItem(
                                   value: items,
-                                  child: items.regularBarlowTextStyle(
-                                      fontSize: 16),
+                                  child: items.regularBarlowTextStyle(fontSize: 16),
                                 );
                               }).toList(),
                               onChanged: (newValue) {
@@ -125,8 +118,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.015),
                         child: AppString.passwordText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -147,10 +139,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: w * 0.03, vertical: h * 0.03),
-                        child: controller.registerApiResponse.status ==
-                                Status.LOADING
+                        padding: EdgeInsets.symmetric(horizontal: w * 0.03, vertical: h * 0.03),
+                        child: controller.registerApiResponse.status == Status.LOADING
                             ? showCircular()
                             : MaterialButton(
                                 onPressed: () {
@@ -162,17 +152,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(width: w * 0.05),
-                                    AppString.signUpText.boldRobotoTextStyle(
-                                        fontSize: 16,
-                                        fontColor: backGroundColor),
+                                    AppString.signUpText
+                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                     Padding(
                                       padding: EdgeInsets.only(right: w * 0.03),
-                                      child: assetImage(AppAssets.arrowIcon,
-                                          height: h * 0.015),
+                                      child: assetImage(AppAssets.arrowIcon, height: h * 0.015),
                                     )
                                   ],
                                 ),
@@ -181,8 +168,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Center(
                         child: Column(
                           children: [
-                            AppString.alreadyAccountText
-                                .regularRobotoTextStyle(fontSize: 15),
+                            AppString.alreadyAccountText.regularRobotoTextStyle(fontSize: 15),
                             GestureDetector(
                               onTap: () {
                                 Get.back();

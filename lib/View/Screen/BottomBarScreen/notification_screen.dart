@@ -11,7 +11,7 @@ import 'package:vj_developers_app/Controller/notification_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
@@ -157,17 +157,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         ),
                                         (h * 0.005).addWSpace(),
                                         Builder(builder: (context) {
-                                          DateTime utcDateTime =
+                                          String formattedDateTime = DateFormat('dd MMM, hh:mm a').format(
                                               DateTime.parse("${res.notificationData?[index].notificationDt}")
-                                                  .toUtc();
-
-                                          String formattedDateTime =
-                                              DateFormat('dd MMM, hh:mm a').format(utcDateTime);
+                                                  .add(const Duration(hours: 5, minutes: 30)));
 
                                           return Padding(
                                             padding: EdgeInsets.only(bottom: h * 0.025),
-                                            child: formattedDateTime.boldRobotoTextStyle(
-                                                fontSize: 10, fontColor: appColor),
+                                            child: formattedDateTime
+                                                .toString()
+                                                .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
                                           );
                                         })
                                       ],

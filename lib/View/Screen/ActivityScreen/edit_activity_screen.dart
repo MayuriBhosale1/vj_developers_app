@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +9,7 @@ import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
-import 'package:vj_developers_app/View/Theme/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -37,6 +38,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
 
+    log('isEdit---------->>>>>> ${editActivityController.isEdit}');
+
     return Container(
       color: backGroundColor,
       child: GetBuilder<EditActivityController>(
@@ -48,6 +51,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 ? double.parse(controller.offlineTypeDetail?.activityProcess ?? "0.00")
                 : double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
             return Scaffold(
+              floatingActionButton: FloatingActionButton(
+                onPressed: () {
+                  controller.setOfflineData();
+                },
+              ),
               backgroundColor: backGroundColor,
               appBar: AppBarWidget(
                 title: (controller.constData?.activityName?.isNotEmpty ?? false
@@ -391,7 +399,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                   child: Text(AppString.noChecklistData),
                                 ),
                               ),
-                        !controller.isEdit
+                        controller.isEdit == false
                             ? Container(
                                 padding: EdgeInsets.symmetric(vertical: h * 0.02),
                                 margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
@@ -426,9 +434,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   child: MaterialButton(
                                                     onPressed: () async {
                                                       if (controller.networkController.isResult == true) {
-                                                        errorSnackBar("Check connection",
-                                                            "Please turn on your internet connection !");
-                                                        // controller.addOfflineData();
+                                                        // errorSnackBar("Check connection",
+                                                        //     "Please turn on your internet connection !");
+                                                        controller.addOfflineData();
                                                       } else {
                                                         await controller.rejectCheckListController();
                                                       }
@@ -458,9 +466,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                 child: MaterialButton(
                                                   onPressed: () async {
                                                     if (controller.networkController.isResult == true) {
-                                                      errorSnackBar("No internet!",
-                                                          "Please turn on your internet connection !");
-                                                      // controller.addOfflineData();
+                                                      // errorSnackBar("No internet!",
+                                                      //     "Please turn on your internet connection !");
+                                                      controller.addOfflineData();
                                                     } else {
                                                       await controller.uploadCheckListController();
                                                     }
