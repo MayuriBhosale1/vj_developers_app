@@ -104,30 +104,31 @@ class EditActivityController extends GetxController {
       isNotification = true;
       update();
 
-      int id = Get.arguments["activity_type_id"];
+      int id = int.parse(Get.arguments["activity_type_id"].toString());
       getCheckpointDataController(id).then(
         (value) {
           if (getCheckpointDataApiResponse.status == Status.COMPLETE) {
             GetCheckPointDetailsByActivityTypeId res = getCheckpointDataApiResponse.data;
             activityData = res.activityData;
+            changeStatus();
             isNotification = false;
             update();
-          } else if (getCheckpointDataApiResponse.status == Status.COMPLETE) {
+          } else if (getCheckpointDataApiResponse.status == Status.ERROR) {
             isNotification = false;
             update();
           }
         },
       );
-      log('activity_type_id==========>$id');
     }
-
     update();
   }
 
   changeStatus() {
-    status = activityData?.activityStatus == "draft" || activityData?.activityStatus == "checker_reject"
+    log('activityData?.activityStatus---------->>>>>> ${activityData?.activityStatus}');
+
+    status = activityData?.activityStatus == "draft" /*|| activityData?.activityStatus == "checker_reject"*/
         ? 'maker'
-        : activityData?.activityStatus == "submit" || activityData?.activityStatus == "approver_reject"
+        : activityData?.activityStatus == "submit" /*|| activityData?.activityStatus == "approver_reject"*/
             ? 'checker'
             : 'approver';
 
@@ -136,6 +137,7 @@ class EditActivityController extends GetxController {
     } else {
       isEdit = false;
     }
+
     update();
   }
 
@@ -352,12 +354,16 @@ class EditActivityController extends GetxController {
       });
 
       String status = (preferences.getString(SharedPreference.userType) == "maker" &&
-                  offlineTypeDetail?.activityStatus == "draft" ||
-              offlineTypeDetail?.activityStatus == "checker_reject")
+              offlineTypeDetail?.activityStatus ==
+                  "draft" /*||
+              offlineTypeDetail?.activityStatus == "checker_reject"*/
+          )
           ? "submit"
           : (preferences.getString(SharedPreference.userType) == "maker" &&
-                      offlineTypeDetail?.activityStatus == "submit" ||
-                  offlineTypeDetail?.activityStatus == "approver_reject")
+                  offlineTypeDetail?.activityStatus ==
+                      "submit" /*||
+                  offlineTypeDetail?.activityStatus == "approver_reject"*/
+              )
               ? "checked"
               : "approver";
 

@@ -204,9 +204,9 @@ class ProjectRepo {
 
   Future<dynamic> rejectChecklistRepo({Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
-      url: preferences.getString(SharedPreference.userType) == "approver"
-          ? ApiRouts.rejectCheckerData
-          : ApiRouts.rejectMakerData,
+      url: preferences.getString(SharedPreference.userType) == "checker"
+          ? ApiRouts.rejectMakerData
+          : ApiRouts.rejectCheckerData,
       apiType: APIType.aPost,
       body: body,
       header: header1,

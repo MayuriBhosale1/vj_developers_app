@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:html/parser.dart';
@@ -143,6 +145,10 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                       onTap: () async {
                                         /// Maker
 
+                                        log('preferences.getString(SharedPreference.userType)---------->>>>>> ${preferences.getString(SharedPreference.userType)}');
+
+                                        log('res.checklistData?.listChecklistData?[index].activityStatus---------->>>>>> ${res.checklistData?.listChecklistData?[index].activityStatus}');
+
                                         if (preferences.getString(SharedPreference.userType) == "maker") {
                                           if (index + 1 > 1
                                               ? res.checklistData?.listChecklistData![index - 1]
@@ -195,13 +201,15 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until checker submit checklist!');
                                             return;
-                                          } else if (res
-                                                  .checklistData!.listChecklistData![index].activityStatus ==
-                                              "checker_reject") {
-                                            errorSnackBar("Stay Connected",
-                                                'Please wait, checker rejected this checklist!');
-                                            return;
-                                          } else if (index <= 0) {
+                                          }
+                                          // else if (res
+                                          //         .checklistData!.listChecklistData![index].activityStatus ==
+                                          //     "checker_reject") {
+                                          //   errorSnackBar("Stay Connected",
+                                          //       'Please wait, checker rejected this checklist!');
+                                          //   return;
+                                          // }
+                                          else if (index <= 0) {
                                           } else if (index + 1 > 1
                                               ? res.checklistData?.listChecklistData![index - 1]
                                                       .activityStatus ==
@@ -291,7 +299,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               .activityStatus ==
                                                           "draft"
                                                       ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" || res.checklistData!.listChecklistData![index].activityStatus == "approver_reject") ? "Approver" : "Checker"}")
+                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                   .toString()
                                                   .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
                                             )
@@ -461,7 +469,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               .first.activityStatus ==
                                                           "draft"
                                                       ? "Status : ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : (controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" || controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approver_reject") ? "Approver" : "Checker"}")
+                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : (controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" /*|| controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                   .toString()
                                                   .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
                                             )

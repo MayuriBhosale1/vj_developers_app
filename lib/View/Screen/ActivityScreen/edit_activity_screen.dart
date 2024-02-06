@@ -24,10 +24,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      editActivityController.changeStatus();
-    });
-
+    if (editActivityController.screen == "activity") {
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        editActivityController.changeStatus();
+      });
+    }
     super.initState();
   }
 
@@ -394,18 +395,21 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             ? Container(
                                 padding: EdgeInsets.symmetric(vertical: h * 0.02),
                                 margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
-                                decoration: BoxDecoration(
-                                  color: controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
+                                decoration: const BoxDecoration(
+                                  color: /*controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
                                           controller.offlineTypeDetail?.activityStatus == "checker_reject"
                                       ? redColor
-                                      : appColor,
+                                      :*/
+                                      appColor,
                                 ),
                                 child: Center(
-                                  child: (controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
+                                  child:
+                                      (/*controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
                                               controller.offlineTypeDetail?.activityStatus == "checker_reject"
                                           ? AppString.rejected
-                                          : AppString.submitted)
-                                      .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                          :*/
+                                              AppString.submitted)
+                                          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
                                 ),
                               )
                             : Row(
@@ -750,18 +754,21 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             ? Container(
                                 padding: EdgeInsets.symmetric(vertical: h * 0.02),
                                 margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
-                                decoration: BoxDecoration(
-                                  color: controller.activityData?.activityStatus == "approver_reject" ||
+                                decoration: const BoxDecoration(
+                                  color: /*controller.activityData?.activityStatus == "approver_reject" ||
                                           controller.activityData?.activityStatus == "checker_reject"
                                       ? redColor
-                                      : appColor,
+                                      :*/
+                                      appColor,
                                 ),
                                 child: Center(
-                                  child: (controller.activityData?.activityStatus == "approver_reject" ||
+                                  child:
+                                      (/*controller.activityData?.activityStatus == "approver_reject" ||
                                               controller.activityData?.activityStatus == "checker_reject"
                                           ? AppString.rejected
-                                          : AppString.submitted)
-                                      .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                          :*/
+                                              AppString.submitted)
+                                          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
                                 ),
                               )
                             : Row(

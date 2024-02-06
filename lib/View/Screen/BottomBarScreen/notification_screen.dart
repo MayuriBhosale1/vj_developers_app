@@ -116,7 +116,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         Routes.editActivityScreen,
                                         arguments: {
                                           "screen": "notification",
-                                          "activity_type_id": res.notificationData?[index].id
+                                          "activity_type_id": res.notificationData?[index].redirectId
                                         },
                                       );
                                     }
@@ -156,13 +156,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                   fontColor: Colors.grey.shade700),
                                         ),
                                         (h * 0.005).addWSpace(),
-                                        Padding(
-                                          padding: EdgeInsets.only(bottom: h * 0.025),
-                                          child: DateFormat('dd MMM, hh:mm a')
-                                              .format(DateTime.parse(
-                                                  "${res.notificationData?[index].notificationDt}"))
-                                              .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
-                                        )
+                                        Builder(builder: (context) {
+                                          DateTime utcDateTime =
+                                              DateTime.parse("${res.notificationData?[index].notificationDt}")
+                                                  .toUtc();
+
+                                          String formattedDateTime =
+                                              DateFormat('dd MMM, hh:mm a').format(utcDateTime);
+
+                                          return Padding(
+                                            padding: EdgeInsets.only(bottom: h * 0.025),
+                                            child: formattedDateTime.boldRobotoTextStyle(
+                                                fontSize: 10, fontColor: appColor),
+                                          );
+                                        })
                                       ],
                                     ),
                                   ),
