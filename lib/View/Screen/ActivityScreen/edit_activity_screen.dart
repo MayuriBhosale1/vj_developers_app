@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -21,7 +22,8 @@ class EditActivityScreen extends StatefulWidget {
 }
 
 class _EditActivityScreenState extends State<EditActivityScreen> {
-  EditActivityController editActivityController = Get.put(EditActivityController());
+  EditActivityController editActivityController =
+      Get.put(EditActivityController());
 
   @override
   void initState() {
@@ -48,14 +50,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
             return showCircular();
           } else {
             double per = controller.networkController.isResult == true
-                ? double.parse(controller.offlineTypeDetail?.activityProcess ?? "0.00")
-                : double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
+                ? double.parse(
+                    controller.offlineTypeDetail.activityProcess ?? "0.00")
+                : double.parse(
+                    controller.activityData?.activityTypeProgress ?? "0.00");
             return Scaffold(
-              floatingActionButton: FloatingActionButton(
-                onPressed: () {
-                  controller.setOfflineData();
-                },
-              ),
               backgroundColor: backGroundColor,
               appBar: AppBarWidget(
                 title: (controller.constData?.activityName?.isNotEmpty ?? false
@@ -75,7 +74,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                     children: [
                       (h * 0.03).addHSpace(),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: w * 0.06, vertical: w * 0.026),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: w * 0.06, vertical: w * 0.026),
                         decoration: BoxDecoration(
                             color: containerColor,
                             border: Border.all(color: const Color(0xffE6E6E6)),
@@ -87,12 +87,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                (controller.constData?.flatFloorName?.isNotEmpty ?? false
-                                        ? controller.constData?.flatFloorName ?? ""
+                                (controller.constData?.flatFloorName?.isNotEmpty ??
+                                            false
+                                        ? controller.constData?.flatFloorName ??
+                                            ""
                                         : controller.activityData?.flooName)
                                     .toString()
                                     .boldRobotoTextStyle(fontSize: 25),
-                                (controller.constData?.towerName?.isNotEmpty ?? false
+                                (controller.constData?.towerName?.isNotEmpty ??
+                                            false
                                         ? controller.constData?.towerName ?? ""
                                         : controller.activityData?.towerName)
                                     .toString()
@@ -103,7 +106,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                "${per.toStringAsFixed(1)}%".boldRobotoTextStyle(fontSize: 25),
+                                "${per.toStringAsFixed(1)}%"
+                                    .boldRobotoTextStyle(fontSize: 25),
                                 5.0.addHSpace(),
                                 StepProgressIndicator(
                                   totalSteps: 5,
@@ -133,44 +137,58 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                       /// offline
 
                       if (controller.networkController.isResult == true) ...[
-                        controller.offlineTypeDetail?.checkTemplates?.isNotEmpty ?? false
+                        controller.offlineTypeDetail.checkTemplates.isNotEmpty
                             ? ListView.separated(
                                 separatorBuilder: (context, index) {
                                   return 1.0.appDivider(color: Colors.grey);
                                 },
-                                padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                padding: EdgeInsets.symmetric(
+                                    vertical: h * 0.02, horizontal: w * 0.02),
                                 physics: const BouncingScrollPhysics(),
                                 shrinkWrap: true,
-                                itemCount: controller.offlineTypeDetail?.checkTemplates?.length ?? 0,
+                                itemCount: controller
+                                    .offlineTypeDetail.checkTemplates.length,
                                 itemBuilder: (context, index) {
                                   return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Padding(
-                                        padding: EdgeInsets.symmetric(vertical: h * 0.012),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.012),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
                                           children: [
                                             Expanded(
                                               child:
-                                                  "${controller.offlineTypeDetail?.checkTemplates?[index].checklistTemplateName}"
+                                                  "${controller.offlineTypeDetail.checkTemplates[index].checklistTemplateName}"
                                                       .capitalizeFirst
                                                       .toString()
                                                       .regularBarlowTextStyle(
                                                           fontSize: 16,
                                                           maxLine: 10,
-                                                          textOverflow: TextOverflow.ellipsis),
+                                                          textOverflow:
+                                                              TextOverflow
+                                                                  .ellipsis),
                                             ),
                                             (w * 0.02).addWSpace(),
                                             DropdownButton(
-                                              hint: controller
-                                                  .offlineTypeDetail?.checkTemplates?[index].isPass
+                                              hint: controller.offlineTypeDetail
+                                                  .checkTemplates[index].isPass
                                                   .toString()
                                                   .capitalizeFirst
-                                                  ?.regularBarlowTextStyle(fontSize: 16),
-                                              icon: const Icon(Icons.keyboard_arrow_down),
-                                              items: ["Yes", "No", "Not Applicable"].map((String items) {
+                                                  ?.regularBarlowTextStyle(
+                                                      fontSize: 16),
+                                              icon: const Icon(
+                                                  Icons.keyboard_arrow_down),
+                                              items: [
+                                                "Yes",
+                                                "No",
+                                                "Not Applicable"
+                                              ].map((String items) {
                                                 return DropdownMenuItem(
                                                   value: items,
                                                   child: Text(items),
@@ -179,7 +197,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                               onChanged: !controller.isEdit
                                                   ? null
                                                   : (newValue) {
-                                                      controller.changeOfflineDropDownValue(
+                                                      controller
+                                                          .changeOfflineDropDownValue(
                                                         index,
                                                         newValue.toString(),
                                                       );
@@ -188,16 +207,20 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ],
                                         ),
                                       ),
-                                      if (controller.offlineTypeDetail?.checkTemplates?[index].isPass
+                                      if (controller.offlineTypeDetail
+                                              .checkTemplates[index].isPass
                                               .toString()
                                               .toLowerCase() ==
                                           "no") ...[
-                                        AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
+                                        AppString.cmtAndRemark
+                                            .boldRobotoTextStyle(fontSize: 16),
                                         (h * 0.015).addHSpace(),
                                         TextFormField(
                                           readOnly: !controller.isEdit,
-                                          controller:
-                                              controller.offlineTypeDetail?.checkTemplates?[index].controller,
+                                          controller: controller
+                                              .offlineTypeDetail
+                                              .checkTemplates[index]
+                                              .controller,
                                           style: textFieldTextStyle,
                                           cursorWidth: 2,
                                           minLines: 5,
@@ -207,56 +230,92 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             fillColor: containerColor,
                                             hintText: AppString.writeHere,
                                             hintStyle: textFieldHintTextStyle,
-                                            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
-                                                .copyWith(top: h * 0.03),
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
+                                                        horizontal: w * 0.045)
+                                                    .copyWith(top: h * 0.03),
                                             enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                               borderSide: const BorderSide(
                                                 color: Color(0xffE6E6E6),
                                               ),
                                             ),
                                             focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                               borderSide: const BorderSide(
                                                 color: Color(0xffE6E6E6),
                                               ),
                                             ),
                                           ),
                                         ),
-                                        if (controller.offlineTypeDetail!.checkTemplates![index].imageList
+                                        if (controller
+                                            .offlineTypeDetail
+                                            .checkTemplates[index]
+                                            .imageList
                                             .isNotEmpty) ...[
                                           (h * 0.03).addHSpace(),
                                           GridView.builder(
                                             itemCount: controller
-                                                .offlineTypeDetail?.checkTemplates?[index].imageList.length,
-                                            physics: const NeverScrollableScrollPhysics(),
+                                                .offlineTypeDetail
+                                                .checkTemplates[index]
+                                                .imageList
+                                                .length,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
-                                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                                crossAxisCount: 3,
-                                                crossAxisSpacing: w * 0.04,
-                                                mainAxisSpacing: h * 0.018,
-                                                childAspectRatio: 1.2),
+                                            gridDelegate:
+                                                SliverGridDelegateWithFixedCrossAxisCount(
+                                                    crossAxisCount: 3,
+                                                    crossAxisSpacing: w * 0.04,
+                                                    mainAxisSpacing: h * 0.018,
+                                                    childAspectRatio: 1.2),
                                             itemBuilder: (context, index1) {
                                               return Stack(
                                                 clipBehavior: Clip.none,
                                                 children: [
                                                   Container(
                                                     decoration: BoxDecoration(
-                                                      border: Border.all(color: blackColor, width: 1.2),
-                                                      borderRadius: BorderRadius.circular(10),
+                                                      border: Border.all(
+                                                          color: blackColor,
+                                                          width: 1.2),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
                                                       image: DecorationImage(
-                                                          image: controller.offlineTypeDetail
-                                                                  ?.checkTemplates?[index].imageList[index1]
-                                                                  .contains('http')
-                                                              ? NetworkImage(controller.offlineTypeDetail
-                                                                  ?.checkTemplates?[index].imageList[index1])
-                                                              : FileImage(
-                                                                  File(controller
-                                                                          .offlineTypeDetail
-                                                                          ?.checkTemplates?[index]
-                                                                          .imageList[index1] ??
-                                                                      ""),
-                                                                ) as ImageProvider,
+                                                          image: controller
+                                                                  .offlineTypeDetail
+                                                                  .checkTemplates[
+                                                                      index]
+                                                                  .imageList[
+                                                                      index1]
+                                                                  .contains(
+                                                                      'http')
+                                                              ? NetworkImage(controller
+                                                                      .offlineTypeDetail
+                                                                      .checkTemplates[
+                                                                          index]
+                                                                      .imageList[
+                                                                  index1])
+                                                              : !controller
+                                                                      .offlineTypeDetail
+                                                                      .checkTemplates[
+                                                                          index]
+                                                                      .imageList[
+                                                                          index1]
+                                                                      .toString()
+                                                                      .contains(
+                                                                          ".jpg")
+                                                                  ? MemoryImage(
+                                                                      const Base64Decoder().convert(controller.offlineTypeDetail.checkTemplates[index].imageList[index1] ?? ""))
+                                                                  : FileImage(
+                                                                      File(controller
+                                                                              .offlineTypeDetail
+                                                                              .checkTemplates[index]
+                                                                              .imageList[index1] ??
+                                                                          ""),
+                                                                    ) as ImageProvider,
                                                           fit: BoxFit.fill),
                                                     ),
                                                   ),
@@ -270,53 +329,72 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                           context: context,
                                                           builder: (context) {
                                                             return Dialog(
-                                                              shape: const RoundedRectangleBorder(
-                                                                borderRadius: BorderRadius.all(
-                                                                  Radius.circular(15.0),
+                                                              shape:
+                                                                  const RoundedRectangleBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .all(
+                                                                  Radius
+                                                                      .circular(
+                                                                          15.0),
                                                                 ),
                                                               ),
-                                                              backgroundColor: Colors.white,
+                                                              backgroundColor:
+                                                                  Colors.white,
                                                               child: Container(
-                                                                height: h * 0.52,
-                                                                decoration: BoxDecoration(
+                                                                height:
+                                                                    h * 0.52,
+                                                                decoration:
+                                                                    BoxDecoration(
                                                                   border: Border.all(
-                                                                      color: blackColor, width: 1.2),
-                                                                  borderRadius: BorderRadius.circular(15),
+                                                                      color:
+                                                                          blackColor,
+                                                                      width:
+                                                                          1.2),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              15),
                                                                   image: DecorationImage(
-                                                                      image: controller
-                                                                              .offlineTypeDetail
-                                                                              ?.checkTemplates?[index]
-                                                                              .imageList[index1]
-                                                                              .contains('http')
-                                                                          ? NetworkImage(controller
-                                                                              .offlineTypeDetail
-                                                                              ?.checkTemplates?[index]
-                                                                              .imageList[index1])
-                                                                          : FileImage(
-                                                                              File(controller
-                                                                                      .offlineTypeDetail
-                                                                                      ?.checkTemplates?[index]
-                                                                                      .imageList[index1] ??
-                                                                                  ""),
-                                                                            ) as ImageProvider,
+                                                                      image: controller.offlineTypeDetail.checkTemplates[index].imageList[index1].contains('http')
+                                                                          ? NetworkImage(controller.offlineTypeDetail.checkTemplates[index].imageList[index1])
+                                                                          : !controller.offlineTypeDetail.checkTemplates[index].imageList[index1].toString().contains(".jpg")
+                                                                              ? MemoryImage(const Base64Decoder().convert(controller.offlineTypeDetail.checkTemplates[index].imageList[index1] ?? ""))
+                                                                              : FileImage(
+                                                                                  File(controller.offlineTypeDetail.checkTemplates[index].imageList[index1] ?? ""),
+                                                                                ) as ImageProvider,
                                                                       fit: BoxFit.fill),
                                                                 ),
                                                                 child: Align(
-                                                                  alignment: Alignment.topRight,
-                                                                  child: GestureDetector(
+                                                                  alignment:
+                                                                      Alignment
+                                                                          .topRight,
+                                                                  child:
+                                                                      GestureDetector(
                                                                     onTap: () {
                                                                       Get.back();
                                                                     },
-                                                                    child: Container(
-                                                                      height: h * 0.052,
-                                                                      width: h * 0.052,
-                                                                      margin: const EdgeInsets.all(10),
-                                                                      decoration: BoxDecoration(
-                                                                        color: Colors.white,
-                                                                        shape: BoxShape.circle,
-                                                                        border: Border.all(color: blackColor),
+                                                                    child:
+                                                                        Container(
+                                                                      height: h *
+                                                                          0.052,
+                                                                      width: h *
+                                                                          0.052,
+                                                                      margin: const EdgeInsets
+                                                                          .all(
+                                                                          10),
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Colors
+                                                                            .white,
+                                                                        shape: BoxShape
+                                                                            .circle,
+                                                                        border: Border.all(
+                                                                            color:
+                                                                                blackColor),
                                                                       ),
-                                                                      child: Center(
+                                                                      child:
+                                                                          Center(
                                                                         child: const Icon(Icons.close,
                                                                                 color: Colors.black)
                                                                             .paddingAll(10),
@@ -330,15 +408,25 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                         );
                                                       },
                                                       child: Container(
-                                                        decoration: const BoxDecoration(
+                                                        decoration:
+                                                            const BoxDecoration(
                                                           color: appColor,
-                                                          borderRadius: BorderRadius.only(
-                                                            bottomRight: Radius.circular(10),
-                                                            bottomLeft: Radius.circular(10),
+                                                          borderRadius:
+                                                              BorderRadius.only(
+                                                            bottomRight:
+                                                                Radius.circular(
+                                                                    10),
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    10),
                                                           ),
                                                         ),
-                                                        child: Icon(Icons.remove_red_eye,
-                                                            size: h * 0.025, color: Colors.white),
+                                                        child: Icon(
+                                                            Icons
+                                                                .remove_red_eye,
+                                                            size: h * 0.025,
+                                                            color:
+                                                                Colors.white),
                                                       ),
                                                     ),
                                                   ),
@@ -349,10 +437,16 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                         ? const SizedBox()
                                                         : GestureDetector(
                                                             onTap: () {
-                                                              controller.removeOfflineImage(index1, index);
+                                                              controller
+                                                                  .removeOfflineImage(
+                                                                      index1,
+                                                                      index);
                                                             },
-                                                            child: assetImage(AppAssets.closeIcon,
-                                                                height: h * 0.025),
+                                                            child: assetImage(
+                                                                AppAssets
+                                                                    .closeIcon,
+                                                                height:
+                                                                    h * 0.025),
                                                           ),
                                                   ),
                                                 ],
@@ -363,25 +457,36 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                         if (controller.isEdit) ...[
                                           (h * 0.03).addHSpace(),
                                           Padding(
-                                            padding: EdgeInsets.symmetric(horizontal: w * 0.18),
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: w * 0.18),
                                             child: MaterialButton(
                                               onPressed: () {
-                                                controller.capturePhoto(index: index, context: context);
+                                                controller.capturePhoto(
+                                                    index: index,
+                                                    context: context);
                                               },
                                               color: Colors.black,
                                               height: h * 0.058,
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(10),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
                                               ),
                                               child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
                                                 children: [
                                                   Padding(
-                                                    padding: EdgeInsets.only(right: w * 0.04),
-                                                    child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                    padding: EdgeInsets.only(
+                                                        right: w * 0.04),
+                                                    child: assetImage(
+                                                        AppAssets.cameraIcon,
+                                                        scale: 2),
                                                   ),
-                                                  AppString.capturePhoto.boldRobotoTextStyle(
-                                                      fontSize: 16, fontColor: backGroundColor),
+                                                  AppString.capturePhoto
+                                                      .boldRobotoTextStyle(
+                                                          fontSize: 16,
+                                                          fontColor:
+                                                              backGroundColor),
                                                 ],
                                               ),
                                             ),
@@ -401,8 +506,10 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               ),
                         controller.isEdit == false
                             ? Container(
-                                padding: EdgeInsets.symmetric(vertical: h * 0.02),
-                                margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.02),
+                                margin: EdgeInsets.symmetric(
+                                    horizontal: w * 0.02, vertical: h * 0.035),
                                 decoration: const BoxDecoration(
                                   color: /*controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
                                           controller.offlineTypeDetail?.activityStatus == "checker_reject"
@@ -417,37 +524,61 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ? AppString.rejected
                                           :*/
                                               AppString.submitted)
-                                          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                          .boldRobotoTextStyle(
+                                              fontSize: 15,
+                                              fontColor: backGroundColor),
                                 ),
                               )
                             : Row(
                                 children: [
-                                  if (preferences.getString(SharedPreference.userType) != "maker") ...[
+                                  if (preferences.getString(
+                                          SharedPreference.userType) !=
+                                      "maker") ...[
                                     Expanded(
-                                      child: controller.offlineTypeDetail?.checkTemplates?.isNotEmpty ?? false
-                                          ? controller.rejectDataApiResponse.status == Status.LOADING
+                                      child: controller.offlineTypeDetail
+                                              .checkTemplates.isNotEmpty
+                                          ? controller.rejectDataApiResponse
+                                                      .status ==
+                                                  Status.LOADING
                                               ? Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.03),
                                                   child: showCircular())
                                               : Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.025),
                                                   child: MaterialButton(
                                                     onPressed: () async {
-                                                      if (controller.networkController.isResult == true) {
+                                                      await controller
+                                                          .networkController
+                                                          .checkConnectivity();
+                                                      if (controller
+                                                              .networkController
+                                                              .isResult ==
+                                                          true) {
                                                         // errorSnackBar("Check connection",
                                                         //     "Please turn on your internet connection !");
-                                                        controller.addOfflineData();
+                                                        controller
+                                                            .rejectOfflineData();
                                                       } else {
-                                                        await controller.rejectCheckListController();
+                                                        await controller
+                                                            .rejectCheckListController();
                                                       }
                                                     },
                                                     color: redColor,
                                                     height: h * 0.058,
-                                                    shape: RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.circular(10)),
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10)),
                                                     child: Center(
-                                                      child: AppString.reject.boldRobotoTextStyle(
-                                                          fontSize: 16, fontColor: backGroundColor),
+                                                      child: AppString.reject
+                                                          .boldRobotoTextStyle(
+                                                              fontSize: 16,
+                                                              fontColor:
+                                                                  backGroundColor),
                                                     ),
                                                   ),
                                                 )
@@ -456,31 +587,50 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                     (w * 0.03).addWSpace(),
                                   ],
                                   Expanded(
-                                    child: controller.offlineTypeDetail?.checkTemplates?.isNotEmpty ?? false
-                                        ? controller.uploadDataApiResponse.status == Status.LOADING
+                                    child: controller.offlineTypeDetail
+                                            .checkTemplates.isNotEmpty
+                                        ? controller.uploadDataApiResponse
+                                                    .status ==
+                                                Status.LOADING
                                             ? Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.03),
                                                 child: showCircular())
                                             : Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.025),
                                                 child: MaterialButton(
                                                   onPressed: () async {
-                                                    if (controller.networkController.isResult == true) {
+                                                    if (controller
+                                                            .networkController
+                                                            .isResult ==
+                                                        true) {
+                                                      await controller
+                                                          .networkController
+                                                          .checkConnectivity();
+
                                                       // errorSnackBar("No internet!",
                                                       //     "Please turn on your internet connection !");
-                                                      controller.addOfflineData();
+                                                      controller
+                                                          .addOfflineData();
                                                     } else {
-                                                      await controller.uploadCheckListController();
+                                                      await controller
+                                                          .uploadCheckListController();
                                                     }
                                                   },
                                                   color: Colors.black,
                                                   height: h * 0.058,
                                                   shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(10),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
                                                   ),
                                                   child: Center(
-                                                    child: AppString.submit.boldRobotoTextStyle(
-                                                        fontSize: 16, fontColor: backGroundColor),
+                                                    child: AppString.submit
+                                                        .boldRobotoTextStyle(
+                                                            fontSize: 16,
+                                                            fontColor:
+                                                                backGroundColor),
                                                   ),
                                                 ),
                                               )
@@ -499,37 +649,54 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                 separatorBuilder: (context, index) {
                                   return 1.0.appDivider(color: Colors.grey);
                                 },
-                                padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                padding: EdgeInsets.symmetric(
+                                    vertical: h * 0.02, horizontal: w * 0.02),
                                 physics: const BouncingScrollPhysics(),
                                 shrinkWrap: true,
-                                itemCount: controller.activityData?.lineData?.length ?? 0,
+                                itemCount:
+                                    controller.activityData?.lineData?.length ??
+                                        0,
                                 itemBuilder: (context, index) {
                                   return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Padding(
-                                        padding: EdgeInsets.symmetric(vertical: h * 0.012),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.012),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
                                           children: [
                                             Expanded(
-                                              child: "${controller.activityData?.lineData?[index].name}"
-                                                  .capitalizeFirst
-                                                  .toString()
-                                                  .regularBarlowTextStyle(
-                                                      fontSize: 16,
-                                                      maxLine: 10,
-                                                      textOverflow: TextOverflow.ellipsis),
+                                              child:
+                                                  "${controller.activityData?.lineData?[index].name}"
+                                                      .capitalizeFirst
+                                                      .toString()
+                                                      .regularBarlowTextStyle(
+                                                          fontSize: 16,
+                                                          maxLine: 10,
+                                                          textOverflow:
+                                                              TextOverflow
+                                                                  .ellipsis),
                                             ),
                                             (w * 0.02).addWSpace(),
                                             DropdownButton(
-                                              hint: controller.activityData?.lineData?[index].value
+                                              hint: controller.activityData
+                                                  ?.lineData?[index].value
                                                   .toString()
                                                   .capitalizeFirst
-                                                  ?.regularBarlowTextStyle(fontSize: 16),
-                                              icon: const Icon(Icons.keyboard_arrow_down),
-                                              items: ["Yes", "No", "Not Applicable"].map((String items) {
+                                                  ?.regularBarlowTextStyle(
+                                                      fontSize: 16),
+                                              icon: const Icon(
+                                                  Icons.keyboard_arrow_down),
+                                              items: [
+                                                "Yes",
+                                                "No",
+                                                "Not Applicable"
+                                              ].map((String items) {
                                                 return DropdownMenuItem(
                                                   value: items,
                                                   child: Text(items),
@@ -538,9 +705,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                               onChanged: !controller.isEdit
                                                   ? null
                                                   : (newValue) {
-                                                      controller.changeDropDownValue(
+                                                      controller
+                                                          .changeDropDownValue(
                                                         index,
-                                                        controller.activityData!,
+                                                        controller
+                                                            .activityData!,
                                                         newValue.toString(),
                                                       );
                                                     },
@@ -548,15 +717,18 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ],
                                         ),
                                       ),
-                                      if (controller.activityData?.lineData?[index].value
+                                      if (controller.activityData
+                                              ?.lineData?[index].value
                                               .toString()
                                               .toLowerCase() ==
                                           "no") ...[
-                                        AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
+                                        AppString.cmtAndRemark
+                                            .boldRobotoTextStyle(fontSize: 16),
                                         (h * 0.015).addHSpace(),
                                         TextFormField(
                                           readOnly: !controller.isEdit,
-                                          controller: controller.activityData!.lineData?[index].controller,
+                                          controller: controller.activityData!
+                                              .lineData?[index].controller,
                                           style: textFieldTextStyle,
                                           cursorWidth: 2,
                                           minLines: 5,
@@ -566,16 +738,20 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             fillColor: containerColor,
                                             hintText: AppString.writeHere,
                                             hintStyle: textFieldHintTextStyle,
-                                            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
-                                                .copyWith(top: h * 0.03),
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
+                                                        horizontal: w * 0.045)
+                                                    .copyWith(top: h * 0.03),
                                             enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                               borderSide: const BorderSide(
                                                 color: Color(0xffE6E6E6),
                                               ),
                                             ),
                                             focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                               borderSide: const BorderSide(
                                                 color: Color(0xffE6E6E6),
                                               ),
@@ -583,36 +759,57 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ),
                                         ),
                                         if (controller
-                                            .activityData!.lineData![index].imageList.isNotEmpty) ...[
+                                            .activityData!
+                                            .lineData![index]
+                                            .imageList
+                                            .isNotEmpty) ...[
                                           (h * 0.03).addHSpace(),
                                           GridView.builder(
-                                            itemCount:
-                                                controller.activityData?.lineData?[index].imageList.length,
-                                            physics: const NeverScrollableScrollPhysics(),
+                                            itemCount: controller
+                                                .activityData
+                                                ?.lineData?[index]
+                                                .imageList
+                                                .length,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
-                                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                                crossAxisCount: 3,
-                                                crossAxisSpacing: w * 0.04,
-                                                mainAxisSpacing: h * 0.018,
-                                                childAspectRatio: 1.2),
+                                            gridDelegate:
+                                                SliverGridDelegateWithFixedCrossAxisCount(
+                                                    crossAxisCount: 3,
+                                                    crossAxisSpacing: w * 0.04,
+                                                    mainAxisSpacing: h * 0.018,
+                                                    childAspectRatio: 1.2),
                                             itemBuilder: (context, index1) {
                                               return Stack(
                                                 clipBehavior: Clip.none,
                                                 children: [
                                                   Container(
                                                     decoration: BoxDecoration(
-                                                      border: Border.all(color: blackColor, width: 1.2),
-                                                      borderRadius: BorderRadius.circular(10),
+                                                      border: Border.all(
+                                                          color: blackColor,
+                                                          width: 1.2),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
                                                       image: DecorationImage(
-                                                          image: controller.activityData?.lineData?[index]
-                                                                  .imageList[index1]
-                                                                  .contains('http')
-                                                              ? NetworkImage(controller.activityData
-                                                                  ?.lineData?[index].imageList[index1])
+                                                          image: controller
+                                                                  .activityData
+                                                                  ?.lineData?[
+                                                                      index]
+                                                                  .imageList[
+                                                                      index1]
+                                                                  .contains(
+                                                                      'http')
+                                                              ? NetworkImage(controller
+                                                                  .activityData
+                                                                  ?.lineData?[
+                                                                      index]
+                                                                  .imageList[index1])
                                                               : FileImage(
                                                                   File(controller
                                                                           .activityData
-                                                                          ?.lineData?[index]
+                                                                          ?.lineData?[
+                                                                              index]
                                                                           .imageList[index1] ??
                                                                       ""),
                                                                 ) as ImageProvider,
@@ -629,53 +826,70 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                           context: context,
                                                           builder: (context) {
                                                             return Dialog(
-                                                              shape: const RoundedRectangleBorder(
-                                                                borderRadius: BorderRadius.all(
-                                                                  Radius.circular(15.0),
+                                                              shape:
+                                                                  const RoundedRectangleBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .all(
+                                                                  Radius
+                                                                      .circular(
+                                                                          15.0),
                                                                 ),
                                                               ),
-                                                              backgroundColor: Colors.white,
+                                                              backgroundColor:
+                                                                  Colors.white,
                                                               child: Container(
-                                                                height: h * 0.52,
-                                                                decoration: BoxDecoration(
+                                                                height:
+                                                                    h * 0.52,
+                                                                decoration:
+                                                                    BoxDecoration(
                                                                   border: Border.all(
-                                                                      color: blackColor, width: 1.2),
-                                                                  borderRadius: BorderRadius.circular(15),
+                                                                      color:
+                                                                          blackColor,
+                                                                      width:
+                                                                          1.2),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              15),
                                                                   image: DecorationImage(
-                                                                      image: controller
-                                                                              .activityData
-                                                                              ?.lineData?[index]
-                                                                              .imageList[index1]
-                                                                              .contains('http')
-                                                                          ? NetworkImage(controller
-                                                                              .activityData
-                                                                              ?.lineData?[index]
-                                                                              .imageList[index1])
+                                                                      image: controller.activityData?.lineData?[index].imageList[index1].contains('http')
+                                                                          ? NetworkImage(controller.activityData?.lineData?[index].imageList[index1])
                                                                           : FileImage(
-                                                                              File(controller
-                                                                                      .activityData
-                                                                                      ?.lineData?[index]
-                                                                                      .imageList[index1] ??
-                                                                                  ""),
+                                                                              File(controller.activityData?.lineData?[index].imageList[index1] ?? ""),
                                                                             ) as ImageProvider,
                                                                       fit: BoxFit.fill),
                                                                 ),
                                                                 child: Align(
-                                                                  alignment: Alignment.topRight,
-                                                                  child: GestureDetector(
+                                                                  alignment:
+                                                                      Alignment
+                                                                          .topRight,
+                                                                  child:
+                                                                      GestureDetector(
                                                                     onTap: () {
                                                                       Get.back();
                                                                     },
-                                                                    child: Container(
-                                                                      height: h * 0.052,
-                                                                      width: h * 0.052,
-                                                                      margin: const EdgeInsets.all(10),
-                                                                      decoration: BoxDecoration(
-                                                                        color: Colors.white,
-                                                                        shape: BoxShape.circle,
-                                                                        border: Border.all(color: blackColor),
+                                                                    child:
+                                                                        Container(
+                                                                      height: h *
+                                                                          0.052,
+                                                                      width: h *
+                                                                          0.052,
+                                                                      margin: const EdgeInsets
+                                                                          .all(
+                                                                          10),
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Colors
+                                                                            .white,
+                                                                        shape: BoxShape
+                                                                            .circle,
+                                                                        border: Border.all(
+                                                                            color:
+                                                                                blackColor),
                                                                       ),
-                                                                      child: Center(
+                                                                      child:
+                                                                          Center(
                                                                         child: const Icon(Icons.close,
                                                                                 color: Colors.black)
                                                                             .paddingAll(10),
@@ -689,15 +903,25 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                         );
                                                       },
                                                       child: Container(
-                                                        decoration: const BoxDecoration(
+                                                        decoration:
+                                                            const BoxDecoration(
                                                           color: appColor,
-                                                          borderRadius: BorderRadius.only(
-                                                            bottomRight: Radius.circular(10),
-                                                            bottomLeft: Radius.circular(10),
+                                                          borderRadius:
+                                                              BorderRadius.only(
+                                                            bottomRight:
+                                                                Radius.circular(
+                                                                    10),
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    10),
                                                           ),
                                                         ),
-                                                        child: Icon(Icons.remove_red_eye,
-                                                            size: h * 0.025, color: Colors.white),
+                                                        child: Icon(
+                                                            Icons
+                                                                .remove_red_eye,
+                                                            size: h * 0.025,
+                                                            color:
+                                                                Colors.white),
                                                       ),
                                                     ),
                                                   ),
@@ -708,10 +932,16 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                         ? const SizedBox()
                                                         : GestureDetector(
                                                             onTap: () {
-                                                              controller.removeImage(index1, index);
+                                                              controller
+                                                                  .removeImage(
+                                                                      index1,
+                                                                      index);
                                                             },
-                                                            child: assetImage(AppAssets.closeIcon,
-                                                                height: h * 0.025),
+                                                            child: assetImage(
+                                                                AppAssets
+                                                                    .closeIcon,
+                                                                height:
+                                                                    h * 0.025),
                                                           ),
                                                   ),
                                                 ],
@@ -722,25 +952,36 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                         if (controller.isEdit) ...[
                                           (h * 0.03).addHSpace(),
                                           Padding(
-                                            padding: EdgeInsets.symmetric(horizontal: w * 0.18),
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: w * 0.18),
                                             child: MaterialButton(
                                               onPressed: () {
-                                                controller.capturePhoto(index: index, context: context);
+                                                controller.capturePhoto(
+                                                    index: index,
+                                                    context: context);
                                               },
                                               color: Colors.black,
                                               height: h * 0.058,
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(10),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
                                               ),
                                               child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
                                                 children: [
                                                   Padding(
-                                                    padding: EdgeInsets.only(right: w * 0.04),
-                                                    child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                    padding: EdgeInsets.only(
+                                                        right: w * 0.04),
+                                                    child: assetImage(
+                                                        AppAssets.cameraIcon,
+                                                        scale: 2),
                                                   ),
-                                                  AppString.capturePhoto.boldRobotoTextStyle(
-                                                      fontSize: 16, fontColor: backGroundColor),
+                                                  AppString.capturePhoto
+                                                      .boldRobotoTextStyle(
+                                                          fontSize: 16,
+                                                          fontColor:
+                                                              backGroundColor),
                                                 ],
                                               ),
                                             ),
@@ -760,47 +1001,58 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               ),
                         !controller.isEdit
                             ? Container(
-                                padding: EdgeInsets.symmetric(vertical: h * 0.02),
-                                margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
+                                padding:
+                                    EdgeInsets.symmetric(vertical: h * 0.02),
+                                margin: EdgeInsets.symmetric(
+                                    horizontal: w * 0.02, vertical: h * 0.035),
                                 decoration: const BoxDecoration(
-                                  color: /*controller.activityData?.activityStatus == "approver_reject" ||
-                                          controller.activityData?.activityStatus == "checker_reject"
-                                      ? redColor
-                                      :*/
-                                      appColor,
+                                  color: appColor,
                                 ),
                                 child: Center(
-                                  child:
-                                      (/*controller.activityData?.activityStatus == "approver_reject" ||
-                                              controller.activityData?.activityStatus == "checker_reject"
-                                          ? AppString.rejected
-                                          :*/
-                                              AppString.submitted)
-                                          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                  child: AppString.submitted
+                                      .boldRobotoTextStyle(
+                                          fontSize: 15,
+                                          fontColor: backGroundColor),
                                 ),
                               )
                             : Row(
                                 children: [
-                                  if (preferences.getString(SharedPreference.userType) != "maker") ...[
+                                  if (preferences.getString(
+                                          SharedPreference.userType) !=
+                                      "maker") ...[
                                     Expanded(
-                                      child: controller.activityData?.lineData?.isNotEmpty ?? false
-                                          ? controller.rejectDataApiResponse.status == Status.LOADING
+                                      child: controller.activityData?.lineData
+                                                  ?.isNotEmpty ??
+                                              false
+                                          ? controller.rejectDataApiResponse
+                                                      .status ==
+                                                  Status.LOADING
                                               ? Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.03),
                                                   child: showCircular())
                                               : Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.025),
                                                   child: MaterialButton(
                                                     onPressed: () async {
-                                                      await controller.rejectCheckListController();
+                                                      await controller
+                                                          .rejectCheckListController();
                                                     },
                                                     color: redColor,
                                                     height: h * 0.058,
-                                                    shape: RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.circular(10)),
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10)),
                                                     child: Center(
-                                                      child: AppString.reject.boldRobotoTextStyle(
-                                                          fontSize: 16, fontColor: backGroundColor),
+                                                      child: AppString.reject
+                                                          .boldRobotoTextStyle(
+                                                              fontSize: 16,
+                                                              fontColor:
+                                                                  backGroundColor),
                                                     ),
                                                   ),
                                                 )
@@ -809,25 +1061,37 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                     (w * 0.03).addWSpace(),
                                   ],
                                   Expanded(
-                                    child: controller.activityData?.lineData?.isNotEmpty ?? false
-                                        ? controller.uploadDataApiResponse.status == Status.LOADING
+                                    child: controller.activityData?.lineData
+                                                ?.isNotEmpty ??
+                                            false
+                                        ? controller.uploadDataApiResponse
+                                                    .status ==
+                                                Status.LOADING
                                             ? Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.03),
                                                 child: showCircular())
                                             : Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.025),
                                                 child: MaterialButton(
                                                   onPressed: () async {
-                                                    await controller.uploadCheckListController();
+                                                    await controller
+                                                        .uploadCheckListController();
                                                   },
                                                   color: Colors.black,
                                                   height: h * 0.058,
                                                   shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(10),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
                                                   ),
                                                   child: Center(
-                                                    child: AppString.submit.boldRobotoTextStyle(
-                                                        fontSize: 16, fontColor: backGroundColor),
+                                                    child: AppString.submit
+                                                        .boldRobotoTextStyle(
+                                                            fontSize: 16,
+                                                            fontColor:
+                                                                backGroundColor),
                                                   ),
                                                 ),
                                               )

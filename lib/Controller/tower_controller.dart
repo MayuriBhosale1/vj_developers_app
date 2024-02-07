@@ -20,6 +20,7 @@ class TowerController extends GetxController {
   @override
   void onInit() {
     getData();
+
     super.onInit();
   }
 
@@ -59,7 +60,8 @@ class TowerController extends GetxController {
 
   /// API
 
-  ApiResponse _getFlatFlorApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFlatFlorApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFlatFlorApiResponse => _getFlatFlorApiResponse;
 

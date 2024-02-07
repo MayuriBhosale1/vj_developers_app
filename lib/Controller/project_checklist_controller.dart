@@ -26,7 +26,8 @@ class ProjectCheckListController extends GetxController {
         if (networkController.isResult == false) {
           projectDetailsController();
         }
-        String? rowData = preferences.getString(SharedPreference.offlineAllProjectData);
+        String? rowData =
+            preferences.getString(SharedPreference.offlineAllProjectData);
         if (rowData!.isNotEmpty) {
           projectData = OfflineGetAllProjectData.fromJson(jsonDecode(rowData))
               .projectData
@@ -42,7 +43,8 @@ class ProjectCheckListController extends GetxController {
 
   /// API
 
-  ApiResponse _projectDetailsResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _projectDetailsResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get projectDetailsResponse => _projectDetailsResponse;
 
@@ -50,8 +52,8 @@ class ProjectCheckListController extends GetxController {
     _projectDetailsResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      ProjectDetailsResponseModel response =
-          await ProjectRepo().projectDetailsRepo(body: {"project_id": projectId});
+      ProjectDetailsResponseModel response = await ProjectRepo()
+          .projectDetailsRepo(body: {"project_id": projectId});
       _projectDetailsResponse = ApiResponse.complete(response);
 
       log("_projectDetailsResponse==>$response");

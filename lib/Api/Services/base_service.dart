@@ -5,7 +5,6 @@ class ApiRouts {
   static String baseUrl = '${base}session/auth';
 
   /// APIS
-
   static String loginAPI = '$baseUrl/login';
   static String registerAPI = '$baseUrl/signup';
   static String logOutAPI = '$baseUrl/logout';
@@ -24,7 +23,9 @@ class ApiRouts {
   static String oneSignal = '${base}onesignal/my_endpoint';
   static String notification = '${base}get/user/notifications';
   static String offlineGetAllProject = '${base}get/all/projects';
-  static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
-  static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
+  static String offlineGetAllProjectTowerChecklist =
+      '${base}get/all/projects/towers/checklist';
+  static String offlineGetAllProjectFlatFloor =
+      '${base}get/all/projects/flats/floors';
   static String projectChecklistByAc = '${base}get/activity/details';
 }

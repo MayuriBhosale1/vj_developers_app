@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
@@ -9,6 +11,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await preferences.init();
   OneSignal.initialize("3dbd7654-0443-42a0-b8f1-10f0b4770d8d");
+
+  OneSignal.Notifications.addClickListener((event) {
+    log("NOTIFICATION :::::::::: ${event.notification}");
+    log("TITLE :::::::::: ${event.notification.title}");
+    log("BODY :::::::::: ${event.notification.body}");
+  });
+
   runApp(const MyApp());
 }
 

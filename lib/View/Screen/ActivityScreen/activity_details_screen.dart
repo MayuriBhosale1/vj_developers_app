@@ -23,7 +23,8 @@ class ActivityDetailsScreen extends StatefulWidget {
 }
 
 class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
-  ActivityDetailsController activityDetailsController = Get.put(ActivityDetailsController());
+  ActivityDetailsController activityDetailsController =
+      Get.put(ActivityDetailsController());
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +41,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
           appBar: AppBarWidget(
             title: AppString.activityDetails.boldRobotoTextStyle(fontSize: 20),
             onPressed: () {
-              Get.back(result: activityDetailsController.networkController.isResult);
+              Get.back(
+                  result: activityDetailsController.networkController.isResult);
             },
           ),
           backgroundColor: backGroundColor,
@@ -66,7 +68,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: EdgeInsets.symmetric(vertical: h * 0.02),
+                                  padding:
+                                      EdgeInsets.symmetric(vertical: h * 0.02),
                                   child: CircleAvatar(
                                     backgroundColor: greenColor,
                                     radius: 8,
@@ -74,29 +77,56 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                 ),
                                 (w * 0.04).addWSpace(),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(vertical: h * 0.05),
+                                  padding:
+                                      EdgeInsets.symmetric(vertical: h * 0.05),
                                   child: SizedBox(
                                     width: w * 0.63,
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                            controller.networkController.isResult == true
-                                                ? (controller.offlineActivityDetail?.name ?? "")
-                                                : controller.constData.screen == 'flat'
-                                                    ? controller.flatData?.name ?? ""
-                                                    : controller.floorData?.name ?? "",
+                                            controller.networkController
+                                                        .isResult ==
+                                                    true
+                                                ? (controller
+                                                        .offlineActivityDetail
+                                                        ?.name ??
+                                                    "")
+                                                : controller.constData.screen ==
+                                                        'flat'
+                                                    ? controller
+                                                            .flatData?.name ??
+                                                        ""
+                                                    : controller
+                                                            .floorData?.name ??
+                                                        "",
                                             style: black15Bold),
                                         (h * 0.005).addHSpace(),
                                         Builder(
                                           builder: (context) {
-                                            var document = controller.networkController.isResult == true
-                                                ? parse(controller.offlineActivityDetail?.description ?? "")
-                                                : parse(controller.constData.screen == 'flat'
-                                                    ? controller.flatData?.desc.toString() ?? ""
-                                                    : controller.floorData?.desc.toString() ?? "");
-                                            return Text(document.body?.text ?? "", style: black11Bold);
+                                            var document = controller
+                                                        .networkController
+                                                        .isResult ==
+                                                    true
+                                                ? parse(controller
+                                                        .offlineActivityDetail
+                                                        ?.description ??
+                                                    "")
+                                                : parse(controller
+                                                            .constData.screen ==
+                                                        'flat'
+                                                    ? controller.flatData?.desc
+                                                            .toString() ??
+                                                        ""
+                                                    : controller.floorData?.desc
+                                                            .toString() ??
+                                                        "");
+                                            return Text(
+                                                document.body?.text ?? "",
+                                                style: black11Bold);
                                           },
                                         ),
                                       ],
@@ -107,17 +137,22 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(top: h * 0.016, bottom: h * 0.017),
+                            padding: EdgeInsets.only(
+                                top: h * 0.016, bottom: h * 0.017),
                             child: Align(
                               alignment: Alignment.centerRight,
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
-                                  AppString.lastUpdateTime.semiBoldBarlowTextStyle(fontSize: 11),
+                                  AppString.lastUpdateTime
+                                      .semiBoldBarlowTextStyle(fontSize: 11),
                                   DateFormat('dd/MM/yyyy hh:mm')
-                                      .format(controller.constData.screen == 'flat'
-                                          ? controller.flatData?.writeDate ?? DateTime.now()
-                                          : controller.floorData?.writeDate ?? DateTime.now())
+                                      .format(controller.constData.screen ==
+                                              'flat'
+                                          ? controller.flatData?.writeDate ??
+                                              DateTime.now()
+                                          : controller.floorData?.writeDate ??
+                                              DateTime.now())
                                       .regularRobotoTextStyle(fontSize: 11),
                                 ],
                               ),
@@ -126,18 +161,23 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                           (h * 0.015).addHSpace(),
                           Builder(
                             builder: (context) {
-                              if (controller.getActivityChecklistApiResponse.status == Status.LOADING) {
+                              if (controller
+                                      .getActivityChecklistApiResponse.status ==
+                                  Status.LOADING) {
                                 return SizedBox(
                                   child: showCircular(),
                                   height: h * 0.425,
                                 );
-                              } else if (controller.getActivityChecklistApiResponse.status ==
+                              } else if (controller
+                                      .getActivityChecklistApiResponse.status ==
                                   Status.COMPLETE) {
                                 ChecklistByActivityResponseModel res =
-                                    controller.getActivityChecklistApiResponse.data;
+                                    controller
+                                        .getActivityChecklistApiResponse.data;
 
                                 return ListView.builder(
-                                  itemCount: res.checklistData?.listChecklistData?.length,
+                                  itemCount: res
+                                      .checklistData?.listChecklistData?.length,
                                   shrinkWrap: true,
                                   physics: const BouncingScrollPhysics(),
                                   itemBuilder: (context, index) {
@@ -149,12 +189,21 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                         log('res.checklistData?.listChecklistData?[index].activityStatus---------->>>>>> ${res.checklistData?.listChecklistData?[index].activityStatus}');
 
-                                        if (preferences.getString(SharedPreference.userType) == "maker") {
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "maker") {
                                           if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
+                                              ? res
+                                                      .checklistData
+                                                      ?.listChecklistData![
+                                                          index - 1]
                                                       .activityStatus ==
                                                   "draft"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                              : res
+                                                          .checklistData
+                                                          ?.listChecklistData?[
+                                                              index]
+                                                          .activityStatus ==
                                                       "draft" &&
                                                   index > 0) {
                                             errorSnackBar("Oops!",
@@ -166,18 +215,30 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                         /// Checker
 
-                                        if (preferences.getString(SharedPreference.userType) == "checker") {
-                                          if (res.checklistData!.listChecklistData![index].activityStatus ==
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "checker") {
+                                          if (res
+                                                  .checklistData!
+                                                  .listChecklistData![index]
+                                                  .activityStatus ==
                                               "draft") {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until maker submit checklist!');
                                             return;
                                           } else if (index <= 0) {
                                           } else if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
+                                              ? res
+                                                      .checklistData
+                                                      ?.listChecklistData![
+                                                          index - 1]
                                                       .activityStatus ==
                                                   "submit"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                              : res
+                                                      .checklistData
+                                                      ?.listChecklistData?[
+                                                          index]
+                                                      .activityStatus ==
                                                   "submit") {
                                             errorSnackBar("Oops!",
                                                 'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
@@ -187,16 +248,26 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                         /// Approver
 
-                                        if (preferences.getString(SharedPreference.userType) == "approver") {
-                                          if (res.checklistData!.listChecklistData![index].activityStatus ==
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "approver") {
+                                          if (res
+                                                      .checklistData!
+                                                      .listChecklistData![index]
+                                                      .activityStatus ==
                                                   "submit" ||
-                                              res.checklistData!.listChecklistData![index].activityStatus ==
+                                              res
+                                                      .checklistData!
+                                                      .listChecklistData![index]
+                                                      .activityStatus ==
                                                   "draft") {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until maker and checker submit checklist!');
                                             return;
                                           } else if (res
-                                                  .checklistData!.listChecklistData![index].activityStatus ==
+                                                  .checklistData!
+                                                  .listChecklistData![index]
+                                                  .activityStatus ==
                                               "submit") {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until checker submit checklist!');
@@ -211,10 +282,17 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                           // }
                                           else if (index <= 0) {
                                           } else if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
+                                              ? res
+                                                      .checklistData
+                                                      ?.listChecklistData![
+                                                          index - 1]
                                                       .activityStatus ==
                                                   "checked"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                              : res
+                                                      .checklistData
+                                                      ?.listChecklistData?[
+                                                          index]
+                                                      .activityStatus ==
                                                   "checked") {
                                             errorSnackBar("Oops!",
                                                 'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
@@ -223,85 +301,124 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                         }
 
                                         final data = ActivityDataConstModel(
-                                          towerName: controller.constData.towerName ?? "",
-                                          flatFloorName: controller.constData.flatFloorName ?? "",
-                                          activityName: controller.constData.screen == 'flat'
+                                          towerName:
+                                              controller.constData.towerName ??
+                                                  "",
+                                          flatFloorName: controller
+                                                  .constData.flatFloorName ??
+                                              "",
+                                          activityName: controller
+                                                      .constData.screen ==
+                                                  'flat'
                                               ? controller.flatData?.name ?? ""
-                                              : controller.floorData?.name ?? "",
-                                          activityData: res.checklistData!.listChecklistData?[index],
-                                          floorFlatData: controller.constData.screen == 'flat'
-                                              ? controller.flatData
-                                              : controller.floorData,
+                                              : controller.floorData?.name ??
+                                                  "",
+                                          activityData: res.checklistData!
+                                              .listChecklistData?[index],
+                                          floorFlatData:
+                                              controller.constData.screen ==
+                                                      'flat'
+                                                  ? controller.flatData
+                                                  : controller.floorData,
                                           activityId: controller
-                                              .offlineActivityDetail!.typeDetails![index].first.id
+                                              .offlineActivityDetail!
+                                              .typeDetails![index]
+                                              .first
+                                              .id
                                               .toString(),
                                           // controller.constData.screen == 'flat'
                                           //     ? controller.flatData?.activityId.toString()
                                           //     : controller.floorData?.activityId.toString(),
                                         );
 
-                                        await Get.toNamed(Routes.editActivityScreen, arguments: {
-                                          "model": data,
-                                          "data": controller.offlineActivityDetail,
-                                          "screen": "activity",
-                                        });
+                                        await Get.toNamed(
+                                            Routes.editActivityScreen,
+                                            arguments: {
+                                              "model": data,
+                                              "data": controller
+                                                  .offlineActivityDetail,
+                                              "screen": "activity",
+                                            });
                                         controller.getActivityData();
                                       },
                                       child: Container(
-                                        margin: EdgeInsets.only(bottom: h * 0.028),
+                                        margin:
+                                            EdgeInsets.only(bottom: h * 0.028),
                                         decoration: BoxDecoration(
                                           color: containerColor,
                                           border: Border.all(
                                             color: const Color(0xffE6E6E6),
                                           ),
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.03, horizontal: w * 0.06),
+                                                  vertical: h * 0.03,
+                                                  horizontal: w * 0.06),
                                               child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
                                                 children: [
                                                   Expanded(
-                                                    child: res.checklistData!.listChecklistData![index].name
+                                                    child: res
+                                                        .checklistData!
+                                                        .listChecklistData![
+                                                            index]
+                                                        .name
                                                         .toString()
                                                         .toUpperCase()
                                                         .boldRobotoTextStyle(
-                                                            textOverflow: TextOverflow.ellipsis,
+                                                            textOverflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
                                                             maxLine: 2,
                                                             fontSize: 20),
                                                   ),
                                                   (w * 0.03).addWSpace(),
-                                                  "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no" && element.value.toLowerCase() != "nop").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                                  "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
                                                       .toString()
                                                       .boldRobotoTextStyle(
-                                                          fontColor: Colors.black, fontSize: 18),
+                                                          fontColor:
+                                                              Colors.black,
+                                                          fontSize: 18),
                                                 ],
                                               ),
                                             ),
                                             Container(
                                               width: w,
                                               padding: EdgeInsets.symmetric(
-                                                  horizontal: w * 0.06, vertical: h * 0.0072),
+                                                  horizontal: w * 0.06,
+                                                  vertical: h * 0.0072),
                                               decoration: BoxDecoration(
-                                                borderRadius: const BorderRadius.only(
-                                                  bottomLeft: Radius.circular(10),
-                                                  bottomRight: Radius.circular(10),
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                  bottomRight:
+                                                      Radius.circular(10),
                                                 ),
                                                 border: Border.all(
                                                   color: Colors.grey.shade300,
                                                 ),
                                               ),
-                                              child: (res.checklistData!.listChecklistData![index]
+                                              child: (res
+                                                              .checklistData!
+                                                              .listChecklistData![
+                                                                  index]
                                                               .activityStatus ==
                                                           "draft"
                                                       ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
                                                       : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                   .toString()
-                                                  .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
+                                                  .boldRobotoTextStyle(
+                                                      fontColor: appColor,
+                                                      fontSize: 14),
                                             )
                                           ],
                                         ),
@@ -309,9 +426,12 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                     );
                                   },
                                 );
-                              } else if (controller.networkController.isResult == true) {
+                              } else if (controller
+                                      .networkController.isResult ==
+                                  true) {
                                 return ListView.builder(
-                                  itemCount: controller.offlineActivityDetail?.typeDetails?.length,
+                                  itemCount: controller.offlineActivityDetail
+                                      ?.typeDetails?.length,
                                   shrinkWrap: true,
                                   physics: const BouncingScrollPhysics(),
                                   itemBuilder: (context, index) {
@@ -319,12 +439,20 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                       onTap: () async {
                                         /// Maker
 
-                                        if (preferences.getString(SharedPreference.userType) == "maker") {
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "maker") {
                                           if (index + 1 > 1
-                                              ? controller.offlineActivityDetail!.typeDetails![index - 1]
-                                                      .first.activityStatus ==
+                                              ? controller
+                                                      .offlineActivityDetail!
+                                                      .typeDetails![index - 1]
+                                                      .first
+                                                      .activityStatus ==
                                                   "draft"
-                                              : controller.offlineActivityDetail!.typeDetails?[index].first
+                                              : controller
+                                                          .offlineActivityDetail!
+                                                          .typeDetails?[index]
+                                                          .first
                                                           .activityStatus ==
                                                       "draft" &&
                                                   index > 0) {
@@ -337,8 +465,13 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                         /// Checker
 
-                                        if (preferences.getString(SharedPreference.userType) == "checker") {
-                                          if (controller.offlineActivityDetail!.typeDetails?[index].first
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "checker") {
+                                          if (controller
+                                                  .offlineActivityDetail!
+                                                  .typeDetails?[index]
+                                                  .first
                                                   .activityStatus ==
                                               "draft") {
                                             errorSnackBar("Stay Connected",
@@ -346,10 +479,16 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                             return;
                                           } else if (index <= 0) {
                                           } else if (index + 1 > 1
-                                              ? controller.offlineActivityDetail!.typeDetails![index - 1]
-                                                      .first.activityStatus ==
+                                              ? controller
+                                                      .offlineActivityDetail!
+                                                      .typeDetails![index - 1]
+                                                      .first
+                                                      .activityStatus ==
                                                   "submit"
-                                              : controller.offlineActivityDetail!.typeDetails?[index].first
+                                              : controller
+                                                      .offlineActivityDetail!
+                                                      .typeDetails?[index]
+                                                      .first
                                                       .activityStatus ==
                                                   "submit") {
                                             errorSnackBar("Oops!",
@@ -360,28 +499,45 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                         /// Approver
 
-                                        if (preferences.getString(SharedPreference.userType) == "approver") {
-                                          if (controller.offlineActivityDetail?.typeDetails?[index].first
+                                        if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "approver") {
+                                          if (controller
+                                                      .offlineActivityDetail
+                                                      ?.typeDetails?[index]
+                                                      .first
                                                       .activityStatus ==
                                                   "submit" ||
-                                              controller.offlineActivityDetail?.typeDetails?[index].first
+                                              controller
+                                                      .offlineActivityDetail
+                                                      ?.typeDetails?[index]
+                                                      .first
                                                       .activityStatus ==
                                                   "draft") {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until maker and checker submit checklist!');
                                             return;
-                                          } else if (controller.offlineActivityDetail?.typeDetails?[index]
-                                                  .first.activityStatus ==
+                                          } else if (controller
+                                                  .offlineActivityDetail
+                                                  ?.typeDetails?[index]
+                                                  .first
+                                                  .activityStatus ==
                                               "submit") {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until checker submit checklist!');
                                             return;
                                           } else if (index <= 0) {
                                           } else if (index + 1 > 1
-                                              ? controller.offlineActivityDetail!.typeDetails![index - 1]
-                                                      .first.activityStatus ==
+                                              ? controller
+                                                      .offlineActivityDetail!
+                                                      .typeDetails![index - 1]
+                                                      .first
+                                                      .activityStatus ==
                                                   "checked"
-                                              : controller.offlineActivityDetail?.typeDetails?[index].first
+                                              : controller
+                                                      .offlineActivityDetail
+                                                      ?.typeDetails?[index]
+                                                      .first
                                                       .activityStatus ==
                                                   "checked") {
                                             errorSnackBar("Oops!",
@@ -391,9 +547,16 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                         }
 
                                         final data = ActivityDataConstModel(
-                                          towerName: controller.constData.towerName ?? "",
-                                          flatFloorName: controller.constData.flatFloorName ?? "",
-                                          activityName: controller.offlineActivityDetail?.name ?? "",
+                                          towerName:
+                                              controller.constData.towerName ??
+                                                  "",
+                                          flatFloorName: controller
+                                                  .constData.flatFloorName ??
+                                              "",
+                                          activityName: controller
+                                                  .offlineActivityDetail
+                                                  ?.name ??
+                                              "",
                                           // controller.constData.screen == 'flat'
                                           //     ? controller.flatData?.name ?? ""
                                           //     : controller.floorData?.name ?? "",
@@ -402,76 +565,106 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                           //     ? controller.flatData
                                           //     : controller.floorData,
                                           activityId: controller
-                                              .offlineActivityDetail!.typeDetails![index].first.id
+                                              .offlineActivityDetail!
+                                              .typeDetails![index]
+                                              .first
+                                              .id
                                               .toString(),
                                           // controller.constData.screen == 'flat'
                                           //     ? controller.flatData?.activityId.toString()
                                           //     : controller.floorData?.activityId.toString(),
                                         );
 
-                                        await Get.toNamed(Routes.editActivityScreen, arguments: {
-                                          "model": data,
-                                          "data": controller.offlineActivityDetail,
-                                          "screen": "activity",
-                                        });
+                                        await Get.toNamed(
+                                            Routes.editActivityScreen,
+                                            arguments: {
+                                              "model": data,
+                                              "data": controller
+                                                  .offlineActivityDetail,
+                                              "screen": "activity",
+                                            });
+
                                         controller.getActivityData();
                                       },
                                       child: Container(
-                                        margin: EdgeInsets.only(bottom: h * 0.028),
+                                        margin:
+                                            EdgeInsets.only(bottom: h * 0.028),
                                         decoration: BoxDecoration(
                                           color: containerColor,
                                           border: Border.all(
                                             color: const Color(0xffE6E6E6),
                                           ),
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.03, horizontal: w * 0.06),
+                                                  vertical: h * 0.03,
+                                                  horizontal: w * 0.06),
                                               child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
                                                 children: [
                                                   Expanded(
                                                     child: controller
-                                                        .offlineActivityDetail!.typeDetails![index].first.name
+                                                        .offlineActivityDetail!
+                                                        .typeDetails![index]
+                                                        .first
+                                                        .name
                                                         .toString()
                                                         .toUpperCase()
                                                         .boldRobotoTextStyle(
-                                                            textOverflow: TextOverflow.ellipsis,
+                                                            textOverflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
                                                             maxLine: 2,
                                                             fontSize: 20),
                                                   ),
                                                   (w * 0.03).addWSpace(),
-                                                  "(${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates?.where((element) => element.isPass.toLowerCase() != "no" && element.isPass.toLowerCase() != "nop").length.toString()}/${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates?.length.toString()})"
+                                                  "(${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates.where((element) => element.isPass.toLowerCase() != "no").length.toString()}/${controller.offlineActivityDetail!.typeDetails![index].first.checkTemplates.length.toString()})"
                                                       .toString()
                                                       .boldRobotoTextStyle(
-                                                          fontColor: Colors.black, fontSize: 18),
+                                                          fontColor:
+                                                              Colors.black,
+                                                          fontSize: 18),
                                                 ],
                                               ),
                                             ),
                                             Container(
                                               width: w,
                                               padding: EdgeInsets.symmetric(
-                                                  horizontal: w * 0.06, vertical: h * 0.0072),
+                                                  horizontal: w * 0.06,
+                                                  vertical: h * 0.0072),
                                               decoration: BoxDecoration(
-                                                borderRadius: const BorderRadius.only(
-                                                  bottomLeft: Radius.circular(10),
-                                                  bottomRight: Radius.circular(10),
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                  bottomLeft:
+                                                      Radius.circular(10),
+                                                  bottomRight:
+                                                      Radius.circular(10),
                                                 ),
                                                 border: Border.all(
                                                   color: Colors.grey.shade300,
                                                 ),
                                               ),
-                                              child: (controller.offlineActivityDetail?.typeDetails?[index]
-                                                              .first.activityStatus ==
+                                              child: (controller
+                                                              .offlineActivityDetail
+                                                              ?.typeDetails?[
+                                                                  index]
+                                                              .first
+                                                              .activityStatus ==
                                                           "draft"
                                                       ? "Status : ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus.toString().capitalizeFirst}"
                                                       : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : (controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" /*|| controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                   .toString()
-                                                  .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
+                                                  .boldRobotoTextStyle(
+                                                      fontColor: appColor,
+                                                      fontSize: 14),
                                             )
                                           ],
                                         ),
@@ -479,7 +672,9 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                     );
                                   },
                                 );
-                              } else if (controller.getActivityChecklistApiResponse.status == Status.ERROR) {
+                              } else if (controller
+                                      .getActivityChecklistApiResponse.status ==
+                                  Status.ERROR) {
                                 return const Center(
                                   child: Text('Server Error'),
                                 );
