@@ -435,6 +435,11 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                   shrinkWrap: true,
                                   physics: const BouncingScrollPhysics(),
                                   itemBuilder: (context, index) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((timeStamp) {
+                                      controller.setStatus(index);
+                                    });
+
                                     return GestureDetector(
                                       onTap: () async {
                                         /// Maker
@@ -660,7 +665,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               .activityStatus ==
                                                           "draft"
                                                       ? "Status : ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : (controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" /*|| controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
+                                                      // : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" ? "Approver" : "Checker"}")
+                                                      : "Last updated by ${controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "submit" ? "Maker" : controller.offlineActivityDetail?.typeDetails?[index].first.activityStatus == "approve" ? "Approver" : "Checker"}")
                                                   .toString()
                                                   .boldRobotoTextStyle(
                                                       fontColor: appColor,

@@ -16,6 +16,7 @@ import 'package:vj_developers_app/Controller/project_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
@@ -238,9 +239,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: SingleChildScrollView(
                                     physics: const BouncingScrollPhysics(),
                                     child: MasonryGridView.count(
-                                      crossAxisSpacing: w * 0.05,
-                                      mainAxisSpacing: w * 0.05,
-                                      crossAxisCount: 2,
+                                      crossAxisSpacing:  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      crossAxisCount:Responsive.isDesktop(context)  ?3: 2,
                                       padding: EdgeInsets.only(top: h * 0.02),
                                       physics:
                                           const NeverScrollableScrollPhysics(),
@@ -275,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   children: [
                                                     Center(
                                                       child: Container(
-                                                        height: h * 0.12,
+                                                        height:Responsive.isDesktop(context)  ? h*0.2: h * 0.12,
                                                         width: w * 0.35,
                                                         decoration:
                                                             BoxDecoration(
@@ -367,9 +368,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: SingleChildScrollView(
                                     physics: const BouncingScrollPhysics(),
                                     child: MasonryGridView.count(
-                                      crossAxisSpacing: w * 0.05,
-                                      mainAxisSpacing: w * 0.05,
-                                      crossAxisCount: 2,
+                                      crossAxisSpacing:  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      crossAxisCount:Responsive.isDesktop(context)  ?3: 2,
                                       padding: EdgeInsets.only(top: h * 0.02),
                                       physics:
                                           const NeverScrollableScrollPhysics(),
@@ -404,7 +405,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   children: [
                                                     Center(
                                                       child: Container(
-                                                        height: h * 0.12,
+                                                        height:Responsive.isDesktop(context)  ? h*0.2: h * 0.12,
+
                                                         width: w * 0.35,
                                                         decoration:
                                                             BoxDecoration(

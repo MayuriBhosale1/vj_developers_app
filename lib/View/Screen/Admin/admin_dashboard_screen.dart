@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
@@ -45,17 +46,14 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                   const SearchAndFilterRow(
                     hintText: AppString.searchProject,
                   ),
-                  GridView.builder(
-                    padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                  MasonryGridView.count(
+                    crossAxisSpacing: w * 0.05,
+                    mainAxisSpacing: w * 0.05,
+                    crossAxisCount: 2,
+                    padding: EdgeInsets.only(top: h * 0.02),
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 10,
+                    itemCount: 25,
                     shrinkWrap: true,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: h * 0.022,
-                      crossAxisSpacing: w * 0.055,
-                      childAspectRatio: 0.89,
-                    ),
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
@@ -90,8 +88,7 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     child: Align(
                                       alignment: Alignment.topLeft,
                                       child: CircleAvatar(
-                                        backgroundColor:
-                                            index == 1 || index == 2 || index == 5 ? redColor : greenColor,
+                                        backgroundColor: index == 1 || index == 2 || index == 5 ? redColor : greenColor,
                                         radius: 8,
                                       ),
                                     ),
@@ -110,8 +107,7 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     unselectedColor: lightGreyColor,
                                   )),
                               AppString.projectNameTitle.boldRobotoTextStyle(fontSize: 14),
-                              AppString.locationName
-                                  .regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
+                              AppString.locationName.regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
                             ],
                           ),
                         ),

@@ -49,7 +49,8 @@ class EditActivityController extends GetxController {
 
   bool isNotification = false;
 
-  getActivityFloorFlatData() {
+  getActivityFloorFlatData() async {
+    await networkController.checkConnectivity();
     if (screen == "activity") {
       constData = Get.arguments["model"];
       data = Get.arguments["data"];
@@ -76,13 +77,24 @@ class EditActivityController extends GetxController {
             GetCheckPointDetailsByActivityTypeId res =
                 getCheckpointDataApiResponse.data;
             activityData = res.activityData;
-            log('activityData.activityStatus----------- ${activityData?.activityStatus}');
-            changeStatus();
+
+            status = activityData?.activityStatus == "draft"
+                ? 'maker'
+                : activityData?.activityStatus == "submit"
+                    ? 'checker'
+                    : 'approver';
+
+            if (preferences.getString(SharedPreference.userType) == status) {
+              isEdit = true;
+            } else {
+              isEdit = false;
+            }
+
             isNotification = false;
-            // update();
+            update();
           } else if (getCheckpointDataApiResponse.status == Status.ERROR) {
             isNotification = false;
-            // update();
+            update();
           }
         },
       );
@@ -90,7 +102,7 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  void setOfflineData() {
+  Future<void> setOfflineData() async {
     String rowData =
         preferences.getString(SharedPreference.checkPointData).toString();
 
@@ -446,18 +458,12 @@ class EditActivityController extends GetxController {
 
       String status = (preferences.getString(SharedPreference.userType) ==
                   "maker" &&
-              offlineTypeDetail.activityStatus ==
-                  "draft" /*||
-              offlineTypeDetail?.activityStatus == "checker_reject"*/
-          )
+              offlineTypeDetail.activityStatus == "draft")
           ? "submit"
-          : (preferences.getString(SharedPreference.userType) == "maker" &&
-                  offlineTypeDetail.activityStatus ==
-                      "submit" /*||
-                  offlineTypeDetail?.activityStatus == "approver_reject"*/
-              )
+          : (preferences.getString(SharedPreference.userType) == "checker" &&
+                  offlineTypeDetail.activityStatus == "submit")
               ? "checked"
-              : "approver";
+              : "approve";
 
       Map<String, dynamic> body = {
         "user_id": userId,
@@ -546,11 +552,12 @@ class EditActivityController extends GetxController {
       jsonEncode(dataModelOffline),
     );
 
-    Get.back(result: true);
+    Get.back();
     await Future.delayed(const Duration(milliseconds: 500));
     setOfflineData();
 
     successSnackBar("Checklist rejected record saved",
         "Checklist rejected record saved but please sync data when you have internet connection!");
+    update();
   }
 }

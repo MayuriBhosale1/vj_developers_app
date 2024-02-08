@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -40,8 +42,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   (w * 0.022).addWSpace(),
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: AppString.userCurrentLocation
-                        .boldRobotoTextStyle(fontSize: 15),
+                    child: AppString.userCurrentLocation.boldRobotoTextStyle(fontSize: 15),
                   ),
                 ],
               ),
@@ -57,17 +58,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 hintText: AppString.searchProject,
               ),
               Expanded(
-                child: GridView.builder(
-                  padding: EdgeInsets.symmetric(vertical: h * 0.02),
+                child: MasonryGridView.count(
                   physics: const BouncingScrollPhysics(),
-                  itemCount: 10,
+                  crossAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                  mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                  crossAxisCount: Responsive.isDesktop(context) ? 3 : 2,
+                  padding: EdgeInsets.only(top: h * 0.02),
+                  itemCount: 25,
                   shrinkWrap: true,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: h * 0.022,
-                    crossAxisSpacing: w * 0.055,
-                    childAspectRatio: 0.86,
-                  ),
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
@@ -87,7 +85,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           children: [
                             Center(
                               child: Container(
-                                height: h * 0.12,
+                                height:Responsive.isDesktop(context)  ? h*0.2: h * 0.12,
                                 width: w * 0.35,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
@@ -102,10 +100,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   child: Align(
                                     alignment: Alignment.topLeft,
                                     child: CircleAvatar(
-                                      backgroundColor:
-                                          index == 1 || index == 2 || index == 5
-                                              ? redColor
-                                              : greenColor,
+                                      backgroundColor: index == 1 || index == 2 || index == 5 ? redColor : greenColor,
                                       radius: 8,
                                     ),
                                   ),
@@ -113,8 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ),
                             ),
                             Padding(
-                                padding:
-                                    EdgeInsets.symmetric(vertical: h * 0.011),
+                                padding: EdgeInsets.symmetric(vertical: h * 0.011),
                                 child: StepProgressIndicator(
                                   totalSteps: 5,
                                   roundedEdges: const Radius.circular(10),
@@ -124,10 +118,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   selectedColor: greenColor,
                                   unselectedColor: lightGreyColor,
                                 )),
-                            AppString.projectNameTitle
-                                .boldRobotoTextStyle(fontSize: 14),
-                            AppString.locationName.regularRobotoTextStyle(
-                                fontSize: 13, fontColor: greyTextColor)
+                            AppString.projectNameTitle.boldRobotoTextStyle(fontSize: 14),
+                            AppString.locationName.regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
                           ],
                         ),
                       ),

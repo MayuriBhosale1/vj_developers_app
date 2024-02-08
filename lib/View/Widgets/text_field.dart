@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide BoxDecoration, BoxShadow;
 import 'package:flutter/services.dart';
 import 'package:flutter_inset_box_shadow/flutter_inset_box_shadow.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class AppTextField extends StatelessWidget {
@@ -40,7 +41,7 @@ class AppTextField extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
 
     return Container(
-      height: h * 0.058,
+      height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
       width: w * 1,
       margin: EdgeInsets.only(top: h * 0.008),
       decoration: BoxDecoration(
@@ -86,7 +87,7 @@ class AppTextField extends StatelessWidget {
                     hintText: hintText,
                     hintStyle: textFieldHintTextStyle,
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal: w * 0.045,
+                      horizontal:Responsive.isDesktop(context) ? w * 0.025 :Responsive.isTablet(context) ? w * 0.033 : w * 0.045,
                     ),
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none),
@@ -111,7 +112,7 @@ class InnerShadowContainer extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
 
     return Container(
-      height: h * 0.058,
+      height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
       width: w * 1,
       margin: EdgeInsets.only(top: h * 0.008),
       decoration: BoxDecoration(

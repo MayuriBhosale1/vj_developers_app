@@ -11,6 +11,7 @@ import 'package:vj_developers_app/Api/ResponseModel/offline_get_all_project_flat
 import 'package:vj_developers_app/Controller/tower_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -42,7 +43,8 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
             builder: (controller) {
               if (controller.getFlatFlorApiResponse.status == Status.LOADING) {
                 return showCircular();
-              } else if (controller.getFlatFlorApiResponse.status == Status.COMPLETE) {
+              }
+              else if (controller.getFlatFlorApiResponse.status == Status.COMPLETE) {
                 GetFlatFloorDataResponseModel res = controller.getFlatFlorApiResponse.data;
 
                 return Padding(
@@ -83,8 +85,8 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   stepSize: 10,
                                   currentStep: 9,
                                   padding: 0.05,
-                                  height: h * 0.1,
-                                  width: h * 0.1,
+                                   height:Responsive.isDesktop(context) ?  h * 0.13: h * 0.1,
+                                  width: Responsive.isDesktop(context) ?  h * 0.13: h * 0.1,
                                   selectedColor: greenColor,
                                   unselectedColor: const Color(0xffBCCCBF),
                                   child: Center(
@@ -96,7 +98,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.symmetric(vertical: h * 0.014),
+                          padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.028: h * 0.014),
                           child: SearchAndFilterRow(
                             onChanged: (p0) {
                               setState(() {});
@@ -114,7 +116,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                 controller.selectFlatFloor(0);
                               },
                               child: Container(
-                                height: h * 0.048,
+                                height: Responsive.isDesktop(context) ?  h * 0.068: h * 0.048,
                                 width: w * 0.23,
                                 decoration: BoxDecoration(
                                   color: controller.select == 0 ? appColor : containerColor,
@@ -136,7 +138,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                 controller.selectFlatFloor(1);
                               },
                               child: Container(
-                                height: h * 0.048,
+                                height: Responsive.isDesktop(context) ?  h * 0.068: h * 0.048,
                                 width: w * 0.23,
                                 decoration: BoxDecoration(
                                   borderRadius: const BorderRadius.only(
@@ -154,6 +156,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                             ),
                           ],
                         ),
+                        ///
                         Builder(builder: (context) {
                           int flatIndex = res.towerData!.listFlatData!.indexWhere((element) => element.name
                               .toString()
@@ -181,11 +184,11 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                           ),
                                         )
                                       : GridView.builder(
-                                          padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                          padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                           physics: const NeverScrollableScrollPhysics(),
                                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                             crossAxisCount: 2,
-                                            childAspectRatio: w * 0.00512,
+                                            childAspectRatio: Responsive.isTablet(context) ? w * 0.00322: w * 0.00512,
                                             crossAxisSpacing: w * 0.045,
                                             mainAxisSpacing: h * 0.02,
                                           ),
@@ -285,7 +288,8 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                     ),
                   ),
                 );
-              } else if (controller.networkController.isResult == true) {
+              }
+              else if (controller.networkController.isResult == true) {
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                   child: SingleChildScrollView(
@@ -326,8 +330,8 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   stepSize: 10,
                                   currentStep: 9,
                                   padding: 0.05,
-                                  height: h * 0.1,
-                                  width: h * 0.1,
+                                   height:Responsive.isDesktop(context) ?  h * 0.13: h * 0.1,
+                                  width: Responsive.isDesktop(context) ?  h * 0.13: h * 0.1,
                                   selectedColor: greenColor,
                                   unselectedColor: const Color(0xffBCCCBF),
                                   child: Center(
@@ -339,7 +343,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.symmetric(vertical: h * 0.014),
+                          padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.028: h * 0.014),
                           child: SearchAndFilterRow(
                             onChanged: (p0) {
                               setState(() {});
@@ -357,7 +361,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                 controller.selectFlatFloor(0);
                               },
                               child: Container(
-                                height: h * 0.048,
+                                height: Responsive.isDesktop(context) ?  h * 0.068: h * 0.048,
                                 width: w * 0.23,
                                 decoration: BoxDecoration(
                                   color: controller.select == 0 ? appColor : containerColor,
@@ -379,7 +383,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                 controller.selectFlatFloor(1);
                               },
                               child: Container(
-                                height: h * 0.048,
+                                height: Responsive.isDesktop(context) ?  h * 0.068: h * 0.048,
                                 width: w * 0.23,
                                 decoration: BoxDecoration(
                                   borderRadius: const BorderRadius.only(
@@ -397,6 +401,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                             ),
                           ],
                         ),
+                        ///
                         Builder(builder: (context) {
                           int? flatIndex = controller.offlineBuildingInfo?.flatDetails!.indexWhere(
                               (element) => element.first.name
@@ -426,11 +431,11 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                           ),
                                         )
                                       : GridView.builder(
-                                          padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                            padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                           physics: const NeverScrollableScrollPhysics(),
                                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                             crossAxisCount: 2,
-                                            childAspectRatio: w * 0.00512,
+                                            childAspectRatio: Responsive.isTablet(context) ? w * 0.00322: w * 0.00512,
                                             crossAxisSpacing: w * 0.045,
                                             mainAxisSpacing: h * 0.02,
                                           ),
@@ -544,9 +549,11 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                     ),
                   ),
                 );
-              } else if (controller.getFlatFlorApiResponse.status == Status.ERROR) {
+              }
+              else if (controller.getFlatFlorApiResponse.status == Status.ERROR) {
                 return const Center(child: Text('Server Error'));
-              } else {
+              }
+              else {
                 controller.getData();
                 return const Center(child: Text('Something went wrong'));
               }

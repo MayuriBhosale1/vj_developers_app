@@ -14,6 +14,7 @@ import 'package:vj_developers_app/Controller/flat_floor_activity_controller.dart
 import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -131,7 +132,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.016),
+                              padding: EdgeInsets.symmetric( vertical: Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -159,7 +160,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
 
                               return res.activityData!.listFloorData!.isNotEmpty || index > 0
                                   ? ListView.builder(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                      padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: res.activityData?.listFloorData?.length ?? 0,
@@ -194,7 +195,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                               children: [
                                                 Container(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: h * 0.015, horizontal: w * 0.035),
+                                                      vertical: Responsive.isDesktop(context) ?  h * 0.025: h * 0.015, horizontal: w * 0.035),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     borderRadius: BorderRadius.circular(10),
@@ -379,7 +380,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.016),
+                              padding: EdgeInsets.symmetric(vertical:  Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -409,7 +410,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                           (offlineFoorDetail?.activityDetails?.isNotEmpty ?? true)) ||
                                       index! > 0
                                   ? ListView.builder(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                      padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: offlineFoorDetail?.activityDetails?.length ?? 0,
@@ -449,7 +450,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                               children: [
                                                 Container(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: h * 0.015, horizontal: w * 0.035),
+                                                      vertical: Responsive.isDesktop(context) ? h * 0.025: h * 0.015, horizontal: w * 0.035),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     borderRadius: BorderRadius.circular(10),

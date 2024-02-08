@@ -14,6 +14,7 @@ import 'package:vj_developers_app/Controller/flat_floor_activity_controller.dart
 import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -136,7 +137,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.014),
+                              padding: EdgeInsets.symmetric( vertical: Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -157,7 +158,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                             ),
                             res.activityData!.listFlatData!.isNotEmpty
                                 ? ListView.builder(
-                                    padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                    padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                     physics: const NeverScrollableScrollPhysics(),
                                     shrinkWrap: true,
                                     itemCount: res.activityData?.listFlatData?.length ?? 0,
@@ -374,7 +375,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.014),
+                              padding: EdgeInsets.symmetric(vertical:  Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -404,7 +405,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                           offlineFlatDetail!.activityDetails!.first.isNotEmpty) ||
                                       index! > 0
                                   ? ListView.builder(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.017),
+                                      padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: offlineFlatDetail?.activityDetails?.first.length ?? 0,

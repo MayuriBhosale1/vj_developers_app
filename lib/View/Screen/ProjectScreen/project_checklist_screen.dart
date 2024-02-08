@@ -9,6 +9,7 @@ import 'package:vj_developers_app/Controller/project_checklist_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -67,7 +68,7 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                     children: [
                                       Center(
                                         child: Container(
-                                          height: h * 0.25,
+                                          height:Responsive.isDesktop(context) ? h * 0.37 :Responsive.isTablet(context) ?h * 0.275 : h * 0.25,
                                           decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(10),
                                           ),
@@ -121,10 +122,10 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                 physics: const NeverScrollableScrollPhysics(),
                                 padding: EdgeInsets.only(bottom: h * 0.03),
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  childAspectRatio: w * 0.00365,
-                                  crossAxisSpacing: w * 0.075,
-                                  mainAxisSpacing: h * 0.03,
+                                  crossAxisCount:Responsive.isDesktop(context) ?3: 2,
+                                  childAspectRatio:Responsive.isDesktop(context) ? w * 0.0012: Responsive.isTablet(context) ? w * 0.0018 :w * 0.00365,
+                                  crossAxisSpacing:Responsive.isDesktop(context) ?w * 0.04 : Responsive.isTablet(context) ? w * 0.06 : w * 0.075,
+                                  mainAxisSpacing:Responsive.isDesktop(context) ? h * 0.05 : h * 0.03,
                                 ),
                                 shrinkWrap: true,
                                 itemCount: res.projectData!.checklistData?.length ?? 0,
@@ -148,8 +149,8 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                         children: [
                                           SizedBox(
-                                            width: w * 0.365,
-                                            height: h * 0.08,
+                                            width:Responsive.isDesktop(context) ?   w * 0.23:  w * 0.365,
+                                            height:Responsive.isDesktop(context) ?  h*0.18:Responsive.isTablet(context) ? h * 0.12 : h * 0.08,
                                             child: networkImageShimmer(
                                               radius: 10,
                                               fit: BoxFit.cover,
@@ -195,7 +196,8 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                     children: [
                                       Center(
                                         child: Container(
-                                          height: h * 0.25,
+                                          height:Responsive.isDesktop(context) ? h * 0.37 :Responsive.isTablet(context) ?h * 0.275 : h * 0.25,
+
                                           decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(10),
                                           ),
@@ -251,9 +253,9 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                 physics: const NeverScrollableScrollPhysics(),
                                 padding: EdgeInsets.only(bottom: h * 0.03),
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  childAspectRatio: w * 0.00365,
-                                  crossAxisSpacing: w * 0.075,
+                                  crossAxisCount:Responsive.isDesktop(context) ?3: 2,
+                                  childAspectRatio:Responsive.isDesktop(context) ? w * 0.0012: Responsive.isTablet(context) ? w * 0.0018 :w * 0.00365,
+                                  crossAxisSpacing:Responsive.isDesktop(context) ?w * 0.04 : Responsive.isTablet(context) ? w * 0.06 : w * 0.075,
                                   mainAxisSpacing: h * 0.03,
                                 ),
                                 shrinkWrap: true,
@@ -279,8 +281,8 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                         children: [
                                           SizedBox(
-                                            width: w * 0.365,
-                                            height: h * 0.08,
+                                            width:Responsive.isDesktop(context) ?   w * 0.23:  w * 0.365,
+                                            height:Responsive.isDesktop(context) ?  h*0.18:Responsive.isTablet(context) ? h * 0.12 : h * 0.08,
                                             child: networkImageShimmer(
                                               radius: 10,
                                               fit: BoxFit.cover,

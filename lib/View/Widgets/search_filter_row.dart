@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class SearchAndFilterRow extends StatelessWidget {
@@ -18,15 +19,15 @@ class SearchAndFilterRow extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: SizedBox(
-            height: h * 0.058,
+          child: Container(
+            height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
             child: TextField(
               onChanged: onChanged,
               controller: controller,
               style: textFieldTextStyle,
               decoration: InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: w * 0.05)
-                    .copyWith(bottom: h * 0.025),
+                contentPadding: EdgeInsets.symmetric(horizontal: Responsive.isDesktop(context) ?w * 0.025:w * 0.05)
+                    .copyWith(bottom:Responsive.isDesktop(context) ?h * 0.02: h * 0.025,top: Responsive.isDesktop(context) ?h * 0.04: 0),
                 hintStyle: textFieldHintTextStyle.copyWith(
                     fontFamily: 'Barlow',
                     fontWeight: FontWeight.normal,
@@ -37,11 +38,11 @@ class SearchAndFilterRow extends StatelessWidget {
                 filled: true,
                 suffixIcon: assetImage(AppAssets.searchIcon, scale: 2.5),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: const Color(0xffE6E6E6)),
+                  borderSide: const BorderSide(color: Color(0xffE6E6E6)),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: const Color(0xffE6E6E6)),
+                  borderSide: const BorderSide(color: Color(0xffE6E6E6)),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -49,8 +50,8 @@ class SearchAndFilterRow extends StatelessWidget {
           ),
         ),
         Container(
-          height: h * 0.058,
-          width: h * 0.058,
+          height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
+          width: Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
           margin: EdgeInsets.only(left: w * 0.03),
           decoration: BoxDecoration(
             color: containerColor,

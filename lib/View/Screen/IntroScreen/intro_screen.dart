@@ -4,6 +4,7 @@ import 'package:vj_developers_app/Controller/intro_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -43,7 +44,7 @@ class _IntroScreenState extends State<IntroScreen> {
                         3,
                         (index) => index == controller.select
                             ? Container(
-                                height: h * 0.012,
+                                height: Responsive.isTablet(context) ?  h * 0.015:  h * 0.012,
                                 width: w * 0.072,
                                 margin:
                                     EdgeInsets.symmetric(horizontal: w * 0.01),
@@ -53,8 +54,8 @@ class _IntroScreenState extends State<IntroScreen> {
                                 ),
                               )
                             : Container(
-                                height: h * 0.012,
-                                width: h * 0.012,
+                                height:Responsive.isTablet(context) ?  h * 0.015: h * 0.012,
+                                width:Responsive.isTablet(context) ?  h * 0.015: h * 0.012,
                                 margin:
                                     EdgeInsets.symmetric(horizontal: w * 0.01),
                                 decoration: BoxDecoration(
@@ -119,8 +120,7 @@ class _IntroScreenState extends State<IntroScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // select != 2
-                        //     ?
+
                         TextButton(
                           onPressed: () {
                             Get.offAllNamed(Routes.loginScreen);
@@ -128,7 +128,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           child: AppString.skipText
                               .regularBarlowTextStyle(fontSize: 17),
                         )
-                        // : const SizedBox()
+
                         ,
 
                         GestureDetector(
@@ -146,7 +146,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           child: Container(
                             margin: EdgeInsets.only(right: w * 0.044),
                             height: h * 0.06,
-                            width: w * 0.135,
+                            width: h * 0.065,
                             decoration: BoxDecoration(
                               color: appColor,
                               borderRadius: BorderRadius.circular(10),

@@ -7,6 +7,7 @@ import 'package:vj_developers_app/Controller/project_details_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
@@ -47,7 +48,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         children: [
                           Container(
                             width: w * 1,
-                            height: h * 0.33,
+                            height: Responsive.isDesktop(context) ?h * 0.55  : h * 0.33,
                             decoration: const BoxDecoration(
                               borderRadius: BorderRadius.only(
                                 bottomLeft: Radius.circular(25),
@@ -68,7 +69,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             left: w * 0.06,
                             right: w * 0.06,
                             child: Container(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.013, horizontal: w * 0.06),
+                              padding: EdgeInsets.symmetric(vertical:Responsive.isDesktop(context) ? h * 0.016 : h * 0.013, horizontal: w * 0.06),
                               decoration: BoxDecoration(
                                 color: containerColor,
                                 border: Border.all(
@@ -100,8 +101,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                       stepSize: 10,
                                       currentStep: 7,
                                       padding: 0.05,
-                                      height: h * 0.095,
-                                      width: h * 0.095,
+                                      height: Responsive.isDesktop(context) ?  h * 0.15: h * 0.095,
+                                      width:Responsive.isDesktop(context) ?  h * 0.15: h * 0.095,
                                       selectedColor: greenColor,
                                       unselectedColor: const Color(0xffBCCCBF),
                                       child: Center(
@@ -127,8 +128,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                 const Spacer(),
                                 Container(
                                   alignment: Alignment.centerRight,
-                                  height: h * 0.04,
-                                  width: h * 0.04,
+                                  height:Responsive.isDesktop(context) ?  h * 0.07: h * 0.04,
+                                  width: Responsive.isDesktop(context) ?  h * 0.07: h * 0.04,
                                   decoration: const BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: Colors.white,
@@ -140,7 +141,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                       },
                                       child: Icon(
                                         controller.isFavorite ? Icons.favorite_border : Icons.favorite,
-                                        size: 22,
+                                        size:Responsive.isDesktop(context) ?  h * 0.038:  22,
                                         color: controller.isFavorite ? Colors.black : redColor,
                                       ),
                                     ),
@@ -178,7 +179,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                     physics: const NeverScrollableScrollPhysics(),
                                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 2,
-                                      childAspectRatio: w * 0.00512,
+                                      childAspectRatio:   Responsive.isTablet(context) ? w * 0.00322: w * 0.00512,
                                       crossAxisSpacing: w * 0.045,
                                       mainAxisSpacing: h * 0.02,
                                     ),
@@ -249,7 +250,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         children: [
                           Container(
                             width: w * 1,
-                            height: h * 0.33,
+                            height: Responsive.isDesktop(context) ?h * 0.55  : h * 0.33,
                             decoration: const BoxDecoration(
                               borderRadius: BorderRadius.only(
                                 bottomLeft: Radius.circular(25),
@@ -270,7 +271,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             left: w * 0.06,
                             right: w * 0.06,
                             child: Container(
-                              padding: EdgeInsets.symmetric(vertical: h * 0.013, horizontal: w * 0.06),
+                              padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ? h * 0.016:h * 0.013, horizontal: w * 0.06),
                               decoration: BoxDecoration(
                                 color: containerColor,
                                 border: Border.all(
@@ -302,8 +303,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                       stepSize: 10,
                                       currentStep: 7,
                                       padding: 0.05,
-                                      height: h * 0.095,
-                                      width: h * 0.095,
+                                      height: Responsive.isDesktop(context) ?  h * 0.15: h * 0.095,
+                                      width:Responsive.isDesktop(context) ?  h * 0.15: h * 0.095,
                                       selectedColor: greenColor,
                                       unselectedColor: const Color(0xffBCCCBF),
                                       child: Center(
@@ -329,8 +330,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                 const Spacer(),
                                 Container(
                                   alignment: Alignment.centerRight,
-                                  height: h * 0.04,
-                                  width: h * 0.04,
+                                  height:Responsive.isDesktop(context) ?  h * 0.07: h * 0.04,
+                                  width: Responsive.isDesktop(context) ?  h * 0.07: h * 0.04,
                                   decoration: const BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: Colors.white,
@@ -342,7 +343,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                       },
                                       child: Icon(
                                         controller.isFavorite ? Icons.favorite_border : Icons.favorite,
-                                        size: 22,
+                                            size:Responsive.isDesktop(context) ?  h * 0.038:  22,
                                         color: controller.isFavorite ? Colors.black : redColor,
                                       ),
                                     ),
@@ -380,7 +381,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                     physics: const NeverScrollableScrollPhysics(),
                                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 2,
-                                      childAspectRatio: w * 0.00512,
+                                      childAspectRatio:   Responsive.isTablet(context) ? w * 0.00322: w * 0.00512,
                                       crossAxisSpacing: w * 0.045,
                                       mainAxisSpacing: h * 0.02,
                                     ),

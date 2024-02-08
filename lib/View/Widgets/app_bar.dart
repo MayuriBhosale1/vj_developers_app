@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? action;
@@ -35,6 +36,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       title: title,
       titleSpacing: 0,
       leadingWidth: leading == false ? w * 0.06 : w * 0.15,
+      toolbarHeight: Get.height * 0.065,
       leading: leading == false
           ? Container()
           : leadingIcon ??
@@ -44,7 +46,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                       Get.back();
                     },
                 icon: Padding(
-                  padding: EdgeInsets.only(left: w * 0.03),
+                  padding: EdgeInsets.only(left: Responsive.isTablet(context) ? w * 0.02 : w * 0.03),
                   child: const Icon(Icons.arrow_back_ios, size: 22, color: Colors.black),
                 ),
               ),

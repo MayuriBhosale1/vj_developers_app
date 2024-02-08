@@ -4,6 +4,7 @@ import 'package:vj_developers_app/Controller/profile_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
@@ -57,6 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   top: h * 0.33,
                   child: Container(
                     margin: EdgeInsets.only(top: h * 0.02),
+                    padding: EdgeInsets.symmetric(horizontal:  h * 0.02),
                     decoration: BoxDecoration(
                       color: const Color(0xff888888).withOpacity(0.1),
                       borderRadius: const BorderRadius.only(
@@ -69,13 +71,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         (h * 0.03).addHSpace(),
                         ListTile(
-                          leading: const Icon(Icons.account_circle_outlined),
+                          leading:  Icon(Icons.account_circle_outlined,size: Responsive.isTablet(context) ? h*0.031 : h*0.025,),
                           title: "Name".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                           trailing: (controller.profileData?.name ?? "").boldRobotoTextStyle(fontSize: 18),
                         ),
                         const Divider(),
                         ListTile(
-                          leading: const Icon(Icons.switch_account_outlined),
+                          leading:  Icon(Icons.switch_account_outlined,size: Responsive.isTablet(context) ? h*0.031 : h*0.025,),
                           title: "Username"
                               .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                           trailing:
@@ -83,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         const Divider(),
                         ListTile(
-                          leading: const Icon(Icons.badge),
+                          leading:  Icon(Icons.badge,size: Responsive.isTablet(context) ? h*0.031 : h*0.025,),
                           title: "User type"
                               .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                           trailing:
@@ -97,7 +99,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               preferences.logOut();
                             },
                             color: Colors.black,
-                            height: h * 0.058,
+                            height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -107,7 +109,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 AppString.logOut
                                     .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                 (w * 0.02).addWSpace(),
-                                const Icon(Icons.exit_to_app, color: Colors.white),
+                                 Icon(Icons.exit_to_app, color: Colors.white,size: Responsive.isTablet(context) ? h*0.031 : h*0.025,),
                               ],
                             ),
                           ),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/text_field.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
@@ -85,7 +86,8 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                     hintText: AppString.numberTextHint,
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top: h * 0.015),
+                    padding: EdgeInsets.only(top: Responsive.isDesktop(context)
+                        ? h * 0.04: h * 0.015),
                     child: AppString.otpTextData
                         .semiBoldBarlowTextStyle(
                             fontSize: 15, fontColor: greyTextColor)
@@ -99,7 +101,7 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                     icon: const SizedBox(),
                     hintText: AppString.otpTextHint,
                   ),
-                  (h * 0.05).addHSpace(),
+                  (Responsive.isDesktop(context) ?h * 0.09: h * 0.05).addHSpace(),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: w * 0.03)
                         .copyWith(bottom: h * 0.15),
@@ -108,7 +110,7 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                         Get.offAllNamed(Routes.homeScreen);
                       },
                       color: Colors.black,
-                      height: h * 0.058,
+                      height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
