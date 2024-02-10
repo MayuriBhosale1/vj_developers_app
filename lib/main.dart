@@ -32,10 +32,14 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-print(MediaQuery.of(context).size.width);
+    print(MediaQuery.of(context).size.width);
     return MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaler: TextScaler.linear(Responsive.isDesktop(context) ? 1.6 : Responsive.isTablet(context) ? 1.7 : 1.1)),
+      data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(Responsive.isDesktop(context)
+              ? 1.6
+              : Responsive.isTablet(context)
+                  ? 1.7
+                  : 1.1)),
       child: GetMaterialApp(
         title: 'Vilas Javdekar Developers',
         debugShowCheckedModeBanner: false,

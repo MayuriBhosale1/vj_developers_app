@@ -28,4 +28,5 @@ class ApiRouts {
   static String offlineGetAllProjectFlatFloor =
       '${base}get/all/projects/flats/floors';
   static String projectChecklistByAc = '${base}get/activity/details';
+  static String userLocation = '$baseUrl/update/user/location';
 }
