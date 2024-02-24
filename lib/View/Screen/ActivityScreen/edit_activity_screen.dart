@@ -414,20 +414,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                 padding: EdgeInsets.symmetric(vertical: h * 0.02),
                                 margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
                                 decoration: const BoxDecoration(
-                                  color: /*controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
-                                          controller.offlineTypeDetail?.activityStatus == "checker_reject"
-                                      ? redColor
-                                      :*/
-                                      appColor,
+                                  color: appColor,
                                 ),
                                 child: Center(
-                                  child:
-                                      (/*controller.offlineTypeDetail?.activityStatus == "approver_reject" ||
-                                              controller.offlineTypeDetail?.activityStatus == "checker_reject"
-                                          ? AppString.rejected
-                                          :*/
-                                              AppString.submitted)
-                                          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                  child: (AppString.submitted)
+                                      .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
                                 ),
                               )
                             : Row(
@@ -476,11 +467,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                 padding: EdgeInsets.symmetric(vertical: h * 0.025),
                                                 child: MaterialButton(
                                                   onPressed: () async {
+                                                    await controller.networkController.checkConnectivity();
                                                     if (controller.networkController.isResult == true) {
-                                                      await controller.networkController.checkConnectivity();
-
-                                                      // errorSnackBar("No internet!",
-                                                      //     "Please turn on your internet connection !");
                                                       controller.addOfflineData();
                                                     } else {
                                                       await controller.uploadCheckListController();
@@ -598,7 +586,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             physics: const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
                                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                                crossAxisCount:Responsive.isDesktop(context) ?4: 3,
+                                                crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
                                                 crossAxisSpacing: w * 0.04,
                                                 mainAxisSpacing: h * 0.018,
                                                 childAspectRatio: 1.2),
@@ -613,7 +601,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       image: DecorationImage(
                                                           image: controller
                                                                   .activityData?.lineData?[index].imageList[index1]
-                                                                  .contains('http')
+                                                                  .contains('http://')
                                                               ? NetworkImage(controller
                                                                   .activityData?.lineData?[index].imageList[index1])
                                                               : FileImage(
@@ -642,14 +630,14 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               backgroundColor: Colors.white,
                                                               child: Container(
                                                                 height: h * 0.52,
-                                                                width: Responsive.isDesktop(context) ? w*0.5:w,
+                                                                width: Responsive.isDesktop(context) ? w * 0.5 : w,
                                                                 decoration: BoxDecoration(
                                                                   border: Border.all(color: blackColor, width: 1.2),
                                                                   borderRadius: BorderRadius.circular(15),
                                                                   image: DecorationImage(
                                                                       image: controller.activityData?.lineData?[index]
                                                                               .imageList[index1]
-                                                                              .contains('http')
+                                                                              .contains('http://')
                                                                           ? NetworkImage(controller.activityData
                                                                               ?.lineData?[index].imageList[index1])
                                                                           : FileImage(
@@ -698,12 +686,13 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                           ),
                                                         ),
                                                         child: Icon(Icons.remove_red_eye,
-                                                            size: Responsive.isDesktop(context) ? h*0.037: h * 0.025, color: Colors.white),
+                                                            size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                                                            color: Colors.white),
                                                       ),
                                                     ),
                                                   ),
                                                   Positioned(
-                                                    right:Responsive.isDesktop(context) ? -w * 0.010: -w * 0.015,
+                                                    right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
                                                     top: -h * 0.008,
                                                     child: !controller.isEdit
                                                         ? const SizedBox()
@@ -711,7 +700,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                             onTap: () {
                                                               controller.removeImage(index1, index);
                                                             },
-                                                            child: Center(child: assetImage(AppAssets.closeIcon,height:  h * 0.035)),
+                                                            child: Center(
+                                                                child:
+                                                                    assetImage(AppAssets.closeIcon, height: h * 0.035)),
                                                           ),
                                                   ),
                                                 ],

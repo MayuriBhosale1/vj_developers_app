@@ -21,6 +21,8 @@ import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
+import '../../Widgets/back_to_home_button.dart';
+
 class FloorActivityScreen extends StatefulWidget {
   const FloorActivityScreen({super.key});
 
@@ -73,7 +75,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
         backgroundColor: backGroundColor,
         appBar: AppBarWidget(
           title: AppString.floorActivity.boldRobotoTextStyle(fontSize: 20),
-        ),
+        ),floatingActionButton: const CommonBackToHomeButton(),
         body: SafeArea(
           child: GetBuilder<FlatFloorActivityController>(
             builder: (controller) {

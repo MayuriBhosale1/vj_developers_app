@@ -4,12 +4,9 @@ class DataModelOffline {
   List<StoreData> storeData;
   DataModelOffline({required this.storeData});
 
-  factory DataModelOffline.fromJson(Map<String, dynamic> json) =>
-      DataModelOffline(
-        storeData: json["storeData"] == null
-            ? []
-            : List<StoreData>.from(
-                json["storeData"]!.map((x) => StoreData.fromJson(x))),
+  factory DataModelOffline.fromJson(Map<String, dynamic> json) => DataModelOffline(
+        storeData:
+            json["storeData"] == null ? [] : List<StoreData>.from(json["storeData"]!.map((x) => StoreData.fromJson(x))),
       );
   Map<String, dynamic> toJson() => {
         "storeData": List<dynamic>.from(
@@ -59,8 +56,7 @@ class StoreData {
         activityTypeId: json["activity_type_id"],
         checkListData: json["checklist_line"] == null
             ? []
-            : List<OfflineChecklistData>.from(json["checklist_line"]!
-                .map((x) => OfflineChecklistData.fromJson(x))),
+            : List<OfflineChecklistData>.from(json["checklist_line"]!.map((x) => OfflineChecklistData.fromJson(x))),
         isRejected: json["isRejected"] ?? false,
       );
 
@@ -75,9 +71,7 @@ class StoreData {
 
         "user_id": userId,
         "activity_type_id": activityTypeId,
-        "checklist_line": checkListData == null
-            ? []
-            : List<dynamic>.from(checkListData!.map((x) => x.toJson())),
+        "checklist_line": checkListData == null ? [] : List<dynamic>.from(checkListData!.map((x) => x.toJson())),
       };
 }
 
@@ -99,25 +93,18 @@ class OfflineChecklistData {
       this.reason,
       this.name});
 
-  factory OfflineChecklistData.fromJson(Map<String, dynamic> json) =>
-      OfflineChecklistData(
+  factory OfflineChecklistData.fromJson(Map<String, dynamic> json) => OfflineChecklistData(
         lineId: json["line_id"],
         name: json["name"].toString(),
         controller: TextEditingController(
-            text: json["reason"] == null ||
-                    json["reason"] == false ||
-                    json["reason"] == "false"
+            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
         imageList: json["image_data"] ?? [],
-        value: json["is_pass"] == null ||
-                json["is_pass"] == false ||
-                json["is_pass"] == "false"
+        value: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),
-        reason: json["reason"] == null ||
-                json["reason"] == false ||
-                json["reason"] == "false"
+        reason: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
             ? ""
             : json["reason"].toString(),
         imagePath: json["image_path"] ?? [],

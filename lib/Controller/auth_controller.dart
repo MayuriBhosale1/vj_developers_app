@@ -11,6 +11,7 @@ import 'package:vj_developers_app/Api/Repo/auth_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/login_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/register_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
+import 'package:vj_developers_app/Api/Services/base_service.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
@@ -68,7 +69,7 @@ class AuthController extends GetxController {
       update();
       try {
         Map<String, dynamic> body = {
-          "db": "qualityapp",
+          "db": ApiRouts.databaseName,
           "login": loginEmailController.text.toString().trim(),
           "password": passwordController.text.toString().trim(),
         };

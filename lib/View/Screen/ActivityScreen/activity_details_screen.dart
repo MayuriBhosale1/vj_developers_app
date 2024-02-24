@@ -14,6 +14,7 @@ import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
+import 'package:vj_developers_app/View/Widgets/back_to_home_button.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
 class ActivityDetailsScreen extends StatefulWidget {
@@ -38,6 +39,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
       child: Container(
         color: backGroundColor,
         child: Scaffold(
+          floatingActionButton: const CommonBackToHomeButton(),
           appBar: AppBarWidget(
             title: AppString.activityDetails.boldRobotoTextStyle(fontSize: 20),
             onPressed: () {
@@ -320,12 +322,13 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                       'flat'
                                                   ? controller.flatData
                                                   : controller.floorData,
-                                          activityId: controller
-                                              .offlineActivityDetail!
-                                              .typeDetails![index]
+                                          activityId:controller
+                                              .offlineActivityDetail != null ? controller
+                                              .offlineActivityDetail
+                                              ?.typeDetails![index]
                                               .first
                                               .id
-                                              .toString(),
+                                              .toString() :"",
                                           // controller.constData.screen == 'flat'
                                           //     ? controller.flatData?.activityId.toString()
                                           //     : controller.floorData?.activityId.toString(),

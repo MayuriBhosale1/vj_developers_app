@@ -15,6 +15,7 @@ import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
+import 'package:vj_developers_app/View/Widgets/back_to_home_button.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -35,7 +36,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
 
     return Container(
       color: backGroundColor,
-      child: Scaffold(
+      child: Scaffold(        floatingActionButton: const CommonBackToHomeButton(),
         backgroundColor: backGroundColor,
         appBar: AppBarWidget(title: AppString.towerDetails.boldRobotoTextStyle(fontSize: 20)),
         body: SafeArea(

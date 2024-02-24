@@ -1,7 +1,16 @@
 class ApiRouts {
   /// BASE URL
 
+  /// TEST
+
+  // static String databaseName = 'vjtest1';
+  // static String base = 'http://167.71.233.13:8080/';
+
+  /// LIVE
+
+  static String databaseName = 'qualityapp';
   static String base = 'http://167.71.233.13:8069/';
+
   static String baseUrl = '${base}session/auth';
 
   /// APIS

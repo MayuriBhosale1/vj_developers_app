@@ -1,7 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -32,8 +30,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  ProjectScreenController projectScreenController =
-      Get.put(ProjectScreenController());
+  ProjectScreenController projectScreenController = Get.put(ProjectScreenController());
   OfflineDatController offlineDatController = Get.put(OfflineDatController());
   @override
   Widget build(BuildContext context) {
@@ -47,74 +44,47 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               color: backGroundColor,
               child: Scaffold(
+                drawer: const Drawer(),
                 appBar: AppBarWidget(
                   leading: false,
                   centerTitle: false,
                   title: AppString.projects.boldRobotoTextStyle(fontSize: 20),
                   action: [
-                    preferences
-                            .getString(SharedPreference.checkPointData)
-                            .toString()
-                            .isNotEmpty
+                    preferences.getString(SharedPreference.checkPointData).toString().isNotEmpty
                         ? MaterialButton(
                             onPressed: () async {
-                              projectScreenController.networkController
-                                  .checkConnectivity()
-                                  .then((value) async {
-                                if (projectScreenController
-                                        .networkController.isResult ==
-                                    false) {
-                                  String rowData = preferences
-                                      .getString(
-                                          SharedPreference.checkPointData)
-                                      .toString();
+                              projectScreenController.networkController.checkConnectivity().then((value) async {
+                                if (projectScreenController.networkController.isResult == false) {
+                                  String rowData = preferences.getString(SharedPreference.checkPointData).toString();
                                   if (rowData.isNotEmpty) {
-                                    DataModelOffline dataModelOffline =
-                                        DataModelOffline.fromJson(
-                                            jsonDecode(rowData));
+                                    DataModelOffline dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
                                     controller.updateSync(true);
-                                    for (var element
-                                        in dataModelOffline.storeData) {
+                                    for (var element in dataModelOffline.storeData) {
                                       if (element.isRejected == false) {
-                                        List<Map<String, dynamic>>
-                                            checkListData = [];
+                                        List<Map<String, dynamic>> checkListData = [];
                                         List imageData = [];
 
-                                        element.checkListData
-                                            ?.forEach((element) {
+                                        element.checkListData?.forEach((element) {
+                                          print('${element.imageList}');
+
                                           imageData = [];
-                                          for (var element1
-                                              in element.imageList) {
-                                            if (!element1.contains('http')) {
-                                              String base64String = '';
-                                              File path = File(element1);
-                                              if (path.existsSync()) {
-                                                List<int> fileBytes =
-                                                    path.readAsBytesSync();
-                                                base64String =
-                                                    base64Encode(fileBytes);
-                                              }
-                                              imageData.add(base64String);
+                                          for (var element1 in element.imageList) {
+                                            if (!element1.contains('http://')) {
+                                              imageData.add(element1);
                                             }
                                           }
 
                                           checkListData.add(
                                             {
                                               "line_id": element.lineId,
-                                              "is_pass": element.value ==
-                                                          "Yes" ||
-                                                      element.value == "yes"
+                                              "is_pass": element.value == "Yes" || element.value == "yes"
                                                   ? 'yes'
-                                                  : element.value == "No" ||
-                                                          element.value == "no"
+                                                  : element.value == "No" || element.value == "no"
                                                       ? 'no'
                                                       : 'nop',
-                                              if (element.value == "No" ||
-                                                  element.value == "no")
-                                                "reason":
-                                                    element.controller.text,
-                                              if (element.value == "No" ||
-                                                  element.value == "no")
+                                              if (element.value == "No" || element.value == "no")
+                                                "reason": element.controller.text,
+                                              if (element.value == "No" || element.value == "no")
                                                 "image_data": imageData,
                                             },
                                           );
@@ -122,24 +92,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                         Map<String, dynamic> body1 = {
                                           "user_id": element.userId,
-                                          "activity_type_id":
-                                              element.activityTypeId,
+                                          "activity_type_id": element.activityTypeId,
                                           "checklist_line": checkListData,
                                         };
 
                                         SuccessDataResponseModel response =
-                                            await ProjectRepo()
-                                                .updateChecklistRepo(
-                                                    body: body1);
+                                            await ProjectRepo().updateChecklistRepo(body: body1);
 
                                         log('response---------->>>>>> $response');
                                       } else {
                                         SuccessDataResponseModel response =
-                                            await ProjectRepo()
-                                                .rejectChecklistRepo(body: {
+                                            await ProjectRepo().rejectChecklistRepo(body: {
                                           "user_id": element.userId,
-                                          "activity_type_id":
-                                              element.activityTypeId,
+                                          "activity_type_id": element.activityTypeId,
                                         });
                                         log('response-------REJECT--->>>>>> $response');
                                       }
@@ -154,21 +119,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 } else {
                                   showDialog<String>(
                                     context: context,
-                                    builder: (BuildContext context) =>
-                                        AlertDialog(
-                                      title:
-                                          "No internet!".boldRobotoTextStyle(),
+                                    builder: (BuildContext context) => AlertDialog(
+                                      title: "No internet!".boldRobotoTextStyle(),
                                       content: const Text(
                                           "Please connect your internet connection and save the data that you edit while not connected with internet."),
                                       actions: [
                                         Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
+                                          mainAxisAlignment: MainAxisAlignment.end,
                                           children: [
                                             TextButton(
-                                              child: "Close"
-                                                  .semiBoldBarlowTextStyle(
-                                                      fontColor: appColor),
+                                              child: "Close".semiBoldBarlowTextStyle(fontColor: appColor),
                                               onPressed: () {
                                                 Navigator.of(context).pop();
                                               },
@@ -189,14 +149,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                AppString.syncData.boldRobotoTextStyle(
-                                    fontSize: 16, fontColor: backGroundColor),
+                                AppString.syncData.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                 (w * 0.02).addWSpace(),
                                 const Icon(Icons.sync, color: Colors.white),
                               ],
                             ),
-                          ).paddingSymmetric(
-                            vertical: h * 0.005, horizontal: w * 0.015)
+                          ).paddingSymmetric(vertical: h * 0.005, horizontal: w * 0.015)
                         : const SizedBox()
                   ],
                 ),
@@ -212,21 +170,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             onChanged: (p0) {
                               projectScreenController.searchData();
                             },
-                            controller:
-                                projectScreenController.searchController,
+                            controller: projectScreenController.searchController,
                             hintText: AppString.searchProject,
                           ),
                         ),
                         Expanded(
                           child: Builder(
                             builder: (c) {
-                              if (controller
-                                      .getAssignedProjectResponse.status ==
-                                  Status.LOADING) {
+                              if (controller.getAssignedProjectResponse.status == Status.LOADING) {
                                 return showCircular();
-                              } else if (controller
-                                      .getAssignedProjectResponse.status ==
-                                  Status.COMPLETE) {
+                              } else if (controller.getAssignedProjectResponse.status == Status.COMPLETE) {
                                 if (controller.searchDataListOnline.isEmpty) {
                                   return const Center(
                                     child: Text('No Projects'),
@@ -234,77 +187,58 @@ class _HomeScreenState extends State<HomeScreen> {
                                 }
 
                                 return Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: w * 0.06),
+                                  padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                   child: SingleChildScrollView(
                                     physics: const BouncingScrollPhysics(),
                                     child: MasonryGridView.count(
-                                      crossAxisSpacing:  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      crossAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
                                       mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
-                                      crossAxisCount:Responsive.isDesktop(context)  ?3: 2,
+                                      crossAxisCount: Responsive.isDesktop(context) ? 3 : 2,
                                       padding: EdgeInsets.only(top: h * 0.02),
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount: controller
-                                          .searchDataListOnline.length,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemCount: controller.searchDataListOnline.length,
                                       shrinkWrap: true,
                                       itemBuilder: (context, index) {
                                         return GestureDetector(
                                           onTap: () {
-                                            Get.toNamed(
-                                                Routes.projectChecklistScreen,
-                                                arguments: controller
-                                                    .searchDataListOnline[index]
-                                                    .projectId
-                                                    .toString());
+                                            Get.toNamed(Routes.projectChecklistScreen,
+                                                arguments: controller.searchDataListOnline[index].projectId.toString());
                                           },
                                           child: Container(
                                             padding: EdgeInsets.all(w * 0.026),
                                             decoration: BoxDecoration(
                                               color: containerColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
+                                              borderRadius: BorderRadius.circular(10),
                                               border: Border.all(
                                                 color: const Color(0xffE6E6E6),
                                               ),
                                             ),
                                             child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Stack(
                                                   children: [
                                                     Center(
                                                       child: Container(
-                                                        height:Responsive.isDesktop(context)  ? h*0.2: h * 0.12,
+                                                        height: Responsive.isDesktop(context) ? h * 0.2 : h * 0.12,
                                                         width: w * 0.35,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(10),
+                                                        decoration: BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(10),
                                                         ),
                                                         child: networkImageShimmer(
-                                                            url: controller
-                                                                .searchDataListOnline[
-                                                                    index]
-                                                                .image
-                                                                .toString(),
+                                                            url:
+                                                                controller.searchDataListOnline[index].image.toString(),
                                                             w: w * 0.35,
                                                             h: h * 0.12),
                                                       ),
                                                     ),
                                                     Positioned(
                                                       child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(7),
+                                                        padding: const EdgeInsets.all(7),
                                                         child: Align(
-                                                          alignment:
-                                                              Alignment.topLeft,
+                                                          alignment: Alignment.topLeft,
                                                           child: CircleAvatar(
-                                                            backgroundColor:
-                                                                greenColor,
+                                                            backgroundColor: greenColor,
                                                             radius: 8,
                                                           ),
                                                         ),
@@ -313,38 +247,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   ],
                                                 ),
                                                 Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: h * 0.011),
+                                                  padding: EdgeInsets.symmetric(vertical: h * 0.011),
                                                   child: StepProgressIndicator(
                                                     totalSteps: 5,
-                                                    roundedEdges:
-                                                        const Radius.circular(
-                                                            10),
+                                                    roundedEdges: const Radius.circular(10),
                                                     currentStep: 2,
                                                     unselectedSize: h * 0.007,
                                                     size: h * 0.007,
                                                     selectedColor: greenColor,
-                                                    unselectedColor:
-                                                        lightGreyColor,
+                                                    unselectedColor: lightGreyColor,
                                                   ),
                                                 ),
-                                                controller
-                                                    .searchDataListOnline[index]
-                                                    .name
+                                                controller.searchDataListOnline[index].name
                                                     .toString()
                                                     .boldRobotoTextStyle(
-                                                        textOverflow:
-                                                            TextOverflow
-                                                                .ellipsis,
-                                                        fontSize: 14),
-                                                AppString.locationName
-                                                    .regularRobotoTextStyle(
-                                                        textOverflow:
-                                                            TextOverflow
-                                                                .ellipsis,
-                                                        fontSize: 13,
-                                                        fontColor:
-                                                            greyTextColor)
+                                                        textOverflow: TextOverflow.ellipsis, fontSize: 14),
+                                                AppString.locationName.regularRobotoTextStyle(
+                                                    textOverflow: TextOverflow.ellipsis,
+                                                    fontSize: 13,
+                                                    fontColor: greyTextColor)
                                               ],
                                             ),
                                           ),
@@ -353,9 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                 );
-                              } else if (controller
-                                      .networkController.isResult ==
-                                  true) {
+                              } else if (controller.networkController.isResult == true) {
                                 if (controller.searchDataList.isEmpty) {
                                   return const Center(
                                     child: Text('No Projects'),
@@ -363,78 +282,57 @@ class _HomeScreenState extends State<HomeScreen> {
                                 }
 
                                 return Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: w * 0.06),
+                                  padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                   child: SingleChildScrollView(
                                     physics: const BouncingScrollPhysics(),
                                     child: MasonryGridView.count(
-                                      crossAxisSpacing:  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                      crossAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
                                       mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
-                                      crossAxisCount:Responsive.isDesktop(context)  ?3: 2,
+                                      crossAxisCount: Responsive.isDesktop(context) ? 3 : 2,
                                       padding: EdgeInsets.only(top: h * 0.02),
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount:
-                                          controller.searchDataList.length,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemCount: controller.searchDataList.length,
                                       shrinkWrap: true,
                                       itemBuilder: (context, index) {
                                         return GestureDetector(
                                           onTap: () {
-                                            Get.toNamed(
-                                                Routes.projectChecklistScreen,
-                                                arguments: controller
-                                                    .searchDataList[index]
-                                                    .projectId
-                                                    .toString());
+                                            Get.toNamed(Routes.projectChecklistScreen,
+                                                arguments: controller.searchDataList[index].projectId.toString());
                                           },
                                           child: Container(
                                             padding: EdgeInsets.all(w * 0.026),
                                             decoration: BoxDecoration(
                                               color: containerColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
+                                              borderRadius: BorderRadius.circular(10),
                                               border: Border.all(
                                                 color: const Color(0xffE6E6E6),
                                               ),
                                             ),
                                             child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Stack(
                                                   children: [
                                                     Center(
                                                       child: Container(
-                                                        height:Responsive.isDesktop(context)  ? h*0.2: h * 0.12,
-
+                                                        height: Responsive.isDesktop(context) ? h * 0.2 : h * 0.12,
                                                         width: w * 0.35,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(10),
+                                                        decoration: BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(10),
                                                         ),
                                                         child: networkImageShimmer(
-                                                            url: controller
-                                                                .searchDataList[
-                                                                    index]
-                                                                .image
-                                                                .toString(),
+                                                            url: controller.searchDataList[index].image.toString(),
                                                             w: w * 0.35,
                                                             h: h * 0.12),
                                                       ),
                                                     ),
                                                     Positioned(
                                                       child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(7),
+                                                        padding: const EdgeInsets.all(7),
                                                         child: Align(
-                                                          alignment:
-                                                              Alignment.topLeft,
+                                                          alignment: Alignment.topLeft,
                                                           child: CircleAvatar(
-                                                            backgroundColor:
-                                                                greenColor,
+                                                            backgroundColor: greenColor,
                                                             radius: 8,
                                                           ),
                                                         ),
@@ -443,37 +341,23 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   ],
                                                 ),
                                                 Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: h * 0.011),
+                                                  padding: EdgeInsets.symmetric(vertical: h * 0.011),
                                                   child: StepProgressIndicator(
                                                     totalSteps: 5,
-                                                    roundedEdges:
-                                                        const Radius.circular(
-                                                            10),
+                                                    roundedEdges: const Radius.circular(10),
                                                     currentStep: 2,
                                                     unselectedSize: h * 0.007,
                                                     size: h * 0.007,
                                                     selectedColor: greenColor,
-                                                    unselectedColor:
-                                                        lightGreyColor,
+                                                    unselectedColor: lightGreyColor,
                                                   ),
                                                 ),
-                                                controller
-                                                    .searchDataList[index].name
-                                                    .toString()
-                                                    .boldRobotoTextStyle(
-                                                        textOverflow:
-                                                            TextOverflow
-                                                                .ellipsis,
-                                                        fontSize: 14),
-                                                AppString.locationName
-                                                    .regularRobotoTextStyle(
-                                                        textOverflow:
-                                                            TextOverflow
-                                                                .ellipsis,
-                                                        fontSize: 13,
-                                                        fontColor:
-                                                            greyTextColor)
+                                                controller.searchDataList[index].name.toString().boldRobotoTextStyle(
+                                                    textOverflow: TextOverflow.ellipsis, fontSize: 14),
+                                                AppString.locationName.regularRobotoTextStyle(
+                                                    textOverflow: TextOverflow.ellipsis,
+                                                    fontSize: 13,
+                                                    fontColor: greyTextColor)
                                               ],
                                             ),
                                           ),
@@ -482,9 +366,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                 );
-                              } else if (controller
-                                      .getAssignedProjectResponse.status ==
-                                  Status.ERROR) {
+                              } else if (controller.getAssignedProjectResponse.status == Status.ERROR) {
                                 return const Center(
                                   child: Text('Server Error'),
                                 );
@@ -497,9 +379,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             },
                           ),
                         ),
-                        isKeyboardVisible
-                            ? const SizedBox()
-                            : (h * 0.1).addHSpace(),
+                        isKeyboardVisible ? const SizedBox() : (h * 0.1).addHSpace(),
                       ],
                     );
                   },
@@ -508,13 +388,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             GetBuilder<OfflineDatController>(
               builder: (ctlr) {
-                return ctlr.getOfflineProjectDataApiResponse.status ==
-                            Status.LOADING ||
-                        ctlr.getOfflineProjectTowerChecklistDataApiResponse
-                                .status ==
-                            Status.LOADING ||
-                        ctlr.getOfflineProjectFlatFloorDataApiResponse.status ==
-                            Status.LOADING ||
+                return ctlr.getOfflineProjectDataApiResponse.status == Status.LOADING ||
+                        ctlr.getOfflineProjectTowerChecklistDataApiResponse.status == Status.LOADING ||
+                        ctlr.getOfflineProjectFlatFloorDataApiResponse.status == Status.LOADING ||
                         controller.sync
                     ? Center(
                         child: Container(
@@ -523,8 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           width: w,
                           child: Center(
                             child: Container(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: w * 0.05, horizontal: w * 0.06),
+                              padding: EdgeInsets.symmetric(vertical: w * 0.05, horizontal: w * 0.06),
                               width: w * 0.8,
                               decoration: const BoxDecoration(
                                 color: Colors.white,

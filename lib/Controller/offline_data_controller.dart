@@ -11,6 +11,8 @@ import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 
 class OfflineDatController extends GetxController {
+
+
   NetworkController networkController = Get.put(NetworkController());
   @override
   void onInit() {
@@ -19,6 +21,7 @@ class OfflineDatController extends GetxController {
   }
 
   getData() async {
+
     await networkController.checkConnectivity().then((value) {
       if (networkController.isResult == true) {
         log('DISPLAY OFFLINE DATA');
@@ -58,18 +61,15 @@ class OfflineDatController extends GetxController {
 
   /// API
 
-  ApiResponse _getOfflineProjectTowerChecklistDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getOfflineProjectTowerChecklistDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
-  ApiResponse get getOfflineProjectTowerChecklistDataApiResponse =>
-      _getOfflineProjectTowerChecklistDataApiResponse;
+  ApiResponse get getOfflineProjectTowerChecklistDataApiResponse => _getOfflineProjectTowerChecklistDataApiResponse;
 
   Future<dynamic> getOfflineProjectChecklistData() async {
     _getOfflineProjectTowerChecklistDataApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      OfflineGetAllProjectChecklistData response =
-          await OfflineDataRepo().offlineGetAllProjectChecklistRepo();
+      OfflineGetAllProjectChecklistData response = await OfflineDataRepo().offlineGetAllProjectChecklistRepo();
       _getOfflineProjectTowerChecklistDataApiResponse = ApiResponse.complete(response);
 
       preferences.putString(
@@ -95,8 +95,7 @@ class OfflineDatController extends GetxController {
     _getOfflineProjectFlatFloorDataApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      OfflineGetAllProjectFlatFloorData response =
-          await OfflineDataRepo().offlineGetAllProjectFlatFloorRepo();
+      OfflineGetAllProjectFlatFloorData response = await OfflineDataRepo().offlineGetAllProjectFlatFloorRepo();
       _getOfflineProjectFlatFloorDataApiResponse = ApiResponse.complete(response);
 
       preferences.putString(

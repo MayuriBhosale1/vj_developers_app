@@ -10,6 +10,7 @@ import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
+import 'package:vj_developers_app/View/Widgets/back_to_home_button.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
 class ProjectDetailsScreen extends StatefulWidget {
@@ -30,7 +31,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     return Container(
       color: backGroundColor,
       child: Scaffold(
-        backgroundColor: backGroundColor,
+        backgroundColor: backGroundColor,        floatingActionButton: const CommonBackToHomeButton(),
         body: SafeArea(
           child: GetBuilder<ProjectDetailsController>(
             builder: (controller) {

@@ -22,6 +22,7 @@ class AppString {
   static const passwordHint = "Enter password";
   static const search = "Search";
   static const projectsChecklist = "Project Checklist";
+  static const backToHome = "Back to home";
   static const projects = "Projects";
   static const profile = "Profile";
   static const userDetails = "User Details";
@@ -51,7 +52,7 @@ class AppString {
   static const submit = "Submit";
   static const submitted = "You have already submitted this checklist";
   static const rejected = "You have rejected this checklist";
-  static const reject = "Reject";
+  static const reject = "Send Back";
   static const logOut = "Logout";
   static const refresh = "Refresh";
   static const edit = "Edit";

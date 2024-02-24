@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
-import 'package:vj_developers_app/Controller/network_controller.dart';
 import 'package:vj_developers_app/Controller/offline_data_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
@@ -13,7 +12,6 @@ import 'package:vj_developers_app/View/Screen/BottomBarScreen/home_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/notification_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/profile_screen.dart';
 import 'package:vj_developers_app/View/Utils/extension.dart';
-
 import '../Constant/app_assets.dart';
 
 class BottomBar extends StatefulWidget {

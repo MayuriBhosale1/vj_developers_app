@@ -153,7 +153,7 @@ class LineData {
             text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
-        imageList: json["image_url"] ?? [],
+        imageList: json["image_url"] ?? json["image_urls"] ?? [],
         value: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),
@@ -166,6 +166,7 @@ class LineData {
         "name": name,
         "line_id": lineId,
         "image_url": imageList,
+        "image_urls": imageList,
         "is_pass": value,
         "reason": reason,
       };
