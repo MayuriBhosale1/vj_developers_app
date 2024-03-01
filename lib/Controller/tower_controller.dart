@@ -31,11 +31,9 @@ class TowerController extends GetxController {
           getFlatFloorController();
         }
 
-        data.buildingInfo?.forEach((element) {
-          for (var element1 in element) {
-            if (element1.id.toString() == towerId) {
-              offlineBuildingInfo = element1;
-            }
+        data.towerDetails?.forEach((element) {
+          if (element.id.toString() == towerId) {
+            offlineBuildingInfo = element;
           }
         });
 
@@ -60,8 +58,7 @@ class TowerController extends GetxController {
 
   /// API
 
-  ApiResponse _getFlatFlorApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFlatFlorApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFlatFlorApiResponse => _getFlatFlorApiResponse;
 

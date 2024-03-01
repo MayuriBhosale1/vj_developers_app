@@ -50,7 +50,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
             return showCircular();
           } else {
             double per = controller.networkController.isResult == true
-                ? double.parse(controller.offlineTypeDetail.activityProcess ?? "0.00")
+                ? double.parse(controller.offlineTypeDetail.activityTypeProgress ?? "0.00")
                 : double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
             return Scaffold(
               backgroundColor: backGroundColor,
@@ -61,6 +61,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                     .toString()
                     .capitalizeFirst
                     ?.boldRobotoTextStyle(fontSize: 20),
+              ),
+              floatingActionButton: FloatingActionButton(
+                onPressed: () {
+                  controller.setOfflineData();
+                },
               ),
               body: Padding(
                 padding: EdgeInsets.symmetric(horizontal: w * 0.06),
@@ -130,7 +135,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                       /// offline
 
                       if (controller.networkController.isResult == true) ...[
-                        controller.offlineTypeDetail.checkTemplates.isNotEmpty
+                        controller.offlineTypeDetail.checkTemplates!.isNotEmpty
                             ? ListView.separated(
                                 separatorBuilder: (context, index) {
                                   return 1.0.appDivider(color: Colors.grey);
@@ -138,7 +143,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                 padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
                                 physics: const BouncingScrollPhysics(),
                                 shrinkWrap: true,
-                                itemCount: controller.offlineTypeDetail.checkTemplates.length,
+                                itemCount: controller.offlineTypeDetail.checkTemplates!.length,
                                 itemBuilder: (context, index) {
                                   return Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +156,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           children: [
                                             Expanded(
                                               child:
-                                                  "${controller.offlineTypeDetail.checkTemplates[index].checklistTemplateName}"
+                                                  "${controller.offlineTypeDetail.checkTemplates?[index].checklistTemplateName}"
                                                       .capitalizeFirst
                                                       .toString()
                                                       .regularBarlowTextStyle(
@@ -161,7 +166,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             ),
                                             (w * 0.02).addWSpace(),
                                             DropdownButton(
-                                              hint: controller.offlineTypeDetail.checkTemplates[index].isPass
+                                              hint: controller.offlineTypeDetail.checkTemplates?[index].isPass
                                                   .toString()
                                                   .capitalizeFirst
                                                   ?.regularBarlowTextStyle(fontSize: 16),
@@ -184,7 +189,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ],
                                         ),
                                       ),
-                                      if (controller.offlineTypeDetail.checkTemplates[index].isPass
+                                      if (controller.offlineTypeDetail.checkTemplates?[index].isPass
                                               .toString()
                                               .toLowerCase() ==
                                           "no") ...[
@@ -192,7 +197,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                         (h * 0.015).addHSpace(),
                                         TextFormField(
                                           readOnly: !controller.isEdit,
-                                          controller: controller.offlineTypeDetail.checkTemplates[index].controller,
+                                          controller:
+                                              controller.offlineTypeDetail.checkTemplates?[index].controller,
                                           style: textFieldTextStyle,
                                           cursorWidth: 2,
                                           minLines: 5,
@@ -202,8 +208,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             fillColor: containerColor,
                                             hintText: AppString.writeHere,
                                             hintStyle: textFieldHintTextStyle,
-                                            contentPadding:
-                                                EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
+                                                .copyWith(top: h * 0.03),
                                             enabledBorder: OutlineInputBorder(
                                               borderRadius: BorderRadius.circular(10),
                                               borderSide: const BorderSide(
@@ -218,12 +224,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             ),
                                           ),
                                         ),
-                                        if (controller
-                                            .offlineTypeDetail.checkTemplates[index].imageList.isNotEmpty) ...[
+                                        if (controller.offlineTypeDetail.checkTemplates![index].imageList
+                                            .isNotEmpty) ...[
                                           (h * 0.03).addHSpace(),
                                           GridView.builder(
-                                            itemCount:
-                                                controller.offlineTypeDetail.checkTemplates[index].imageList.length,
+                                            itemCount: controller
+                                                .offlineTypeDetail.checkTemplates?[index].imageList.length,
                                             physics: const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
                                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -240,24 +246,27 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       border: Border.all(color: blackColor, width: 1.2),
                                                       borderRadius: BorderRadius.circular(10),
                                                       image: DecorationImage(
-                                                          image: controller.offlineTypeDetail.checkTemplates[index]
-                                                                  .imageList[index1]
+                                                          image: controller.offlineTypeDetail
+                                                                  .checkTemplates?[index].imageList[index1]
                                                                   .contains('http')
                                                               ? NetworkImage(controller.offlineTypeDetail
-                                                                  .checkTemplates[index].imageList[index1])
-                                                              : !controller.offlineTypeDetail.checkTemplates[index]
+                                                                  .checkTemplates?[index].imageList[index1])
+                                                              : !controller
+                                                                      .offlineTypeDetail
+                                                                      .checkTemplates![index]
                                                                       .imageList[index1]
                                                                       .toString()
                                                                       .contains(".jpg")
-                                                                  ? MemoryImage(const Base64Decoder().convert(controller
-                                                                          .offlineTypeDetail
-                                                                          .checkTemplates[index]
-                                                                          .imageList[index1] ??
-                                                                      ""))
+                                                                  ? MemoryImage(const Base64Decoder().convert(
+                                                                      controller
+                                                                              .offlineTypeDetail
+                                                                              .checkTemplates?[index]
+                                                                              .imageList[index1] ??
+                                                                          ""))
                                                                   : FileImage(
                                                                       File(controller
                                                                               .offlineTypeDetail
-                                                                              .checkTemplates[index]
+                                                                              .checkTemplates?[index]
                                                                               .imageList[index1] ??
                                                                           ""),
                                                                     ) as ImageProvider,
@@ -283,30 +292,37 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               child: Container(
                                                                 height: h * 0.52,
                                                                 decoration: BoxDecoration(
-                                                                  border: Border.all(color: blackColor, width: 1.2),
+                                                                  border: Border.all(
+                                                                      color: blackColor, width: 1.2),
                                                                   borderRadius: BorderRadius.circular(15),
                                                                   image: DecorationImage(
-                                                                      image: controller.offlineTypeDetail
-                                                                              .checkTemplates[index].imageList[index1]
+                                                                      image: controller
+                                                                              .offlineTypeDetail
+                                                                              .checkTemplates?[index]
+                                                                              .imageList[index1]
                                                                               .contains('http')
-                                                                          ? NetworkImage(controller.offlineTypeDetail
-                                                                              .checkTemplates[index].imageList[index1])
+                                                                          ? NetworkImage(controller
+                                                                              .offlineTypeDetail
+                                                                              .checkTemplates?[index]
+                                                                              .imageList[index1])
                                                                           : !controller
                                                                                   .offlineTypeDetail
-                                                                                  .checkTemplates[index]
+                                                                                  .checkTemplates![index]
                                                                                   .imageList[index1]
                                                                                   .toString()
                                                                                   .contains(".jpg")
                                                                               ? MemoryImage(const Base64Decoder()
                                                                                   .convert(controller
                                                                                           .offlineTypeDetail
-                                                                                          .checkTemplates[index]
+                                                                                          .checkTemplates?[
+                                                                                              index]
                                                                                           .imageList[index1] ??
                                                                                       ""))
                                                                               : FileImage(
                                                                                   File(controller
                                                                                           .offlineTypeDetail
-                                                                                          .checkTemplates[index]
+                                                                                          .checkTemplates?[
+                                                                                              index]
                                                                                           .imageList[index1] ??
                                                                                       ""),
                                                                                 ) as ImageProvider,
@@ -328,9 +344,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                         border: Border.all(color: blackColor),
                                                                       ),
                                                                       child: Center(
-                                                                        child:
-                                                                            const Icon(Icons.close, color: Colors.black)
-                                                                                .paddingAll(10),
+                                                                        child: const Icon(Icons.close,
+                                                                                color: Colors.black)
+                                                                            .paddingAll(10),
                                                                       ),
                                                                     ),
                                                                   ),
@@ -362,7 +378,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                             onTap: () {
                                                               controller.removeOfflineImage(index1, index);
                                                             },
-                                                            child: assetImage(AppAssets.closeIcon, height: h * 0.025),
+                                                            child: assetImage(AppAssets.closeIcon,
+                                                                height: h * 0.025),
                                                           ),
                                                   ),
                                                 ],
@@ -390,8 +407,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                     padding: EdgeInsets.only(right: w * 0.04),
                                                     child: assetImage(AppAssets.cameraIcon, scale: 2),
                                                   ),
-                                                  AppString.capturePhoto
-                                                      .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                                  AppString.capturePhoto.boldRobotoTextStyle(
+                                                      fontSize: 16, fontColor: backGroundColor),
                                                 ],
                                               ),
                                             ),
@@ -421,71 +438,102 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                       .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
                                 ),
                               )
-                            : Row(
+                            : Column(
                                 children: [
-                                  if (preferences.getString(SharedPreference.userType) != "maker") ...[
-                                    Expanded(
-                                      child: controller.offlineTypeDetail.checkTemplates.isNotEmpty
-                                          ? controller.rejectDataApiResponse.status == Status.LOADING
-                                              ? Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.03),
-                                                  child: showCircular())
-                                              : Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.025),
-                                                  child: MaterialButton(
-                                                    onPressed: () async {
-                                                      await controller.networkController.checkConnectivity();
-                                                      if (controller.networkController.isResult == true) {
-                                                        // errorSnackBar("Check connection",
-                                                        //     "Please turn on your internet connection !");
-                                                        controller.rejectOfflineData();
-                                                      } else {
-                                                        await controller.rejectCheckListController();
-                                                      }
-                                                    },
-                                                    color: redColor,
-                                                    height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                    shape:
-                                                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                                    child: Center(
-                                                      child: AppString.reject.boldRobotoTextStyle(
-                                                          fontSize: 16, fontColor: backGroundColor),
+                                  controller.rejectDataApiResponse.status == Status.LOADING
+                                      ? Padding(
+                                          padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                          child: showCircular())
+                                      : Padding(
+                                          padding: EdgeInsets.only(top: h * 0.025),
+                                          child: MaterialButton(
+                                            onPressed: () async {
+                                              await controller.uploadCheckListController(isDraft: "yes");
+                                            },
+                                            color: appColor,
+                                            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                                            shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(10)),
+                                            child: Center(
+                                              child: AppString.saveAsDraft.boldRobotoTextStyle(
+                                                  fontSize: 16, fontColor: backGroundColor),
+                                            ),
+                                          ),
+                                        ),
+                                  Row(
+                                    children: [
+                                      if (preferences.getString(SharedPreference.userType) != "maker") ...[
+                                        Expanded(
+                                          child: controller.offlineTypeDetail.checkTemplates!.isNotEmpty
+                                              ? controller.rejectDataApiResponse.status == Status.LOADING
+                                                  ? Padding(
+                                                      padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                      child: showCircular())
+                                                  : Padding(
+                                                      padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                      child: MaterialButton(
+                                                        onPressed: () async {
+                                                          await controller.networkController
+                                                              .checkConnectivity();
+                                                          if (controller.networkController.isResult == true) {
+                                                            // errorSnackBar("Check connection",
+                                                            //     "Please turn on your internet connection !");
+                                                            controller.rejectOfflineData();
+                                                          } else {
+                                                            await controller.rejectCheckListController();
+                                                          }
+                                                        },
+                                                        color: redColor,
+                                                        height: Responsive.isDesktop(context)
+                                                            ? h * 0.078
+                                                            : h * 0.058,
+                                                        shape: RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.circular(10)),
+                                                        child: Center(
+                                                          child: AppString.reject.boldRobotoTextStyle(
+                                                              fontSize: 16, fontColor: backGroundColor),
+                                                        ),
+                                                      ),
+                                                    )
+                                              : const SizedBox(),
+                                        ),
+                                        (w * 0.03).addWSpace(),
+                                      ],
+                                      Expanded(
+                                        child: controller.offlineTypeDetail.checkTemplates!.isNotEmpty
+                                            ? controller.uploadDataApiResponse.status == Status.LOADING
+                                                ? Padding(
+                                                    padding: EdgeInsets.symmetric(vertical: h * 0.03),
+                                                    child: showCircular())
+                                                : Padding(
+                                                    padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                    child: MaterialButton(
+                                                      onPressed: () async {
+                                                        await controller.networkController
+                                                            .checkConnectivity();
+                                                        if (controller.networkController.isResult == true) {
+                                                          controller.addOfflineData();
+                                                        } else {
+                                                          await controller.uploadCheckListController(
+                                                              isDraft: "no");
+                                                        }
+                                                      },
+                                                      color: Colors.black,
+                                                      height: Responsive.isDesktop(context)
+                                                          ? h * 0.078
+                                                          : h * 0.058,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(10),
+                                                      ),
+                                                      child: Center(
+                                                        child: AppString.submit.boldRobotoTextStyle(
+                                                            fontSize: 16, fontColor: backGroundColor),
+                                                      ),
                                                     ),
-                                                  ),
-                                                )
-                                          : const SizedBox(),
-                                    ),
-                                    (w * 0.03).addWSpace(),
-                                  ],
-                                  Expanded(
-                                    child: controller.offlineTypeDetail.checkTemplates.isNotEmpty
-                                        ? controller.uploadDataApiResponse.status == Status.LOADING
-                                            ? Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.03),
-                                                child: showCircular())
-                                            : Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.025),
-                                                child: MaterialButton(
-                                                  onPressed: () async {
-                                                    await controller.networkController.checkConnectivity();
-                                                    if (controller.networkController.isResult == true) {
-                                                      controller.addOfflineData();
-                                                    } else {
-                                                      await controller.uploadCheckListController();
-                                                    }
-                                                  },
-                                                  color: Colors.black,
-                                                  height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(10),
-                                                  ),
-                                                  child: Center(
-                                                    child: AppString.submit
-                                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
-                                                  ),
-                                                ),
-                                              )
-                                        : const SizedBox(),
+                                                  )
+                                            : const SizedBox(),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
@@ -519,7 +567,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   .capitalizeFirst
                                                   .toString()
                                                   .regularBarlowTextStyle(
-                                                      fontSize: 16, maxLine: 10, textOverflow: TextOverflow.ellipsis),
+                                                      fontSize: 16,
+                                                      maxLine: 10,
+                                                      textOverflow: TextOverflow.ellipsis),
                                             ),
                                             (w * 0.02).addWSpace(),
                                             DropdownButton(
@@ -547,7 +597,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ],
                                         ),
                                       ),
-                                      if (controller.activityData?.lineData?[index].value.toString().toLowerCase() ==
+                                      if (controller.activityData?.lineData?[index].value
+                                              .toString()
+                                              .toLowerCase() ==
                                           "no") ...[
                                         AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
                                         (h * 0.015).addHSpace(),
@@ -563,8 +615,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             fillColor: containerColor,
                                             hintText: AppString.writeHere,
                                             hintStyle: textFieldHintTextStyle,
-                                            contentPadding:
-                                                EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
+                                                .copyWith(top: h * 0.03),
                                             enabledBorder: OutlineInputBorder(
                                               borderRadius: BorderRadius.circular(10),
                                               borderSide: const BorderSide(
@@ -579,10 +631,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             ),
                                           ),
                                         ),
-                                        if (controller.activityData!.lineData![index].imageList.isNotEmpty) ...[
+                                        if (controller
+                                            .activityData!.lineData![index].imageList.isNotEmpty) ...[
                                           (h * 0.03).addHSpace(),
                                           GridView.builder(
-                                            itemCount: controller.activityData?.lineData?[index].imageList.length,
+                                            itemCount:
+                                                controller.activityData?.lineData?[index].imageList.length,
                                             physics: const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
                                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -599,13 +653,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       border: Border.all(color: blackColor, width: 1.2),
                                                       borderRadius: BorderRadius.circular(10),
                                                       image: DecorationImage(
-                                                          image: controller
-                                                                  .activityData?.lineData?[index].imageList[index1]
+                                                          image: controller.activityData?.lineData?[index]
+                                                                  .imageList[index1]
                                                                   .contains('http://')
-                                                              ? NetworkImage(controller
-                                                                  .activityData?.lineData?[index].imageList[index1])
+                                                              ? NetworkImage(controller.activityData
+                                                                  ?.lineData?[index].imageList[index1])
                                                               : FileImage(
-                                                                  File(controller.activityData?.lineData?[index]
+                                                                  File(controller
+                                                                          .activityData
+                                                                          ?.lineData?[index]
                                                                           .imageList[index1] ??
                                                                       ""),
                                                                 ) as ImageProvider,
@@ -630,16 +686,23 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               backgroundColor: Colors.white,
                                                               child: Container(
                                                                 height: h * 0.52,
-                                                                width: Responsive.isDesktop(context) ? w * 0.5 : w,
+                                                                width: Responsive.isDesktop(context)
+                                                                    ? w * 0.5
+                                                                    : w,
                                                                 decoration: BoxDecoration(
-                                                                  border: Border.all(color: blackColor, width: 1.2),
+                                                                  border: Border.all(
+                                                                      color: blackColor, width: 1.2),
                                                                   borderRadius: BorderRadius.circular(15),
                                                                   image: DecorationImage(
-                                                                      image: controller.activityData?.lineData?[index]
+                                                                      image: controller
+                                                                              .activityData
+                                                                              ?.lineData?[index]
                                                                               .imageList[index1]
                                                                               .contains('http://')
-                                                                          ? NetworkImage(controller.activityData
-                                                                              ?.lineData?[index].imageList[index1])
+                                                                          ? NetworkImage(controller
+                                                                              .activityData
+                                                                              ?.lineData?[index]
+                                                                              .imageList[index1])
                                                                           : FileImage(
                                                                               File(controller
                                                                                       .activityData
@@ -665,9 +728,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                         border: Border.all(color: blackColor),
                                                                       ),
                                                                       child: Center(
-                                                                        child:
-                                                                            const Icon(Icons.close, color: Colors.black)
-                                                                                .paddingAll(10),
+                                                                        child: const Icon(Icons.close,
+                                                                                color: Colors.black)
+                                                                            .paddingAll(10),
                                                                       ),
                                                                     ),
                                                                   ),
@@ -686,13 +749,17 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                           ),
                                                         ),
                                                         child: Icon(Icons.remove_red_eye,
-                                                            size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                                                            size: Responsive.isDesktop(context)
+                                                                ? h * 0.037
+                                                                : h * 0.025,
                                                             color: Colors.white),
                                                       ),
                                                     ),
                                                   ),
                                                   Positioned(
-                                                    right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
+                                                    right: Responsive.isDesktop(context)
+                                                        ? -w * 0.010
+                                                        : -w * 0.015,
                                                     top: -h * 0.008,
                                                     child: !controller.isEdit
                                                         ? const SizedBox()
@@ -701,8 +768,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               controller.removeImage(index1, index);
                                                             },
                                                             child: Center(
-                                                                child:
-                                                                    assetImage(AppAssets.closeIcon, height: h * 0.035)),
+                                                                child: assetImage(AppAssets.closeIcon,
+                                                                    height: h * 0.035)),
                                                           ),
                                                   ),
                                                 ],
@@ -730,8 +797,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                     padding: EdgeInsets.only(right: w * 0.04),
                                                     child: assetImage(AppAssets.cameraIcon, scale: 2),
                                                   ),
-                                                  AppString.capturePhoto
-                                                      .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                                  AppString.capturePhoto.boldRobotoTextStyle(
+                                                      fontSize: 16, fontColor: backGroundColor),
                                                 ],
                                               ),
                                             ),
@@ -757,63 +824,94 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                   color: appColor,
                                 ),
                                 child: Center(
-                                  child:
-                                      AppString.submitted.boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
+                                  child: AppString.submitted
+                                      .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor),
                                 ),
                               )
-                            : Row(
+                            : Column(
                                 children: [
-                                  if (preferences.getString(SharedPreference.userType) != "maker") ...[
-                                    Expanded(
-                                      child: controller.activityData?.lineData?.isNotEmpty ?? false
-                                          ? controller.rejectDataApiResponse.status == Status.LOADING
-                                              ? Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.03),
-                                                  child: showCircular())
-                                              : Padding(
-                                                  padding: EdgeInsets.symmetric(vertical: h * 0.025),
-                                                  child: MaterialButton(
-                                                    onPressed: () async {
-                                                      await controller.rejectCheckListController();
-                                                    },
-                                                    color: redColor,
-                                                    height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                    shape:
-                                                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                                    child: Center(
-                                                      child: AppString.reject.boldRobotoTextStyle(
-                                                          fontSize: 16, fontColor: backGroundColor),
+                                  controller.rejectDataApiResponse.status == Status.LOADING
+                                      ? Padding(
+                                          padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                          child: showCircular())
+                                      : Padding(
+                                          padding: EdgeInsets.only(top: h * 0.025),
+                                          child: MaterialButton(
+                                            onPressed: () async {
+                                              await controller.uploadCheckListController(isDraft: "yes");
+                                            },
+                                            color: appColor,
+                                            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                                            shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(10)),
+                                            child: Center(
+                                              child: AppString.saveAsDraft.boldRobotoTextStyle(
+                                                  fontSize: 16, fontColor: backGroundColor),
+                                            ),
+                                          ),
+                                        ),
+                                  Row(
+                                    children: [
+                                      if (preferences.getString(SharedPreference.userType) != "maker") ...[
+                                        Expanded(
+                                          child: controller.activityData?.lineData?.isNotEmpty ?? false
+                                              ? controller.rejectDataApiResponse.status == Status.LOADING
+                                                  ? Padding(
+                                                      padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                      child: showCircular())
+                                                  : Padding(
+                                                      padding:
+                                                          EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
+                                                      child: MaterialButton(
+                                                        onPressed: () async {
+                                                          await controller.rejectCheckListController();
+                                                        },
+                                                        color: redColor,
+                                                        height: Responsive.isDesktop(context)
+                                                            ? h * 0.078
+                                                            : h * 0.058,
+                                                        shape: RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.circular(10)),
+                                                        child: Center(
+                                                          child: AppString.reject.boldRobotoTextStyle(
+                                                              fontSize: 16, fontColor: backGroundColor),
+                                                        ),
+                                                      ),
+                                                    )
+                                              : const SizedBox(),
+                                        ),
+                                        (w * 0.03).addWSpace(),
+                                      ],
+                                      Expanded(
+                                        child: controller.activityData?.lineData?.isNotEmpty ?? false
+                                            ? controller.uploadDataApiResponse.status == Status.LOADING
+                                                ? Padding(
+                                                    padding: EdgeInsets.symmetric(vertical: h * 0.025),
+                                                    child: showCircular())
+                                                : Padding(
+                                                    padding:
+                                                        EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
+                                                    child: MaterialButton(
+                                                      onPressed: () async {
+                                                        await controller.uploadCheckListController(
+                                                            isDraft: "no");
+                                                      },
+                                                      color: Colors.black,
+                                                      height: Responsive.isDesktop(context)
+                                                          ? h * 0.078
+                                                          : h * 0.058,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(10),
+                                                      ),
+                                                      child: Center(
+                                                        child: AppString.submit.boldRobotoTextStyle(
+                                                            fontSize: 16, fontColor: backGroundColor),
+                                                      ),
                                                     ),
-                                                  ),
-                                                )
-                                          : const SizedBox(),
-                                    ),
-                                    (w * 0.03).addWSpace(),
-                                  ],
-                                  Expanded(
-                                    child: controller.activityData?.lineData?.isNotEmpty ?? false
-                                        ? controller.uploadDataApiResponse.status == Status.LOADING
-                                            ? Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.03),
-                                                child: showCircular())
-                                            : Padding(
-                                                padding: EdgeInsets.symmetric(vertical: h * 0.025),
-                                                child: MaterialButton(
-                                                  onPressed: () async {
-                                                    await controller.uploadCheckListController();
-                                                  },
-                                                  color: Colors.black,
-                                                  height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(10),
-                                                  ),
-                                                  child: Center(
-                                                    child: AppString.submit
-                                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
-                                                  ),
-                                                ),
-                                              )
-                                        : const SizedBox(),
+                                                  )
+                                            : const SizedBox(),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),

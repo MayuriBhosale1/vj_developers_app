@@ -32,6 +32,9 @@ class ProjectDetailsController extends GetxController {
           getTowerChecklistController();
         }
         String? rowData = preferences.getString(SharedPreference.offlineFlatFloorData);
+
+        log('rowData---------->>>>>> $rowData');
+
         if (rowData!.isNotEmpty) {
           final data = OfflineGetAllProjectFlatFloorData.fromJson(jsonDecode(rowData));
           data.flatFloorInfo?.forEach((element) {
@@ -40,8 +43,10 @@ class ProjectDetailsController extends GetxController {
             }
           });
 
+          log('flatFloorData?.detailsLine---------->>>>>> ${jsonEncode(flatFloorData)}');
+
           detailsLine =
-              flatFloorData?.detailsLine?.where((element) => element.id.toString() == checkListId).first;
+              flatFloorData?.detailLines?.where((element) => element.lineId.toString() == checkListId).first;
 
           log('flatFloorInfo----DATA------>>>>>> $flatFloorData');
           log('flatFloorInfo----ENCODE------>>>>>> ${jsonEncode(flatFloorData)}');

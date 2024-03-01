@@ -101,9 +101,13 @@ class EditActivityController extends GetxController {
   }
 
   Future<void> setOfflineData() async {
+    print('hihihihihihihih');
     String rowData = preferences.getString(SharedPreference.checkPointData).toString();
 
+    log('rowData---------->>>>>> ${rowData}');
+
     if (rowData.isNotEmpty && networkController.isResult == true) {
+      log('element.name-----------');
       dataModelOffline = DataModelOffline.fromJson(jsonDecode(rowData));
 
       for (var element in dataModelOffline.storeData) {
@@ -113,7 +117,7 @@ class EditActivityController extends GetxController {
           offlineTypeDetail.activityStatus = element.activityStatus;
 
           offlineTypeDetail.id = element.id;
-          offlineTypeDetail.activityProcess = element.activityProcess;
+          offlineTypeDetail.activityTypeProgress = element.activityProcess.toString();
           offlineTypeDetail.name = element.name;
           changeStatus();
           log('element.checkListData---------->>>>>> ${element.checkListData}');
@@ -133,14 +137,12 @@ class EditActivityController extends GetxController {
           }
 
           offlineTypeDetail.checkTemplates = checkTemplates;
-
-          log('checkTemplates---------->>>>>> $checkTemplates');
-          log('offlineTypeDetail?.checkTemplates---------->>>>>> ${offlineTypeDetail.checkTemplates}');
         } else {
           data?.typeDetails?.forEach(
             (element) {
-              if (element.first.id.toString() == constData?.activityId.toString()) {
-                offlineTypeDetail = element.first;
+              if (element.id.toString() == constData?.activityId.toString()) {
+                offlineTypeDetail = element;
+
                 changeStatus();
               }
             },
@@ -150,9 +152,14 @@ class EditActivityController extends GetxController {
     } else {
       data?.typeDetails?.forEach(
         (element) {
-          if (element.first.id.toString() == constData?.activityId.toString()) {
-            offlineTypeDetail = element.first;
-            changeStatus();
+          log('element.id---------->>>>>> ${element.id}');
+
+          if (element.id.toString() == constData?.activityId.toString()) {
+            offlineTypeDetail = element;
+
+            log('offlineTypeDetail---------->>>>>> ${offlineTypeDetail.lineId}');
+
+            // changeStatus();
           }
         },
       );
@@ -162,6 +169,8 @@ class EditActivityController extends GetxController {
   }
 
   changeStatus() {
+    log('offlineTypeDetail.activityStatus---------->>>>>> ${offlineTypeDetail.activityStatus}');
+
     networkController.checkConnectivity().then(
       (value) {
         if (networkController.isResult == true) {
@@ -202,9 +211,9 @@ class EditActivityController extends GetxController {
             (value1) {
               if (value1 != true) {
                 if (networkController.isResult == true) {
-                  offlineTypeDetail.checkTemplates[index].imageList.add(imgFile);
+                  offlineTypeDetail.checkTemplates?[index].imageList.add(imgFile);
 
-                  log('imgFile----------- ${offlineTypeDetail.checkTemplates[index].imageList}');
+                  log('imgFile----------- ${offlineTypeDetail.checkTemplates?[index].imageList}');
                 } else {
                   activityData?.lineData?[index].imageList.add(imgFile);
                 }
@@ -234,13 +243,13 @@ class EditActivityController extends GetxController {
   }
 
   changeOfflineDropDownValue(int index, String newValue) {
-    offlineTypeDetail.checkTemplates[index].isPass = newValue;
+    offlineTypeDetail.checkTemplates?[index].isPass = newValue;
     update();
     changeStatus();
   }
 
   removeOfflineImage(int id, int index) {
-    offlineTypeDetail.checkTemplates[index].imageList.removeAt(id);
+    offlineTypeDetail.checkTemplates?[index].imageList.removeAt(id);
     update();
     changeStatus();
   }
@@ -253,14 +262,14 @@ class EditActivityController extends GetxController {
 
   ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
 
-  Future<dynamic> uploadCheckListController() async {
-    if (activityData?.lineData
-            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
+  Future<dynamic> uploadCheckListController({required String isDraft}) async {
+    if (activityData?.lineData?.any((element) =>
+            element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData
-            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData?.any(
+            (element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else {
@@ -299,6 +308,7 @@ class EditActivityController extends GetxController {
 
       Map<String, dynamic> body = {
         "user_id": userId,
+        "is_draft": isDraft,
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
       };
@@ -312,7 +322,8 @@ class EditActivityController extends GetxController {
         if (response.status == "SUCCESS" || response.status == "Maker") {
           Get.back();
           await Future.delayed(const Duration(milliseconds: 500));
-          successSnackBar("Success", 'Checklist data updated successfully');
+          successSnackBar("Success",
+              isDraft == "yes" ? 'Checklist data saved successfully' : 'Checklist data updated successfully');
         }
         log("_makerUploadDataApiResponse==>$response");
       } catch (e) {
@@ -330,13 +341,13 @@ class EditActivityController extends GetxController {
   ApiResponse get rejectDataApiResponse => _rejectDataApiResponse;
 
   Future<dynamic> rejectCheckListController() async {
-    if (activityData?.lineData
-            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
+    if (activityData?.lineData?.any((element) =>
+            element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData
-            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData?.any(
+            (element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else {
@@ -418,7 +429,8 @@ class EditActivityController extends GetxController {
     Map<String, dynamic> body = {"id": id};
 
     try {
-      GetCheckPointDetailsByActivityTypeId response = await ProjectRepo().getChecklistByActivityTypeId(body: body);
+      GetCheckPointDetailsByActivityTypeId response =
+          await ProjectRepo().getChecklistByActivityTypeId(body: body);
       _getCheckpointDataApiResponse = ApiResponse.complete(response);
 
       log("_getCheckpointDataApiResponse==>$response");
@@ -430,13 +442,13 @@ class EditActivityController extends GetxController {
   }
 
   addOfflineData() async {
-    if (offlineTypeDetail.checkTemplates
-            .any((element) => element.controller.text.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
+    if (offlineTypeDetail.checkTemplates?.any((element) =>
+            element.controller.text.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (offlineTypeDetail.checkTemplates
-            .any((element) => element.imageList.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
+    } else if (offlineTypeDetail.checkTemplates?.any(
+            (element) => element.imageList.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else {
@@ -449,7 +461,7 @@ class EditActivityController extends GetxController {
       List<Map<String, dynamic>> checkListData = [];
       List imageData = [];
 
-      for (var element in offlineTypeDetail.checkTemplates) {
+      for (var element in offlineTypeDetail.checkTemplates!) {
         imageData = [];
         for (var element1 in element.imageList) {
           if (!element1.contains('http')) {
@@ -479,25 +491,29 @@ class EditActivityController extends GetxController {
         );
       }
 
-      String status =
-          (preferences.getString(SharedPreference.userType) == "maker" && offlineTypeDetail.activityStatus == "draft")
-              ? "submit"
-              : (preferences.getString(SharedPreference.userType) == "checker" &&
-                      offlineTypeDetail.activityStatus == "submit")
-                  ? "checked"
-                  : "approve";
+      String status = (preferences.getString(SharedPreference.userType) == "maker" &&
+              offlineTypeDetail.activityStatus == "draft")
+          ? "submit"
+          : (preferences.getString(SharedPreference.userType) == "checker" &&
+                  offlineTypeDetail.activityStatus == "submit")
+              ? "checked"
+              : "approve";
 
       Map<String, dynamic> body = {
         "user_id": userId,
-        "activity_type_id": offlineTypeDetail.activityId,
+        "activity_type_id": offlineTypeDetail.id,
         "checklist_line": checkListData,
-        "activity_type_progress": offlineTypeDetail.activityProcess,
+        "activity_type_progress": offlineTypeDetail.activityTypeProgress,
         "id": offlineTypeDetail.id,
         "activity_status": status,
         "name": offlineTypeDetail.name,
       };
 
-      dataModelOffline.storeData.removeWhere((element) => element.activityTypeId == offlineTypeDetail.activityId);
+      dataModelOffline.storeData.removeWhere((element) {
+        log('element.activityTypeId---------->>>>>> ${element.activityTypeId}');
+        log('offlineTypeDetail.id---------->>>>>> ${offlineTypeDetail.id}');
+        return element.activityTypeId == offlineTypeDetail.id;
+      });
 
       dataModelOffline.storeData.add(StoreData.fromJson(body));
 
@@ -510,7 +526,8 @@ class EditActivityController extends GetxController {
       await Future.delayed(const Duration(milliseconds: 500));
       setOfflineData();
 
-      successSnackBar("Data saved", "Checklist data saved but please sync data when you have internet connection!");
+      successSnackBar(
+          "Data saved", "Checklist data saved but please sync data when you have internet connection!");
     }
   }
 
@@ -524,7 +541,7 @@ class EditActivityController extends GetxController {
     List<Map<String, dynamic>> checkListData = [];
     List imageData = [];
 
-    for (var element in offlineTypeDetail.checkTemplates) {
+    for (var element in offlineTypeDetail.checkTemplates!) {
       imageData = element.imageList;
 
       checkListData.add(
@@ -542,23 +559,23 @@ class EditActivityController extends GetxController {
       );
     }
 
-    String status =
-        preferences.getString(SharedPreference.userType) == "checker" && offlineTypeDetail.activityStatus == "submit"
-            ? "draft"
-            : "submit";
+    String status = preferences.getString(SharedPreference.userType) == "checker" &&
+            offlineTypeDetail.activityStatus == "submit"
+        ? "draft"
+        : "submit";
 
     Map<String, dynamic> body = {
       "user_id": userId,
-      "activity_type_id": offlineTypeDetail.activityId,
+      "activity_type_id": offlineTypeDetail.id,
       "checklist_line": checkListData,
-      "activity_type_progress": offlineTypeDetail.activityProcess,
+      "activity_type_progress": offlineTypeDetail.activityTypeProgress,
       "id": offlineTypeDetail.id,
       "activity_status": status,
       "name": offlineTypeDetail.name,
       "isRejected": true
     };
 
-    dataModelOffline.storeData.removeWhere((element) => element.activityTypeId == offlineTypeDetail.activityId);
+    dataModelOffline.storeData.removeWhere((element) => element.activityTypeId == offlineTypeDetail.id);
 
     dataModelOffline.storeData.add(StoreData.fromJson(body));
 

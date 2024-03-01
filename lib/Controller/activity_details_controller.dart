@@ -47,8 +47,8 @@ class ActivityDetailsController extends GetxController {
       offlineFlatDetail = Get.arguments["data"];
       offlineFlatDetail?.activityDetails?.forEach(
         (element) {
-          if (element.first.id.toString() == id) {
-            offlineActivityDetail = element.first;
+          if (element.id.toString() == id) {
+            offlineActivityDetail = element;
           }
         },
       );
@@ -56,8 +56,8 @@ class ActivityDetailsController extends GetxController {
       offlineFoorDetail = Get.arguments["data"];
       offlineFoorDetail?.activityDetails?.forEach(
         (element) {
-          if (element.first.id.toString() == id) {
-            offlineActivityDetail = element.first;
+          if (element.id.toString() == id) {
+            offlineActivityDetail = element;
           }
         },
       );
@@ -68,11 +68,11 @@ class ActivityDetailsController extends GetxController {
   String status = '';
 
   setStatus(index) {
-    if (offlineActivityDetail?.typeDetails?[index].first.activityStatus ==
+    if (offlineActivityDetail?.typeDetails?[index].activityStatus ==
         "submit") {
       status = "Maker";
     } else if (offlineActivityDetail
-            ?.typeDetails?[index].first.activityStatus ==
+            ?.typeDetails?[index].activityStatus ==
         "approve") {
       status = "Approver";
     } else {

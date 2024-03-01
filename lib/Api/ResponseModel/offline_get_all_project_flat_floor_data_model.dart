@@ -2,12 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-OfflineGetAllProjectFlatFloorData offlineGetAllProjectFlatFloorDataFromJson(
-        String str) =>
+OfflineGetAllProjectFlatFloorData offlineGetAllProjectFlatFloorDataFromJson(String str) =>
     OfflineGetAllProjectFlatFloorData.fromJson(json.decode(str));
 
-String offlineGetAllProjectFlatFloorDataToJson(
-        OfflineGetAllProjectFlatFloorData data) =>
+String offlineGetAllProjectFlatFloorDataToJson(OfflineGetAllProjectFlatFloorData data) =>
     json.encode(data.toJson());
 
 class OfflineGetAllProjectFlatFloorData {
@@ -21,27 +19,55 @@ class OfflineGetAllProjectFlatFloorData {
     this.flatFloorInfo,
   });
 
-  factory OfflineGetAllProjectFlatFloorData.fromJson(
-          Map<String, dynamic> json) =>
+  factory OfflineGetAllProjectFlatFloorData.fromJson(Map<String, dynamic> json) =>
       OfflineGetAllProjectFlatFloorData(
         status: json["status"].toString(),
         message: json["message"].toString(),
         flatFloorInfo: json["flat_floor_info"] == null
             ? []
-            : List<OfflineFlatFloorInfo>.from(json["flat_floor_info"]!
-                .map((x) => OfflineFlatFloorInfo.fromJson(x))),
+            : List<OfflineFlatFloorInfo>.from(
+                json["flat_floor_info"]!.map((x) => OfflineFlatFloorInfo.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "status": status,
         "message": message,
-        "flat_floor_info": flatFloorInfo == null
-            ? []
-            : List<dynamic>.from(flatFloorInfo!.map((x) => x.toJson())),
+        "flat_floor_info":
+            flatFloorInfo == null ? [] : List<dynamic>.from(flatFloorInfo!.map((x) => x.toJson())),
       };
 }
 
 class OfflineFlatFloorInfo {
+  String? name;
+  String? image;
+  int? projectId;
+  List<OfflineDetailsLine>? detailLines;
+
+  OfflineFlatFloorInfo({
+    this.name,
+    this.image,
+    this.projectId,
+    this.detailLines,
+  });
+
+  factory OfflineFlatFloorInfo.fromJson(Map<String, dynamic> json) => OfflineFlatFloorInfo(
+        name: json["name"].toString(),
+        image: json["image"].toString(),
+        projectId: json["project_id"],
+        detailLines: json["detail_lines"] == null
+            ? []
+            : List<OfflineDetailsLine>.from(json["detail_lines"]!.map((x) => OfflineDetailsLine.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "image": image,
+        "project_id": projectId,
+        "detail_lines": detailLines == null ? [] : List<dynamic>.from(detailLines!.map((x) => x.toJson())),
+      };
+}
+
+/*class OfflineFlatFloorInfo {
   String? name;
   String? image;
   int? projectId;
@@ -54,32 +80,60 @@ class OfflineFlatFloorInfo {
     this.detailsLine,
   });
 
-  factory OfflineFlatFloorInfo.fromJson(Map<String, dynamic> json) =>
-      OfflineFlatFloorInfo(
+  factory OfflineFlatFloorInfo.fromJson(Map<String, dynamic> json) => OfflineFlatFloorInfo(
         name: json["name"].toString(),
         image: json["image"].toString(),
         projectId: json["project_id"],
-        detailsLine: json["details_line"] == null
+        detailsLine: json["detail_lines"] == null
             ? []
-            : List<OfflineDetailsLine>.from(json["details_line"]!
-                .map((x) => OfflineDetailsLine.fromJson(x))),
+            : List<OfflineDetailsLine>.from(json["detail_lines"]!.map((x) => OfflineDetailsLine.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "image": image,
         "project_id": projectId,
-        "details_line": detailsLine == null
-            ? []
-            : List<dynamic>.from(detailsLine!.map((x) => x.toJson())),
+        "detail_lines": detailsLine == null ? [] : List<dynamic>.from(detailsLine!.map((x) => x.toJson())),
       };
-}
+}*/
 
 class OfflineDetailsLine {
   String? name;
   String? image;
+  int? lineId;
+  List<OfflineBuildingInfo>? towerDetails;
+
+  OfflineDetailsLine({
+    this.name,
+    this.image,
+    this.lineId,
+    this.towerDetails,
+  });
+
+  factory OfflineDetailsLine.fromJson(Map<String, dynamic> json) => OfflineDetailsLine(
+        name: json["name"].toString(),
+        image: json["image"].toString(),
+        lineId: json["line_id"],
+        towerDetails: json["tower_details"] == null
+            ? []
+            : List<OfflineBuildingInfo>.from(
+                json["tower_details"]!.map((x) => OfflineBuildingInfo.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "image": image,
+        "line_id": lineId,
+        "tower_details": towerDetails == null ? [] : List<dynamic>.from(towerDetails!.map((x) => x.toJson())),
+      };
+}
+
+/*
+class OfflineDetailsLine {
+  String? name;
+  String? image;
   int? id;
-  List<List<OfflineBuildingInfo>>? buildingInfo;
+  List<OfflineBuildingInfo>? buildingInfo;
 
   OfflineDetailsLine({
     this.name,
@@ -88,34 +142,33 @@ class OfflineDetailsLine {
     this.buildingInfo,
   });
 
-  factory OfflineDetailsLine.fromJson(Map<String, dynamic> json) =>
-      OfflineDetailsLine(
+  factory OfflineDetailsLine.fromJson(Map<String, dynamic> json) => OfflineDetailsLine(
         name: json["name"].toString(),
         image: json["image"].toString(),
         id: json["id"],
-        buildingInfo: json["building_info"] == null
+        buildingInfo: json["tower_details"] == null
             ? []
-            : List<List<OfflineBuildingInfo>>.from(json["building_info"]!.map(
-                (x) => List<OfflineBuildingInfo>.from(
-                    x.map((x) => OfflineBuildingInfo.fromJson(x))))),
+            : List<OfflineBuildingInfo>.from(
+                json["tower_details"]!.map((x) => OfflineBuildingInfo.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "image": image,
         "id": id,
-        "building_info": buildingInfo == null
+        "tower_details": buildingInfo == null
             ? []
-            : List<dynamic>.from(buildingInfo!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+            : buildingInfo == null
+                ? []
+                : List<dynamic>.from(buildingInfo!.map((x) => x.toJson())),
       };
-}
+}*/
 
 class OfflineBuildingInfo {
   String? name;
   int? id;
-  List<List<OfflineFoorDetail>>? foorDetails;
-  List<List<OfflineFlatDetail>>? flatDetails;
+  List<OfflineFoorDetail>? foorDetails;
+  List<OfflineFlatDetail>? flatDetails;
 
   OfflineBuildingInfo({
     this.name,
@@ -124,77 +177,134 @@ class OfflineBuildingInfo {
     this.flatDetails,
   });
 
-  factory OfflineBuildingInfo.fromJson(Map<String, dynamic> json) =>
-      OfflineBuildingInfo(
+  factory OfflineBuildingInfo.fromJson(Map<String, dynamic> json) => OfflineBuildingInfo(
         name: json["name"].toString(),
         id: json["id"],
         foorDetails: json["foor_details"] == null
             ? []
-            : List<List<OfflineFoorDetail>>.from(json["foor_details"]!.map(
-                (x) => List<OfflineFoorDetail>.from(
-                    x.map((x) => OfflineFoorDetail.fromJson(x))))),
+            : List<OfflineFoorDetail>.from(json["foor_details"]!.map((x) => OfflineFoorDetail.fromJson(x))),
         flatDetails: json["flat_details"] == null
             ? []
-            : List<List<OfflineFlatDetail>>.from(json["flat_details"]!.map(
-                (x) => List<OfflineFlatDetail>.from(
-                    x.map((x) => OfflineFlatDetail.fromJson(x))))),
+            : List<OfflineFlatDetail>.from(json["flat_details"]!.map((x) => OfflineFlatDetail.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "id": id,
-        "foor_details": foorDetails == null
-            ? []
-            : List<dynamic>.from(foorDetails!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
-        "flat_details": foorDetails == null
-            ? []
-            : List<dynamic>.from(flatDetails!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+        "foor_details": foorDetails == null ? [] : List<dynamic>.from(foorDetails!.map((x) => x.toJson())),
+        "flat_details": flatDetails == null ? [] : List<dynamic>.from(flatDetails!.map((x) => x.toJson())),
       };
 }
 
-class OfflineFoorDetail {
+/*class OfflineBuildingInfo {
   String? name;
   int? id;
-  int? florNo;
-  List<List<OfflineActivityDetail>>? activityDetails;
+  List<OfflineFoorDetail>? foorDetails;
+  List<OfflineFlatDetail>? flatDetails;
+
+  OfflineBuildingInfo({
+    this.name,
+    this.id,
+    this.foorDetails,
+    this.flatDetails,
+  });
+
+  factory OfflineBuildingInfo.fromJson(Map<String, dynamic> json) => OfflineBuildingInfo(
+        name: json["name"].toString(),
+        id: json["id"],
+        foorDetails: json["foor_details"] == null
+            ? []
+            : List<OfflineFoorDetail>.from(json["foor_details"]!.map((x) => OfflineFoorDetail.fromJson(x))),
+        flatDetails: json["flat_details"] == null
+            ? []
+            : List<OfflineFlatDetail>.from(json["flat_details"]!.map((x) => OfflineFlatDetail.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "id": id,
+        "foor_details": foorDetails == null ? [] : List<dynamic>.from(foorDetails!.map((x) => x.toJson())),
+        "flat_details": flatDetails == null ? [] : List<dynamic>.from(flatDetails!.map((x) => x.toJson())),
+      };
+}*/
+
+class OfflineFoorDetail {
+  int? lineId;
+  String? name;
+  dynamic id;
+  String? florNo;
+  List<OfflineActivityDetail>? activityDetails;
 
   OfflineFoorDetail({
+    this.lineId,
     this.name,
     this.id,
     this.florNo,
     this.activityDetails,
   });
 
-  factory OfflineFoorDetail.fromJson(Map<String, dynamic> json) =>
-      OfflineFoorDetail(
+  factory OfflineFoorDetail.fromJson(Map<String, dynamic> json) => OfflineFoorDetail(
+        lineId: json["line_id"],
+        name: json["name"],
+        id: json["id"],
+        florNo: json["flor_no"].toString(),
+        activityDetails: json["activity_details"] == null
+            ? []
+            : List<OfflineActivityDetail>.from(
+                json["activity_details"]!.map((x) => OfflineActivityDetail.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "line_id": lineId,
+        "name": name,
+        "id": id,
+        "flor_no": florNo,
+        "activity_details":
+            activityDetails == null ? [] : List<dynamic>.from(activityDetails!.map((x) => x.toJson())),
+      };
+}
+
+/*class OfflineFoorDetail {
+  String? name;
+  int? lineId;
+  int? id;
+  int? florNo;
+  List<OfflineActivityDetail>? activityDetails;
+
+  OfflineFoorDetail({
+    this.name,
+    this.lineId,
+    this.id,
+    this.florNo,
+    this.activityDetails,
+  });
+
+  factory OfflineFoorDetail.fromJson(Map<String, dynamic> json) => OfflineFoorDetail(
         name: json["name"].toString(),
         id: json["id"],
+        lineId: json["line_id"],
         florNo: json["flor_no"],
         activityDetails: json["activity_details"] == null
             ? []
-            : List<List<OfflineActivityDetail>>.from(json["activity_details"]!
-                .map((x) => List<OfflineActivityDetail>.from(
-                    x.map((x) => OfflineActivityDetail.fromJson(x))))),
+            : List<OfflineActivityDetail>.from(
+                json["activity_details"]!.map((x) => OfflineActivityDetail.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "id": id,
+        "line_id": lineId,
         "flor_no": florNo,
-        "activity_details": activityDetails == null
-            ? []
-            : List<dynamic>.from(activityDetails!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+        "activity_details":
+            activityDetails == null ? [] : List<dynamic>.from(activityDetails!.map((x) => x.toJson())),
       };
-}
+}*/
 
 class OfflineFlatDetail {
   String? name;
   int? id;
-  int? flatNo;
-  List<List<OfflineActivityDetail>>? activityDetails;
+  String? flatNo;
+  List<OfflineActivityDetail>? activityDetails;
 
   OfflineFlatDetail({
     this.name,
@@ -203,50 +313,80 @@ class OfflineFlatDetail {
     this.activityDetails,
   });
 
-  factory OfflineFlatDetail.fromJson(Map<String, dynamic> json) =>
-      OfflineFlatDetail(
+  factory OfflineFlatDetail.fromJson(Map<String, dynamic> json) => OfflineFlatDetail(
         name: json["name"].toString(),
         id: json["id"],
-        flatNo: json["flat_no"],
+        flatNo: json["flat_no"].toString(),
         activityDetails: json["activity_details"] == null
             ? []
-            : List<List<OfflineActivityDetail>>.from(json["activity_details"]!
-                .map((x) => List<OfflineActivityDetail>.from(
-                    x.map((x) => OfflineActivityDetail.fromJson(x))))),
+            : List<OfflineActivityDetail>.from(
+                json["activity_details"]!.map((x) => OfflineActivityDetail.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "id": id,
         "flat_no": flatNo,
-        "activity_details": activityDetails == null
-            ? []
-            : List<dynamic>.from(activityDetails!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+        "activity_details":
+            activityDetails == null ? [] : List<dynamic>.from(activityDetails!.map((x) => x.toJson())),
       };
 }
 
 class OfflineActivityDetail {
+  dynamic id;
+  String? name;
+  int? lineId;
+  dynamic description;
+  String? writeDate;
+  List<OfflineTypeDetail>? typeDetails;
+
+  OfflineActivityDetail({
+    this.id,
+    this.name,
+    this.lineId,
+    this.description,
+    this.writeDate,
+    this.typeDetails,
+  });
+
+  factory OfflineActivityDetail.fromJson(Map<String, dynamic> json) => OfflineActivityDetail(
+        id: json["id"],
+        name: json["name"],
+        lineId: json["line_id"],
+        description: json["description"],
+        writeDate: json["write_date"],
+        typeDetails: json["type_details"] == null
+            ? []
+            : List<OfflineTypeDetail>.from(json["type_details"]!.map((x) => OfflineTypeDetail.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "line_id": lineId,
+        "description": description,
+        "write_date": writeDate,
+        "type_details": typeDetails == null ? [] : List<dynamic>.from(typeDetails!.map((x) => x.toJson())),
+      };
+}
+
+/*class OfflineActivityDetail {
   String? name;
   int? id;
   dynamic description;
   String? writeDate;
-  List<List<OfflineTypeDetail>>? typeDetails;
+  List<OfflineTypeDetail>? typeDetails;
 
-  OfflineActivityDetail(
-      {this.name, this.id, this.description, this.typeDetails, this.writeDate});
+  OfflineActivityDetail({this.name, this.id, this.description, this.typeDetails, this.writeDate});
 
-  factory OfflineActivityDetail.fromJson(Map<String, dynamic> json) =>
-      OfflineActivityDetail(
+  factory OfflineActivityDetail.fromJson(Map<String, dynamic> json) => OfflineActivityDetail(
         name: json["name"].toString(),
         id: json["id"],
         description: json["description"].toString(),
         writeDate: json["write_date"].toString(),
         typeDetails: json["type_details"] == null
             ? []
-            : List<List<OfflineTypeDetail>>.from(json["type_details"]!.map(
-                (x) => List<OfflineTypeDetail>.from(
-                    x.map((x) => OfflineTypeDetail.fromJson(x))))),
+            : List<OfflineTypeDetail>.from(json["type_details"]!.map((x) => OfflineTypeDetail.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -254,17 +394,53 @@ class OfflineActivityDetail {
         "id": id,
         "description": description,
         "write_date": writeDate,
-        "type_details": typeDetails == null
-            ? []
-            : List<dynamic>.from(typeDetails!
-                .map((x) => List<dynamic>.from(x.map((x) => x.toJson())))),
+        "type_details": typeDetails == null ? [] : List<dynamic>.from(typeDetails!.map((x) => x.toJson())),
       };
-}
+}*/
 
 class OfflineTypeDetail {
+  dynamic id;
+  String? name;
+  int? lineId;
+  String? activityStatus;
+  String? activityTypeProgress;
+  List<OfflineCheckTemplate>? checkTemplates;
+
+  OfflineTypeDetail({
+    this.id,
+    this.name,
+    this.lineId,
+    this.activityStatus,
+    this.activityTypeProgress,
+    this.checkTemplates,
+  });
+
+  factory OfflineTypeDetail.fromJson(Map<String, dynamic> json) => OfflineTypeDetail(
+        id: json["id"],
+        name: json["name"],
+        lineId: json["line_id"],
+        activityStatus: json["activity_status"],
+        activityTypeProgress: json["activity_type_progress"]?.toString(),
+        checkTemplates: json["check_templates"] == null
+            ? []
+            : List<OfflineCheckTemplate>.from(
+                json["check_templates"]!.map((x) => OfflineCheckTemplate.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "line_id": lineId,
+        "activity_status": activityStatus,
+        "activity_type_progress": activityTypeProgress,
+        "check_templates":
+            checkTemplates == null ? [] : List<dynamic>.from(checkTemplates!.map((x) => x.toJson())),
+      };
+}
+/*class OfflineTypeDetail {
   String? name;
   int? id;
-  int? activityId;
+    int? activityId;
   String? activityStatus;
   String? activityProcess;
   List<OfflineCheckTemplate> checkTemplates;
@@ -277,8 +453,7 @@ class OfflineTypeDetail {
       this.activityProcess,
       this.activityStatus});
 
-  factory OfflineTypeDetail.fromJson(Map<String, dynamic> json) =>
-      OfflineTypeDetail(
+  factory OfflineTypeDetail.fromJson(Map<String, dynamic> json) => OfflineTypeDetail(
         name: json["name"].toString(),
         activityId: json["activity_type_id"],
         activityProcess: json["activity_type_progress"].toString(),
@@ -286,8 +461,8 @@ class OfflineTypeDetail {
         id: json["id"],
         checkTemplates: json["check_templates"] == null
             ? []
-            : List<OfflineCheckTemplate>.from(json["check_templates"]!
-                .map((x) => OfflineCheckTemplate.fromJson(x))),
+            : List<OfflineCheckTemplate>.from(
+                json["check_templates"]!.map((x) => OfflineCheckTemplate.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -296,12 +471,12 @@ class OfflineTypeDetail {
         "activity_type_id": activityId,
         "activity_status": activityStatus,
         "activity_type_progress": activityProcess,
-        "check_templates": /*checkTemplates == null
+        "check_templates": */ /*checkTemplates == null
             ? []
-            :*/
+            :*/ /*
             List<dynamic>.from(checkTemplates.map((x) => x.toJson())),
       };
-}
+}*/
 
 class OfflineCheckTemplate {
   int? id;
@@ -334,8 +509,7 @@ class OfflineCheckTemplate {
     this.isPass,
   });
 
-  factory OfflineCheckTemplate.fromJson(Map<String, dynamic> json) =>
-      OfflineCheckTemplate(
+  factory OfflineCheckTemplate.fromJson(Map<String, dynamic> json) => OfflineCheckTemplate(
         id: json["id"],
         checklistTemplateId: json["checklist_template_id"] == false ||
                 json["checklist_template_id"] == true ||
@@ -343,15 +517,11 @@ class OfflineCheckTemplate {
             ? 0
             : json["checklist_template_id"],
         checklistTemplateName: json["checklist_template_name"].toString(),
-        reason: json["reason"] == null ||
-                json["reason"] == false ||
-                json["reason"] == "false"
+        reason: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
             ? ""
             : json["reason"].toString(),
         controller: TextEditingController(
-            text: json["reason"] == null ||
-                    json["reason"] == false ||
-                    json["reason"] == "false"
+            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
         imageList: json["image_url"] ?? [],

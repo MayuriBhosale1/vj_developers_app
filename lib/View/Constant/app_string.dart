@@ -53,6 +53,7 @@ class AppString {
   static const submitted = "You have already submitted this checklist";
   static const rejected = "You have rejected this checklist";
   static const reject = "Send Back";
+  static const saveAsDraft = "Save as draft";
   static const logOut = "Logout";
   static const refresh = "Refresh";
   static const edit = "Edit";

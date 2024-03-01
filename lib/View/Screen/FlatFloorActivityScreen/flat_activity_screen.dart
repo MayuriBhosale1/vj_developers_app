@@ -50,17 +50,13 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
       await flatFloorActivityController.getFlatController(body: {"flat_id": flatId});
     }
 
-    data.flatDetails?.forEach(
-      (element) {
-        for (var element1 in element) {
-          if (element1.id.toString() == constData.id) {
-            offlineFlatDetail = element1;
-          }
-        }
-      },
-    );
+    data.flatDetails?.forEach((element) {
+      if (element.id.toString() == constData.id) {
+        offlineFlatDetail = element;
+      }
+    });
 
-    offlineFlatDetail = data.flatDetails?.where((element) => element.first.id.toString() == constData.id).first.first;
+    offlineFlatDetail = data.flatDetails?.where((element) => element.id.toString() == constData.id).first;
 
     print('======================>HELLOOOOOO$offlineFlatDetail');
     print('======================>HELLOOOOOO ENCODE${jsonEncode(offlineFlatDetail)}');
@@ -138,8 +134,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding:
-                                  EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -166,12 +162,14 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                     shrinkWrap: true,
                                     itemCount: res.activityData?.listFlatData?.length ?? 0,
                                     itemBuilder: (context, index) {
-                                      var document = parse(res.activityData!.listFlatData![index].desc!.toString());
+                                      var document =
+                                          parse(res.activityData!.listFlatData![index].desc!.toString());
 
                                       if (res.activityData!.listFlatData![index].name!
                                           .toString()
                                           .toLowerCase()
-                                          .contains(controller.searchController.text.toString().toLowerCase())) {
+                                          .contains(
+                                              controller.searchController.text.toString().toLowerCase())) {
                                         return GestureDetector(
                                           onTap: () async {
                                             final data = ConstDataModel(
@@ -185,7 +183,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                               arguments: {
                                                 "model": data,
                                                 "data": offlineFlatDetail,
-                                                "id": offlineFlatDetail?.activityDetails?.first[index].id.toString()
+                                                "id": offlineFlatDetail?.activityDetails?[index].id.toString()
                                               },
                                             );
 
@@ -194,8 +192,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                           child: Column(
                                             children: [
                                               Container(
-                                                padding:
-                                                    EdgeInsets.symmetric(vertical: h * 0.015, horizontal: w * 0.035),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.015, horizontal: w * 0.035),
                                                 decoration: BoxDecoration(
                                                   color: containerColor,
                                                   borderRadius: BorderRadius.circular(10),
@@ -230,10 +228,12 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                           textOverflow: TextOverflow.ellipsis,
                                                                           fontSize: 15),
                                                                   (h * 0.005).addHSpace(),
-                                                                  document.body!.text.toString().regularBarlowTextStyle(
-                                                                      maxLine: 3,
-                                                                      textOverflow: TextOverflow.ellipsis,
-                                                                      fontSize: 11),
+                                                                  document.body!.text
+                                                                      .toString()
+                                                                      .regularBarlowTextStyle(
+                                                                          maxLine: 3,
+                                                                          textOverflow: TextOverflow.ellipsis,
+                                                                          fontSize: 11),
                                                                 ],
                                                               ),
                                                             ),
@@ -253,20 +253,24 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                       },
                                                                       child: Row(
                                                                         children: [
-                                                                          const Icon(Icons.download, color: appColor),
+                                                                          const Icon(Icons.download,
+                                                                              color: appColor),
                                                                           (w * 0.02).addWSpace(),
                                                                           AppString.downloadPdf
-                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                              .regularRobotoTextStyle(
+                                                                                  fontSize: 16),
                                                                         ],
                                                                       ),
                                                                     ),
                                                                     PopupMenuItem(
                                                                       child: Row(
                                                                         children: [
-                                                                          Icon(Icons.cancel_outlined, color: redColor),
+                                                                          Icon(Icons.cancel_outlined,
+                                                                              color: redColor),
                                                                           (w * 0.02).addWSpace(),
                                                                           AppString.close
-                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                              .regularRobotoTextStyle(
+                                                                                  fontSize: 16),
                                                                         ],
                                                                       ),
                                                                     ),
@@ -288,9 +292,11 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                   child: Row(
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      AppString.lastUpdateTime.semiBoldBarlowTextStyle(fontSize: 11),
+                                                      AppString.lastUpdateTime
+                                                          .semiBoldBarlowTextStyle(fontSize: 11),
                                                       DateFormat('dd/MM/yyyy hh:mm')
-                                                          .format(res.activityData!.listFlatData![index].writeDate!)
+                                                          .format(res
+                                                              .activityData!.listFlatData![index].writeDate!)
                                                           .regularRobotoTextStyle(fontSize: 11),
                                                     ],
                                                   ),
@@ -367,8 +373,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding:
-                                  EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -389,28 +395,30 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                             ),
                             Builder(builder: (context) {
                               int? index = offlineFlatDetail?.activityDetails?.indexWhere((element) => element
-                                  .first.name
+                                  .name
                                   .toString()
                                   .toLowerCase()
                                   .contains(controller.searchController.text.toString().toLowerCase()));
 
                               return (offlineFlatDetail!.activityDetails!.isNotEmpty &&
-                                          offlineFlatDetail!.activityDetails!.first.isNotEmpty) ||
+                                          offlineFlatDetail!.activityDetails!.isNotEmpty) ||
                                       index! > 0
                                   ? ListView.builder(
                                       padding: EdgeInsets.symmetric(
                                           vertical: Responsive.isDesktop(context) ? h * 0.03 : h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
-                                      itemCount: offlineFlatDetail?.activityDetails?.first.length ?? 0,
+                                      itemCount: offlineFlatDetail?.activityDetails?.length ?? 0,
                                       itemBuilder: (context, index) {
-                                        var document = parse(
-                                            offlineFlatDetail?.activityDetails?.first[index].description.toString());
+                                        var document = parse(offlineFlatDetail
+                                            ?.activityDetails?[index].description
+                                            .toString());
 
-                                        if ((offlineFlatDetail?.activityDetails?.first[index].name ?? "")
+                                        if ((offlineFlatDetail?.activityDetails?[index].name ?? "")
                                             .toString()
                                             .toLowerCase()
-                                            .contains(controller.searchController.text.toString().toLowerCase())) {
+                                            .contains(
+                                                controller.searchController.text.toString().toLowerCase())) {
                                           return GestureDetector(
                                             onTap: () async {
                                               final data = ConstDataModel(
@@ -424,7 +432,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                 arguments: {
                                                   "model": data,
                                                   "data": offlineFlatDetail,
-                                                  "id": offlineFlatDetail?.activityDetails?.first[index].id.toString()
+                                                  "id":
+                                                      offlineFlatDetail?.activityDetails?[index].id.toString()
                                                 },
                                               );
                                               if (!result) {
@@ -434,8 +443,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                             child: Column(
                                               children: [
                                                 Container(
-                                                  padding:
-                                                      EdgeInsets.symmetric(vertical: h * 0.015, horizontal: w * 0.035),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.015, horizontal: w * 0.035),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     borderRadius: BorderRadius.circular(10),
@@ -461,22 +470,26 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                 width: w * 0.62,
                                                                 child: Column(
                                                                   mainAxisAlignment: MainAxisAlignment.center,
-                                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment.start,
                                                                   children: [
                                                                     (offlineFlatDetail
-                                                                                ?.activityDetails?.first[index].name ??
+                                                                                ?.activityDetails?[index]
+                                                                                .name ??
                                                                             "")
                                                                         .toString()
                                                                         .boldRobotoTextStyle(
                                                                             maxLine: 2,
-                                                                            textOverflow: TextOverflow.ellipsis,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
                                                                             fontSize: 15),
                                                                     (h * 0.005).addHSpace(),
                                                                     document.body!.text
                                                                         .toString()
                                                                         .regularBarlowTextStyle(
                                                                             maxLine: 3,
-                                                                            textOverflow: TextOverflow.ellipsis,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
                                                                             fontSize: 11),
                                                                   ],
                                                                 ),
@@ -492,15 +505,18 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                         onTap: () {
                                                                           Get.toNamed(Routes.viewPdf,
                                                                               arguments: offlineFlatDetail
-                                                                                  ?.activityDetails?.first[index].name!
+                                                                                  ?.activityDetails?[index]
+                                                                                  .name!
                                                                                   .toString());
                                                                         },
                                                                         child: Row(
                                                                           children: [
-                                                                            const Icon(Icons.download, color: appColor),
+                                                                            const Icon(Icons.download,
+                                                                                color: appColor),
                                                                             (w * 0.02).addWSpace(),
                                                                             AppString.downloadPdf
-                                                                                .regularRobotoTextStyle(fontSize: 16),
+                                                                                .regularRobotoTextStyle(
+                                                                                    fontSize: 16),
                                                                           ],
                                                                         ),
                                                                       ),
@@ -511,7 +527,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                                 color: redColor),
                                                                             (w * 0.02).addWSpace(),
                                                                             AppString.close
-                                                                                .regularRobotoTextStyle(fontSize: 16),
+                                                                                .regularRobotoTextStyle(
+                                                                                    fontSize: 16),
                                                                           ],
                                                                         ),
                                                                       ),
@@ -533,10 +550,11 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
-                                                        AppString.lastUpdateTime.semiBoldBarlowTextStyle(fontSize: 11),
+                                                        AppString.lastUpdateTime
+                                                            .semiBoldBarlowTextStyle(fontSize: 11),
                                                         DateFormat('dd/MM/yyyy hh:mm')
                                                             .format(DateTime.parse(offlineFlatDetail
-                                                                    ?.activityDetails?.first[index].writeDate ??
+                                                                    ?.activityDetails?[index].writeDate ??
                                                                 ""))
                                                             .regularRobotoTextStyle(fontSize: 11),
                                                       ],

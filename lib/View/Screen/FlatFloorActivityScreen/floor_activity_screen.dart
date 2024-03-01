@@ -51,15 +51,12 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
     }
 
     data.foorDetails?.forEach((element) {
-      for (var element1 in element) {
-        if (element1.id.toString() == constData.id) {
-          offlineFoorDetail = element1;
-        }
+      if (element.id.toString() == constData.id) {
+        offlineFoorDetail = element;
       }
     });
 
-    offlineFoorDetail =
-        data.foorDetails?.where((element) => element.first.id.toString() == constData.id).first.first;
+    offlineFoorDetail = data.foorDetails?.where((element) => element.id.toString() == constData.id).first;
 
     setState(() {});
   }
@@ -75,7 +72,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
         backgroundColor: backGroundColor,
         appBar: AppBarWidget(
           title: AppString.floorActivity.boldRobotoTextStyle(fontSize: 20),
-        ),floatingActionButton: const CommonBackToHomeButton(),
+        ),
+        floatingActionButton: const CommonBackToHomeButton(),
         body: SafeArea(
           child: GetBuilder<FlatFloorActivityController>(
             builder: (controller) {
@@ -134,7 +132,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric( vertical: Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -162,7 +161,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
 
                               return res.activityData!.listFloorData!.isNotEmpty || index > 0
                                   ? ListView.builder(
-                                      padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Responsive.isDesktop(context) ? h * 0.03 : h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: res.activityData?.listFloorData?.length ?? 0,
@@ -187,8 +187,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                 arguments: {
                                                   "model": data,
                                                   "data": offlineFoorDetail,
-                                                  "id": offlineFoorDetail?.activityDetails?[index].first.id
-                                                      .toString()
+                                                  "id":
+                                                      offlineFoorDetail?.activityDetails?[index].id.toString()
                                                 },
                                               );
                                               log('result---------->>>>>> ${result}');
@@ -197,7 +197,10 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                               children: [
                                                 Container(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: Responsive.isDesktop(context) ?  h * 0.025: h * 0.015, horizontal: w * 0.035),
+                                                      vertical: Responsive.isDesktop(context)
+                                                          ? h * 0.025
+                                                          : h * 0.015,
+                                                      horizontal: w * 0.035),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     borderRadius: BorderRadius.circular(10),
@@ -382,7 +385,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(vertical:  Responsive.isDesktop(context) ?  h * 0.028: h * 0.016),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   setState(() {});
@@ -403,7 +407,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                             ),
                             Builder(builder: (context) {
                               int? index = offlineFoorDetail?.activityDetails?.indexWhere((element) => element
-                                  .first.name
+                                  .name
                                   .toString()
                                   .toLowerCase()
                                   .contains(controller.searchController.text.toString().toLowerCase()));
@@ -412,16 +416,17 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                           (offlineFoorDetail?.activityDetails?.isNotEmpty ?? true)) ||
                                       index! > 0
                                   ? ListView.builder(
-                                      padding: EdgeInsets.symmetric(vertical: Responsive.isDesktop(context) ?  h * 0.03: h * 0.017),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Responsive.isDesktop(context) ? h * 0.03 : h * 0.017),
                                       physics: const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: offlineFoorDetail?.activityDetails?.length ?? 0,
                                       itemBuilder: (context, index) {
                                         var document = parse(offlineFoorDetail
-                                            ?.activityDetails?[index].first.description
+                                            ?.activityDetails?[index].description
                                             .toString());
 
-                                        if ((offlineFoorDetail?.activityDetails?[index].first.name ?? "")
+                                        if ((offlineFoorDetail?.activityDetails?[index].name ?? "")
                                             .toString()
                                             .toLowerCase()
                                             .contains(
@@ -439,8 +444,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                 arguments: {
                                                   "model": data,
                                                   "data": offlineFoorDetail,
-                                                  "id": offlineFoorDetail?.activityDetails?[index].first.id
-                                                      .toString()
+                                                  "id":
+                                                      offlineFoorDetail?.activityDetails?[index].id.toString()
                                                 },
                                               );
 
@@ -452,7 +457,10 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                               children: [
                                                 Container(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: Responsive.isDesktop(context) ? h * 0.025: h * 0.015, horizontal: w * 0.035),
+                                                      vertical: Responsive.isDesktop(context)
+                                                          ? h * 0.025
+                                                          : h * 0.015,
+                                                      horizontal: w * 0.035),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     borderRadius: BorderRadius.circular(10),
@@ -484,7 +492,6 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                     Builder(builder: (context) {
                                                                       return (offlineFoorDetail
                                                                                   ?.activityDetails?[index]
-                                                                                  .first
                                                                                   .name ??
                                                                               "")
                                                                           .toString()
@@ -517,7 +524,6 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                                           Get.toNamed(Routes.viewPdf,
                                                                               arguments: offlineFoorDetail
                                                                                   ?.activityDetails?[index]
-                                                                                  .first
                                                                                   .name!
                                                                                   .toString());
                                                                         },
@@ -566,13 +572,12 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                             .semiBoldBarlowTextStyle(fontSize: 11),
                                                         DateFormat('dd/MM/yyyy hh:mm')
                                                             .format(
-                                                              offlineFoorDetail!.activityDetails?[index].first
+                                                              offlineFoorDetail!.activityDetails?[index]
                                                                           .writeDate ==
                                                                       "null"
                                                                   ? DateTime.now()
                                                                   : DateTime.parse(offlineFoorDetail!
                                                                           .activityDetails?[index]
-                                                                          .first
                                                                           .writeDate ??
                                                                       ""),
                                                             )
