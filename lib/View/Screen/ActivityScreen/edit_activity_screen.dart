@@ -12,6 +12,7 @@ import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
+import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -832,7 +833,21 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   ),
                                                   (h * 0.018).addHSpace()
                                                 ],
-                                              ]
+                                              ],
+                                              Align(
+                                                alignment: Alignment.centerRight,
+                                                child: TextButton(
+                                                  onPressed: () {
+                                                    controller.history =
+                                                        controller.activityData?.lineData?[index].history ??
+                                                            [];
+
+                                                    Get.toNamed(Routes.historyScreen);
+                                                  },
+                                                  child: "View History"
+                                                      .semiBoldBarlowTextStyle(fontColor: appColor),
+                                                ),
+                                              ),
                                             ],
                                           );
                                         },

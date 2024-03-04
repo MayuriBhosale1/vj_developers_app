@@ -145,6 +145,7 @@ class LineData {
   List imageList;
   String value = "Yes";
   String? reason;
+  List<History>? history;
 
   LineData(
       {this.name,
@@ -152,6 +153,7 @@ class LineData {
       required this.controller,
       required this.imageList,
       this.value = "Yes",
+      this.history,
       this.reason});
 
   factory LineData.fromJson(Map<String, dynamic> json) => LineData(
@@ -168,6 +170,9 @@ class LineData {
         reason: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
             ? ""
             : json["reason"].toString(),
+        history: json["history"] == null
+            ? []
+            : List<History>.from(json["history"]!.map((x) => History.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -177,5 +182,73 @@ class LineData {
         "image_urls": imageList,
         "is_pass": value,
         "reason": reason,
+        "history": history == null ? [] : List<dynamic>.from(history!.map((x) => x.toJson())),
+      };
+}
+
+class History {
+  int? id;
+  String? name;
+  String? reason;
+  String? isPass;
+  SubmittedBy? submittedBy;
+  String? updateTime;
+  TextEditingController controller;
+
+  History(
+      {this.id,
+      this.name,
+      this.reason,
+      this.isPass,
+      this.submittedBy,
+      this.updateTime,
+      required this.controller});
+
+  factory History.fromJson(Map<String, dynamic> json) => History(
+        id: json["id"],
+        name: json["name"].toString(),
+        reason: json["reason"].toString(),
+        controller: TextEditingController(
+            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+                ? ""
+                : json["reason"].toString()),
+        isPass: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
+            ? "yes"
+            : json["is_pass"].toString(),
+        submittedBy: json["submittedBy"] == null ? null : SubmittedBy.fromJson(json["submittedBy"]),
+        updateTime: json["update_time"].toString(),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "reason": reason,
+        "is_pass": isPass,
+        "submittedBy": submittedBy?.toJson(),
+        "update_time": updateTime,
+      };
+}
+
+class SubmittedBy {
+  int? id;
+  String? name;
+  String? role;
+
+  SubmittedBy({
+    this.id,
+    this.name,
+    this.role,
+  });
+
+  factory SubmittedBy.fromJson(Map<String, dynamic> json) => SubmittedBy(
+        id: json["id"] ?? 0,
+        name: json["name"].toString(),
+        role: json["role"].toString(),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "role": role,
       };
 }

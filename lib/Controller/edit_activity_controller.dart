@@ -35,6 +35,7 @@ class EditActivityController extends GetxController {
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
   OfflineTypeDetail offlineTypeDetail = OfflineTypeDetail(checkTemplates: []);
   DataModelOffline dataModelOffline = DataModelOffline(storeData: []);
+  List<History> history = [];
 
   loader(bool value) {
     imageSaver = value;
