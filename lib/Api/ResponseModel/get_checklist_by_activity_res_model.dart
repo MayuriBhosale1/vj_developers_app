@@ -75,6 +75,7 @@ class ListChecklistDataByAc {
   String? towerName;
   String? floodId;
   String? flooName;
+  TextEditingController controller;
 
   ListChecklistDataByAc({
     this.name,
@@ -91,6 +92,7 @@ class ListChecklistDataByAc {
     this.flooName,
     this.projectName,
     this.towerId,
+    required this.controller,
   });
 
   factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) => ListChecklistDataByAc(
@@ -110,6 +112,12 @@ class ListChecklistDataByAc {
         lineData: json["line_data"] == null
             ? []
             : List<LineData>.from(json["line_data"]!.map((x) => LineData.fromJson(x))),
+        controller: TextEditingController(
+            text: json["overall_remarks"] == null ||
+                    json["overall_remarks"] == false ||
+                    json["overall_remarks"] == "false"
+                ? ""
+                : json["overall_remarks"].toString()),
       );
 
   Map<String, dynamic> toJson() => {

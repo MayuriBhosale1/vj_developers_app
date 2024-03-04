@@ -53,7 +53,10 @@ class ProjectScreenController extends GetxController {
       if (searchController.text.isNotEmpty) {
         searchDataList = [];
         for (var element in projectData) {
-          if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+          if (element.name
+              .toString()
+              .toLowerCase()
+              .contains(searchController.text.toString().toLowerCase())) {
             searchDataList.add(element);
           }
         }
@@ -64,7 +67,10 @@ class ProjectScreenController extends GetxController {
       if (searchController.text.isNotEmpty) {
         searchDataListOnline = [];
         for (var element in projectDataOnline) {
-          if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+          if (element.name
+              .toString()
+              .toLowerCase()
+              .contains(searchController.text.toString().toLowerCase())) {
             searchDataListOnline.add(element);
           }
         }
@@ -89,7 +95,7 @@ class ProjectScreenController extends GetxController {
 
       projectDataOnline = response.projectData ?? [];
 
-      log('projectDataOnline---------->>>>>> ${projectDataOnline}');
+      log('projectDataOnline---------->>>>>> $projectDataOnline');
 
       searchDataListOnline = projectDataOnline;
 

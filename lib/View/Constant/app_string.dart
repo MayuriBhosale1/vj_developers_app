@@ -86,6 +86,7 @@ class AppString {
   static const dummyTitle = "Lorem title";
   static const waitWhileGettingData = "Please wait while we getting data and store to use for offline usage.";
   static const waitWhileSyncingData = "Please wait while we syncing your data.";
+  static const overAllRemark = "Overall Remark";
 }
 
 List<String> onBoardTitle = [

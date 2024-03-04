@@ -311,6 +311,7 @@ class EditActivityController extends GetxController {
         "is_draft": isDraft,
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
+        "overall_remarks": activityData?.controller.text.toString().trim(),
       };
 
       log('body----------- $body');
@@ -389,6 +390,7 @@ class EditActivityController extends GetxController {
         "user_id": userId,
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
+        "overall_remarks": activityData?.controller.text.toString().trim(),
       };
 
       log('body----------- $body');

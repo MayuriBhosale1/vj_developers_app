@@ -139,180 +139,198 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                 ChecklistByActivityResponseModel res =
                                     controller.getActivityChecklistApiResponse.data;
 
-                                return ListView.builder(
-                                  itemCount: res.checklistData?.listChecklistData?.length,
-                                  shrinkWrap: true,
-                                  physics: const BouncingScrollPhysics(),
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                      onTap: () async {
-                                        /// Maker
-
-                                        log('preferences.getString(SharedPreference.userType)---------->>>>>> ${preferences.getString(SharedPreference.userType)}');
-
-                                        log('res.checklistData?.listChecklistData?[index].activityStatus---------->>>>>> ${res.checklistData?.listChecklistData?[index].activityStatus}');
-
-                                        if (preferences.getString(SharedPreference.userType) == "maker") {
-                                          if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
-                                                      .activityStatus ==
-                                                  "draft"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
-                                                      "draft" &&
-                                                  index > 0) {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
-
-                                            return;
-                                          }
-                                        }
-
-                                        /// Checker
-
-                                        if (preferences.getString(SharedPreference.userType) == "checker") {
-                                          if (res.checklistData!.listChecklistData![index].activityStatus ==
-                                              "draft") {
-                                            errorSnackBar("Stay Connected",
-                                                'Please wait, until maker submit checklist!');
-                                            return;
-                                          } else if (index <= 0) {
-                                          } else if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
-                                                      .activityStatus ==
-                                                  "submit"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
-                                                  "submit") {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
-                                            return;
-                                          }
-                                        }
-
-                                        /// Approver
-
-                                        if (preferences.getString(SharedPreference.userType) == "approver") {
-                                          if (res.checklistData!.listChecklistData![index].activityStatus ==
-                                                  "submit" ||
-                                              res.checklistData!.listChecklistData![index].activityStatus ==
-                                                  "draft") {
-                                            errorSnackBar("Stay Connected",
-                                                'Please wait, until maker and checker submit checklist!');
-                                            return;
-                                          } else if (res
-                                                  .checklistData!.listChecklistData![index].activityStatus ==
-                                              "submit") {
-                                            errorSnackBar("Stay Connected",
-                                                'Please wait, until checker submit checklist!');
-                                            return;
-                                          }
-                                          // else if (res
-                                          //         .checklistData!.listChecklistData![index].activityStatus ==
-                                          //     "checker_reject") {
-                                          //   errorSnackBar("Stay Connected",
-                                          //       'Please wait, checker rejected this checklist!');
-                                          //   return;
-                                          // }
-                                          else if (index <= 0) {
-                                          } else if (index + 1 > 1
-                                              ? res.checklistData?.listChecklistData![index - 1]
-                                                      .activityStatus ==
-                                                  "checked"
-                                              : res.checklistData?.listChecklistData?[index].activityStatus ==
-                                                  "checked") {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
-                                            return;
-                                          }
-                                        }
-
-                                        final data = ActivityDataConstModel(
-                                          towerName: controller.constData.towerName ?? "",
-                                          flatFloorName: controller.constData.flatFloorName ?? "",
-                                          activityName: controller.constData.screen == 'flat'
-                                              ? controller.flatData?.name ?? ""
-                                              : controller.floorData?.name ?? "",
-                                          activityData: res.checklistData!.listChecklistData?[index],
-                                          floorFlatData: controller.constData.screen == 'flat'
-                                              ? controller.flatData
-                                              : controller.floorData,
-                                          activityId: controller.offlineActivityDetail != null
-                                              ? controller.offlineActivityDetail?.typeDetails![index].id
-                                                  .toString()
-                                              : "",
-                                          // controller.constData.screen == 'flat'
-                                          //     ? controller.flatData?.activityId.toString()
-                                          //     : controller.floorData?.activityId.toString(),
-                                        );
-
-                                        await Get.toNamed(Routes.editActivityScreen, arguments: {
-                                          "model": data,
-                                          "data": controller.offlineActivityDetail,
-                                          "screen": "activity",
-                                        });
-                                        controller.getActivityData();
-                                      },
-                                      child: Container(
-                                        margin: EdgeInsets.only(bottom: h * 0.028),
-                                        decoration: BoxDecoration(
-                                          color: containerColor,
-                                          border: Border.all(
-                                            color: const Color(0xffE6E6E6),
-                                          ),
-                                          borderRadius: BorderRadius.circular(10),
+                                return res.checklistData?.listChecklistData?.isEmpty ?? false
+                                    ? SizedBox(
+                                        height: h * 0.45,
+                                        child: const Center(
+                                          child: Text('No activity checklist available!'),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.03, horizontal: w * 0.06),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: res.checklistData!.listChecklistData![index].name
+                                      )
+                                    : ListView.builder(
+                                        itemCount: res.checklistData?.listChecklistData?.length,
+                                        shrinkWrap: true,
+                                        physics: const BouncingScrollPhysics(),
+                                        itemBuilder: (context, index) {
+                                          return GestureDetector(
+                                            onTap: () async {
+                                              /// Maker
+
+                                              log('preferences.getString(SharedPreference.userType)---------->>>>>> ${preferences.getString(SharedPreference.userType)}');
+
+                                              log('res.checklistData?.listChecklistData?[index].activityStatus---------->>>>>> ${res.checklistData?.listChecklistData?[index].activityStatus}');
+
+                                              if (preferences.getString(SharedPreference.userType) ==
+                                                  "maker") {
+                                                if (index + 1 > 1
+                                                    ? res.checklistData?.listChecklistData![index - 1]
+                                                            .activityStatus ==
+                                                        "draft"
+                                                    : res.checklistData?.listChecklistData?[index]
+                                                                .activityStatus ==
+                                                            "draft" &&
+                                                        index > 0) {
+                                                  errorSnackBar("Oops!",
+                                                      'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+
+                                                  return;
+                                                }
+                                              }
+
+                                              /// Checker
+
+                                              if (preferences.getString(SharedPreference.userType) ==
+                                                  "checker") {
+                                                if (res.checklistData!.listChecklistData![index]
+                                                        .activityStatus ==
+                                                    "draft") {
+                                                  errorSnackBar("Stay Connected",
+                                                      'Please wait, until maker submit checklist!');
+                                                  return;
+                                                } else if (index <= 0) {
+                                                } else if (index + 1 > 1
+                                                    ? res.checklistData?.listChecklistData![index - 1]
+                                                            .activityStatus ==
+                                                        "submit"
+                                                    : res.checklistData?.listChecklistData?[index]
+                                                            .activityStatus ==
+                                                        "submit") {
+                                                  errorSnackBar("Oops!",
+                                                      'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+                                                  return;
+                                                }
+                                              }
+
+                                              /// Approver
+
+                                              if (preferences.getString(SharedPreference.userType) ==
+                                                  "approver") {
+                                                if (res.checklistData!.listChecklistData![index]
+                                                            .activityStatus ==
+                                                        "submit" ||
+                                                    res.checklistData!.listChecklistData![index]
+                                                            .activityStatus ==
+                                                        "draft") {
+                                                  errorSnackBar("Stay Connected",
+                                                      'Please wait, until maker and checker submit checklist!');
+                                                  return;
+                                                } else if (res.checklistData!.listChecklistData![index]
+                                                        .activityStatus ==
+                                                    "submit") {
+                                                  errorSnackBar("Stay Connected",
+                                                      'Please wait, until checker submit checklist!');
+                                                  return;
+                                                }
+                                                // else if (res
+                                                //         .checklistData!.listChecklistData![index].activityStatus ==
+                                                //     "checker_reject") {
+                                                //   errorSnackBar("Stay Connected",
+                                                //       'Please wait, checker rejected this checklist!');
+                                                //   return;
+                                                // }
+                                                else if (index <= 0) {
+                                                } else if (index + 1 > 1
+                                                    ? res.checklistData?.listChecklistData![index - 1]
+                                                            .activityStatus ==
+                                                        "checked"
+                                                    : res.checklistData?.listChecklistData?[index]
+                                                            .activityStatus ==
+                                                        "checked") {
+                                                  errorSnackBar("Oops!",
+                                                      'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
+                                                  return;
+                                                }
+                                              }
+
+                                              final data = ActivityDataConstModel(
+                                                towerName: controller.constData.towerName ?? "",
+                                                flatFloorName: controller.constData.flatFloorName ?? "",
+                                                activityName: controller.constData.screen == 'flat'
+                                                    ? controller.flatData?.name ?? ""
+                                                    : controller.floorData?.name ?? "",
+                                                activityData: res.checklistData!.listChecklistData?[index],
+                                                floorFlatData: controller.constData.screen == 'flat'
+                                                    ? controller.flatData
+                                                    : controller.floorData,
+                                                activityId: controller.offlineActivityDetail != null
+                                                    ? controller.offlineActivityDetail?.typeDetails![index].id
                                                         .toString()
-                                                        .toUpperCase()
-                                                        .boldRobotoTextStyle(
-                                                            textOverflow: TextOverflow.ellipsis,
-                                                            maxLine: 2,
-                                                            fontSize: 20),
+                                                    : "",
+                                                // controller.constData.screen == 'flat'
+                                                //     ? controller.flatData?.activityId.toString()
+                                                //     : controller.floorData?.activityId.toString(),
+                                              );
+
+                                              await Get.toNamed(Routes.editActivityScreen, arguments: {
+                                                "model": data,
+                                                "data": controller.offlineActivityDetail,
+                                                "screen": "activity",
+                                              });
+                                              controller.getActivityData();
+                                            },
+                                            child: Container(
+                                              margin: EdgeInsets.only(bottom: h * 0.028),
+                                              decoration: BoxDecoration(
+                                                color: containerColor,
+                                                border: Border.all(
+                                                  color: const Color(0xffE6E6E6),
+                                                ),
+                                                borderRadius: BorderRadius.circular(10),
+                                              ),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Padding(
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: h * 0.03, horizontal: w * 0.06),
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      children: [
+                                                        Expanded(
+                                                          child: res
+                                                              .checklistData!.listChecklistData![index].name
+                                                              .toString()
+                                                              .toUpperCase()
+                                                              .boldRobotoTextStyle(
+                                                                  textOverflow: TextOverflow.ellipsis,
+                                                                  maxLine: 2,
+                                                                  fontSize: 20),
+                                                        ),
+                                                        (w * 0.03).addWSpace(),
+                                                        "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
+                                                            .toString()
+                                                            .boldRobotoTextStyle(
+                                                                fontColor: Colors.black, fontSize: 18),
+                                                      ],
+                                                    ),
                                                   ),
-                                                  (w * 0.03).addWSpace(),
-                                                  "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
-                                                      .toString()
-                                                      .boldRobotoTextStyle(
-                                                          fontColor: Colors.black, fontSize: 18),
+                                                  Container(
+                                                    width: w,
+                                                    padding: EdgeInsets.symmetric(
+                                                        horizontal: w * 0.06, vertical: h * 0.0072),
+                                                    decoration: BoxDecoration(
+                                                      borderRadius: const BorderRadius.only(
+                                                        bottomLeft: Radius.circular(10),
+                                                        bottomRight: Radius.circular(10),
+                                                      ),
+                                                      border: Border.all(
+                                                        color: Colors.grey.shade300,
+                                                      ),
+                                                    ),
+                                                    child: (res.checklistData!.listChecklistData![index]
+                                                                    .activityStatus ==
+                                                                "draft"
+                                                            ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
+                                                            : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
+                                                        .toString()
+                                                        .boldRobotoTextStyle(
+                                                            fontColor: appColor, fontSize: 14),
+                                                  )
                                                 ],
                                               ),
                                             ),
-                                            Container(
-                                              width: w,
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: w * 0.06, vertical: h * 0.0072),
-                                              decoration: BoxDecoration(
-                                                borderRadius: const BorderRadius.only(
-                                                  bottomLeft: Radius.circular(10),
-                                                  bottomRight: Radius.circular(10),
-                                                ),
-                                                border: Border.all(
-                                                  color: Colors.grey.shade300,
-                                                ),
-                                              ),
-                                              child: (res.checklistData!.listChecklistData![index]
-                                                              .activityStatus ==
-                                                          "draft"
-                                                      ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
-                                                      : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
-                                                  .toString()
-                                                  .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
+                                          );
+                                        },
+                                      );
                               } else if (controller.networkController.isResult == true) {
                                 return ListView.builder(
                                   itemCount: controller.offlineActivityDetail?.typeDetails?.length,
