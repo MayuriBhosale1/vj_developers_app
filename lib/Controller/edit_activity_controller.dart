@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -102,7 +103,6 @@ class EditActivityController extends GetxController {
   }
 
   Future<void> setOfflineData() async {
-    print('hihihihihihihih');
     String rowData = preferences.getString(SharedPreference.checkPointData).toString();
 
     log('rowData---------->>>>>> ${rowData}');
@@ -213,7 +213,6 @@ class EditActivityController extends GetxController {
               if (value1 != true) {
                 if (networkController.isResult == true) {
                   offlineTypeDetail.checkTemplates?[index].imageList.add(imgFile);
-
                   log('imgFile----------- ${offlineTypeDetail.checkTemplates?[index].imageList}');
                 } else {
                   activityData?.lineData?[index].imageList.add(imgFile);
@@ -280,18 +279,24 @@ class EditActivityController extends GetxController {
       List imageData = [];
 
       activityData?.lineData?.forEach((element) {
-        imageData = [];
         for (var element1 in element.imageList) {
-          if (!element1.contains('http')) {
+          log('element.imageList---------->>>>>> ${element.imageList}');
+
+          if (!element1.contains('http://')) {
             String base64String = '';
             File path = File(element1);
             if (path.existsSync()) {
               List<int> fileBytes = path.readAsBytesSync();
               base64String = base64Encode(fileBytes);
             }
+
+            log('base64String---------->>>>>> ${base64String}');
+
             imageData.add(base64String);
           }
         }
+
+        log('element.value.toLowerCase() == "no"---------->>>>>> ${element.value.toLowerCase() == "no"}');
 
         checkListData.add(
           {
@@ -306,6 +311,7 @@ class EditActivityController extends GetxController {
           },
         );
       });
+      print('imageData--print-------->>>>>> $imageData');
 
       Map<String, dynamic> body = {
         "user_id": userId,
@@ -315,7 +321,7 @@ class EditActivityController extends GetxController {
         "overall_remarks": activityData?.controller.text.toString().trim(),
       };
 
-      log('body----------- $body');
+      print('body----------- $body');
 
       try {
         SuccessDataResponseModel response = await ProjectRepo().updateChecklistRepo(body: body);

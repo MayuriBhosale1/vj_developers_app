@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/cupertino.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:geolocator/geolocator.dart';
+// import 'package:geolocator/geolocator.dart';
+// import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
@@ -47,8 +47,7 @@ class AuthController extends GetxController {
 
   /// LOGIN VIEW MODEl
 
-  ApiResponse _loginApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _loginApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get loginApiResponse => _loginApiResponse;
 
@@ -78,30 +77,24 @@ class AuthController extends GetxController {
 
         if (response.uid != null) {
           preferences.putString(SharedPreference.isLogin, "true");
-          preferences.putBool(
-              SharedPreference.isAdmin, response.isAdmin ?? false);
-          preferences.putString(
-              SharedPreference.userLoginData, jsonEncode(response));
-          preferences.putString(
-              SharedPreference.userId, response.uid.toString());
-          preferences.putString(
-              SharedPreference.userType, response.userType ?? "");
+          preferences.putBool(SharedPreference.isAdmin, response.isAdmin ?? false);
+          preferences.putString(SharedPreference.userLoginData, jsonEncode(response));
+          preferences.putString(SharedPreference.userId, response.uid.toString());
+          preferences.putString(SharedPreference.userType, response.userType ?? "");
           log('USERTYPE-----LOGIN_BUTTON------ ${preferences.getString(SharedPreference.userType)}');
 
           Get.offAllNamed(Routes.bottomBar);
           Future.delayed(
             const Duration(milliseconds: 500),
           ).then(
-            (value) =>
-                successSnackBar("Success", 'Welcome, Login successfully'),
+            (value) => successSnackBar("Success", 'Welcome, Login successfully'),
           );
 
           if (response.uid != null) {
             sendOneSignalData(response.uid);
           }
         } else {
-          errorSnackBar(
-              "Login Failed", 'Please enter correct username and password');
+          errorSnackBar("Login Failed", 'Please enter correct username and password');
         }
 
         log("_loginApiResponse==>$response");
@@ -120,8 +113,7 @@ class AuthController extends GetxController {
 
   /// REGISTER VIEW MODEl
 
-  ApiResponse _registerApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _registerApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get registerApiResponse => _registerApiResponse;
 
@@ -156,15 +148,13 @@ class AuthController extends GetxController {
           if (selectType == "Checker") "checker": 1,
           if (selectType == "Approver") "approver": 1,
         };
-        RegisterResponseModel response =
-            await AuthRepo().registerRepo(body: body);
+        RegisterResponseModel response = await AuthRepo().registerRepo(body: body);
 
         _registerApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS") {
-          Future.delayed(const Duration(milliseconds: 500)).then((value) =>
-              successSnackBar(
-                  "Register Success", 'Register successfully, Please login'));
+          Future.delayed(const Duration(milliseconds: 500))
+              .then((value) => successSnackBar("Register Success", 'Register successfully, Please login'));
           Get.offAllNamed(Routes.loginScreen);
         } else {
           errorSnackBar("Register Failed", '${response.message}');
@@ -187,8 +177,7 @@ class AuthController extends GetxController {
 
   /// SEND ONE SIGNAL DATA
 
-  ApiResponse _sendOneSignalDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _sendOneSignalDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get sendOneSignalDataApiResponse => _sendOneSignalDataApiResponse;
 
@@ -205,8 +194,7 @@ class AuthController extends GetxController {
         "player_id": playerId.toString(),
         "token": token.toString(),
       };
-      SuccessDataResponseModel response =
-          await AuthRepo().sendOneSignalData(body: body);
+      SuccessDataResponseModel response = await AuthRepo().sendOneSignalData(body: body);
 
       _sendOneSignalDataApiResponse = ApiResponse.complete(response);
 
@@ -218,87 +206,87 @@ class AuthController extends GetxController {
     update();
   }
 
-  ///Current Location
-  bool services = false;
-  bool hasPermission = false;
-  late LocationPermission permission;
-  late Position position;
-  String lat = "";
-  String long = "";
+  // ///Current Location
+  // bool services = false;
+  // bool hasPermission = false;
+  // late LocationPermission permission;
+  // late Position position;
+  // String lat = "";
+  // String long = "";
 
-  /// Check Gps
-  Future checkGps() async {
-    services = await Geolocator.isLocationServiceEnabled();
-    if (services) {
-      permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          log('Location permissions are denied');
-        } else if (permission == LocationPermission.deniedForever) {
-          log("'Location permissions are permanently denied");
-        } else {
-          hasPermission = true;
-        }
-      } else {
-        hasPermission = true;
-      }
+  // /// Check Gps
+  // Future checkGps() async {
+  //   services = await Geolocator.isLocationServiceEnabled();
+  //   if (services) {
+  //     permission = await Geolocator.checkPermission();
+  //     if (permission == LocationPermission.denied) {
+  //       permission = await Geolocator.requestPermission();
+  //       if (permission == LocationPermission.denied) {
+  //         log('Location permissions are denied');
+  //       } else if (permission == LocationPermission.deniedForever) {
+  //         log("'Location permissions are permanently denied");
+  //       } else {
+  //         hasPermission = true;
+  //       }
+  //     } else {
+  //       hasPermission = true;
+  //     }
+  //
+  //     if (hasPermission) {
+  //       getLocation();
+  //       update();
+  //     }
+  //   } else {
+  //     log("GPS Service is not enabled, turn on GPS location");
+  //   }
+  //   update();
+  // }
 
-      if (hasPermission) {
-        getLocation();
-        update();
-      }
-    } else {
-      log("GPS Service is not enabled, turn on GPS location");
-    }
-    update();
-  }
+  // /// Get Location
+  // void getLocation() async {
+  //   position = await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.high);
+  //   long = position.longitude.toString();
+  //   lat = position.latitude.toString();
+  //   update();
+  //   LocationSettings locationSettings = const LocationSettings(
+  //     accuracy: LocationAccuracy.high,
+  //     distanceFilter: 100,
+  //   );
+  //
+  //   StreamSubscription<Position> positionStream =
+  //       Geolocator.getPositionStream(locationSettings: locationSettings)
+  //           .listen((Position position) {
+  //     long = position.longitude.toString();
+  //     lat = position.latitude.toString();
+  //     update();
+  //   });
+  // }
 
-  /// Get Location
-  void getLocation() async {
-    position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
-    long = position.longitude.toString();
-    lat = position.latitude.toString();
-    update();
-    LocationSettings locationSettings = const LocationSettings(
-      accuracy: LocationAccuracy.high,
-      distanceFilter: 100,
-    );
-
-    StreamSubscription<Position> positionStream =
-        Geolocator.getPositionStream(locationSettings: locationSettings)
-            .listen((Position position) {
-      long = position.longitude.toString();
-      lat = position.latitude.toString();
-      update();
-    });
-  }
-
-  /// LOCATION VIEW MODEl
-
-  ApiResponse _locationApiResponse =
-      ApiResponse.initial(message: 'Initialization');
-
-  ApiResponse get locationApiResponse => _locationApiResponse;
-
-  Future<dynamic> locationData() async {
-    _locationApiResponse = ApiResponse.loading(message: 'Loading');
-    Map<String, dynamic> body = {
-      "lat": lat,
-      "long": long,
-    };
-    try {
-      SuccessDataResponseModel response =
-          await AuthRepo().locationRepo(body: body);
-
-      _locationApiResponse = ApiResponse.complete(response);
-
-      log("_locationApiResponse==>$response");
-    } catch (e) {
-      _locationApiResponse = ApiResponse.error(message: e.toString());
-      log("_locationApiResponse=ERROR=>$e");
-    }
-    update();
-  }
+  // /// LOCATION VIEW MODEl
+  //
+  // ApiResponse _locationApiResponse =
+  //     ApiResponse.initial(message: 'Initialization');
+  //
+  // ApiResponse get locationApiResponse => _locationApiResponse;
+  //
+  // Future<dynamic> locationData() async {
+  //   _locationApiResponse = ApiResponse.loading(message: 'Loading');
+  //   Map<String, dynamic> body = {
+  //     "lat": lat,
+  //     "long": long,
+  //   };
+  //   try {
+  //     SuccessDataResponseModel response =
+  //         await AuthRepo().locationRepo(body: body);
+  //
+  //     _locationApiResponse = ApiResponse.complete(response);
+  //
+  //     log("_locationApiResponse==>$response");
+  //   } catch (e) {
+  //     _locationApiResponse = ApiResponse.error(message: e.toString());
+  //     log("_locationApiResponse=ERROR=>$e");
+  //   }
+  //   update();
+  // }
 }

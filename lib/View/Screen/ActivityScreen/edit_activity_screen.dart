@@ -988,7 +988,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                   controller.uploadDataApiResponse.status == Status.LOADING ||
                           controller.rejectDataApiResponse.status == Status.LOADING
                       ? Container(
-                          color: blackColor.withOpacity(0.1),
+                          color: blackColor.withOpacity(0.2),
                           child: const Center(
                             child: CircularProgressIndicator(),
                           ),

@@ -55,11 +55,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
         offlineFlatDetail = element;
       }
     });
-
     offlineFlatDetail = data.flatDetails?.where((element) => element.id.toString() == constData.id).first;
-
-    print('======================>HELLOOOOOO$offlineFlatDetail');
-    print('======================>HELLOOOOOO ENCODE${jsonEncode(offlineFlatDetail)}');
     setState(() {});
   }
 

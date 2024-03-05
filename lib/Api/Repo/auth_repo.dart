@@ -14,8 +14,7 @@ class AuthRepo {
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie':
-        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// LOGIN REPO
@@ -30,8 +29,7 @@ class AuthRepo {
 
     log('loginResponseModel----123----response>> $response');
 
-    LoginResponseModel loginResponseModel =
-        LoginResponseModel.fromJson(response);
+    LoginResponseModel loginResponseModel = LoginResponseModel.fromJson(response);
 
     log('loginResponseModel --- response>> $loginResponseModel');
 
@@ -50,8 +48,7 @@ class AuthRepo {
 
     log('registerResponseModel --- response>> $response');
 
-    RegisterResponseModel registerResponseModel =
-        RegisterResponseModel.fromJson(response);
+    RegisterResponseModel registerResponseModel = RegisterResponseModel.fromJson(response);
 
     log('registerResponseModel --- response>> $response');
 
@@ -70,32 +67,31 @@ class AuthRepo {
 
     log('response --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel =
-        SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $successDataResponseModel');
 
     return successDataResponseModel;
   }
 
-  ///LOCATION AUTH REPO
-
-  Future<dynamic> locationRepo({Map<String, dynamic>? body}) async {
-    log("------->>>>>header----$header1");
-    var response = await APIService().getResponse(
-      url: ApiRouts.userLocation,
-      apiType: APIType.aPost,
-      body: body,
-      header: header1,
-    );
-
-    log('locationResponseModel----123----response>> $response');
-
-    SuccessDataResponseModel locationResponseModel =
-        SuccessDataResponseModel.fromJson(response);
-
-    log('locationResponseModel --- response>> $locationResponseModel');
-
-    return locationResponseModel;
-  }
+  // ///LOCATION AUTH REPO
+  //
+  // Future<dynamic> locationRepo({Map<String, dynamic>? body}) async {
+  //   log("------->>>>>header----$header1");
+  //   var response = await APIService().getResponse(
+  //     url: ApiRouts.userLocation,
+  //     apiType: APIType.aPost,
+  //     body: body,
+  //     header: header1,
+  //   );
+  //
+  //   log('locationResponseModel----123----response>> $response');
+  //
+  //   SuccessDataResponseModel locationResponseModel =
+  //       SuccessDataResponseModel.fromJson(response);
+  //
+  //   log('locationResponseModel --- response>> $locationResponseModel');
+  //
+  //   return locationResponseModel;
+  // }
 }

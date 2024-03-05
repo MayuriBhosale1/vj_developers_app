@@ -192,12 +192,14 @@ class History {
   String? reason;
   String? isPass;
   SubmittedBy? submittedBy;
+  List imageList;
   String? updateTime;
   TextEditingController controller;
 
   History(
       {this.id,
       this.name,
+      required this.imageList,
       this.reason,
       this.isPass,
       this.submittedBy,
@@ -208,6 +210,7 @@ class History {
         id: json["id"],
         name: json["name"].toString(),
         reason: json["reason"].toString(),
+        imageList: json["image_url"] ?? json["image_urls"] ?? [],
         controller: TextEditingController(
             text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
                 ? ""
@@ -223,6 +226,7 @@ class History {
         "id": id,
         "name": name,
         "reason": reason,
+        "image_url": imageList,
         "is_pass": isPass,
         "submittedBy": submittedBy?.toJson(),
         "update_time": updateTime,
