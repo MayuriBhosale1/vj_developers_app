@@ -143,6 +143,7 @@ class LineData {
   int? lineId;
   TextEditingController controller;
   List imageList;
+  List imageData;
   String value = "Yes";
   String? reason;
   List<History>? history;
@@ -152,6 +153,7 @@ class LineData {
       this.lineId,
       required this.controller,
       required this.imageList,
+      required this.imageData,
       this.value = "Yes",
       this.history,
       this.reason});
@@ -164,6 +166,7 @@ class LineData {
                 ? ""
                 : json["reason"].toString()),
         imageList: json["image_url"] ?? json["image_urls"] ?? [],
+        imageData: [],
         value: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),
@@ -176,6 +179,7 @@ class LineData {
       );
 
   Map<String, dynamic> toJson() => {
+        "image_data": imageData,
         "name": name,
         "line_id": lineId,
         "image_url": imageList,

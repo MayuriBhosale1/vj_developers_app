@@ -43,7 +43,6 @@ class NetworkController extends GetxController {
     } else {
       changeBool(false);
     }
-
   }
 
   Future<void> checkConnectivity() async {

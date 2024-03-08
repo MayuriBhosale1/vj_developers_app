@@ -47,6 +47,8 @@ class AppString {
   static const dummyActivityName = "Activity Name Here";
   static const isOkayText = "Is white paper ok ?";
   static const cmtAndRemark = "Comment / Remark";
+  static const optional = " (Optional)";
+  static const rectificationImage = "Rectification Image";
   static const writeHere = "Write here";
   static const capturePhoto = "Add Photo";
   static const submit = "Submit";

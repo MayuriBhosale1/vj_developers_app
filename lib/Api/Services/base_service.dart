@@ -10,7 +10,6 @@ class ApiRouts {
 
   static String databaseName = 'qualityapp';
   static String base = 'http://167.71.233.13:8069/';
-
   static String baseUrl = '${base}session/auth';
 
   /// APIS
@@ -31,11 +30,9 @@ class ApiRouts {
   static String rejectCheckerData = '$baseUrl/approver/checklist/reject';
   static String oneSignal = '${base}onesignal/my_endpoint';
   static String notification = '${base}get/user/notifications';
-  static String offlineGetAllProject = '${base}get/all/projects';
-  static String offlineGetAllProjectTowerChecklist =
-      '${base}get/all/projects/towers/checklist';
-  static String offlineGetAllProjectFlatFloor =
-      '${base}get/all/projects/flats/floors';
+  // static String offlineGetAllProject = '${base}get/all/projects';
+  // static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
+  // static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
   static String projectChecklistByAc = '${base}get/activity/details';
   static String userLocation = '$baseUrl/update/user/location';
 }

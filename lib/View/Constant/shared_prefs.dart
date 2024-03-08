@@ -17,9 +17,6 @@ class SharedPreference {
   static const userLoginData = "userLoginData";
   static const sessionId = "sessionId";
   static const userType = "userType";
-  static const offlineAllProjectData = "offlineAllProjectData";
-  static const offlineAllTowerChecklistData = "offlineAllTowerChecklistData";
-  static const offlineFlatFloorData = "offlineFlatFloorData";
   static const userId = "userId";
   static const checkPointData = "checkPointData";
 
