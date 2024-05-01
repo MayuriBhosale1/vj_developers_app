@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
-import 'package:vj_developers_app/Controller/auth_controller.dart';
+import 'package:vj_developers_app/View/Screen/AuthScreen/auth_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
@@ -34,7 +34,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               backgroundColor: backGroundColor,
               body: SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.065).copyWith(top: h * 0.026, bottom: h * 0.01),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: w * 0.065).copyWith(top: h * 0.026, bottom: h * 0.01),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -44,7 +45,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           },
                           child: const Icon(Icons.arrow_back_ios, size: 22)),
                       Center(child: assetImage(AppAssets.appLogo, scale: 2.5)),
-                      AppString.registerHeadingText.boldRobotoTextStyle(fontSize: 22).paddingOnly(top: h * 0.05),
+                      AppString.registerHeadingText
+                          .boldRobotoTextStyle(fontSize: 22)
+                          .paddingOnly(top: h * 0.05),
                       AppString.welcomeText.regularBarlowTextStyle(fontSize: 15),
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.045),
@@ -61,8 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         hintText: AppString.enterNameText,
                       ),
                       Padding(
-                        padding: EdgeInsets.only(top: Responsive.isDesktop(context)
-                            ? h * 0.04: h * 0.015),
+                        padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.04 : h * 0.015),
                         child: AppString.emailText
                             .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
@@ -90,15 +92,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       //   hintText: AppString.numberTextHint,
                       // ),
                       Padding(
-                        padding: EdgeInsets.only(top:  Responsive.isDesktop(context)
-                            ? h * 0.04:h * 0.015),
+                        padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.04 : h * 0.015),
                         child: AppString.userText
                             .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       InnerShadowContainer(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal:Responsive.isDesktop(context) ? w * 0.0155 :Responsive.isTablet(context) ? w * 0.035 : w * 0.047),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Responsive.isDesktop(context)
+                                  ? w * 0.0155
+                                  : Responsive.isTablet(context)
+                                      ? w * 0.035
+                                      : w * 0.047),
                           child: Center(
                             child: DropdownButton(
                               isExpanded: true,
@@ -118,8 +124,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   child: items.regularBarlowTextStyle(fontSize: 16),
                                 );
                               }).toList(),
-
-
                               onChanged: (newValue) {
                                 controller.changeUserType(newValue.toString());
                               },
@@ -128,8 +132,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(top: Responsive.isDesktop(context)
-                            ? h * 0.04: h * 0.015),
+                        padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.04 : h * 0.015),
                         child: AppString.passwordText
                             .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
@@ -142,7 +145,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             controller.resIsObSecure();
                           },
                           child: Icon(
-                            controller.isResVisible ? Icons.remove_red_eye_outlined : Icons.visibility_off_outlined,
+                            controller.isResVisible
+                                ? Icons.remove_red_eye_outlined
+                                : Icons.visibility_off_outlined,
                             color: Colors.black,
                           ),
                         ),
@@ -150,8 +155,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
 
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: w * 0.03, vertical: Responsive.isDesktop(context)
-                            ? h * 0.065: h * 0.03),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: w * 0.03,
+                            vertical: Responsive.isDesktop(context) ? h * 0.065 : h * 0.03),
                         child: controller.registerApiResponse.status == Status.LOADING
                             ? showCircular()
                             : MaterialButton(
@@ -159,7 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   controller.userRegister();
                                 },
                                 color: Colors.black,
-                          height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
+                                height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
                                 ),
@@ -167,7 +173,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(width: w * 0.05),
-                                    AppString.signUpText.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                    AppString.signUpText
+                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                     Padding(
                                       padding: EdgeInsets.only(right: w * 0.03),
                                       child: assetImage(AppAssets.arrowIcon, height: h * 0.015),
@@ -184,8 +191,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               onTap: () {
                                 Get.back();
                               },
-                              child:
-                                  AppString.signInText.boldRobotoTextStyle(fontSize: 17).paddingOnly(top: h * 0.0045),
+                              child: AppString.signInText
+                                  .boldRobotoTextStyle(fontSize: 17)
+                                  .paddingOnly(top: h * 0.0045),
                             ),
                           ],
                         ),

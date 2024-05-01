@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class AppAssets {
   static const imagePath = "assets/images/";
@@ -31,7 +33,8 @@ class AppAssets {
   static const rawMaterials = "${imagePath}raw-materials.png";
 }
 
-Widget assetImage(String image, {double? height, double? width, Color? color, double? scale}) {
+Widget assetImage(String image,
+    {double? height, double? width, Color? color, double? scale}) {
   return Image.asset(
     image,
     height: height,
@@ -41,7 +44,8 @@ Widget assetImage(String image, {double? height, double? width, Color? color, do
   );
 }
 
-Widget networkImage(String image, {double? height, double? width, Color? color, double? scale}) {
+Widget networkImage(String image,
+    {double? height, double? width, Color? color, double? scale}) {
   return Image.network(
     image,
     height: height,
@@ -51,7 +55,11 @@ Widget networkImage(String image, {double? height, double? width, Color? color, 
 }
 
 Widget networkImageShimmer(
-    {required double h, required double w, required String url, double? radius, BoxFit? fit}) {
+    {required double h,
+    required double w,
+    required String url,
+    double? radius,
+    BoxFit? fit}) {
   return ClipRRect(
     borderRadius: BorderRadius.circular(radius ?? 10),
     child: CachedNetworkImage(
@@ -71,7 +79,13 @@ Widget networkImageShimmer(
         );
       },
       errorWidget: (context, url, error) {
-        return const Center(child: Text('No Image!'));
+        return Container(
+          width: w,
+          color: greyLightColor,
+          child: Center(
+            child: 'No Image!'.semiBoldBarlowTextStyle(),
+          ),
+        );
       },
     ),
   );

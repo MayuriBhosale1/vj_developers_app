@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -21,10 +20,10 @@ class _PdfViewScreen extends State<PdfViewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarWidget(
-        title: title.boldRobotoTextStyle(fontSize: 20),
+        title: title.boldRobotoTextStyle(fontSize: 18),
       ),
       body: SfPdfViewer.network(
-        'https://www.africau.edu/images/default/sample.pdf',
+        'https://cdn.syncfusion.com/content/PDFViewer/flutter-succinctly.pdf',
         key: _pdfViewerKey,
       ),
     );

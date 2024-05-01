@@ -1,23 +1,22 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vj_developers_app/View/Screen/ActivityScreen/activity_details_screen.dart';
-import 'package:vj_developers_app/View/Screen/ActivityScreen/edit_activity_screen.dart';
-import 'package:vj_developers_app/View/Screen/ActivityScreen/history_screen.dart';
-import 'package:vj_developers_app/View/Screen/BottomBarScreen/home_screen.dart';
-import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_activity_screen.dart';
-import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/floor_activity_screen.dart';
-import 'package:vj_developers_app/View/Screen/ActivityScreen/image_capture_screen.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/ActivityDetails/activity_details_screen.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/EditActivity/edit_activity_screen.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/EditActivity/history_screen.dart';
 import 'package:vj_developers_app/View/Screen/Admin/admin_dashboard_screen.dart';
 import 'package:vj_developers_app/View/Screen/Admin/admin_project_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/forgot_password_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/login_screen.dart';
 import 'package:vj_developers_app/View/Screen/AuthScreen/register_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/filter_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/nc_details_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen.dart';
+import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_activity_screen.dart';
+import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/floor_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/pdf_view_screen.dart';
-import 'package:vj_developers_app/View/Screen/ProjectScreen/project_checklist_screen.dart';
-import 'package:vj_developers_app/View/Screen/ProjectScreen/project_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/intro_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/splash_screen.dart';
+import 'package:vj_developers_app/View/Screen/ProjectScreen/Checklist/project_checklist_screen.dart';
+import 'package:vj_developers_app/View/Screen/ProjectScreen/Details/project_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/TowerScreen/tower_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/bottom_bar.dart';
 
@@ -35,13 +34,14 @@ class Routes {
   static String floorActivityScreen = "/floorActivityScreen";
   static String activityDetailsScreen = "/activityDetailsScreen";
   static String editActivityScreen = "/editActivityScreen";
-  // static String imageCaptureScreen = "/imageCaptureScreen";
   static String adminDashboardScreen = "/adminDashboardScreen";
   static String adminProjectDetailsScreen = "/adminProjectDetailsScreen";
   static String forGotPasswordScreen = "/forGotPasswordScreen";
   static String registerScreen = "/registerScreen";
   static String viewPdf = "/viewPdf";
   static String historyScreen = "/historyScreen";
+  static String ncDetailsScreen = "/ncDetailsScreen";
+  static String filterScreen = "/filterScreen";
 
   static List<GetPage> routes = [
     GetPage(
@@ -103,11 +103,6 @@ class Routes {
       page: () => const EditActivityScreen(),
       transition: Transition.fadeIn,
     ),
-
-    // GetPage(
-    //     name: imageCaptureScreen,
-    //     page: () => ImageCaptureScreen(),
-    //     transition: Transition.fadeIn),
     GetPage(
       name: adminDashboardScreen,
       page: () => const AdminDashBoardScreen(),
@@ -137,6 +132,16 @@ class Routes {
       name: historyScreen,
       page: () => const HistoryScreen(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: ncDetailsScreen,
+      page: () => const NcDetailsScreen(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: filterScreen,
+      page: () => const FilterScreen(),
+      transition: Transition.downToUp,
     ),
   ];
 }

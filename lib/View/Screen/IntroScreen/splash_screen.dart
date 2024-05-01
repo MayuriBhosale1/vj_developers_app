@@ -1,17 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vj_developers_app/Controller/project_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
-import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
-import 'package:vj_developers_app/View/Screen/bottom_bar.dart';
-import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
-import 'package:vj_developers_app/View/Widgets/app_bar.dart';
-import 'package:vj_developers_app/View/Widgets/bottom_bar.dart';
-import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
-import 'package:vj_developers_app/View/utils/extension.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

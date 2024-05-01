@@ -34,5 +34,28 @@ class ApiRouts {
   // static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
   // static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
   static String projectChecklistByAc = '${base}get/activity/details';
-  static String userLocation = '$baseUrl/update/user/location';
+  // static String userLocation = '$baseUrl/update/user/location';
+  static String offlineProject = '$baseUrl/get/projects/offline';
+  static String offlineTower = '$baseUrl/get/tower/offline';
+  static String offlineFlat = '$baseUrl/get/flats/offline';
+  static String offlineFloor = '$baseUrl/get/floors/offline';
+  static String offlineFlatActivity = '$baseUrl/get/flats/activities/offline';
+  static String offlineFloorActivity = '$baseUrl/get/floors/activities/offline';
+  static String offlineFloorActivityType =
+      '$baseUrl/get/floors/activities/types/offline';
+  static String offlineFlatActivityType =
+      '$baseUrl/get/flats/activities/types/offline';
+
+  /// NC
+
+  static String ncProjectData = '$baseUrl/get/project/nc';
+  static String ncTowerData = '$baseUrl/get/project/tower_floor/nc';
+  static String ncFloorData = '$baseUrl/get/tower/floor/nc';
+  static String ncFloorAcData = '$baseUrl/get/floor/activity/nc';
+  static String ncFloorAcTypeData = '$baseUrl/get/floor/activity_type/nc';
+  static String ncFloorChecklistData = '$baseUrl/get/floor/checklist/nc';
+  static String ncFlatData = '$baseUrl/get/tower/flat/nc';
+  static String ncFlatAcData = '$baseUrl/get/flat/activity/nc';
+  static String ncFlatAcTypeData = '$baseUrl/get/flat/activity_type/nc';
+  static String ncFlatChecklistData = '$baseUrl/get/flat/checklist/nc';
 }

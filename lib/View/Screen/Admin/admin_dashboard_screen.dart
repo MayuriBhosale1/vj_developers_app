@@ -88,7 +88,8 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     child: Align(
                                       alignment: Alignment.topLeft,
                                       child: CircleAvatar(
-                                        backgroundColor: index == 1 || index == 2 || index == 5 ? redColor : greenColor,
+                                        backgroundColor:
+                                            index == 1 || index == 2 || index == 5 ? redColor : greenColor,
                                         radius: 8,
                                       ),
                                     ),
@@ -107,7 +108,8 @@ class _AdminDashBoardScreenState extends State<AdminDashBoardScreen> {
                                     unselectedColor: lightGreyColor,
                                   )),
                               AppString.projectNameTitle.boldRobotoTextStyle(fontSize: 14),
-                              AppString.locationName.regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
+                              AppString.locationName
+                                  .regularRobotoTextStyle(fontSize: 13, fontColor: greyTextColor)
                             ],
                           ),
                         ),

@@ -8,9 +8,15 @@ class SearchAndFilterRow extends StatelessWidget {
   final String? hintText;
   final TextEditingController? controller;
   final void Function(String)? onChanged;
+  final void Function()? onTap;
 
-  const SearchAndFilterRow(
-      {super.key, this.hintText, this.controller, this.onChanged});
+  const SearchAndFilterRow({
+    super.key,
+    this.hintText,
+    this.controller,
+    this.onChanged,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,15 +25,22 @@ class SearchAndFilterRow extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Container(
-            height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
+          child: SizedBox(
+            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
             child: TextField(
               onChanged: onChanged,
               controller: controller,
               style: textFieldTextStyle,
               decoration: InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: Responsive.isDesktop(context) ?w * 0.025:w * 0.05)
-                    .copyWith(bottom:Responsive.isDesktop(context) ?h * 0.02: h * 0.025,top: Responsive.isDesktop(context) ?h * 0.04: 0),
+                contentPadding: EdgeInsets.symmetric(
+                        horizontal: Responsive.isDesktop(context)
+                            ? w * 0.025
+                            : w * 0.05)
+                    .copyWith(
+                        bottom: Responsive.isDesktop(context)
+                            ? h * 0.02
+                            : h * 0.025,
+                        top: Responsive.isDesktop(context) ? h * 0.04 : 0),
                 hintStyle: textFieldHintTextStyle.copyWith(
                     fontFamily: 'Barlow',
                     fontWeight: FontWeight.normal,
@@ -49,16 +62,19 @@ class SearchAndFilterRow extends StatelessWidget {
             ),
           ),
         ),
-        Container(
-          height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
-          width: Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
-          margin: EdgeInsets.only(left: w * 0.03),
-          decoration: BoxDecoration(
-            color: containerColor,
-            border: Border.all(color: const Color(0xffE6E6E6)),
-            borderRadius: BorderRadius.circular(12),
+        GestureDetector(
+          onTap: onTap,
+          child: Container(
+            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+            width: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+            margin: EdgeInsets.only(left: w * 0.03),
+            decoration: BoxDecoration(
+              color: containerColor,
+              border: Border.all(color: const Color(0xffE6E6E6)),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.tune),
           ),
-          child: const Icon(Icons.tune),
         )
       ],
     );

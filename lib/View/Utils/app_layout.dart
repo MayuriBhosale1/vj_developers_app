@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 
@@ -18,8 +17,7 @@ successSnackBar(
           const SizedBox(width: 5),
           Text(
             title.toString(),
-            style: const TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -29,8 +27,7 @@ successSnackBar(
       backgroundColor: Colors.blueGrey.shade400,
       messageText: Text(
         message,
-        style: const TextStyle(
-            color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
+        style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
       ),
       borderWidth: 2.5,
       borderColor: Colors.blueGrey.shade700,
@@ -55,8 +52,7 @@ errorSnackBar(
           const SizedBox(width: 5),
           Text(
             title.toString(),
-            style: const TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -66,8 +62,7 @@ errorSnackBar(
       backgroundColor: Colors.red.shade400,
       messageText: Text(
         error,
-        style: const TextStyle(
-            color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
+        style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w400),
       ),
       borderWidth: 2.5,
       borderColor: Colors.red.shade800,
@@ -78,8 +73,8 @@ errorSnackBar(
 }
 
 showCircular() {
-  return Center(
-    child: Container(
+  return const Center(
+    child: /*Container(
       height: 40,
       width: 40,
       decoration: BoxDecoration(
@@ -93,6 +88,7 @@ showCircular() {
           size: 25,
         ),
       ),
-    ),
+    )*/
+        CircularProgressIndicator(color: Colors.black),
   );
 }

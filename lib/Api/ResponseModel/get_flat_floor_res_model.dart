@@ -4,13 +4,10 @@
 
 import 'dart:convert';
 
-GetFlatFloorDataResponseModel getFlatFloorDataResponseModelFromJson(
-        String str) =>
+GetFlatFloorDataResponseModel getFlatFloorDataResponseModelFromJson(String str) =>
     GetFlatFloorDataResponseModel.fromJson(json.decode(str));
 
-String getFlatFloorDataResponseModelToJson(
-        GetFlatFloorDataResponseModel data) =>
-    json.encode(data.toJson());
+String getFlatFloorDataResponseModelToJson(GetFlatFloorDataResponseModel data) => json.encode(data.toJson());
 
 class GetFlatFloorDataResponseModel {
   dynamic status;
@@ -23,13 +20,10 @@ class GetFlatFloorDataResponseModel {
     this.towerData,
   });
 
-  factory GetFlatFloorDataResponseModel.fromJson(Map<String, dynamic> json) =>
-      GetFlatFloorDataResponseModel(
+  factory GetFlatFloorDataResponseModel.fromJson(Map<String, dynamic> json) => GetFlatFloorDataResponseModel(
         status: json["status"].toString(),
         message: json["message"].toString(),
-        towerData: json["tower_data"] == null
-            ? null
-            : TowerData.fromJson(json["tower_data"]),
+        towerData: json["tower_data"] == null ? null : TowerData.fromJson(json["tower_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -57,23 +51,19 @@ class TowerData {
         towerId: json["tower_id"],
         listFloorData: json["list_floor_data"] == null
             ? []
-            : List<ListFloor>.from(
-                json["list_floor_data"]!.map((x) => ListFloor.fromJson(x))),
+            : List<ListFloor>.from(json["list_floor_data"]!.map((x) => ListFloor.fromJson(x))),
         listFlatData: json["list_flat_data"] == null
             ? []
-            : List<ListFloor>.from(
-                json["list_flat_data"]!.map((x) => ListFloor.fromJson(x))),
+            : List<ListFloor>.from(json["list_flat_data"]!.map((x) => ListFloor.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "tower_name": towerName,
         "tower_id": towerId,
-        "list_floor_data": listFloorData == null
-            ? []
-            : List<dynamic>.from(listFloorData!.map((x) => x.toJson())),
-        "list_flat_data": listFlatData == null
-            ? []
-            : List<dynamic>.from(listFlatData!.map((x) => x.toJson())),
+        "list_floor_data":
+            listFloorData == null ? [] : List<dynamic>.from(listFloorData!.map((x) => x.toJson())),
+        "list_flat_data":
+            listFlatData == null ? [] : List<dynamic>.from(listFlatData!.map((x) => x.toJson())),
       };
 }
 
@@ -88,7 +78,7 @@ class ListFloor {
 
   factory ListFloor.fromJson(Map<String, dynamic> json) => ListFloor(
         name: json["name"].toString(),
-        floorId: json["floor_id"],
+        floorId: json["floor_id"] ?? json["flat_id"],
       );
 
   Map<String, dynamic> toJson() => {

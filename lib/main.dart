@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
@@ -11,7 +12,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await preferences.init();
   OneSignal.initialize("3dbd7654-0443-42a0-b8f1-10f0b4770d8d");
-
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   OneSignal.Notifications.addClickListener((event) {
     // Get.to(() => const HomeScreen());
     log("NOTIFICATION :::::::::: ${event.notification}");
@@ -32,7 +36,6 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    print(MediaQuery.of(context).size.width);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(Responsive.isDesktop(context)

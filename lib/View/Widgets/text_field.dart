@@ -41,7 +41,7 @@ class AppTextField extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
 
     return Container(
-      height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
+      height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
       width: w * 1,
       margin: EdgeInsets.only(top: h * 0.008),
       decoration: BoxDecoration(
@@ -87,7 +87,11 @@ class AppTextField extends StatelessWidget {
                     hintText: hintText,
                     hintStyle: textFieldHintTextStyle,
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal:Responsive.isDesktop(context) ? w * 0.025 :Responsive.isTablet(context) ? w * 0.033 : w * 0.045,
+                      horizontal: Responsive.isDesktop(context)
+                          ? w * 0.025
+                          : Responsive.isTablet(context)
+                              ? w * 0.033
+                              : w * 0.045,
                     ),
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none),
@@ -103,8 +107,13 @@ class AppTextField extends StatelessWidget {
 
 class InnerShadowContainer extends StatelessWidget {
   final Widget? child;
+  final double? radius;
 
-  const InnerShadowContainer({super.key, this.child});
+  const InnerShadowContainer({
+    super.key,
+    this.child,
+    this.radius,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -112,12 +121,12 @@ class InnerShadowContainer extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
 
     return Container(
-      height:Responsive.isDesktop(context) ?h * 0.078: h * 0.058,
+      height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
       width: w * 1,
       margin: EdgeInsets.only(top: h * 0.008),
       decoration: BoxDecoration(
         color: textFieldColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(radius ?? 15),
         boxShadow: [
           BoxShadow(
             offset: const Offset(-1, -1),

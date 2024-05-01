@@ -3,10 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
-import 'package:vj_developers_app/View/Screen/BottomBarScreen/dashboard_screen.dart';
-import 'package:vj_developers_app/View/Screen/BottomBarScreen/home_screen.dart';
-import 'package:vj_developers_app/View/Screen/BottomBarScreen/notification_screen.dart';
-import 'package:vj_developers_app/View/Screen/BottomBarScreen/profile_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/dashboard_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notification_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Profile/profile_screen.dart';
 
 import '../Constant/app_assets.dart';
 

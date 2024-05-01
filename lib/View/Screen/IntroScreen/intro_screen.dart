@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vj_developers_app/Controller/intro_screen_controller.dart';
+import 'package:vj_developers_app/View/Screen/IntroScreen/intro_screen_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
@@ -16,8 +16,7 @@ class IntroScreen extends StatefulWidget {
 }
 
 class _IntroScreenState extends State<IntroScreen> {
-  IntroScreenController introScreenController =
-      Get.put(IntroScreenController());
+  IntroScreenController introScreenController = Get.put(IntroScreenController());
 
   PageController pageController = PageController(initialPage: 0);
 
@@ -44,20 +43,18 @@ class _IntroScreenState extends State<IntroScreen> {
                         3,
                         (index) => index == controller.select
                             ? Container(
-                                height: Responsive.isTablet(context) ?  h * 0.015:  h * 0.012,
+                                height: Responsive.isTablet(context) ? h * 0.015 : h * 0.012,
                                 width: w * 0.072,
-                                margin:
-                                    EdgeInsets.symmetric(horizontal: w * 0.01),
+                                margin: EdgeInsets.symmetric(horizontal: w * 0.01),
                                 decoration: BoxDecoration(
                                   color: appColor,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                               )
                             : Container(
-                                height:Responsive.isTablet(context) ?  h * 0.015: h * 0.012,
-                                width:Responsive.isTablet(context) ?  h * 0.015: h * 0.012,
-                                margin:
-                                    EdgeInsets.symmetric(horizontal: w * 0.01),
+                                height: Responsive.isTablet(context) ? h * 0.015 : h * 0.012,
+                                width: Responsive.isTablet(context) ? h * 0.015 : h * 0.012,
+                                margin: EdgeInsets.symmetric(horizontal: w * 0.01),
                                 decoration: BoxDecoration(
                                   color: greyColor,
                                   borderRadius: BorderRadius.circular(10),
@@ -91,9 +88,7 @@ class _IntroScreenState extends State<IntroScreen> {
                               ),
                             ),
                             Padding(
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: w * 0.085)
-                                      .copyWith(top: h * 0.038),
+                              padding: EdgeInsets.symmetric(horizontal: w * 0.085).copyWith(top: h * 0.038),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -103,8 +98,7 @@ class _IntroScreenState extends State<IntroScreen> {
 
                                   // SizedBox(height: h * 0.010),
                                   onBoardDescription[index]
-                                      .semiBoldBarlowTextStyle(
-                                          fontColor: greyTextColor)
+                                      .semiBoldBarlowTextStyle(fontColor: greyTextColor)
                                       .paddingOnly(right: w * 0.07),
                                 ],
                               ),
@@ -115,22 +109,16 @@ class _IntroScreenState extends State<IntroScreen> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: w * 0.06)
-                        .copyWith(bottom: h * 0.047),
+                    padding: EdgeInsets.symmetric(horizontal: w * 0.06).copyWith(bottom: h * 0.047),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-
                         TextButton(
                           onPressed: () {
                             Get.offAllNamed(Routes.loginScreen);
                           },
-                          child: AppString.skipText
-                              .regularBarlowTextStyle(fontSize: 17),
-                        )
-
-                        ,
-
+                          child: AppString.skipText.regularBarlowTextStyle(fontSize: 17),
+                        ),
                         GestureDetector(
                           onTap: () {
                             if (controller.select == 2) {
@@ -140,8 +128,7 @@ class _IntroScreenState extends State<IntroScreen> {
                             }
 
                             pageController.animateToPage(controller.select,
-                                duration: const Duration(milliseconds: 500),
-                                curve: Curves.ease);
+                                duration: const Duration(milliseconds: 500), curve: Curves.ease);
                           },
                           child: Container(
                             margin: EdgeInsets.only(right: w * 0.044),
@@ -151,8 +138,7 @@ class _IntroScreenState extends State<IntroScreen> {
                               color: appColor,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(Icons.arrow_forward,
-                                color: backGroundColor),
+                            child: const Icon(Icons.arrow_forward, color: backGroundColor),
                           ),
                         )
                       ],
