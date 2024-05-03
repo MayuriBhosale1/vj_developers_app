@@ -15,7 +15,8 @@ class HomeScreenController extends GetxController {
   List<ProjectDetails> searchDataList = [];
   bool sync = false;
   final dbHelper = DatabaseHelper();
-  OfflineDataController offlineDataController = Get.put(OfflineDataController());
+  OfflineDataController offlineDataController =
+      Get.put(OfflineDataController());
   bool loading = false;
 
   NetworkController networkController = Get.put(NetworkController());
@@ -46,12 +47,6 @@ class HomeScreenController extends GetxController {
     update();
   }
 
-  @override
-  void onInit() {
-    getData();
-    super.onInit();
-  }
-
   getData() async {
     // loading = true;
     // update();
@@ -77,7 +72,10 @@ class HomeScreenController extends GetxController {
     if (searchController.text.isNotEmpty) {
       searchDataList = [];
       for (var element in projectData) {
-        if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+        if (element.name
+            .toString()
+            .toLowerCase()
+            .contains(searchController.text.toString().toLowerCase())) {
           searchDataList.add(element);
         }
       }
@@ -89,18 +87,23 @@ class HomeScreenController extends GetxController {
 
   /// API
 
-  ApiResponse _getAssignedProjectResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getAssignedProjectResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getAssignedProjectResponse => _getAssignedProjectResponse;
 
   Future<dynamic> getAssignedProjectController() async {
+    if (projectData.isNotEmpty && searchDataList.isNotEmpty) {
+      return;
+    }
     _getAssignedProjectResponse = ApiResponse.loading(message: 'Loading');
 
     update();
     projectData = [];
     searchDataList = [];
     try {
-      AssignedProjectResponseModel response = await ProjectRepo().getAssignedProjectRepo();
+      AssignedProjectResponseModel response =
+          await ProjectRepo().getAssignedProjectRepo();
       projectData = response.projectData!;
       searchDataList = projectData;
       _getAssignedProjectResponse = ApiResponse.complete(response);

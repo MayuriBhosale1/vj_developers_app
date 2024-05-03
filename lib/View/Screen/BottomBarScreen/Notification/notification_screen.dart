@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/ResponseModel/notification_res_model.dart';
+import 'package:vj_developers_app/View/Constant/no_internet.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notification_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
@@ -36,156 +37,137 @@ class _NotificationScreenState extends State<NotificationScreen> {
         await notificationController.getNotificationController();
       }
     });
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
-    return Container(
-      color: backGroundColor,
-      child: Scaffold(
-        backgroundColor: const Color(0xffFDFDFD),
-        appBar: AppBarWidget(
-          leading: false,
-          centerTitle: false,
-          title: AppString.notification.boldRobotoTextStyle(fontSize: 20),
-        ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: w * 0.05),
-          child: networkController.isResult == true
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: assetImage(AppAssets.noInternet, height: h * 0.32),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.02),
-                      child: MaterialButton(
-                        onPressed: () async {
-                          getNotificationData();
-                        },
-                        color: appColor,
-                        height: h * 0.058,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            AppString.refresh.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
-                            (w * 0.02).addWSpace(),
-                            const Icon(Icons.refresh, color: Colors.white),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ).paddingOnly(bottom: h * 0.12)
-              : Column(
-                  children: [
-                    Expanded(
-                      child: GetBuilder<NotificationController>(
-                        builder: (controller) {
-                          if (controller.getNotificationApiResponse.status == Status.LOADING) {
-                            return showCircular();
-                          } else if (controller.getNotificationApiResponse.status == Status.COMPLETE) {
-                            NotificationResModel res = controller.getNotificationApiResponse.data;
+    return GetBuilder<NetworkController>(builder: (netController) {
+      return Container(
+        color: backGroundColor,
+        child: Scaffold(
+          backgroundColor: const Color(0xffFDFDFD),
+          appBar: AppBarWidget(
+            leading: false,
+            centerTitle: false,
+            title: AppString.notification.boldRobotoTextStyle(fontSize: 20),
+          ),
+          body: netController.isResult == true
+              ? NoInternetWidget(
+                  h: h,
+                  w: w,
+                  onPressed: () {
+                    getNotificationData();
+                  },
+                )
+              : Padding(
+                  padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: GetBuilder<NotificationController>(
+                          builder: (controller) {
+                            if (controller.getNotificationApiResponse.status == Status.LOADING) {
+                              return showCircular();
+                            } else if (controller.getNotificationApiResponse.status == Status.COMPLETE) {
+                              NotificationResModel res = controller.getNotificationApiResponse.data;
 
-                            if (res.notificationData!.isEmpty) {
-                              return const Center(
-                                child: Text('No Notification!'),
-                              );
-                            }
+                              if (res.notificationData!.isEmpty) {
+                                return const Center(
+                                  child: Text('No Notification!'),
+                                );
+                              }
 
-                            return ListView.builder(
-                              padding: EdgeInsets.only(top: h * 0.03, bottom: 5),
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: res.notificationData!.length,
-                              shrinkWrap: true,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () async {
-                                    if (res.notificationData![index].redirectId!.isNotEmpty) {
-                                      await Get.toNamed(
-                                        Routes.editActivityScreen,
-                                        arguments: {
-                                          "screen": "notification",
-                                          "activity_type_id": res.notificationData?[index].redirectId
-                                        },
-                                      );
-                                    }
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.all(w * 0.02),
-                                    margin: EdgeInsets.only(bottom: w * 0.038),
-                                    decoration: BoxDecoration(
-                                      color: containerColor,
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        color: const Color(0xffE6E6E6),
+                              return ListView.builder(
+                                padding: EdgeInsets.only(top: h * 0.03, bottom: 5),
+                                physics: const BouncingScrollPhysics(),
+                                itemCount: res.notificationData!.length,
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      if (res.notificationData![index].redirectId!.isNotEmpty) {
+                                        await Get.toNamed(
+                                          Routes.editActivityScreen,
+                                          arguments: {
+                                            "screen": "notification",
+                                            "activity_type_id": res.notificationData?[index].redirectId
+                                          },
+                                        );
+                                      }
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(w * 0.02),
+                                      margin: EdgeInsets.only(bottom: w * 0.038),
+                                      decoration: BoxDecoration(
+                                        color: containerColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: const Color(0xffE6E6E6),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Center(
+                                            child: Container(
+                                              height: h * 0.047,
+                                              width: h * 0.047,
+                                              decoration: BoxDecoration(
+                                                color: appColor,
+                                                borderRadius: BorderRadius.circular(10),
+                                              ),
+                                              child:
+                                                  const Icon(Icons.notifications_none, color: Colors.white),
+                                            ),
+                                          ),
+                                          (h * 0.01).addWSpace(),
+                                          Expanded(
+                                            child: "${res.notificationData?[index].title}"
+                                                .regularRobotoTextStyle(
+                                                    textOverflow: TextOverflow.ellipsis,
+                                                    fontSize: 14,
+                                                    maxLine: 5,
+                                                    fontColor: Colors.grey.shade700),
+                                          ),
+                                          (h * 0.005).addWSpace(),
+                                          Builder(builder: (context) {
+                                            String formattedDateTime = DateFormat('dd MMM, hh:mm a').format(
+                                                DateTime.parse(
+                                                        "${res.notificationData?[index].notificationDt}")
+                                                    .add(const Duration(hours: 5, minutes: 30)));
+
+                                            return Padding(
+                                              padding: EdgeInsets.only(bottom: h * 0.025),
+                                              child: formattedDateTime
+                                                  .toString()
+                                                  .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
+                                            );
+                                          })
+                                        ],
                                       ),
                                     ),
-                                    child: Row(
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Center(
-                                          child: Container(
-                                            height: h * 0.047,
-                                            width: h * 0.047,
-                                            decoration: BoxDecoration(
-                                              color: appColor,
-                                              borderRadius: BorderRadius.circular(10),
-                                            ),
-                                            child: const Icon(Icons.notifications_none, color: Colors.white),
-                                          ),
-                                        ),
-                                        (h * 0.01).addWSpace(),
-                                        Expanded(
-                                          child: "${res.notificationData?[index].title}"
-                                              .regularRobotoTextStyle(
-                                                  textOverflow: TextOverflow.ellipsis,
-                                                  fontSize: 14,
-                                                  maxLine: 5,
-                                                  fontColor: Colors.grey.shade700),
-                                        ),
-                                        (h * 0.005).addWSpace(),
-                                        Builder(builder: (context) {
-                                          String formattedDateTime = DateFormat('dd MMM, hh:mm a').format(
-                                              DateTime.parse("${res.notificationData?[index].notificationDt}")
-                                                  .add(const Duration(hours: 5, minutes: 30)));
-
-                                          return Padding(
-                                            padding: EdgeInsets.only(bottom: h * 0.025),
-                                            child: formattedDateTime
-                                                .toString()
-                                                .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
-                                          );
-                                        })
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            );
-                          } else if (controller.getNotificationApiResponse.status == Status.ERROR) {
-                            return const Center(
-                              child: Text('Server Error'),
-                            );
-                          } else {
-                            return const SizedBox();
-                          }
-                        },
+                                  );
+                                },
+                              );
+                            } else if (controller.getNotificationApiResponse.status == Status.ERROR) {
+                              return const Center(
+                                child: Text('Server Error'),
+                              );
+                            } else {
+                              return const SizedBox();
+                            }
+                          },
+                        ),
                       ),
-                    ),
-                    (h * 0.09).addHSpace(),
-                  ],
+                      (h * 0.09).addHSpace(),
+                    ],
+                  ),
                 ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 
-ChecklistByActivityResponseModel checklistByActivityResponseModelFromJson(String str) =>
+ChecklistByActivityResponseModel checklistByActivityResponseModelFromJson(
+        String str) =>
     ChecklistByActivityResponseModel.fromJson(json.decode(str));
 
-String checklistByActivityResponseModelToJson(ChecklistByActivityResponseModel data) =>
+String checklistByActivityResponseModelToJson(
+        ChecklistByActivityResponseModel data) =>
     json.encode(data.toJson());
 
 class ChecklistByActivityResponseModel {
@@ -18,11 +20,14 @@ class ChecklistByActivityResponseModel {
     this.checklistData,
   });
 
-  factory ChecklistByActivityResponseModel.fromJson(Map<String, dynamic> json) =>
+  factory ChecklistByActivityResponseModel.fromJson(
+          Map<String, dynamic> json) =>
       ChecklistByActivityResponseModel(
         status: json["status"].toString(),
         message: json["message"].toString(),
-        checklistData: json["checklist_data"] == null ? null : ChecklistData.fromJson(json["checklist_data"]),
+        checklistData: json["checklist_data"] == null
+            ? null
+            : ChecklistData.fromJson(json["checklist_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -48,15 +53,16 @@ class ChecklistData {
         activityId: json["activity_id"],
         listChecklistData: json["list_checklist_data"] == null
             ? []
-            : List<ListChecklistDataByAc>.from(
-                json["list_checklist_data"]!.map((x) => ListChecklistDataByAc.fromJson(x))),
+            : List<ListChecklistDataByAc>.from(json["list_checklist_data"]!
+                .map((x) => ListChecklistDataByAc.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "activity_name": activityName,
         "activity_id": activityId,
-        "list_checklist_data":
-            listChecklistData == null ? [] : List<dynamic>.from(listChecklistData!.map((x) => x.toJson())),
+        "list_checklist_data": listChecklistData == null
+            ? []
+            : List<dynamic>.from(listChecklistData!.map((x) => x.toJson())),
       };
 }
 
@@ -95,7 +101,8 @@ class ListChecklistDataByAc {
     required this.controller,
   });
 
-  factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) => ListChecklistDataByAc(
+  factory ListChecklistDataByAc.fromJson(Map<String, dynamic> json) =>
+      ListChecklistDataByAc(
         projectId: json["project_id"].toString(),
         projectName: json["project_name"].toString(),
         flat: json["flat"].toString(),
@@ -111,7 +118,8 @@ class ListChecklistDataByAc {
         activityTypeProgress: json["activity_type_progress"].toString(),
         lineData: json["line_data"] == null
             ? []
-            : List<LineData>.from(json["line_data"]!.map((x) => LineData.fromJson(x))),
+            : List<LineData>.from(
+                json["line_data"]!.map((x) => LineData.fromJson(x))),
         controller: TextEditingController(
             text: json["overall_remarks"] == null ||
                     json["overall_remarks"] == false ||
@@ -134,7 +142,9 @@ class ListChecklistDataByAc {
         "checklist_id": checklistId,
         "activity_type_progress": activityTypeProgress,
         "activity_type_id": activityTypeId,
-        "line_data": lineData == null ? [] : List<dynamic>.from(lineData!.map((x) => x.toJson())),
+        "line_data": lineData == null
+            ? []
+            : List<dynamic>.from(lineData!.map((x) => x.toJson())),
       };
 }
 
@@ -162,20 +172,27 @@ class LineData {
         name: json["name"].toString(),
         lineId: json["line_id"],
         controller: TextEditingController(
-            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+            text: json["reason"] == null ||
+                    json["reason"] == false ||
+                    json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
         imageList: json["image_url"] ?? json["image_urls"] ?? [],
         imageData: [],
-        value: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
+        value: json["is_pass"] == null ||
+                json["is_pass"] == false ||
+                json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),
-        reason: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+        reason: json["reason"] == null ||
+                json["reason"] == false ||
+                json["reason"] == "false"
             ? ""
             : json["reason"].toString(),
         history: json["history"] == null
             ? []
-            : List<History>.from(json["history"]!.map((x) => History.fromJson(x))),
+            : List<History>.from(
+                json["history"]!.map((x) => History.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -186,7 +203,9 @@ class LineData {
         "image_urls": imageList,
         "is_pass": value,
         "reason": reason,
-        "history": history == null ? [] : List<dynamic>.from(history!.map((x) => x.toJson())),
+        "history": history == null
+            ? []
+            : List<dynamic>.from(history!.map((x) => x.toJson())),
       };
 }
 
@@ -216,13 +235,19 @@ class History {
         reason: json["reason"].toString(),
         imageList: json["image_url"] ?? json["image_urls"] ?? [],
         controller: TextEditingController(
-            text: json["reason"] == null || json["reason"] == false || json["reason"] == "false"
+            text: json["reason"] == null ||
+                    json["reason"] == false ||
+                    json["reason"] == "false"
                 ? ""
                 : json["reason"].toString()),
-        isPass: json["is_pass"] == null || json["is_pass"] == false || json["is_pass"] == "false"
+        isPass: json["is_pass"] == null ||
+                json["is_pass"] == false ||
+                json["is_pass"] == "false"
             ? "yes"
             : json["is_pass"].toString(),
-        submittedBy: json["submittedBy"] == null ? null : SubmittedBy.fromJson(json["submittedBy"]),
+        submittedBy: json["submittedBy"] == null
+            ? null
+            : SubmittedBy.fromJson(json["submittedBy"]),
         updateTime: json["update_time"].toString(),
       );
 

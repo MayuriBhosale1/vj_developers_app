@@ -1,5 +1,5 @@
-import 'dart:convert';
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -9,7 +9,6 @@ import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
-import 'package:vj_developers_app/View/Screen/ActivityScreen/ActivityDetails/activity_details_controller.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_floor_activity_controller.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
@@ -26,7 +25,8 @@ class FlatActivityScreen extends StatefulWidget {
 }
 
 class _FlatActivityScreenState extends State<FlatActivityScreen> {
-  FlatFloorActivityController flatFloorActivityController = Get.put(FlatFloorActivityController());
+  FlatFloorActivityController flatFloorActivityController =
+      Get.put(FlatFloorActivityController());
   TowerIdDataModal constData = Get.arguments['model'];
 
   @override
@@ -38,7 +38,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
   getFlatData() async {
     // await flatFloorActivityController.fetchFlatActivityData(flatId: constData.id ?? "0");
     String flatId = constData.id ?? "";
-    await flatFloorActivityController.getFlatController(body: {"flat_id": flatId});
+    await flatFloorActivityController
+        .getFlatController(body: {"flat_id": flatId});
   }
 
   @override
@@ -59,7 +60,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
             builder: (controller) {
               if (controller.getFlatApiResponse.status == Status.LOADING) {
                 return showCircular();
-              } else if (controller.getFlatApiResponse.status == Status.COMPLETE) {
+              } else if (controller.getFlatApiResponse.status ==
+                  Status.COMPLETE) {
                 return SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   child: Column(
@@ -71,7 +73,8 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                           children: [
                             (h * 0.03).addHSpace(),
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: w * 0.06, vertical: h * 0.03),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: w * 0.06, vertical: h * 0.03),
                               decoration: BoxDecoration(
                                 color: containerColor,
                                 border: Border.all(
@@ -80,18 +83,22 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       '${controller.flatActivityRes?.activityData?.flatName}'
                                           .boldRobotoTextStyle(fontSize: 26),
-                                      '${constData.towerName}'.regularBarlowTextStyle(fontSize: 12),
+                                      '${constData.towerName}'
+                                          .regularBarlowTextStyle(fontSize: 12),
                                     ],
                                   ),
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       '70%'.boldRobotoTextStyle(fontSize: 30),
@@ -112,7 +119,9 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                             ),
                             Padding(
                               padding: EdgeInsets.symmetric(
-                                  vertical: Responsive.isDesktop(context) ? h * 0.028 : h * 0.016),
+                                  vertical: Responsive.isDesktop(context)
+                                      ? h * 0.028
+                                      : h * 0.016),
                               child: SearchAndFilterRow(
                                 onChanged: (p0) {
                                   controller.searchActivity();
@@ -123,35 +132,46 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                             ),
                             Row(
                               children: [
-                                Expanded(child: 1.0.appDivider(color: Colors.black)),
+                                Expanded(
+                                    child: 1.0.appDivider(color: Colors.black)),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                                  child: AppString.activities.boldRobotoTextStyle(fontSize: 16),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  child: AppString.activities
+                                      .boldRobotoTextStyle(fontSize: 16),
                                 ),
-                                Expanded(child: 1.0.appDivider(color: Colors.black)),
+                                Expanded(
+                                    child: 1.0.appDivider(color: Colors.black)),
                               ],
                             ),
                             controller.searchListOfActivityData.isEmpty
                                 ? SizedBox(
                                     height: h * 0.45,
                                     child: const Center(
-                                      child: Text('No activity data available!'),
+                                      child:
+                                          Text('No activity data available!'),
                                     ),
                                   )
                                 : ListView.builder(
                                     padding: EdgeInsets.only(
-                                        top: Responsive.isDesktop(context) ? h * 0.03 : h * 0.017),
-                                    physics: const NeverScrollableScrollPhysics(),
+                                        top: Responsive.isDesktop(context)
+                                            ? h * 0.03
+                                            : h * 0.017),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     shrinkWrap: true,
                                     itemCount: controller.flatDataLength,
                                     itemBuilder: (context, index) {
                                       return GestureDetector(
                                         onTap: () async {
                                           final data = ConstDataModel(
-                                              towerName: constData.towerName ?? "",
+                                              towerName:
+                                                  constData.towerName ?? "",
                                               flatFloorName:
                                                   "${controller.flatActivityRes?.activityData?.flatName}",
-                                              data: controller.searchListOfActivityData[index],
+                                              data: controller
+                                                      .searchListOfActivityData[
+                                                  index],
                                               screen: 'flat');
 
                                           final result = await Get.toNamed(
@@ -164,19 +184,23 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                           children: [
                                             Container(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.015, horizontal: w * 0.035),
+                                                  vertical: h * 0.015,
+                                                  horizontal: w * 0.035),
                                               decoration: BoxDecoration(
                                                 color: containerColor,
-                                                borderRadius: BorderRadius.circular(10),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
                                               ),
                                               child: Center(
                                                 child: Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Expanded(
                                                       flex: 1,
                                                       child: CircleAvatar(
-                                                        backgroundColor: greenColor,
+                                                        backgroundColor:
+                                                            greenColor,
                                                         radius: 12,
                                                       ),
                                                     ),
@@ -184,53 +208,108 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                     Expanded(
                                                       flex: 20,
                                                       child: Row(
-                                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .center,
                                                         children: [
                                                           SizedBox(
                                                             width: w * 0.62,
                                                             child: Column(
-                                                              mainAxisAlignment: MainAxisAlignment.center,
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
                                                               children: [
                                                                 "${controller.searchListOfActivityData[index].name}"
                                                                     .toString()
                                                                     .boldRobotoTextStyle(
-                                                                        maxLine: 2,
-                                                                        textOverflow: TextOverflow.ellipsis,
-                                                                        fontSize: 15),
-                                                                (h * 0.005).addHSpace(),
+                                                                        maxLine:
+                                                                            2,
+                                                                        textOverflow:
+                                                                            TextOverflow
+                                                                                .ellipsis,
+                                                                        fontSize:
+                                                                            15),
+                                                                (h * 0.005)
+                                                                    .addHSpace(),
                                                                 controller
-                                                                    .searchListOfActivityData[index].desc!
+                                                                    .searchListOfActivityData[
+                                                                        index]
+                                                                    .desc!
                                                                     .toString()
                                                                     .regularBarlowTextStyle(
-                                                                        maxLine: 3,
-                                                                        textOverflow: TextOverflow.ellipsis,
-                                                                        fontSize: 11),
+                                                                        maxLine:
+                                                                            3,
+                                                                        textOverflow:
+                                                                            TextOverflow
+                                                                                .ellipsis,
+                                                                        fontSize:
+                                                                            11),
                                                               ],
                                                             ),
                                                           ),
                                                           const Spacer(),
                                                           SizedBox(
                                                             width: w * 0.075,
-                                                            child: PopupMenuButton(
-                                                              icon: const Icon(Icons.more_vert_rounded),
-                                                              itemBuilder: (context) {
+                                                            child:
+                                                                PopupMenuButton(
+                                                              icon: const Icon(Icons
+                                                                  .more_vert_rounded),
+                                                              itemBuilder:
+                                                                  (context) {
                                                                 return [
                                                                   PopupMenuItem(
                                                                     onTap: () {
-                                                                      Get.toNamed(Routes.viewPdf,
+                                                                      Get.toNamed(
+                                                                          Routes
+                                                                              .viewPdf,
                                                                           arguments:
-                                                                              "${controller.searchListOfActivityData[index].name}"
-                                                                                  .toString());
+                                                                              "${controller.searchListOfActivityData[index].name}".toString());
                                                                     },
                                                                     child: Row(
                                                                       children: [
-                                                                        const Icon(Icons.download,
-                                                                            color: appColor),
-                                                                        (w * 0.02).addWSpace(),
-                                                                        AppString.downloadPdf
-                                                                            .regularRobotoTextStyle(
-                                                                                fontSize: 16),
+                                                                        const Icon(
+                                                                            Icons
+                                                                                .download,
+                                                                            color:
+                                                                                appColor),
+                                                                        (w * 0.02)
+                                                                            .addWSpace(),
+                                                                        AppString
+                                                                            .downloadPdf
+                                                                            .regularRobotoTextStyle(fontSize: 16),
+                                                                      ],
+                                                                    ),
+                                                                  ),
+                                                                  PopupMenuItem(
+                                                                    onTap:
+                                                                        () async {
+                                                                      await Future.delayed(const Duration(
+                                                                          milliseconds:
+                                                                              300));
+                                                                      await controller
+                                                                          .getReplicateActivityController(
+                                                                        body: {
+                                                                          "activity_id":
+                                                                              "${controller.searchListOfActivityData[index].activityId}".toString()
+                                                                        },
+                                                                      );
+                                                                      getFlatData();
+                                                                    },
+                                                                    child: Row(
+                                                                      children: [
+                                                                        const Icon(
+                                                                            Icons
+                                                                                .copy,
+                                                                            color:
+                                                                                appColor),
+                                                                        (w * 0.02)
+                                                                            .addWSpace(),
+                                                                        AppString
+                                                                            .replicateAct
+                                                                            .regularRobotoTextStyle(fontSize: 16),
                                                                       ],
                                                                     ),
                                                                   ),
@@ -256,12 +335,16 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                   PopupMenuItem(
                                                                     child: Row(
                                                                       children: [
-                                                                        Icon(Icons.cancel_outlined,
-                                                                            color: redColor),
-                                                                        (w * 0.02).addWSpace(),
-                                                                        AppString.close
-                                                                            .regularRobotoTextStyle(
-                                                                                fontSize: 16),
+                                                                        Icon(
+                                                                            Icons
+                                                                                .cancel_outlined,
+                                                                            color:
+                                                                                redColor),
+                                                                        (w * 0.02)
+                                                                            .addWSpace(),
+                                                                        AppString
+                                                                            .close
+                                                                            .regularRobotoTextStyle(fontSize: 16),
                                                                       ],
                                                                     ),
                                                                   ),
@@ -277,18 +360,29 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                               ),
                                             ),
                                             Padding(
-                                              padding: EdgeInsets.only(top: h * 0.008, bottom: h * 0.017),
+                                              padding: EdgeInsets.only(
+                                                  top: h * 0.008,
+                                                  bottom: h * 0.017),
                                               child: Align(
-                                                alignment: Alignment.centerRight,
+                                                alignment:
+                                                    Alignment.centerRight,
                                                 child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.end,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.end,
                                                   children: [
                                                     AppString.lastUpdateTime
-                                                        .semiBoldBarlowTextStyle(fontSize: 11),
-                                                    DateFormat('dd/MM/yyyy hh:mm')
-                                                        .format(controller.flatActivityRes!.activityData!
-                                                            .listFlatData![index].writeDate!)
-                                                        .regularRobotoTextStyle(fontSize: 11),
+                                                        .semiBoldBarlowTextStyle(
+                                                            fontSize: 11),
+                                                    DateFormat(
+                                                            'dd/MM/yyyy hh:mm')
+                                                        .format(controller
+                                                            .flatActivityRes!
+                                                            .activityData!
+                                                            .listFlatData![
+                                                                index]
+                                                            .writeDate!)
+                                                        .regularRobotoTextStyle(
+                                                            fontSize: 11),
                                                   ],
                                                 ),
                                               ),
@@ -298,16 +392,20 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                       );
                                     },
                                   ),
-                            controller.flatDataLength == controller.searchListOfActivityData.length
+                            controller.flatDataLength ==
+                                    controller.searchListOfActivityData.length
                                 ? const SizedBox()
                                 : Center(
                                     child: controller.load
                                         ? showCircular()
                                         : TextButton(
                                             onPressed: () {
-                                              controller.setFlatDataLength(false);
+                                              controller
+                                                  .setFlatDataLength(false);
                                             },
-                                            child: "Load more".semiBoldBarlowTextStyle(fontColor: appColor),
+                                            child: "Load more"
+                                                .semiBoldBarlowTextStyle(
+                                                    fontColor: appColor),
                                           ),
                                   ),
                             (h * 0.1).addHSpace()
@@ -584,13 +682,15 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Center(
-            child: "Saved Activity".semiBoldBarlowTextStyle(fontSize: 22, textAlign: TextAlign.center),
+            child: "Saved Activity".semiBoldBarlowTextStyle(
+                fontSize: 22, textAlign: TextAlign.center),
           ),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
                 "This activity data saved successfully for the offline use. You can store maximum 5 activity data for offline use"
-                    .regularRobotoTextStyle(fontSize: 15, textAlign: TextAlign.center),
+                    .regularRobotoTextStyle(
+                        fontSize: 15, textAlign: TextAlign.center),
               ],
             ),
           ),
@@ -601,9 +701,11 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
               },
               color: appColor,
               height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
               child: Center(
-                child: "Okay".boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                child: "Okay".boldRobotoTextStyle(
+                    fontSize: 16, fontColor: backGroundColor),
               ),
             )
           ],

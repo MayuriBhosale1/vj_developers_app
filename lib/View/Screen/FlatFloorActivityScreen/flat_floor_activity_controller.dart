@@ -6,6 +6,7 @@ import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 // import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart' as activityData;
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 // import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart' as activityFloorData;
 // import 'package:vj_developers_app/SQL/Model/flat_activity_data_model.dart';
 // import 'package:vj_developers_app/SQL/Model/flat_data_model.dart';
@@ -215,6 +216,29 @@ class FlatFloorActivityController extends GetxController {
     } catch (e) {
       _getFloorApiResponse = ApiResponse.error(message: e.toString());
       log("_getFlatFlorApiResponse=ERROR=>$e");
+    }
+    update();
+  }
+
+  /// REPLICATE ACTIVITY
+
+  ApiResponse _getReplicateActivityApiResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getReplicateActivityApiResponse => _getReplicateActivityApiResponse;
+
+  Future<dynamic> getReplicateActivityController({Map<String, dynamic>? body}) async {
+    _getReplicateActivityApiResponse = ApiResponse.loading(message: 'Loading');
+
+    update();
+    try {
+      SuccessDataResponseModel successDataResponseModel =
+          await ProjectRepo().duplicateActivityRepo(body: body);
+      _getReplicateActivityApiResponse = ApiResponse.complete(successDataResponseModel);
+
+      log("successDataResponseModel==>$successDataResponseModel");
+    } catch (e) {
+      _getReplicateActivityApiResponse = ApiResponse.error(message: e.toString());
+      log("successDataResponseModel=ERROR=>$e");
     }
     update();
   }

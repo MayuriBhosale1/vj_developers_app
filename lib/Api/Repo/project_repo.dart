@@ -240,4 +240,23 @@ class ProjectRepo {
 
     return getCheckPointDetailsByActivityTypeId;
   }
+
+  /// DUPLICATE ACTIVITY REPO ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> duplicateActivityRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.duplicateActivity,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('duplicateActivityRepo --- response>> $response');
+
+    SuccessDataResponseModel duplicateActivityRepo = SuccessDataResponseModel.fromJson(response);
+
+    log('duplicateActivityRepo --- response>> $response');
+
+    return duplicateActivityRepo;
+  }
 }

@@ -41,10 +41,8 @@ class ApiRouts {
   static String offlineFloor = '$baseUrl/get/floors/offline';
   static String offlineFlatActivity = '$baseUrl/get/flats/activities/offline';
   static String offlineFloorActivity = '$baseUrl/get/floors/activities/offline';
-  static String offlineFloorActivityType =
-      '$baseUrl/get/floors/activities/types/offline';
-  static String offlineFlatActivityType =
-      '$baseUrl/get/flats/activities/types/offline';
+  static String offlineFloorActivityType = '$baseUrl/get/floors/activities/types/offline';
+  static String offlineFlatActivityType = '$baseUrl/get/flats/activities/types/offline';
 
   /// NC
 
@@ -58,4 +56,6 @@ class ApiRouts {
   static String ncFlatAcData = '$baseUrl/get/flat/activity/nc';
   static String ncFlatAcTypeData = '$baseUrl/get/flat/activity_type/nc';
   static String ncFlatChecklistData = '$baseUrl/get/flat/checklist/nc';
+
+  static String duplicateActivity = '$baseUrl/duplicate/activities/create';
 }

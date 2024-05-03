@@ -71,10 +71,8 @@ class AppString {
   static const sameImage = "Save Photo";
   static const penRemark = "Pen Remark";
   static const cancel = "Cancel";
-  static const dummyActivityDesc =
-      "Short description of the activity in 2-liner";
-  static const projectAddress =
-      "Address Line Number 1,\nAddress Line Number 1,";
+  static const dummyActivityDesc = "Short description of the activity in 2-liner";
+  static const projectAddress = "Address Line Number 1,\nAddress Line Number 1,";
   static const forgotPassword = "Forgot Password";
   static const numberText = "Mobile Number*";
   static const userText = "UserType*";
@@ -92,14 +90,13 @@ class AppString {
   static const floorActivity = "Floor Activity";
   static const activityDetails = "Activity Details";
   static const downloadPdf = "View Pdf";
+  static const replicateAct = "Replicate Activity";
   static const saveAsOffline = "Save for offline use";
   static const close = "Close";
   static const noChecklistData = "No any checklist data!";
-  static const dummyText =
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
+  static const dummyText = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
   static const dummyTitle = "Lorem title";
-  static const waitWhileGettingData =
-      "Please wait while we getting data and store to use for offline usage.";
+  static const waitWhileGettingData = "Please wait while we getting data and store to use for offline usage.";
   static const waitWhileSyncingData = "Please wait while we syncing your data.";
   static const overAllRemark = "Overall Remark";
   static const totalNc = "Total NC";
@@ -122,11 +119,7 @@ List<String> onBoardDescription = [
   'Find the Ideal place according to your needs and Expectations'
 ];
 
-List<String> onBoardImage = [
-  AppAssets.building1,
-  AppAssets.building2,
-  AppAssets.building3
-];
+List<String> onBoardImage = [AppAssets.building1, AppAssets.building2, AppAssets.building3];
 
 List<Map<String, dynamic>> dataModel = [
   {"image": AppAssets.engineer, "title": "Work Inspection"},

@@ -12,9 +12,10 @@ extension SizedExtension on double {
 }
 
 extension AppDivider on double {
-  Widget appDivider({Color? color}) {
+  Widget appDivider({Color? color, double? height}) {
     return Divider(
       thickness: this,
+      height: height,
       color: color ?? Colors.white,
     );
   }
