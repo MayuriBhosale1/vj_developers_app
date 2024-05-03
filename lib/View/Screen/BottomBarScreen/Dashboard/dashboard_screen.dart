@@ -75,7 +75,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               onPressed: () {
                                 getData();
                               },
-                            )
+                            ).paddingOnly(bottom: h * 0.178)
                           : Column(
                               children: [
                                 (h * 0.03).addHSpace(),

@@ -89,12 +89,33 @@ class _HomeScreenState extends State<HomeScreen> {
                       return netController.isResult == true ||
                               controller.getAssignedProjectResponse.status ==
                                   Status.ERROR
-                          ? NoInternetWidget(
-                              h: h,
-                              w: w,
-                              onPressed: () {
-                                getData();
-                              },
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                NoInternetWidget(
+                                  h: h,
+                                  w: w,
+                                  onPressed: () {
+                                    getData();
+                                  },
+                                ),
+                                MaterialButton(
+                                  onPressed: () {
+                                    Get.toNamed(Routes.saveActivityScreen);
+                                  },
+                                  color: appColor,
+                                  minWidth: w * 0.65,
+                                  height: h * 0.058,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: AppString.showSavedActivity
+                                      .boldRobotoTextStyle(
+                                          fontSize: 16,
+                                          fontColor: backGroundColor),
+                                ),
+                                (h * 0.12).addHSpace()
+                              ],
                             )
                           : Column(
                               children: [

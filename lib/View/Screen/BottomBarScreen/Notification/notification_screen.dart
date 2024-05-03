@@ -22,7 +22,8 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  NotificationController notificationController = Get.put(NotificationController());
+  NotificationController notificationController =
+      Get.put(NotificationController());
   NetworkController networkController = Get.put(NetworkController());
 
   @override
@@ -60,7 +61,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   onPressed: () {
                     getNotificationData();
                   },
-                )
+                ).paddingOnly(bottom: h * 0.178)
               : Padding(
                   padding: EdgeInsets.symmetric(horizontal: w * 0.05),
                   child: Column(
@@ -68,10 +69,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       Expanded(
                         child: GetBuilder<NotificationController>(
                           builder: (controller) {
-                            if (controller.getNotificationApiResponse.status == Status.LOADING) {
+                            if (controller.getNotificationApiResponse.status ==
+                                Status.LOADING) {
                               return showCircular();
-                            } else if (controller.getNotificationApiResponse.status == Status.COMPLETE) {
-                              NotificationResModel res = controller.getNotificationApiResponse.data;
+                            } else if (controller
+                                    .getNotificationApiResponse.status ==
+                                Status.COMPLETE) {
+                              NotificationResModel res =
+                                  controller.getNotificationApiResponse.data;
 
                               if (res.notificationData!.isEmpty) {
                                 return const Center(
@@ -80,26 +85,31 @@ class _NotificationScreenState extends State<NotificationScreen> {
                               }
 
                               return ListView.builder(
-                                padding: EdgeInsets.only(top: h * 0.03, bottom: 5),
+                                padding:
+                                    EdgeInsets.only(top: h * 0.03, bottom: 5),
                                 physics: const BouncingScrollPhysics(),
                                 itemCount: res.notificationData!.length,
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
                                   return GestureDetector(
                                     onTap: () async {
-                                      if (res.notificationData![index].redirectId!.isNotEmpty) {
+                                      if (res.notificationData![index]
+                                          .redirectId!.isNotEmpty) {
                                         await Get.toNamed(
                                           Routes.editActivityScreen,
                                           arguments: {
                                             "screen": "notification",
-                                            "activity_type_id": res.notificationData?[index].redirectId
+                                            "activity_type_id": res
+                                                .notificationData?[index]
+                                                .redirectId
                                           },
                                         );
                                       }
                                     },
                                     child: Container(
                                       padding: EdgeInsets.all(w * 0.02),
-                                      margin: EdgeInsets.only(bottom: w * 0.038),
+                                      margin:
+                                          EdgeInsets.only(bottom: w * 0.038),
                                       decoration: BoxDecoration(
                                         color: containerColor,
                                         borderRadius: BorderRadius.circular(10),
@@ -108,8 +118,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         ),
                                       ),
                                       child: Row(
-                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Center(
                                             child: Container(
@@ -117,33 +129,45 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               width: h * 0.047,
                                               decoration: BoxDecoration(
                                                 color: appColor,
-                                                borderRadius: BorderRadius.circular(10),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
                                               ),
-                                              child:
-                                                  const Icon(Icons.notifications_none, color: Colors.white),
+                                              child: const Icon(
+                                                  Icons.notifications_none,
+                                                  color: Colors.white),
                                             ),
                                           ),
                                           (h * 0.01).addWSpace(),
                                           Expanded(
-                                            child: "${res.notificationData?[index].title}"
-                                                .regularRobotoTextStyle(
-                                                    textOverflow: TextOverflow.ellipsis,
-                                                    fontSize: 14,
-                                                    maxLine: 5,
-                                                    fontColor: Colors.grey.shade700),
+                                            child:
+                                                "${res.notificationData?[index].title}"
+                                                    .regularRobotoTextStyle(
+                                                        textOverflow:
+                                                            TextOverflow
+                                                                .ellipsis,
+                                                        fontSize: 14,
+                                                        maxLine: 5,
+                                                        fontColor: Colors
+                                                            .grey.shade700),
                                           ),
                                           (h * 0.005).addWSpace(),
                                           Builder(builder: (context) {
-                                            String formattedDateTime = DateFormat('dd MMM, hh:mm a').format(
-                                                DateTime.parse(
+                                            String formattedDateTime = DateFormat(
+                                                    'dd MMM, hh:mm a')
+                                                .format(DateTime.parse(
                                                         "${res.notificationData?[index].notificationDt}")
-                                                    .add(const Duration(hours: 5, minutes: 30)));
+                                                    .add(const Duration(
+                                                        hours: 5,
+                                                        minutes: 30)));
 
                                             return Padding(
-                                              padding: EdgeInsets.only(bottom: h * 0.025),
+                                              padding: EdgeInsets.only(
+                                                  bottom: h * 0.025),
                                               child: formattedDateTime
                                                   .toString()
-                                                  .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
+                                                  .boldRobotoTextStyle(
+                                                      fontSize: 10,
+                                                      fontColor: appColor),
                                             );
                                           })
                                         ],
@@ -152,7 +176,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                   );
                                 },
                               );
-                            } else if (controller.getNotificationApiResponse.status == Status.ERROR) {
+                            } else if (controller
+                                    .getNotificationApiResponse.status ==
+                                Status.ERROR) {
                               return const Center(
                                 child: Text('Server Error'),
                               );

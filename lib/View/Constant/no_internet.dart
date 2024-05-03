@@ -10,7 +10,8 @@ class NoInternetWidget extends StatelessWidget {
   final double h;
   final double w;
 
-  const NoInternetWidget({super.key, this.onPressed, required this.h, required this.w});
+  const NoInternetWidget(
+      {super.key, this.onPressed, required this.h, required this.w});
 
   @override
   Widget build(BuildContext context) {
@@ -21,18 +22,21 @@ class NoInternetWidget extends StatelessWidget {
           child: assetImage(AppAssets.noInternet, height: h * 0.32),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.02),
+          padding: EdgeInsets.symmetric(horizontal: w * 0.18)
+              .copyWith(top: h * 0.02),
           child: MaterialButton(
             onPressed: onPressed,
             color: appColor,
             height: h * 0.058,
+            minWidth: w * 0.65,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                AppString.refresh.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                AppString.refresh.boldRobotoTextStyle(
+                    fontSize: 16, fontColor: backGroundColor),
                 (w * 0.02).addWSpace(),
                 const Icon(Icons.refresh, color: Colors.white),
               ],
@@ -40,6 +44,6 @@ class NoInternetWidget extends StatelessWidget {
           ),
         ),
       ],
-    ).paddingOnly(bottom: h * 0.12);
+    ).paddingOnly(bottom: h * 0.012);
   }
 }

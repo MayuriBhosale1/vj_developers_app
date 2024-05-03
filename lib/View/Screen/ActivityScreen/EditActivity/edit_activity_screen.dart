@@ -493,41 +493,47 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               : noChecklist(h),
                           !controller.isEdit
                               ? alreadySubmitted(h, w)
-                              : Column(
-                                  children: [
-                                    /// SAVE AS DRAFT
-                                    saveAsDraftButton(h, controller, context),
-
-                                    /// REJECT AND SUBMIT
-                                    Row(
+                              : controller.isNetwork == "no"
+                                  ? saveButton(h, controller, context)
+                                  : Column(
                                       children: [
-                                        /// REJECT (SENT BACK)
-                                        if (preferences.getString(
-                                                SharedPreference.userType) !=
-                                            "maker") ...[
-                                          rejectButton(controller, h, context),
-                                          (w * 0.03).addWSpace()
-                                        ],
+                                        /// SAVE AS DRAFT
+                                        saveAsDraftButton(
+                                            h, controller, context),
 
-                                        /// SUBMIT
-                                        preferences.getString(SharedPreference
-                                                        .userType) ==
-                                                    "maker" &&
-                                                (controller
-                                                        .activityData!.lineData!
-                                                        .any((element) =>
-                                                            element.value
-                                                                .toLowerCase()
-                                                                .toString() ==
-                                                            "no") ==
-                                                    true)
-                                            ? (0.0).addHSpace()
-                                            : submitButton(
-                                                controller, h, context)
+                                        /// REJECT AND SUBMIT
+                                        Row(
+                                          children: [
+                                            /// REJECT (SENT BACK)
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) !=
+                                                "maker") ...[
+                                              rejectButton(
+                                                  controller, h, context),
+                                              (w * 0.03).addWSpace()
+                                            ],
+
+                                            /// SUBMIT
+                                            preferences.getString(
+                                                            SharedPreference
+                                                                .userType) ==
+                                                        "maker" &&
+                                                    (controller.activityData!
+                                                            .lineData!
+                                                            .any((element) =>
+                                                                element.value
+                                                                    .toLowerCase()
+                                                                    .toString() ==
+                                                                "no") ==
+                                                        true)
+                                                ? (0.0).addHSpace()
+                                                : submitButton(
+                                                    controller, h, context)
+                                          ],
+                                        ),
                                       ],
                                     ),
-                                  ],
-                                ),
                           (h * 0.02).addHSpace(),
                         ],
                       ),
@@ -808,6 +814,27 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Center(
           child: AppString.saveAsDraft
+              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+        ),
+      ),
+    );
+  }
+
+  /// SAVE AS DRAFT
+
+  Widget saveButton(
+      double h, EditActivityController controller, BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: h * 0.025),
+      child: MaterialButton(
+        onPressed: () async {
+          await controller.saveData();
+        },
+        color: appColor,
+        height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        child: Center(
+          child: AppString.save
               .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
         ),
       ),

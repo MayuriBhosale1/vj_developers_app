@@ -21,8 +21,17 @@ class ConstDataModel {
   String? screen;
   String? flatFloorName;
   String? towerName;
+  String? activityName;
+  String? activityId;
 
-  ConstDataModel({this.data, this.screen, this.flatFloorName, this.towerName});
+  ConstDataModel({
+    this.data,
+    this.screen,
+    this.flatFloorName,
+    this.towerName,
+    this.activityName,
+    this.activityId,
+  });
 }
 
 class TowerIdDataModal {

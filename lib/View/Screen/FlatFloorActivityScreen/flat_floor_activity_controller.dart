@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 // import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart' as activityData;
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
@@ -13,6 +15,10 @@ import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart'
 // import 'package:vj_developers_app/SQL/Model/floor_activity_data_model.dart';
 // import 'package:vj_developers_app/SQL/Model/floor_data_model.dart';
 import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
+import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/responsive.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Utils/extension.dart';
 
 class FlatFloorActivityController extends GetxController {
   final searchController = TextEditingController();
@@ -86,7 +92,10 @@ class FlatFloorActivityController extends GetxController {
     if (searchController.text.isNotEmpty) {
       searchListOfActivityData = [];
       for (var element in listOfActivityData) {
-        if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+        if (element.name
+            .toString()
+            .toLowerCase()
+            .contains(searchController.text.toString().toLowerCase())) {
           searchListOfActivityData.add(element);
         }
       }
@@ -99,7 +108,8 @@ class FlatFloorActivityController extends GetxController {
 
   /// FLAT ACTIVITY API
 
-  ApiResponse _getFlatApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFlatApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFlatApiResponse => _getFlatApiResponse;
 
@@ -114,6 +124,11 @@ class FlatFloorActivityController extends GetxController {
       _getFlatApiResponse = ApiResponse.complete(flatActivityRes);
 
       listOfActivityData = flatActivityRes?.activityData?.listFlatData ?? [];
+
+      listOfActivityData.sort(
+        (a, b) => "${a.name}".compareTo("${b.name}"),
+      );
+
       searchListOfActivityData = listOfActivityData;
       setFlatDataLength(true);
       log("_getFlatApiResponse==>$flatActivityRes");
@@ -183,7 +198,10 @@ class FlatFloorActivityController extends GetxController {
     if (searchController.text.isNotEmpty) {
       searchListFloorOfActivityData = [];
       for (var element in listOfFloorActivityData) {
-        if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+        if (element.name
+            .toString()
+            .toLowerCase()
+            .contains(searchController.text.toString().toLowerCase())) {
           searchListFloorOfActivityData.add(element);
         }
       }
@@ -196,7 +214,8 @@ class FlatFloorActivityController extends GetxController {
 
   ///  FLOOR ACTIVITY API
 
-  ApiResponse _getFloorApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFloorApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFloorApiResponse => _getFloorApiResponse;
 
@@ -209,7 +228,13 @@ class FlatFloorActivityController extends GetxController {
       floorActivityRes = await ProjectRepo().getFloorRepo(body: body);
       _getFloorApiResponse = ApiResponse.complete(floorActivityRes);
 
-      listOfFloorActivityData = floorActivityRes?.activityData?.listFloorData ?? [];
+      listOfFloorActivityData =
+          floorActivityRes?.activityData?.listFloorData ?? [];
+
+      listOfFloorActivityData.sort(
+        (a, b) => "${a.name}".compareTo("${b.name}"),
+      );
+
       searchListFloorOfActivityData = listOfFloorActivityData;
       setFloorDataLength(true);
       log("_getFlatFlorApiResponse==>$floorActivityRes");
@@ -222,24 +247,194 @@ class FlatFloorActivityController extends GetxController {
 
   /// REPLICATE ACTIVITY
 
-  ApiResponse _getReplicateActivityApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getReplicateActivityApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
-  ApiResponse get getReplicateActivityApiResponse => _getReplicateActivityApiResponse;
+  ApiResponse get getReplicateActivityApiResponse =>
+      _getReplicateActivityApiResponse;
 
-  Future<dynamic> getReplicateActivityController({Map<String, dynamic>? body}) async {
+  Future<dynamic> getReplicateActivityController(
+      {Map<String, dynamic>? body}) async {
     _getReplicateActivityApiResponse = ApiResponse.loading(message: 'Loading');
 
     update();
     try {
       SuccessDataResponseModel successDataResponseModel =
           await ProjectRepo().duplicateActivityRepo(body: body);
-      _getReplicateActivityApiResponse = ApiResponse.complete(successDataResponseModel);
+      _getReplicateActivityApiResponse =
+          ApiResponse.complete(successDataResponseModel);
 
       log("successDataResponseModel==>$successDataResponseModel");
     } catch (e) {
-      _getReplicateActivityApiResponse = ApiResponse.error(message: e.toString());
+      _getReplicateActivityApiResponse =
+          ApiResponse.error(message: e.toString());
       log("successDataResponseModel=ERROR=>$e");
     }
     update();
+  }
+
+  ApiResponse _getActivityChecklistApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getActivityChecklistApiResponse =>
+      _getActivityChecklistApiResponse;
+
+  Future<dynamic> storeForOfflineUse({
+    required int index,
+    required double h,
+    required double w,
+    required BuildContext context,
+  }) async {
+    String resData =
+        preferences.getString(SharedPreference.activityData).toString();
+    if (resData.isNotEmpty) {
+      var data = jsonDecode(resData);
+      List<ChecklistData> tempData =
+          List<ChecklistData>.from(data.map((x) => ChecklistData.fromJson(x)));
+      if (tempData.length >= 5) {
+        syncDataFirst(context, h, w);
+        return;
+      }
+    }
+
+    _getActivityChecklistApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+    try {
+      ChecklistByActivityResponseModel response = await ProjectRepo()
+          .getActivityChecklistRepo(body: {
+        "activity_id":
+            '${searchListFloorOfActivityData[index].activityId ?? ""}'
+      });
+      bool isData = preferences
+          .getString(SharedPreference.activityData)
+          .toString()
+          .isEmpty;
+
+      if (isData) {
+        List data = [];
+        data.add(response.checklistData);
+        preferences.putString(SharedPreference.activityData, jsonEncode(data));
+      } else {
+        String resData =
+            preferences.getString(SharedPreference.activityData).toString();
+        var data = jsonDecode(resData);
+        List<ChecklistData> tempData = List<ChecklistData>.from(
+            data.map((x) => ChecklistData.fromJson(x)));
+        tempData.removeWhere(
+            (e) => e.activityId == response.checklistData?.activityId);
+        tempData.add(response.checklistData!);
+        preferences.putString(
+            SharedPreference.activityData, jsonEncode(tempData));
+        await Future.delayed(const Duration(seconds: 1));
+        _getActivityChecklistApiResponse = ApiResponse.complete(response);
+        // ignore: use_build_context_synchronously
+        saveForOfflineUse(context, h, w, tempData.length);
+      }
+
+      _getActivityChecklistApiResponse = ApiResponse.complete(response);
+
+      log("_getActivityChecklistApiResponse==>$response");
+    } catch (e) {
+      _getActivityChecklistApiResponse =
+          ApiResponse.error(message: e.toString());
+      log("_getActivityChecklistApiResponse=ERROR=>$e");
+    }
+    update();
+  }
+
+  Future<void> saveForOfflineUse(
+      BuildContext context, double h, double w, int length) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(10.0))),
+          title: Center(
+            child: "Save Activity".semiBoldBarlowTextStyle(
+                fontSize: 22, textAlign: TextAlign.center),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                "This activity data saved successfully for the offline use. You can store maximum 5 activity data for offline use."
+                    .regularRobotoTextStyle(
+                        fontSize: 15, textAlign: TextAlign.center),
+                const SizedBox(
+                  height: 10,
+                ),
+                "Total saved activities : $length/5".regularRobotoTextStyle(
+                    fontSize: 15, textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+          contentPadding: const EdgeInsets.all(15).copyWith(top: 20),
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: MaterialButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                color: appColor,
+                height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                child: Center(
+                  child: "Okay".boldRobotoTextStyle(
+                      fontSize: 16, fontColor: backGroundColor),
+                ),
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> syncDataFirst(BuildContext context, double h, double w) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(10.0))),
+          title: Center(
+            child: "Alert!".semiBoldBarlowTextStyle(
+                fontSize: 22, textAlign: TextAlign.center),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                "You have reached save activity limit which is maximum 5 so please sync data to the server then you can store other activities."
+                    .regularRobotoTextStyle(
+                        fontSize: 15, textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+          contentPadding: const EdgeInsets.all(15).copyWith(top: 20),
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: MaterialButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                color: appColor,
+                height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                child: Center(
+                  child: "Okay".boldRobotoTextStyle(
+                      fontSize: 16, fontColor: backGroundColor),
+                ),
+              ),
+            )
+          ],
+        );
+      },
+    );
   }
 }

@@ -1,16 +1,16 @@
-import 'dart:developer';
-
+import 'package:path/path.dart' as path1;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite/sqlite_api.dart';
-import 'package:path/path.dart' as path1;
 
 class ProjectData {
   final int id;
   final String projectName;
   final String projectImage;
 
-  ProjectData({required this.id, required this.projectName, required this.projectImage});
+  ProjectData(
+      {required this.id,
+      required this.projectName,
+      required this.projectImage});
 
   Map<String, dynamic> toMap() {
     return {
@@ -458,9 +458,11 @@ class DatabaseHelper {
     await db.delete(tableName);
   }
 
-  Future<Map<String, dynamic>?> getDataById({required String tableName, required int id}) async {
+  Future<Map<String, dynamic>?> getDataById(
+      {required String tableName, required int id}) async {
     Database db = await database;
-    List<Map<String, dynamic>> results = await db.query(tableName, where: 'id = ?', whereArgs: [id]);
+    List<Map<String, dynamic>> results =
+        await db.query(tableName, where: 'id = ?', whereArgs: [id]);
     if (results.isNotEmpty) {
       return results.first;
     }
@@ -468,9 +470,12 @@ class DatabaseHelper {
   }
 
   Future<Map<String, dynamic>?> getSingleDataFromTable(
-      {required String tableName, required String where, required int id}) async {
+      {required String tableName,
+      required String where,
+      required int id}) async {
     Database db = await database;
-    List<Map<String, dynamic>> results = await db.query(tableName, where: '$where = ?', whereArgs: [id]);
+    List<Map<String, dynamic>> results =
+        await db.query(tableName, where: '$where = ?', whereArgs: [id]);
     if (results.isNotEmpty) {
       return results.first;
     }
@@ -478,20 +483,26 @@ class DatabaseHelper {
   }
 
   Future<List<Map<String, dynamic>>> getDataFromTable(
-      {required String tableName, required String where, required int id}) async {
+      {required String tableName,
+      required String where,
+      required int id}) async {
     Database db = await database;
-    List<Map<String, dynamic>> results = await db.query(tableName, where: '$where = ?', whereArgs: [id]);
+    List<Map<String, dynamic>> results =
+        await db.query(tableName, where: '$where = ?', whereArgs: [id]);
     return results;
   }
 
-  Future<List<Map<String, dynamic>>> fetchData({required String projectName}) async {
+  Future<List<Map<String, dynamic>>> fetchData(
+      {required String projectName}) async {
     Database db = await database;
     return await db.query(projectName);
   }
 
-  Future<int> updateData(Map<String, dynamic> data, {required String projectName}) async {
+  Future<int> updateData(Map<String, dynamic> data,
+      {required String projectName}) async {
     Database db = await database;
-    return await db.update(projectName, data, where: 'id = ?', whereArgs: [data['id']]);
+    return await db
+        .update(projectName, data, where: 'id = ?', whereArgs: [data['id']]);
   }
 
   Future<int> deleteData(int id, {required String projectName}) async {

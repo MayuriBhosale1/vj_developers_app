@@ -17,6 +17,7 @@ import 'package:vj_developers_app/View/Screen/IntroScreen/intro_screen.dart';
 import 'package:vj_developers_app/View/Screen/IntroScreen/splash_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/Checklist/project_checklist_screen.dart';
 import 'package:vj_developers_app/View/Screen/ProjectScreen/Details/project_details_screen.dart';
+import 'package:vj_developers_app/View/Screen/SavedActivityScren/show_saved_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/TowerScreen/tower_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/bottom_bar.dart';
 
@@ -42,6 +43,7 @@ class Routes {
   static String historyScreen = "/historyScreen";
   static String ncDetailsScreen = "/ncDetailsScreen";
   static String filterScreen = "/filterScreen";
+  static String saveActivityScreen = "/saveActivityScreen";
 
   static List<GetPage> routes = [
     GetPage(
@@ -142,6 +144,11 @@ class Routes {
       name: filterScreen,
       page: () => const FilterScreen(),
       transition: Transition.downToUp,
+    ),
+    GetPage(
+      name: saveActivityScreen,
+      page: () => const SaveActivityScreen(),
+      transition: Transition.fadeIn,
     ),
   ];
 }
