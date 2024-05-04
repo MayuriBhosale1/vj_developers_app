@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -7,11 +6,9 @@ import 'package:intl/intl.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
-import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
-import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_floor_activity_controller.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
@@ -185,7 +182,8 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                     index]
                                                 .name!,
                                             activityId: controller
-                                                .searchListOfActivityData[index]
+                                                .searchListFloorOfActivityData[
+                                                    index]
                                                 .activityId!
                                                 .toString(),
                                           );

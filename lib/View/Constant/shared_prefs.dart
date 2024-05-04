@@ -19,6 +19,7 @@ class SharedPreference {
   static const userType = "userType";
   static const userId = "userId";
   static const activityData = "activityData";
+  static const savedActivityData = "savedActivityData";
 
   logOut() async {
     // await AuthRepo().logOut();

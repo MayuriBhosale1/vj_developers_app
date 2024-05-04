@@ -178,7 +178,7 @@ class LineData {
                 ? ""
                 : json["reason"].toString()),
         imageList: json["image_url"] ?? json["image_urls"] ?? [],
-        imageData: [],
+        imageData: json["image_data"] ?? [],
         value: json["is_pass"] == null ||
                 json["is_pass"] == false ||
                 json["is_pass"] == "false"

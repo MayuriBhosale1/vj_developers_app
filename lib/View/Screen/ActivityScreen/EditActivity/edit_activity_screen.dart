@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -95,12 +97,21 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             : controller.activityData?.flooName)
                                         .toString()
                                         .boldRobotoTextStyle(fontSize: 25),
+                                    (h * 0.005).addHSpace(),
                                     (controller.constData?.towerName?.isNotEmpty ??
                                                 false
                                             ? controller.constData?.towerName ??
                                                 ""
                                             : controller
                                                 .activityData?.towerName)
+                                        .toString()
+                                        .regularBarlowTextStyle(fontSize: 14),
+                                    (h * 0.007).addHSpace(),
+                                    "Activity : ${controller.constData?.activityName ?? "NA"}"
+                                        .toString()
+                                        .regularBarlowTextStyle(fontSize: 14),
+                                    (h * 0.007).addHSpace(),
+                                    "Sub Activity : ${(controller.activityData?.name)}"
                                         .toString()
                                         .regularBarlowTextStyle(fontSize: 14)
                                   ],
@@ -136,7 +147,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               ],
                             ),
                           ),
-                          controller.activityData?.lineData?.isNotEmpty ?? false
+                          ((controller.isNetwork.isNotEmpty &&
+                                      controller.savedLineData.isNotEmpty)
+                                  ? (controller.savedLineData.isNotEmpty)
+                                  : (controller
+                                          .activityData?.lineData?.isNotEmpty ??
+                                      false))
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -149,14 +165,26 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           vertical: h * 0.02),
                                       physics: const BouncingScrollPhysics(),
                                       shrinkWrap: true,
-                                      itemCount: controller
-                                              .activityData?.lineData?.length ??
-                                          0,
+                                      itemCount:
+                                          (controller.isNetwork.isNotEmpty &&
+                                                  controller
+                                                      .savedLineData.isNotEmpty)
+                                              ? controller.savedLineData.length
+                                              : controller.activityData
+                                                      ?.lineData?.length ??
+                                                  0,
                                       itemBuilder: (context, index) {
+                                        final data = (controller.isNetwork ==
+                                                    "no" &&
+                                                controller
+                                                    .savedLineData.isNotEmpty)
+                                            ? controller.savedLineData[index]
+                                            : controller
+                                                .activityData?.lineData?[index];
+
                                         return Container(
                                           decoration: BoxDecoration(
-                                            color: controller.activityData
-                                                        ?.lineData?[index].value
+                                            color: data?.value
                                                         .toString()
                                                         .toLowerCase() ==
                                                     "no"
@@ -179,119 +207,130 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    "${controller.activityData?.lineData?[index].name}"
-                                                        .capitalizeFirst
-                                                        .toString()
-                                                        .regularBarlowTextStyle(
-                                                            fontSize: 16,
-                                                            maxLine: 10,
-                                                            textOverflow:
-                                                                TextOverflow
-                                                                    .ellipsis),
-                                                    (w * 0.02).addWSpace(),
                                                     Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
                                                       children: [
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                              width: w * 0.08,
-                                                              child: Radio(
-                                                                activeColor:
-                                                                    appColor,
-                                                                value: "yes",
-                                                                groupValue: controller
-                                                                    .activityData
-                                                                    ?.lineData?[
-                                                                        index]
-                                                                    .value
-                                                                    .toLowerCase(),
-                                                                onChanged:
-                                                                    (value) {
-                                                                  controller
-                                                                      .changeDropDownValue(
-                                                                    index,
-                                                                    controller
-                                                                        .activityData!,
-                                                                    value
-                                                                        .toString(),
-                                                                  );
-                                                                },
-                                                              ),
-                                                            ),
-                                                            (w * 0.02)
-                                                                .addWSpace(),
-                                                            const Text("Yes")
-                                                          ],
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                              width: w * 0.08,
-                                                              child: Radio(
-                                                                activeColor:
-                                                                    appColor,
-                                                                value: "no",
-                                                                groupValue: controller
-                                                                    .activityData
-                                                                    ?.lineData?[
-                                                                        index]
-                                                                    .value
-                                                                    .toLowerCase(),
-                                                                onChanged:
-                                                                    (value) {
-                                                                  controller
-                                                                      .changeDropDownValue(
-                                                                    index,
-                                                                    controller
-                                                                        .activityData!,
-                                                                    value
-                                                                        .toString(),
-                                                                  );
-                                                                },
-                                                              ),
-                                                            ),
-                                                            (w * 0.02)
-                                                                .addWSpace(),
-                                                            const Text("No")
-                                                          ],
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                              width: w * 0.08,
-                                                              child: Radio(
-                                                                activeColor:
-                                                                    appColor,
-                                                                value:
-                                                                    "Not Applicable",
-                                                                groupValue: controller
-                                                                    .activityData
-                                                                    ?.lineData?[
-                                                                        index]
-                                                                    .value,
-                                                                onChanged:
-                                                                    (value) {
-                                                                  controller
-                                                                      .changeDropDownValue(
-                                                                    index,
-                                                                    controller
-                                                                        .activityData!,
-                                                                    value
-                                                                        .toString(),
-                                                                  );
-                                                                },
-                                                              ),
-                                                            ),
-                                                            (w * 0.02)
-                                                                .addWSpace(),
-                                                            const Text(
-                                                                "Not Applicable")
-                                                          ],
+                                                        const Icon(CupertinoIcons
+                                                                .arrow_right_square_fill)
+                                                            .paddingOnly(
+                                                                top: h * 0.002),
+                                                        (w * 0.01).addWSpace(),
+                                                        Expanded(
+                                                          child: "${data?.name}"
+                                                              .capitalizeFirst
+                                                              .toString()
+                                                              .regularBarlowTextStyle(
+                                                                  fontSize: 16,
+                                                                  maxLine: 10,
+                                                                  textOverflow:
+                                                                      TextOverflow
+                                                                          .ellipsis),
                                                         ),
                                                       ],
+                                                    ),
+                                                    (w * 0.02).addWSpace(),
+                                                    Padding(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                              horizontal:
+                                                                  w * 0.05),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Row(
+                                                            children: [
+                                                              SizedBox(
+                                                                width: w * 0.08,
+                                                                child: Radio(
+                                                                  activeColor:
+                                                                      appColor,
+                                                                  value: "yes",
+                                                                  groupValue: data
+                                                                      ?.value
+                                                                      .toLowerCase(),
+                                                                  onChanged:
+                                                                      (value) {
+                                                                    controller
+                                                                        .changeDropDownValue(
+                                                                      index,
+                                                                      controller
+                                                                          .activityData!,
+                                                                      value
+                                                                          .toString(),
+                                                                    );
+                                                                  },
+                                                                ),
+                                                              ),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
+                                                              const Text("Yes")
+                                                            ],
+                                                          ),
+                                                          Row(
+                                                            children: [
+                                                              SizedBox(
+                                                                width: w * 0.08,
+                                                                child: Radio(
+                                                                  activeColor:
+                                                                      appColor,
+                                                                  value: "no",
+                                                                  groupValue: data
+                                                                      ?.value
+                                                                      .toLowerCase(),
+                                                                  onChanged:
+                                                                      (value) {
+                                                                    controller
+                                                                        .changeDropDownValue(
+                                                                      index,
+                                                                      controller
+                                                                          .activityData!,
+                                                                      value
+                                                                          .toString(),
+                                                                    );
+                                                                  },
+                                                                ),
+                                                              ),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
+                                                              const Text("No")
+                                                            ],
+                                                          ),
+                                                          Row(
+                                                            children: [
+                                                              SizedBox(
+                                                                width: w * 0.08,
+                                                                child: Radio(
+                                                                  activeColor:
+                                                                      appColor,
+                                                                  value:
+                                                                      "Not Applicable",
+                                                                  groupValue:
+                                                                      data?.value,
+                                                                  onChanged:
+                                                                      (value) {
+                                                                    controller
+                                                                        .changeDropDownValue(
+                                                                      index,
+                                                                      controller
+                                                                          .activityData!,
+                                                                      value
+                                                                          .toString(),
+                                                                    );
+                                                                  },
+                                                                ),
+                                                              ),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
+                                                              const Text(
+                                                                  "Not Applicable")
+                                                            ],
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ),
                                                     // Align(
                                                     //   alignment:
@@ -335,8 +374,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   ],
                                                 ),
                                               ),
-                                              if (controller.activityData
-                                                      ?.lineData?[index].value
+                                              if (data?.value
                                                       .toString()
                                                       .toLowerCase() ==
                                                   "no") ...[
@@ -352,17 +390,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                                 /// IMAGE GRID VIEW
 
-                                                if (controller
-                                                    .activityData!
-                                                    .lineData![index]
-                                                    .imageList
-                                                    .isNotEmpty) ...[
+                                                if (data!
+                                                        .imageList.isNotEmpty ||
+                                                    data.imageData
+                                                        .isNotEmpty) ...[
                                                   !controller.isEdit &&
-                                                          controller
-                                                                  .activityData
-                                                                  ?.lineData?[
-                                                                      index]
-                                                                  .value
+                                                          data.value
                                                                   .toString()
                                                                   .toLowerCase() ==
                                                               "yes"
@@ -443,11 +476,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                               Padding(
                                                 padding: EdgeInsets.symmetric(
-                                                    vertical: controller
-                                                                .activityData
-                                                                ?.lineData?[
-                                                                    index]
-                                                                .value
+                                                    vertical: data?.value
                                                                 .toString()
                                                                 .toLowerCase() ==
                                                             "no"
@@ -458,12 +487,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       Alignment.centerRight,
                                                   child: GestureDetector(
                                                     onTap: () {
-                                                      controller
-                                                          .history = controller
-                                                              .activityData
-                                                              ?.lineData?[index]
-                                                              .history ??
-                                                          [];
+                                                      controller.history =
+                                                          data?.history ?? [];
                                                       Get.toNamed(
                                                           Routes.historyScreen);
                                                     },
@@ -493,8 +518,10 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               : noChecklist(h),
                           !controller.isEdit
                               ? alreadySubmitted(h, w)
-                              : controller.isNetwork == "no"
-                                  ? saveButton(h, controller, context)
+                              : (controller.isNetwork == "no")
+                                  ? controller.offlineStatus.isNotEmpty
+                                      ? alreadySubmitted(h, w)
+                                      : saveButton(h, controller, context)
                                   : Column(
                                       children: [
                                         /// SAVE AS DRAFT
@@ -515,21 +542,31 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             ],
 
                                             /// SUBMIT
-                                            preferences.getString(
-                                                            SharedPreference
-                                                                .userType) ==
+                                            preferences.getString(SharedPreference.userType) ==
                                                         "maker" &&
-                                                    (controller.activityData!
-                                                            .lineData!
-                                                            .any((element) =>
-                                                                element.value
-                                                                    .toLowerCase()
-                                                                    .toString() ==
-                                                                "no") ==
-                                                        true)
+                                                    ((controller.isNetwork == "no" &&
+                                                            controller
+                                                                .savedLineData
+                                                                .isNotEmpty)
+                                                        ? controller
+                                                                .savedLineData
+                                                                .any((element) =>
+                                                                    element.value
+                                                                        .toLowerCase()
+                                                                        .toString() ==
+                                                                    "no") ==
+                                                            true
+                                                        : controller
+                                                                .activityData!
+                                                                .lineData!
+                                                                .any((element) =>
+                                                                    element.value
+                                                                        .toLowerCase()
+                                                                        .toString() ==
+                                                                    "no") ==
+                                                            true)
                                                 ? (0.0).addHSpace()
-                                                : submitButton(
-                                                    controller, h, context)
+                                                : submitButton(controller, h, context)
                                           ],
                                         ),
                                       ],
@@ -562,8 +599,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget imageGridView(EditActivityController controller, int index, double h,
       BuildContext context, double w) {
+    final data =
+        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
     return GridView.builder(
-      itemCount: controller.activityData?.lineData?[index].imageList.length,
+      itemCount:
+          (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+              ? data?.imageData.length
+              : data?.imageList.length,
       physics: const NeverScrollableScrollPhysics(),
       padding:
           const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
@@ -582,16 +626,18 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 border: Border.all(color: blackColor, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
                 image: DecorationImage(
-                    image: controller
-                            .activityData?.lineData?[index].imageList[index1]
-                            .contains('http://')
-                        ? NetworkImage(controller
-                            .activityData?.lineData?[index].imageList[index1])
-                        : FileImage(
-                            File(controller.activityData?.lineData?[index]
-                                    .imageList[index1] ??
-                                ""),
-                          ) as ImageProvider,
+                    image: (controller.isNetwork == "no" &&
+                            controller.savedLineData.isNotEmpty)
+                        ? data?.imageData[index1].contains('http://')
+                            ? NetworkImage(data?.imageData[index1])
+                            : MemoryImage(
+                                    base64Decode(data?.imageData[index1] ?? ""))
+                                as ImageProvider
+                        : data?.imageList[index1].contains('http://')
+                            ? NetworkImage(data?.imageList[index1])
+                            : FileImage(
+                                File(data?.imageList[index1] ?? ""),
+                              ) as ImageProvider,
                     fit: BoxFit.fill),
               ),
             ),
@@ -618,19 +664,20 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                                image: controller.activityData?.lineData?[index]
-                                        .imageList[index1]
-                                        .contains('http://')
-                                    ? NetworkImage(controller.activityData
-                                        ?.lineData?[index].imageList[index1])
-                                    : FileImage(
-                                        File(controller
-                                                .activityData
-                                                ?.lineData?[index]
-                                                .imageList[index1] ??
-                                            ""),
-                                      ) as ImageProvider,
-                                fit: BoxFit.fill),
+                              image: (controller.isNetwork == "no" &&
+                                      controller.savedLineData.isNotEmpty)
+                                  ? data?.imageData[index1].contains('http://')
+                                      ? NetworkImage(data?.imageData[index1])
+                                      : MemoryImage(base64Decode(
+                                              data?.imageData[index1] ?? ""))
+                                          as ImageProvider
+                                  : data?.imageList[index1].contains('http://')
+                                      ? NetworkImage(data?.imageList[index1])
+                                      : FileImage(
+                                          File(data?.imageList[index1] ?? ""),
+                                        ) as ImageProvider,
+                              fit: BoxFit.fill,
+                            ),
                           ),
                           child: Align(
                             alignment: Alignment.topRight,
@@ -699,9 +746,13 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget commentTextField(
       EditActivityController controller, int index, double w, double h) {
+    final data =
+        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
     return TextFormField(
       readOnly: !controller.isEdit,
-      controller: controller.activityData!.lineData?[index].controller,
+      controller: data?.controller,
       style: textFieldTextStyle,
       cursorWidth: 2,
       minLines: 5,
@@ -733,13 +784,14 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget commentRemarkText(
       EditActivityController controller, int index, double h) {
+    final data =
+        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
     return Row(
       children: [
         AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
-        controller.activityData?.lineData?[index].value
-                    .toString()
-                    .toLowerCase() ==
-                "yes"
+        data?.value.toString().toLowerCase() == "yes"
             ? AppString.optional.boldRobotoTextStyle(fontSize: 16)
             : const SizedBox(),
       ],
@@ -750,8 +802,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget submitButton(
       EditActivityController controller, double h, BuildContext context) {
+    final data =
+        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData
+            : controller.activityData?.lineData;
     return Expanded(
-      child: controller.activityData?.lineData?.isNotEmpty ?? false
+      child: data?.isNotEmpty ?? false
           ? Padding(
               padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
               child: MaterialButton(
@@ -777,8 +833,13 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget rejectButton(
       EditActivityController controller, double h, BuildContext context) {
+    final data =
+        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData
+            : controller.activityData?.lineData;
+
     return Expanded(
-      child: controller.activityData?.lineData?.isNotEmpty ?? false
+      child: data?.isNotEmpty ?? false
           ? Padding(
               padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
               child: MaterialButton(

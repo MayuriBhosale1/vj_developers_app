@@ -319,26 +319,26 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                           ],
                                                                         ),
                                                                       ),
-                                                                      PopupMenuItem(
-                                                                        onTap:
-                                                                            () {
-                                                                          Future.delayed(const Duration(milliseconds: 200))
-                                                                              .then(
-                                                                            (value) async {
-                                                                              await controller.storeForOfflineUse(w: w, context: context, h: h, index: index);
-                                                                            },
-                                                                          );
-                                                                        },
-                                                                        child:
-                                                                            Row(
-                                                                          children: [
-                                                                            const Icon(Icons.save,
-                                                                                color: appColor),
-                                                                            (w * 0.02).addWSpace(),
-                                                                            AppString.saveAsOffline.regularRobotoTextStyle(fontSize: 16),
-                                                                          ],
-                                                                        ),
-                                                                      ),
+                                                                      // PopupMenuItem(
+                                                                      //   onTap:
+                                                                      //       () {
+                                                                      //     Future.delayed(const Duration(milliseconds: 200))
+                                                                      //         .then(
+                                                                      //       (value) async {
+                                                                      //         await controller.storeForOfflineUse(w: w, context: context, h: h, index: index);
+                                                                      //       },
+                                                                      //     );
+                                                                      //   },
+                                                                      //   child:
+                                                                      //       Row(
+                                                                      //     children: [
+                                                                      //       const Icon(Icons.save,
+                                                                      //           color: appColor),
+                                                                      //       (w * 0.02).addWSpace(),
+                                                                      //       AppString.saveAsOffline.regularRobotoTextStyle(fontSize: 16),
+                                                                      //     ],
+                                                                      //   ),
+                                                                      // ),
                                                                       PopupMenuItem(
                                                                         child:
                                                                             Row(

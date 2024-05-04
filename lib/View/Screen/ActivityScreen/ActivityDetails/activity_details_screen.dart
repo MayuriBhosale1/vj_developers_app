@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -83,10 +85,11 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                               CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                                controller.constData
-                                                        .activityName ??
-                                                    "",
-                                                style: black15Bold),
+                                              controller
+                                                      .constData.activityName ??
+                                                  "",
+                                              style: black15Bold,
+                                            ),
                                             (h * 0.005).addHSpace(),
                                             Text(
                                                 controller.constData
@@ -267,7 +270,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                               children: [
                                                 Padding(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: h * 0.03,
+                                                      vertical: h * 0.02,
                                                       horizontal: w * 0.06),
                                                   child: Row(
                                                     mainAxisAlignment:
@@ -275,18 +278,43 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                             .spaceBetween,
                                                     children: [
                                                       Expanded(
-                                                        child: controller
-                                                            .checklistData![
-                                                                index]
-                                                            .name
-                                                            .toString()
-                                                            .toUpperCase()
-                                                            .boldRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                maxLine: 2,
-                                                                fontSize: 20),
+                                                        child: Row(
+                                                          children: [
+                                                            controller
+                                                                .checklistData![
+                                                                    index]
+                                                                .name
+                                                                .toString()
+                                                                .toUpperCase()
+                                                                .boldRobotoTextStyle(
+                                                                    textOverflow:
+                                                                        TextOverflow
+                                                                            .ellipsis,
+                                                                    maxLine: 2,
+                                                                    fontSize:
+                                                                        15),
+                                                            (preferences
+                                                                                .getString(SharedPreference
+                                                                                    .userType) ==
+                                                                            "maker" &&
+                                                                        controller.checklistData![index].activityStatus ==
+                                                                            "submit") ||
+                                                                    (preferences.getString(SharedPreference.userType) ==
+                                                                            "checker" &&
+                                                                        controller.checklistData![index].activityStatus ==
+                                                                            "checked") ||
+                                                                    (preferences.getString(SharedPreference.userType) ==
+                                                                            "approver" &&
+                                                                        controller.checklistData![index].activityStatus ==
+                                                                            "approve")
+                                                                ? Icon(
+                                                                    Icons
+                                                                        .done_all,
+                                                                    color:
+                                                                        greenColor)
+                                                                : const SizedBox()
+                                                          ],
+                                                        ),
                                                       ),
                                                       (w * 0.03).addWSpace(),
                                                       "(${controller.checklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${controller.checklistData![index].lineData?.length.toString()})"
@@ -642,7 +670,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                         padding: EdgeInsets
                                                             .symmetric(
                                                                 vertical:
-                                                                    h * 0.03,
+                                                                    h * 0.02,
                                                                 horizontal:
                                                                     w * 0.06),
                                                         child: Row(
@@ -651,21 +679,39 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                   .spaceBetween,
                                                           children: [
                                                             Expanded(
-                                                              child: res
-                                                                  .checklistData!
-                                                                  .listChecklistData![
-                                                                      index]
-                                                                  .name
-                                                                  .toString()
-                                                                  .toUpperCase()
-                                                                  .boldRobotoTextStyle(
-                                                                      textOverflow:
-                                                                          TextOverflow
+                                                              child: Row(
+                                                                children: [
+                                                                  res
+                                                                      .checklistData!
+                                                                      .listChecklistData![
+                                                                          index]
+                                                                      .name
+                                                                      .toString()
+                                                                      .toUpperCase()
+                                                                      .boldRobotoTextStyle(
+                                                                          textOverflow: TextOverflow
                                                                               .ellipsis,
-                                                                      maxLine:
-                                                                          2,
-                                                                      fontSize:
-                                                                          20),
+                                                                          maxLine:
+                                                                              2,
+                                                                          fontSize:
+                                                                              15),
+                                                                  (w * 0.01)
+                                                                      .addWSpace(),
+                                                                  (preferences.getString(SharedPreference.userType) == "maker" && res.checklistData!.listChecklistData![index].activityStatus == "submit") ||
+                                                                          (preferences.getString(SharedPreference.userType) == "checker" &&
+                                                                              res.checklistData!.listChecklistData![index].activityStatus ==
+                                                                                  "checked") ||
+                                                                          (preferences.getString(SharedPreference.userType) == "approver" &&
+                                                                              res.checklistData!.listChecklistData![index].activityStatus ==
+                                                                                  "approve")
+                                                                      ? Icon(
+                                                                          Icons
+                                                                              .done_all,
+                                                                          color:
+                                                                              greenColor)
+                                                                      : const SizedBox()
+                                                                ],
+                                                              ),
                                                             ),
                                                             (w * 0.03)
                                                                 .addWSpace(),

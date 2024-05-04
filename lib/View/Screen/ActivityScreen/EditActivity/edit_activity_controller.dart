@@ -23,7 +23,9 @@ class EditActivityController extends GetxController {
   ListChecklistDataByAc? activityData;
   String? activityId;
   ActivityDataConstModel? constData;
-
+  List<LineData> savedLineData = [];
+  String overallRemark = "";
+  String offlineStatus = "";
   String screen = Get.arguments["screen"];
   String isNetwork = Get.arguments["network"] ?? "";
   String? imgFile;
@@ -31,7 +33,6 @@ class EditActivityController extends GetxController {
   bool isEdit = false;
   bool imageSaver = false;
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
-
   List<History> history = [];
 
   loader(bool value) {
@@ -48,9 +49,38 @@ class EditActivityController extends GetxController {
   bool isNotification = false;
 
   getActivityFloorFlatData() async {
+    // if (isNetwork == "no") {
+    constData = Get.arguments["model"];
+    activityId = constData?.activityId.toString();
+    activityData = constData?.activityData;
+    String resData =
+        preferences.getString(SharedPreference.savedActivityData).toString();
+
+    if (resData.isNotEmpty) {
+      List existingData = jsonDecode(resData);
+      final data1 = existingData
+          .where((element) =>
+              element["activity_type_id"] == activityData?.activityTypeId)
+          .toList();
+
+      if (data1.isNotEmpty) {
+        overallRemark = data1.first["overall_remarks"];
+        if (isNetwork == "no") {
+          offlineStatus = data1.first["status"];
+        }
+
+        savedLineData.addAll(
+          List<LineData>.from(
+            data1.first["checklist_line"].map((x) => LineData.fromJson(x)),
+          ),
+        );
+      }
+      isNetwork = "no";
+      changeStatus();
+    }
+    // } else {
     if (screen == "activity") {
       constData = Get.arguments["model"];
-
       activityId = constData?.activityId.toString();
       activityData = constData?.activityData;
       changeStatus();
@@ -62,7 +92,6 @@ class EditActivityController extends GetxController {
     } else {
       isNotification = true;
       update();
-
       int id = int.parse(Get.arguments["activity_type_id"].toString());
       getCheckpointDataController(id).then(
         (value) {
@@ -70,19 +99,16 @@ class EditActivityController extends GetxController {
             GetCheckPointDetailsByActivityTypeId res =
                 getCheckpointDataApiResponse.data;
             activityData = res.activityData;
-
             status = activityData?.activityStatus == "draft"
                 ? 'maker'
                 : activityData?.activityStatus == "submit"
                     ? 'checker'
                     : 'approver';
-
             if (preferences.getString(SharedPreference.userType) == status) {
               isEdit = true;
             } else {
               isEdit = false;
             }
-
             isNotification = false;
             update();
           } else if (getCheckpointDataApiResponse.status == Status.ERROR) {
@@ -92,6 +118,8 @@ class EditActivityController extends GetxController {
         },
       );
     }
+    // }
+
     update();
   }
 
@@ -257,6 +285,14 @@ class EditActivityController extends GetxController {
   ApiResponse get rejectDataApiResponse => _rejectDataApiResponse;
 
   Future<dynamic> rejectCheckListController() async {
+    if (activityData?.lineData
+            ?.any((element) => (element.value.toLowerCase() != "no")) ==
+        true) {
+      errorSnackBar("Alert !",
+          'You can not reject or sent back this checklist because not any points select as "No"');
+      return;
+    }
+
     if (activityData?.lineData?.any((element) =>
             element.controller.text.isEmpty &&
             (element.value == "No" || element.value == "no")) ==
@@ -420,48 +456,31 @@ class EditActivityController extends GetxController {
         );
       });
 
-      log('checkListData==========>>>>>$checkListData');
-
       Map<String, dynamic> body = {
         "user_id": userId,
         "is_draft": "no",
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
         "overall_remarks": activityData?.controller.text.toString().trim(),
+        "status": "saved"
       };
-
-      log('body==========>>>>>$body');
-
       String resData =
-          preferences.getString(SharedPreference.activityData).toString();
-      var data = jsonDecode(resData);
-      List<ChecklistData> tempData =
-          List<ChecklistData>.from(data.map((x) => ChecklistData.fromJson(x)));
-      log('tempData=====<<:D:>>=====>>>>>$tempData');
+          preferences.getString(SharedPreference.savedActivityData).toString();
+      if (resData.isEmpty) {
+        preferences.putString(
+            SharedPreference.savedActivityData, jsonEncode([body]));
+      } else {
+        List existingData = jsonDecode(resData);
+        existingData.removeWhere((element) =>
+            element["activity_type_id"] == activityData?.activityTypeId);
+        existingData.add(body);
+        preferences.putString(
+            SharedPreference.savedActivityData, jsonEncode(existingData));
+      }
 
-      int tempIndex1 = tempData.indexWhere(
-          (element) => element.activityId.toString() == constData?.activityId);
+      Get.back();
 
-      int? tempIndex2 = tempData[tempIndex1].listChecklistData?.indexWhere(
-          (e) =>
-              e.activityTypeId.toString() ==
-              activityData?.activityTypeId.toString());
-      log('tempData[tempIndex1].listChecklistData==========>>>>>${jsonEncode(tempData[tempIndex1].listChecklistData?[tempIndex2!].lineData)}');
-      log('data==========>>>>>$data');
-      tempData[tempIndex1].listChecklistData?[tempIndex2!].lineData =
-          List<LineData>.from(
-        data.map(
-          (x) => LineData.fromJson(x as Map<String, dynamic>),
-        ),
-      );
-
-      log('::::----->>>>>>>>>==========>>>>>${jsonEncode(tempData[tempIndex1].listChecklistData?[tempIndex2!].lineData)}');
-
-      // tempData[0].listChecklistData?[0].lineData =
-      // tempData.removeWhere(
-      // (e) => e.activityId.toString() == constData?.activityId.toString());
-      // preferences.putString(
-      // SharedPreference.activityData, jsonEncode(tempData));
+      successSnackBar("Success", "Data saved successfully");
     }
   }
 }

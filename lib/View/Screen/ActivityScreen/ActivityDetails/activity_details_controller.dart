@@ -11,6 +11,7 @@ import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dar
 class ActivityDetailsController extends GetxController {
   ConstDataModel constData = Get.arguments["model"];
   String id = Get.arguments["id"].toString();
+  String status1 = "";
   ListFloorData? floorData;
   ListFlatData? flatData;
   List<ListChecklistDataByAc>? checklistData;
@@ -35,8 +36,6 @@ class ActivityDetailsController extends GetxController {
     }
     update();
   }
-
-  String status = '';
 
   /// API
 
