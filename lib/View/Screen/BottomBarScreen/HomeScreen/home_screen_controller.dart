@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -5,7 +6,9 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/project_screen_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Controller/offline_data_controller.dart';
 
@@ -112,5 +115,55 @@ class HomeScreenController extends GetxController {
       log("ProjectScreenController=ERROR=>$e");
     }
     update();
+  }
+
+  syncData() async {
+    sync = false;
+
+    String rowData =
+        preferences.getString(SharedPreference.savedActivityData) ?? "";
+
+    if (rowData.isNotEmpty) {
+      sync = true;
+      update();
+      List data = jsonDecode(rowData);
+      for (var i = 0; i < data.length; i++) {
+        Map<String, dynamic> body = {
+          "user_id": data[i]["user_id"],
+          "is_draft": data[i]["is_draft"],
+          "activity_type_id": data[i]["activity_type_id"],
+          "checklist_line": data[i]["checklist_line"],
+          "overall_remarks": data[i]["overall_remarks"],
+        };
+        await uploadData(body: body);
+        if (i + 1 == data.length) {
+          preferences.removePreference(SharedPreference.savedActivityData);
+          preferences.removePreference(SharedPreference.activityData);
+        }
+      }
+    } else {
+      sync = false;
+      update();
+    }
+  }
+
+  ApiResponse _uploadDataApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
+
+  uploadData({required Map<String, dynamic> body}) async {
+    _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+    try {
+      SuccessDataResponseModel response =
+          await ProjectRepo().updateChecklistRepo(body: body);
+      _uploadDataApiResponse = ApiResponse.complete(response);
+
+      log("_makerUploadDataApiResponse==>$response");
+    } catch (e) {
+      _uploadDataApiResponse = ApiResponse.error(message: e.toString());
+      log("_makerUploadDataApiResponse=ERROR=>$e");
+    }
   }
 }

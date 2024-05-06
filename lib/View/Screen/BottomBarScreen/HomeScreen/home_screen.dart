@@ -11,6 +11,7 @@ import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/no_internet.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen_controller.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
@@ -38,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   getData() async {
+    projectScreenController.syncData();
     networkController.checkConnectivity().then((value) async {
       if (networkController.isResult == false) {
         await projectScreenController.getData();
@@ -62,26 +64,34 @@ class _HomeScreenState extends State<HomeScreen> {
                     leading: false,
                     centerTitle: false,
                     title: AppString.projects.boldRobotoTextStyle(fontSize: 20),
-                    // action: [
-                    //   MaterialButton(
-                    //     onPressed: () {},
-                    //     color: appColor,
-                    //     height: h * 0.058,
-                    //     shape: RoundedRectangleBorder(
-                    //       borderRadius: BorderRadius.circular(10),
-                    //     ),
-                    //     child: Row(
-                    //       mainAxisAlignment: MainAxisAlignment.center,
-                    //       children: [
-                    //         AppString.syncData.boldRobotoTextStyle(
-                    //             fontSize: 16, fontColor: backGroundColor),
-                    //         (w * 0.02).addWSpace(),
-                    //         const Icon(Icons.sync, color: Colors.white),
-                    //       ],
-                    //     ),
-                    //   ).paddingSymmetric(
-                    //       vertical: h * 0.005, horizontal: w * 0.015)
-                    // ],
+                    action: [
+                      controller.sync
+                          ? Padding(
+                              padding: EdgeInsets.all(h * 0.003),
+                              child: MaterialButton(
+                                onPressed: () async {
+                                  controller.syncData();
+                                },
+                                color: appColor,
+                                height: h * 0.058,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    AppString.syncData.boldRobotoTextStyle(
+                                        fontSize: 16,
+                                        fontColor: backGroundColor),
+                                    (w * 0.02).addWSpace(),
+                                    const Icon(Icons.sync, color: Colors.white),
+                                  ],
+                                ),
+                              ).paddingSymmetric(
+                                  vertical: h * 0.005, horizontal: w * 0.015),
+                            )
+                          : const SizedBox()
+                    ],
                   ),
                   backgroundColor: backGroundColor,
                   body: KeyboardVisibilityBuilder(

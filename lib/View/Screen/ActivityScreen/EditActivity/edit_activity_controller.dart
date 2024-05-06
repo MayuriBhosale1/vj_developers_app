@@ -14,6 +14,7 @@ import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/ActivityDetails/activity_details_controller.dart';
 import 'package:vj_developers_app/View/Screen/ActivityScreen/EditActivity/image_capture_screen.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 
@@ -34,6 +35,7 @@ class EditActivityController extends GetxController {
   bool imageSaver = false;
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
   List<History> history = [];
+  ActivityDetailsController activityDetailsController = Get.find();
 
   loader(bool value) {
     imageSaver = value;
@@ -65,6 +67,7 @@ class EditActivityController extends GetxController {
 
       if (data1.isNotEmpty) {
         overallRemark = data1.first["overall_remarks"];
+        activityData!.controller.text = overallRemark;
         if (isNetwork == "no") {
           offlineStatus = data1.first["status"];
         }
@@ -75,7 +78,11 @@ class EditActivityController extends GetxController {
           ),
         );
       }
-      isNetwork = "no";
+
+      if (isNetwork.isEmpty) {
+        isNetwork = "yes";
+      }
+
       changeStatus();
     }
     // } else {
@@ -401,7 +408,7 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  saveData() async {
+  saveData(bool isReject) async {
     if (activityData?.lineData?.any((element) =>
             element.controller.text.isEmpty &&
             (element.value == "No" || element.value == "no")) ==
@@ -462,17 +469,40 @@ class EditActivityController extends GetxController {
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
         "overall_remarks": activityData?.controller.text.toString().trim(),
-        "status": "saved"
+        "status": activityData?.activityStatus == "draft"
+            ? 'submit'
+            : activityData?.activityStatus == "submit"
+                ? 'checked'
+                : 'approve',
+        "isReject": isReject,
       };
       String resData =
           preferences.getString(SharedPreference.savedActivityData).toString();
       if (resData.isEmpty) {
         preferences.putString(
             SharedPreference.savedActivityData, jsonEncode([body]));
+        activityDetailsController.checklistData?.forEach((element) {
+          if (element.activityTypeId == activityData?.activityTypeId) {
+            element.activityStatus = activityData?.activityStatus == "draft"
+                ? 'submit'
+                : activityData?.activityStatus == "submit"
+                    ? 'checked'
+                    : 'approve';
+          }
+        });
       } else {
         List existingData = jsonDecode(resData);
         existingData.removeWhere((element) =>
             element["activity_type_id"] == activityData?.activityTypeId);
+        activityDetailsController.checklistData?.forEach((element) {
+          if (element.activityTypeId == activityData?.activityTypeId) {
+            element.activityStatus = activityData?.activityStatus == "draft"
+                ? 'submit'
+                : activityData?.activityStatus == "submit"
+                    ? 'checked'
+                    : 'approve';
+          }
+        });
         existingData.add(body);
         preferences.putString(
             SharedPreference.savedActivityData, jsonEncode(existingData));

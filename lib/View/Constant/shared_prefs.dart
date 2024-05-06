@@ -71,4 +71,8 @@ class SharedPreference {
         ? defValue
         : _preferences!.getBool(key) ?? defValue;
   }
+
+  Future<bool?> removePreference(String key) async {
+    return _preferences?.remove(key);
+  }
 }

@@ -174,8 +174,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                       ?.lineData?.length ??
                                                   0,
                                       itemBuilder: (context, index) {
-                                        final data = (controller.isNetwork ==
-                                                    "no" &&
+                                        final data = (controller
+                                                    .isNetwork.isNotEmpty &&
                                                 controller
                                                     .savedLineData.isNotEmpty)
                                             ? controller.savedLineData[index]
@@ -252,17 +252,17 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                   groupValue: data
                                                                       ?.value
                                                                       .toLowerCase(),
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    controller
-                                                                        .changeDropDownValue(
-                                                                      index,
-                                                                      controller
-                                                                          .activityData!,
-                                                                      value
-                                                                          .toString(),
-                                                                    );
-                                                                  },
+                                                                  onChanged: !controller
+                                                                          .isEdit
+                                                                      ? null
+                                                                      : (value) {
+                                                                          controller
+                                                                              .changeDropDownValue(
+                                                                            index,
+                                                                            controller.activityData!,
+                                                                            value.toString(),
+                                                                          );
+                                                                        },
                                                                 ),
                                                               ),
                                                               (w * 0.02)
@@ -281,17 +281,17 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                   groupValue: data
                                                                       ?.value
                                                                       .toLowerCase(),
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    controller
-                                                                        .changeDropDownValue(
-                                                                      index,
-                                                                      controller
-                                                                          .activityData!,
-                                                                      value
-                                                                          .toString(),
-                                                                    );
-                                                                  },
+                                                                  onChanged: !controller
+                                                                          .isEdit
+                                                                      ? null
+                                                                      : (value) {
+                                                                          controller
+                                                                              .changeDropDownValue(
+                                                                            index,
+                                                                            controller.activityData!,
+                                                                            value.toString(),
+                                                                          );
+                                                                        },
                                                                 ),
                                                               ),
                                                               (w * 0.02)
@@ -306,21 +306,20 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                 child: Radio(
                                                                   activeColor:
                                                                       appColor,
-                                                                  value:
-                                                                      "Not Applicable",
+                                                                  value: "nop",
                                                                   groupValue:
                                                                       data?.value,
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    controller
-                                                                        .changeDropDownValue(
-                                                                      index,
-                                                                      controller
-                                                                          .activityData!,
-                                                                      value
-                                                                          .toString(),
-                                                                    );
-                                                                  },
+                                                                  onChanged: !controller
+                                                                          .isEdit
+                                                                      ? null
+                                                                      : (value) {
+                                                                          controller
+                                                                              .changeDropDownValue(
+                                                                            index,
+                                                                            controller.activityData!,
+                                                                            value.toString(),
+                                                                          );
+                                                                        },
                                                                 ),
                                                               ),
                                                               (w * 0.02)
@@ -521,7 +520,19 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               : (controller.isNetwork == "no")
                                   ? controller.offlineStatus.isNotEmpty
                                       ? alreadySubmitted(h, w)
-                                      : saveButton(h, controller, context)
+                                      : Row(
+                                          children: [
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) !=
+                                                "maker") ...[
+                                              saveRejectButton(
+                                                  h, controller, context),
+                                              (w * 0.03).addWSpace()
+                                            ],
+                                            saveButton(h, controller, context),
+                                          ],
+                                        )
                                   : Column(
                                       children: [
                                         /// SAVE AS DRAFT
@@ -544,17 +555,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             /// SUBMIT
                                             preferences.getString(SharedPreference.userType) ==
                                                         "maker" &&
-                                                    ((controller.isNetwork == "no" &&
+                                                    ((controller.isNetwork.isNotEmpty &&
                                                             controller
                                                                 .savedLineData
                                                                 .isNotEmpty)
-                                                        ? controller
-                                                                .savedLineData
-                                                                .any((element) =>
-                                                                    element.value
-                                                                        .toLowerCase()
-                                                                        .toString() ==
-                                                                    "no") ==
+                                                        ? controller.savedLineData.any((element) =>
+                                                                element.value
+                                                                    .toLowerCase()
+                                                                    .toString() ==
+                                                                "no") ==
                                                             true
                                                         : controller
                                                                 .activityData!
@@ -600,14 +609,14 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
   Widget imageGridView(EditActivityController controller, int index, double h,
       BuildContext context, double w) {
     final data =
-        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
             ? controller.savedLineData[index]
             : controller.activityData?.lineData?[index];
     return GridView.builder(
-      itemCount:
-          (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
-              ? data?.imageData.length
-              : data?.imageList.length,
+      itemCount: (controller.isNetwork.isNotEmpty &&
+              controller.savedLineData.isNotEmpty)
+          ? data?.imageData.length
+          : data?.imageList.length,
       physics: const NeverScrollableScrollPhysics(),
       padding:
           const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
@@ -626,7 +635,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 border: Border.all(color: blackColor, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
                 image: DecorationImage(
-                    image: (controller.isNetwork == "no" &&
+                    image: (controller.isNetwork.isNotEmpty &&
                             controller.savedLineData.isNotEmpty)
                         ? data?.imageData[index1].contains('http://')
                             ? NetworkImage(data?.imageData[index1])
@@ -664,7 +673,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                              image: (controller.isNetwork == "no" &&
+                              image: (controller.isNetwork.isNotEmpty &&
                                       controller.savedLineData.isNotEmpty)
                                   ? data?.imageData[index1].contains('http://')
                                       ? NetworkImage(data?.imageData[index1])
@@ -747,7 +756,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
   Widget commentTextField(
       EditActivityController controller, int index, double w, double h) {
     final data =
-        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
             ? controller.savedLineData[index]
             : controller.activityData?.lineData?[index];
     return TextFormField(
@@ -785,7 +794,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
   Widget commentRemarkText(
       EditActivityController controller, int index, double h) {
     final data =
-        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
             ? controller.savedLineData[index]
             : controller.activityData?.lineData?[index];
     return Row(
@@ -803,7 +812,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
   Widget submitButton(
       EditActivityController controller, double h, BuildContext context) {
     final data =
-        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
             ? controller.savedLineData
             : controller.activityData?.lineData;
     return Expanded(
@@ -834,7 +843,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
   Widget rejectButton(
       EditActivityController controller, double h, BuildContext context) {
     final data =
-        (controller.isNetwork == "no" && controller.savedLineData.isNotEmpty)
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
             ? controller.savedLineData
             : controller.activityData?.lineData;
 
@@ -885,18 +894,45 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   Widget saveButton(
       double h, EditActivityController controller, BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(top: h * 0.025),
-      child: MaterialButton(
-        onPressed: () async {
-          await controller.saveData();
-        },
-        color: appColor,
-        height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        child: Center(
-          child: AppString.save
-              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.only(top: h * 0.025),
+        child: MaterialButton(
+          onPressed: () async {
+            await controller.saveData(false);
+          },
+          color: appColor,
+          height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          child: Center(
+            child: AppString.save
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// SAVE AS DRAFT
+
+  Widget saveRejectButton(
+      double h, EditActivityController controller, BuildContext context) {
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.only(top: h * 0.025),
+        child: MaterialButton(
+          onPressed: () async {
+            await controller.saveData(true);
+          },
+          color: redColor,
+          height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          child: Center(
+            child: AppString.reject
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          ),
         ),
       ),
     );

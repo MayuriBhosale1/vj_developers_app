@@ -1,4 +1,4 @@
-import 'dart:developer';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -293,6 +293,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                     maxLine: 2,
                                                                     fontSize:
                                                                         15),
+                                                            (w * 0.01)
+                                                                .addWSpace(),
                                                             (preferences
                                                                                 .getString(SharedPreference
                                                                                     .userType) ==
