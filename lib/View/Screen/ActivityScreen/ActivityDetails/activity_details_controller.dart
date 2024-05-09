@@ -9,20 +9,16 @@ import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
 
 class ActivityDetailsController extends GetxController {
-  ConstDataModel constData = Get.arguments["model"];
-  String id = Get.arguments["id"].toString();
+  ConstDataModel constData = ConstDataModel();
+  String id = '';
   String status1 = "";
   ListFloorData? floorData;
   ListFlatData? flatData;
   List<ListChecklistDataByAc>? checklistData;
 
-  @override
-  void onInit() {
-    getActivityData();
-    super.onInit();
-  }
-
   Future<dynamic> getActivityData() async {
+    constData = Get.arguments["model"];
+    id = Get.arguments["id"].toString();
     if (constData.screen == 'flat') {
       flatData = constData.data;
       await getActivityChecklistController(

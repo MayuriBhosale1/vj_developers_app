@@ -38,12 +38,14 @@ class NotificationData {
   dynamic title;
   DateTime? notificationDt;
   String? redirectId;
+  String? seq_no;
 
   NotificationData({
     this.id,
     this.title,
     this.notificationDt,
     this.redirectId,
+    this.seq_no,
   });
 
   factory NotificationData.fromJson(Map<String, dynamic> json) => NotificationData(
@@ -51,6 +53,7 @@ class NotificationData {
         title: json["title"].toString(),
         notificationDt: json["notification_dt"] == null ? null : DateTime.parse(json["notification_dt"]),
         redirectId: json["redirect_id"],
+        seq_no: (json["seq_no"] ?? 0).toString(),
       );
 
   Map<String, dynamic> toJson() => {

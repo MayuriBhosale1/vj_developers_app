@@ -11,6 +11,7 @@ import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Controller/offline_data_controller.dart';
+import 'package:vj_developers_app/View/Utils/app_layout.dart';
 
 class HomeScreenController extends GetxController {
   final searchController = TextEditingController();
@@ -18,8 +19,7 @@ class HomeScreenController extends GetxController {
   List<ProjectDetails> searchDataList = [];
   bool sync = false;
   final dbHelper = DatabaseHelper();
-  OfflineDataController offlineDataController =
-      Get.put(OfflineDataController());
+  OfflineDataController offlineDataController = Get.put(OfflineDataController());
   bool loading = false;
 
   NetworkController networkController = Get.put(NetworkController());
@@ -75,10 +75,7 @@ class HomeScreenController extends GetxController {
     if (searchController.text.isNotEmpty) {
       searchDataList = [];
       for (var element in projectData) {
-        if (element.name
-            .toString()
-            .toLowerCase()
-            .contains(searchController.text.toString().toLowerCase())) {
+        if (element.name.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
           searchDataList.add(element);
         }
       }
@@ -90,8 +87,7 @@ class HomeScreenController extends GetxController {
 
   /// API
 
-  ApiResponse _getAssignedProjectResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getAssignedProjectResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getAssignedProjectResponse => _getAssignedProjectResponse;
 
@@ -105,8 +101,7 @@ class HomeScreenController extends GetxController {
     projectData = [];
     searchDataList = [];
     try {
-      AssignedProjectResponseModel response =
-          await ProjectRepo().getAssignedProjectRepo();
+      AssignedProjectResponseModel response = await ProjectRepo().getAssignedProjectRepo();
       projectData = response.projectData!;
       searchDataList = projectData;
       _getAssignedProjectResponse = ApiResponse.complete(response);
@@ -117,15 +112,22 @@ class HomeScreenController extends GetxController {
     update();
   }
 
-  syncData() async {
+  changeSyncStatus() {
     sync = false;
-
-    String rowData =
-        preferences.getString(SharedPreference.savedActivityData) ?? "";
-
+    String rowData = preferences.getString(SharedPreference.savedActivityData) ?? "";
     if (rowData.isNotEmpty) {
       sync = true;
-      update();
+    }
+    update();
+  }
+
+  bool syncing = false;
+
+  syncData() async {
+    syncing = true;
+    update();
+    String rowData = preferences.getString(SharedPreference.savedActivityData) ?? "";
+    if (rowData.isNotEmpty) {
       List data = jsonDecode(rowData);
       for (var i = 0; i < data.length; i++) {
         Map<String, dynamic> body = {
@@ -139,16 +141,16 @@ class HomeScreenController extends GetxController {
         if (i + 1 == data.length) {
           preferences.removePreference(SharedPreference.savedActivityData);
           preferences.removePreference(SharedPreference.activityData);
+          successSnackBar("Synced", "Data synced successfully");
         }
       }
-    } else {
-      sync = false;
-      update();
     }
+    sync = false;
+    syncing = false;
+    update();
   }
 
-  ApiResponse _uploadDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _uploadDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
 
@@ -156,8 +158,7 @@ class HomeScreenController extends GetxController {
     _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      SuccessDataResponseModel response =
-          await ProjectRepo().updateChecklistRepo(body: body);
+      SuccessDataResponseModel response = await ProjectRepo().updateChecklistRepo(body: body);
       _uploadDataApiResponse = ApiResponse.complete(response);
 
       log("_makerUploadDataApiResponse==>$response");

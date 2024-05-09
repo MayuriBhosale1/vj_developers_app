@@ -4,11 +4,9 @@
 
 import 'dart:convert';
 
-LoginResponseModel loginResponseModelFromJson(String str) =>
-    LoginResponseModel.fromJson(json.decode(str));
+LoginResponseModel loginResponseModelFromJson(String str) => LoginResponseModel.fromJson(json.decode(str));
 
-String loginResponseModelToJson(LoginResponseModel data) =>
-    json.encode(data.toJson());
+String loginResponseModelToJson(LoginResponseModel data) => json.encode(data.toJson());
 
 class LoginResponseModel {
   int? uid;
@@ -43,6 +41,7 @@ class LoginResponseModel {
   Session? session;
   String? profileImage;
   String? userType;
+  bool? del_activity_users;
 
   LoginResponseModel({
     this.uid,
@@ -77,16 +76,14 @@ class LoginResponseModel {
     this.session,
     this.profileImage,
     this.userType,
+    this.del_activity_users,
   });
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
-      LoginResponseModel(
+  factory LoginResponseModel.fromJson(Map<String, dynamic> json) => LoginResponseModel(
         uid: json["uid"],
         isSystem: json["is_system"],
         isAdmin: json["is_admin"],
-        userContext: json["user_context"] == null
-            ? null
-            : UserContext.fromJson(json["user_context"]),
+        userContext: json["user_context"] == null ? null : UserContext.fromJson(json["user_context"]),
         db: json["db"].toString(),
         serverVersion: json["server_version"].toString(),
         serverVersionInfo: json["server_version_info"] == null
@@ -105,28 +102,20 @@ class LoginResponseModel {
         profileParams: json["profile_params"],
         maxFileUploadSize: json["max_file_upload_size"],
         homeActionId: json["home_action_id"],
-        cacheHashes: json["cache_hashes"] == null
-            ? null
-            : CacheHashes.fromJson(json["cache_hashes"]),
-        currencies: Map.from(json["currencies"]!)
-            .map((k, v) => MapEntry<String, Currency>(k, Currency.fromJson(v))),
-        bundleParams: json["bundle_params"] == null
-            ? null
-            : BundleParams.fromJson(json["bundle_params"]),
-        userCompanies: json["user_companies"] == null
-            ? null
-            : UserCompanies.fromJson(json["user_companies"]),
+        cacheHashes: json["cache_hashes"] == null ? null : CacheHashes.fromJson(json["cache_hashes"]),
+        currencies:
+            Map.from(json["currencies"]!).map((k, v) => MapEntry<String, Currency>(k, Currency.fromJson(v))),
+        bundleParams: json["bundle_params"] == null ? null : BundleParams.fromJson(json["bundle_params"]),
+        userCompanies: json["user_companies"] == null ? null : UserCompanies.fromJson(json["user_companies"]),
         showEffect: json["show_effect"],
         displaySwitchCompanyMenu: json["display_switch_company_menu"],
-        userId: json["user_id"] == null
-            ? []
-            : List<int>.from(json["user_id"]!.map((x) => x)),
+        userId: json["user_id"] == null ? [] : List<int>.from(json["user_id"]!.map((x) => x)),
         notificationType: json["notification_type"].toString(),
         odoobotInitialized: json["odoobot_initialized"],
-        session:
-            json["session"] == null ? null : Session.fromJson(json["session"]),
+        session: json["session"] == null ? null : Session.fromJson(json["session"]),
         profileImage: json["profile_image"].toString(),
         userType: json["user_type"].toString(),
+        del_activity_users: json["del_activity_users"] ?? false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -136,9 +125,8 @@ class LoginResponseModel {
         "user_context": userContext?.toJson(),
         "db": db,
         "server_version": serverVersion,
-        "server_version_info": serverVersionInfo == null
-            ? []
-            : List<dynamic>.from(serverVersionInfo!.map((x) => x)),
+        "server_version_info":
+            serverVersionInfo == null ? [] : List<dynamic>.from(serverVersionInfo!.map((x) => x)),
         "support_url": supportUrl,
         "name": name,
         "username": username,
@@ -153,19 +141,18 @@ class LoginResponseModel {
         "max_file_upload_size": maxFileUploadSize,
         "home_action_id": homeActionId,
         "cache_hashes": cacheHashes?.toJson(),
-        "currencies": Map.from(currencies!)
-            .map((k, v) => MapEntry<String, dynamic>(k, v.toJson())),
+        "currencies": Map.from(currencies!).map((k, v) => MapEntry<String, dynamic>(k, v.toJson())),
         "bundle_params": bundleParams?.toJson(),
         "user_companies": userCompanies?.toJson(),
         "show_effect": showEffect,
         "display_switch_company_menu": displaySwitchCompanyMenu,
-        "user_id":
-            userId == null ? [] : List<dynamic>.from(userId!.map((x) => x)),
+        "user_id": userId == null ? [] : List<dynamic>.from(userId!.map((x) => x)),
         "notification_type": notificationType,
         "odoobot_initialized": odoobotInitialized,
         "session": session?.toJson(),
         "profile_image": profileImage,
         "user_type": userType,
+        "del_activity_users": del_activity_users,
       };
 }
 
@@ -219,16 +206,13 @@ class Currency {
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
         symbol: json["symbol"],
         position: json["position"],
-        digits: json["digits"] == null
-            ? []
-            : List<int>.from(json["digits"]!.map((x) => x)),
+        digits: json["digits"] == null ? [] : List<int>.from(json["digits"]!.map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
         "symbol": symbol,
         "position": position,
-        "digits":
-            digits == null ? [] : List<dynamic>.from(digits!.map((x) => x)),
+        "digits": digits == null ? [] : List<dynamic>.from(digits!.map((x) => x)),
       };
 }
 
@@ -243,9 +227,7 @@ class Session {
 
   factory Session.fromJson(Map<String, dynamic> json) => Session(
         sid: json["sid"],
-        expiresAt: json["expires_at"] == null
-            ? null
-            : DateTime.parse(json["expires_at"]),
+        expiresAt: json["expires_at"] == null ? null : DateTime.parse(json["expires_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -265,9 +247,8 @@ class UserCompanies {
 
   factory UserCompanies.fromJson(Map<String, dynamic> json) => UserCompanies(
         currentCompany: json["current_company"],
-        allowedCompanies: json["allowed_companies"] == null
-            ? null
-            : AllowedCompanies.fromJson(json["allowed_companies"]),
+        allowedCompanies:
+            json["allowed_companies"] == null ? null : AllowedCompanies.fromJson(json["allowed_companies"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -283,8 +264,7 @@ class AllowedCompanies {
     this.the1,
   });
 
-  factory AllowedCompanies.fromJson(Map<String, dynamic> json) =>
-      AllowedCompanies(
+  factory AllowedCompanies.fromJson(Map<String, dynamic> json) => AllowedCompanies(
         the1: json["1"] == null ? null : The1.fromJson(json["1"]),
       );
 

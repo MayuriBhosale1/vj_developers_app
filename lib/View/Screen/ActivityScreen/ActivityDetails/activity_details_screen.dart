@@ -27,6 +27,12 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
       Get.put(ActivityDetailsController());
 
   @override
+  void initState() {
+    activityDetailsController.getActivityData();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;

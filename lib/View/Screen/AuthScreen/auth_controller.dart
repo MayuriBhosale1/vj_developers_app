@@ -81,6 +81,7 @@ class AuthController extends GetxController {
           preferences.putString(SharedPreference.userLoginData, jsonEncode(response));
           preferences.putString(SharedPreference.userId, response.uid.toString());
           preferences.putString(SharedPreference.userType, response.userType ?? "");
+          preferences.putBool(SharedPreference.del_activity_users, response.del_activity_users ?? false);
           log('USERTYPE-----LOGIN_BUTTON------ ${preferences.getString(SharedPreference.userType)}');
 
           Get.offAllNamed(Routes.bottomBar);

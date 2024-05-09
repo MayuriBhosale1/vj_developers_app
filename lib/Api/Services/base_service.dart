@@ -58,4 +58,5 @@ class ApiRouts {
   static String ncFlatChecklistData = '$baseUrl/get/flat/checklist/nc';
 
   static String duplicateActivity = '$baseUrl/duplicate/activities/create';
+  static String deleteActivity = '$baseUrl/delete/activity';
 }

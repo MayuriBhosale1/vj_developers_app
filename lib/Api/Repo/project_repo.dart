@@ -259,4 +259,23 @@ class ProjectRepo {
 
     return duplicateActivityRepo;
   }
+
+  /// DELETE ACTIVITY REPO ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> deleteActivityRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.deleteActivity,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('duplicateActivityRepo --- response>> $response');
+
+    SuccessDataResponseModel duplicateActivityRepo = SuccessDataResponseModel.fromJson(response);
+
+    log('duplicateActivityRepo --- response>> $response');
+
+    return duplicateActivityRepo;
+  }
 }

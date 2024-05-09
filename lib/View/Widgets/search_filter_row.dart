@@ -9,6 +9,8 @@ class SearchAndFilterRow extends StatelessWidget {
   final TextEditingController? controller;
   final void Function(String)? onChanged;
   final void Function()? onTap;
+  final bool isFilter;
+  final TextInputType? type;
 
   const SearchAndFilterRow({
     super.key,
@@ -16,6 +18,8 @@ class SearchAndFilterRow extends StatelessWidget {
     this.controller,
     this.onChanged,
     this.onTap,
+    this.isFilter = true,
+    this.type,
   });
 
   @override
@@ -28,24 +32,18 @@ class SearchAndFilterRow extends StatelessWidget {
           child: SizedBox(
             height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
             child: TextField(
+              keyboardType: type,
               onChanged: onChanged,
               controller: controller,
               style: textFieldTextStyle,
               decoration: InputDecoration(
-                contentPadding: EdgeInsets.symmetric(
-                        horizontal: Responsive.isDesktop(context)
-                            ? w * 0.025
-                            : w * 0.05)
-                    .copyWith(
-                        bottom: Responsive.isDesktop(context)
-                            ? h * 0.02
-                            : h * 0.025,
-                        top: Responsive.isDesktop(context) ? h * 0.04 : 0),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: Responsive.isDesktop(context) ? w * 0.025 : w * 0.05)
+                        .copyWith(
+                            bottom: Responsive.isDesktop(context) ? h * 0.02 : h * 0.025,
+                            top: Responsive.isDesktop(context) ? h * 0.04 : 0),
                 hintStyle: textFieldHintTextStyle.copyWith(
-                    fontFamily: 'Barlow',
-                    fontWeight: FontWeight.normal,
-                    fontSize: 15,
-                    color: Colors.black),
+                    fontFamily: 'Barlow', fontWeight: FontWeight.normal, fontSize: 15, color: Colors.black),
                 hintText: hintText ?? "",
                 fillColor: containerColor,
                 filled: true,
@@ -62,20 +60,22 @@ class SearchAndFilterRow extends StatelessWidget {
             ),
           ),
         ),
-        GestureDetector(
-          onTap: onTap,
-          child: Container(
-            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-            width: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-            margin: EdgeInsets.only(left: w * 0.03),
-            decoration: BoxDecoration(
-              color: containerColor,
-              border: Border.all(color: const Color(0xffE6E6E6)),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(Icons.tune),
-          ),
-        )
+        isFilter == true
+            ? GestureDetector(
+                onTap: onTap,
+                child: Container(
+                  height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                  width: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                  margin: EdgeInsets.only(left: w * 0.03),
+                  decoration: BoxDecoration(
+                    color: containerColor,
+                    border: Border.all(color: const Color(0xffE6E6E6)),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.tune),
+                ),
+              )
+            : const SizedBox()
       ],
     );
   }

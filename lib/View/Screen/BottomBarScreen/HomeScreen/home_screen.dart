@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -11,7 +9,6 @@ import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/no_internet.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
-import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen_controller.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
@@ -28,8 +25,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  HomeScreenController projectScreenController =
-      Get.put(HomeScreenController());
+  HomeScreenController projectScreenController = Get.put(HomeScreenController());
   NetworkController networkController = Get.put(NetworkController());
 
   @override
@@ -39,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   getData() async {
-    projectScreenController.syncData();
+    projectScreenController.changeSyncStatus();
     networkController.checkConnectivity().then((value) async {
       if (networkController.isResult == false) {
         await projectScreenController.getData();
@@ -70,7 +66,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               padding: EdgeInsets.all(h * 0.003),
                               child: MaterialButton(
                                 onPressed: () async {
-                                  controller.syncData();
+                                  await controller.syncData();
+                                  setState(() {});
                                 },
                                 color: appColor,
                                 height: h * 0.058,
@@ -80,15 +77,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    AppString.syncData.boldRobotoTextStyle(
-                                        fontSize: 16,
-                                        fontColor: backGroundColor),
+                                    AppString.syncData
+                                        .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                     (w * 0.02).addWSpace(),
                                     const Icon(Icons.sync, color: Colors.white),
                                   ],
                                 ),
-                              ).paddingSymmetric(
-                                  vertical: h * 0.005, horizontal: w * 0.015),
+                              ).paddingSymmetric(vertical: h * 0.005, horizontal: w * 0.015),
                             )
                           : const SizedBox()
                     ],
@@ -97,8 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   body: KeyboardVisibilityBuilder(
                     builder: (p0, isKeyboardVisible) {
                       return netController.isResult == true ||
-                              controller.getAssignedProjectResponse.status ==
-                                  Status.ERROR
+                              controller.getAssignedProjectResponse.status == Status.ERROR
                           ? Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -120,9 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: AppString.showSavedActivity
-                                      .boldRobotoTextStyle(
-                                          fontSize: 16,
-                                          fontColor: backGroundColor),
+                                      .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                 ),
                                 (h * 0.12).addHSpace()
                               ],
@@ -131,115 +123,74 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 (h * 0.03).addHSpace(),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: w * 0.06),
+                                  padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                   child: SearchAndFilterRow(
                                     onChanged: (p0) {
                                       projectScreenController.searchData();
                                     },
-                                    controller: projectScreenController
-                                        .searchController,
+                                    controller: projectScreenController.searchController,
                                     hintText: AppString.searchProject,
                                   ),
                                 ),
                                 Expanded(
                                   child: Builder(
                                     builder: (c) {
-                                      if (controller.getAssignedProjectResponse
-                                              .status ==
-                                          Status.LOADING) {
+                                      if (controller.getAssignedProjectResponse.status == Status.LOADING) {
                                         return showCircular();
-                                      } else if (controller
-                                                  .getAssignedProjectResponse
-                                                  .status ==
+                                      } else if (controller.getAssignedProjectResponse.status ==
                                               Status.COMPLETE ||
-                                          controller
-                                                  .networkController.isResult ==
-                                              true) {
+                                          controller.networkController.isResult == true) {
                                         if (controller.searchDataList.isEmpty) {
                                           return const Center(
                                             child: Text('No Projects'),
                                           );
                                         }
                                         return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: w * 0.06),
+                                          padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                           child: SingleChildScrollView(
-                                            physics:
-                                                const BouncingScrollPhysics(),
+                                            physics: const BouncingScrollPhysics(),
                                             child: MasonryGridView.count(
                                               crossAxisSpacing:
-                                                  Responsive.isDesktop(context)
-                                                      ? w * 0.03
-                                                      : w * 0.05,
+                                                  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
                                               mainAxisSpacing:
-                                                  Responsive.isDesktop(context)
-                                                      ? w * 0.03
-                                                      : w * 0.05,
-                                              crossAxisCount:
-                                                  Responsive.isDesktop(context)
-                                                      ? 3
-                                                      : 2,
-                                              padding: EdgeInsets.only(
-                                                  top: h * 0.02),
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: controller
-                                                  .searchDataList.length,
+                                                  Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                              crossAxisCount: Responsive.isDesktop(context) ? 3 : 2,
+                                              padding: EdgeInsets.only(top: h * 0.02),
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: controller.searchDataList.length,
                                               shrinkWrap: true,
                                               itemBuilder: (context, index) {
                                                 return GestureDetector(
                                                   onTap: () {
-                                                    Get.toNamed(
-                                                        Routes
-                                                            .projectChecklistScreen,
-                                                        arguments: controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .projectId
+                                                    Get.toNamed(Routes.projectChecklistScreen,
+                                                        arguments: controller.searchDataList[index].projectId
                                                             .toString());
                                                   },
                                                   child: Container(
-                                                    padding: EdgeInsets.all(
-                                                        w * 0.026),
+                                                    padding: EdgeInsets.all(w * 0.026),
                                                     decoration: BoxDecoration(
                                                       color: containerColor,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
+                                                      borderRadius: BorderRadius.circular(10),
                                                       border: Border.all(
-                                                        color: const Color(
-                                                            0xffE6E6E6),
+                                                        color: const Color(0xffE6E6E6),
                                                       ),
                                                     ),
                                                     child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
                                                         Stack(
                                                           children: [
                                                             Center(
                                                               child: Container(
-                                                                height: Responsive
-                                                                        .isDesktop(
-                                                                            context)
+                                                                height: Responsive.isDesktop(context)
                                                                     ? h * 0.2
                                                                     : h * 0.12,
                                                                 width: w * 0.35,
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              10),
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.circular(10),
                                                                 ),
-                                                                child:
-                                                                    networkImageShimmer(
-                                                                  url: controller
-                                                                      .searchDataList[
-                                                                          index]
-                                                                      .image
+                                                                child: networkImageShimmer(
+                                                                  url: controller.searchDataList[index].image
                                                                       .toString(),
                                                                   w: w * 0.35,
                                                                   h: h * 0.12,
@@ -248,17 +199,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                                             ),
                                                             Positioned(
                                                               child: Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(7),
+                                                                padding: const EdgeInsets.all(7),
                                                                 child: Align(
-                                                                  alignment:
-                                                                      Alignment
-                                                                          .topLeft,
-                                                                  child:
-                                                                      CircleAvatar(
-                                                                    backgroundColor:
-                                                                        greenColor,
+                                                                  alignment: Alignment.topLeft,
+                                                                  child: CircleAvatar(
+                                                                    backgroundColor: greenColor,
                                                                     radius: 8,
                                                                   ),
                                                                 ),
@@ -267,45 +212,26 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           ],
                                                         ),
                                                         Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  vertical: h *
-                                                                      0.011),
-                                                          child:
-                                                              StepProgressIndicator(
+                                                          padding: EdgeInsets.symmetric(vertical: h * 0.011),
+                                                          child: StepProgressIndicator(
                                                             totalSteps: 5,
-                                                            roundedEdges:
-                                                                const Radius
-                                                                    .circular(
-                                                                    10),
+                                                            roundedEdges: const Radius.circular(10),
                                                             currentStep: 2,
-                                                            unselectedSize:
-                                                                h * 0.007,
+                                                            unselectedSize: h * 0.007,
                                                             size: h * 0.007,
-                                                            selectedColor:
-                                                                greenColor,
-                                                            unselectedColor:
-                                                                lightGreyColor,
+                                                            selectedColor: greenColor,
+                                                            unselectedColor: lightGreyColor,
                                                           ),
                                                         ),
-                                                        controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .name
+                                                        controller.searchDataList[index].name
                                                             .toString()
                                                             .boldRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
+                                                                textOverflow: TextOverflow.ellipsis,
                                                                 fontSize: 14),
-                                                        AppString.locationName
-                                                            .regularRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                fontSize: 13,
-                                                                fontColor:
-                                                                    greyTextColor)
+                                                        AppString.locationName.regularRobotoTextStyle(
+                                                            textOverflow: TextOverflow.ellipsis,
+                                                            fontSize: 13,
+                                                            fontColor: greyTextColor)
                                                       ],
                                                     ),
                                                   ),
@@ -439,15 +365,19 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                       ),*/
 
-                                isKeyboardVisible
-                                    ? const SizedBox()
-                                    : (h * 0.1).addHSpace(),
+                                isKeyboardVisible ? const SizedBox() : (h * 0.1).addHSpace(),
                               ],
                             );
                     },
                   ),
                 ),
               ),
+              controller.syncing
+                  ? Container(
+                      color: Colors.black26,
+                      child: Center(child: showCircular()),
+                    )
+                  : const SizedBox(),
             ],
           );
         },
