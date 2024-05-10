@@ -8,7 +8,8 @@ import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 
 class ProjectCheckListController extends GetxController {
-  String projectId = "${Get.arguments ?? 0}";
+  String projectId = "${Get.arguments['id'] ?? 0}";
+  int count = Get.arguments['count'] ?? 0;
   NetworkController networkController = Get.put(NetworkController());
   ProjectDetailsResponseModel? projectDetailsRes;
   bool loading = false;

@@ -104,7 +104,7 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                         child: StepProgressIndicator(
                                           totalSteps: 5,
                                           roundedEdges: const Radius.circular(10),
-                                          currentStep: 2,
+                                          currentStep: controller.count,
                                           unselectedSize: h * 0.007,
                                           size: h * 0.007,
                                           selectedColor: greenColor,

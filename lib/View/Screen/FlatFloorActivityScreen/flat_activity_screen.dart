@@ -28,6 +28,7 @@ class FlatActivityScreen extends StatefulWidget {
 class _FlatActivityScreenState extends State<FlatActivityScreen> {
   FlatFloorActivityController flatFloorActivityController = Get.put(FlatFloorActivityController());
   TowerIdDataModal constData = Get.arguments['model'];
+  int count = Get.arguments['count'];
 
   @override
   void initState() {
@@ -101,7 +102,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                           StepProgressIndicator(
                                             totalSteps: 5,
                                             roundedEdges: const Radius.circular(10),
-                                            currentStep: 2,
+                                            currentStep: count,
                                             unselectedSize: h * 0.007,
                                             size: h * 0.007,
                                             selectedColor: greenColor,
@@ -201,13 +202,36 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                   crossAxisAlignment:
                                                                       CrossAxisAlignment.start,
                                                                   children: [
-                                                                    "${controller.searchListOfActivityData[index].name}"
-                                                                        .toString()
-                                                                        .boldRobotoTextStyle(
-                                                                            maxLine: 2,
-                                                                            textOverflow:
-                                                                                TextOverflow.ellipsis,
-                                                                            fontSize: 15),
+                                                                    Row(
+                                                                      crossAxisAlignment:
+                                                                          CrossAxisAlignment.start,
+                                                                      children: [
+                                                                        Flexible(
+                                                                          child:
+                                                                              "${controller.searchListOfActivityData[index].name}"
+                                                                                  .toString()
+                                                                                  .boldRobotoTextStyle(
+                                                                                      maxLine: 2,
+                                                                                      textOverflow:
+                                                                                          TextOverflow
+                                                                                              .ellipsis,
+                                                                                      fontSize: 15),
+                                                                        ),
+                                                                        controller
+                                                                                    .searchListOfActivityData[
+                                                                                        index]
+                                                                                    .activity_type_status !=
+                                                                                true
+                                                                            ? Row(
+                                                                                children: [
+                                                                                  const SizedBox(width: 5),
+                                                                                  Icon(Icons.done_all,
+                                                                                      color: greenColor)
+                                                                                ],
+                                                                              )
+                                                                            : const SizedBox()
+                                                                      ],
+                                                                    ),
                                                                     (h * 0.005).addHSpace(),
                                                                     controller
                                                                         .searchListOfActivityData[index].desc!

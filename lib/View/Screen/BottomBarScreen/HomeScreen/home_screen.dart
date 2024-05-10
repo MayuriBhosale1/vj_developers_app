@@ -160,11 +160,27 @@ class _HomeScreenState extends State<HomeScreen> {
                                               itemCount: controller.searchDataList.length,
                                               shrinkWrap: true,
                                               itemBuilder: (context, index) {
+                                                double per = double.parse(
+                                                    controller.searchDataList[index].progress ?? "0.00");
+                                                final count = per < 20
+                                                    ? 0
+                                                    : per < 40
+                                                        ? 1
+                                                        : per < 60
+                                                            ? 2
+                                                            : per < 80
+                                                                ? 3
+                                                                : per == 100
+                                                                    ? 5
+                                                                    : 4;
+
                                                 return GestureDetector(
                                                   onTap: () {
-                                                    Get.toNamed(Routes.projectChecklistScreen,
-                                                        arguments: controller.searchDataList[index].projectId
-                                                            .toString());
+                                                    Get.toNamed(Routes.projectChecklistScreen, arguments: {
+                                                      "id": controller.searchDataList[index].projectId
+                                                          .toString(),
+                                                      "count": count
+                                                    });
                                                   },
                                                   child: Container(
                                                     padding: EdgeInsets.all(w * 0.026),
@@ -216,7 +232,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           child: StepProgressIndicator(
                                                             totalSteps: 5,
                                                             roundedEdges: const Radius.circular(10),
-                                                            currentStep: 2,
+                                                            currentStep: count,
                                                             unselectedSize: h * 0.007,
                                                             size: h * 0.007,
                                                             selectedColor: greenColor,

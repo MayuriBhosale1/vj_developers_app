@@ -7,8 +7,7 @@ import 'dart:convert';
 GetFloorDataResponseModel getFloorDataResponseModelFromJson(String str) =>
     GetFloorDataResponseModel.fromJson(json.decode(str));
 
-String getFloorDataResponseModelToJson(GetFloorDataResponseModel data) =>
-    json.encode(data.toJson());
+String getFloorDataResponseModelToJson(GetFloorDataResponseModel data) => json.encode(data.toJson());
 
 class GetFloorDataResponseModel {
   String? status;
@@ -21,13 +20,10 @@ class GetFloorDataResponseModel {
     this.activityData,
   });
 
-  factory GetFloorDataResponseModel.fromJson(Map<String, dynamic> json) =>
-      GetFloorDataResponseModel(
+  factory GetFloorDataResponseModel.fromJson(Map<String, dynamic> json) => GetFloorDataResponseModel(
         status: json["status"].toString(),
         message: json["message"].toString(),
-        activityData: json["activity_data"] == null
-            ? null
-            : ActivityData.fromJson(json["activity_data"]),
+        activityData: json["activity_data"] == null ? null : ActivityData.fromJson(json["activity_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,16 +49,14 @@ class ActivityData {
         floorId: json["floor_id"],
         listFloorData: json["list_floor_data"] == null
             ? []
-            : List<ListFloorData>.from(
-                json["list_floor_data"]!.map((x) => ListFloorData.fromJson(x))),
+            : List<ListFloorData>.from(json["list_floor_data"]!.map((x) => ListFloorData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "floor_name": floorName,
         "floor_id": floorId,
-        "list_floor_data": listFloorData == null
-            ? []
-            : List<dynamic>.from(listFloorData!.map((x) => x.toJson())),
+        "list_floor_data":
+            listFloorData == null ? [] : List<dynamic>.from(listFloorData!.map((x) => x.toJson())),
       };
 }
 
@@ -70,27 +64,33 @@ class ListFloorData {
   String? name;
   dynamic desc;
   int? activityId;
+  String? progress;
   DateTime? writeDate;
+  bool? activity_type_status;
 
   ListFloorData({
     this.name,
     this.desc,
     this.activityId,
     this.writeDate,
+    this.progress,
+    this.activity_type_status,
   });
 
   factory ListFloorData.fromJson(Map<String, dynamic> json) => ListFloorData(
         name: json["name"].toString(),
         desc: json["desc"].toString(),
         activityId: json["activity_id"],
-        writeDate: json["write_date"] == null
-            ? null
-            : DateTime.parse(json["write_date"]),
+        progress: json["progress"].toString(),
+        activity_type_status: json["activity_type_status"] ?? false,
+        writeDate: json["write_date"] == null ? null : DateTime.parse(json["write_date"]),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
+        "progress": progress,
         "desc": desc,
+        "activity_type_status": activity_type_status,
         "activity_id": activityId,
         "write_date": writeDate?.toIso8601String(),
       };

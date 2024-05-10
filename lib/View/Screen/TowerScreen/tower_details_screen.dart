@@ -188,6 +188,20 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                           ? controller.searchListFlatData[index]
                                           : controller.searchListFloorData[index];
 
+                                      double per = double.parse(responseData.progress ?? "0.00");
+
+                                      final count = per < 20
+                                          ? 0
+                                          : per < 40
+                                              ? 1
+                                              : per < 60
+                                                  ? 2
+                                                  : per < 80
+                                                      ? 3
+                                                      : per == 100
+                                                          ? 5
+                                                          : 4;
+
                                       return GestureDetector(
                                         onTap: () {
                                           final data = TowerIdDataModal(
@@ -198,7 +212,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                               controller.select == 0
                                                   ? Routes.flatActivityScreen
                                                   : Routes.floorActivityScreen,
-                                              arguments: {"model": data});
+                                              arguments: {"model": data, "count": count});
                                         },
                                         child: Container(
                                           decoration: BoxDecoration(
@@ -224,7 +238,7 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                                   child: StepProgressIndicator(
                                                     totalSteps: 5,
                                                     roundedEdges: const Radius.circular(10),
-                                                    currentStep: 2,
+                                                    currentStep: count,
                                                     unselectedSize: h * 0.007,
                                                     size: h * 0.007,
                                                     selectedColor: greenColor,

@@ -70,20 +70,24 @@ class TowerData {
 class ListFloor {
   dynamic name;
   int? floorId;
+  String? progress;
 
   ListFloor({
     this.name,
     this.floorId,
+    this.progress,
   });
 
   factory ListFloor.fromJson(Map<String, dynamic> json) => ListFloor(
         name: json["name"].toString(),
+        progress: json["progress"].toString(),
         floorId: json["floor_id"] ?? json["flat_id"],
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "floor_id": floorId,
+        "progress": progress,
       };
 }
 

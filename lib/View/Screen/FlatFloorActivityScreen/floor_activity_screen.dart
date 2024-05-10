@@ -29,7 +29,7 @@ class FloorActivityScreen extends StatefulWidget {
 class _FlatActivityScreenState extends State<FloorActivityScreen> {
   FlatFloorActivityController flatFloorActivityController = Get.put(FlatFloorActivityController());
   TowerIdDataModal constData = Get.arguments['model'];
-
+  int count = Get.arguments['count'];
   @override
   void initState() {
     getFloorData();
@@ -102,7 +102,7 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                           StepProgressIndicator(
                                             totalSteps: 5,
                                             roundedEdges: const Radius.circular(10),
-                                            currentStep: 2,
+                                            currentStep: count,
                                             unselectedSize: h * 0.007,
                                             size: h * 0.007,
                                             selectedColor: greenColor,
@@ -197,23 +197,44 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: [
-                                                                "${controller.searchListFloorOfActivityData[index].name}"
-                                                                    .toString()
-                                                                    .boldRobotoTextStyle(
-                                                                        maxLine: 2,
-                                                                        textOverflow: TextOverflow.ellipsis,
-                                                                        fontSize: 15),
+                                                                Row(
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment.start,
+                                                                  children: [
+                                                                    Flexible(
+                                                                      child:
+                                                                          "${controller.searchListFloorOfActivityData[index].name}"
+                                                                              .toString()
+                                                                              .boldRobotoTextStyle(
+                                                                                  maxLine: 2,
+                                                                                  textOverflow:
+                                                                                      TextOverflow.ellipsis,
+                                                                                  fontSize: 15),
+                                                                    ),
+                                                                    controller
+                                                                                .searchListFloorOfActivityData[
+                                                                                    index]
+                                                                                .activity_type_status ==
+                                                                            true
+                                                                        ? Row(
+                                                                            children: [
+                                                                              const SizedBox(width: 5),
+                                                                              Icon(Icons.done_all,
+                                                                                  color: greenColor)
+                                                                            ],
+                                                                          )
+                                                                        : const SizedBox()
+                                                                  ],
+                                                                ),
                                                                 (h * 0.005).addHSpace(),
-                                                                Builder(builder: (context) {
-                                                                  return controller
-                                                                      .searchListFloorOfActivityData[index]
-                                                                      .desc!
-                                                                      .toString()
-                                                                      .regularBarlowTextStyle(
-                                                                          maxLine: 3,
-                                                                          textOverflow: TextOverflow.ellipsis,
-                                                                          fontSize: 11);
-                                                                }),
+                                                                controller
+                                                                    .searchListFloorOfActivityData[index]
+                                                                    .desc!
+                                                                    .toString()
+                                                                    .regularBarlowTextStyle(
+                                                                        maxLine: 3,
+                                                                        textOverflow: TextOverflow.ellipsis,
+                                                                        fontSize: 11),
                                                               ],
                                                             ),
                                                           ),
