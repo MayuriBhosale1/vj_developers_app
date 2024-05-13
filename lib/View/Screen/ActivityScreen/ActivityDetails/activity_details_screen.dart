@@ -231,7 +231,7 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                         controller.checklistData![index].activityStatus !=
                                                                             "draft") ||
                                                                     (preferences.getString(SharedPreference.userType) == "checker" &&
-                                                                        (controller.checklistData![index].activityStatus != "draft" ||
+                                                                        (controller.checklistData![index].activityStatus != "draft" &&
                                                                             controller.checklistData![index]
                                                                                     .activityStatus !=
                                                                                 "submit")) ||
@@ -239,10 +239,10 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                             "approver" &&
                                                                         (controller.checklistData![index]
                                                                                     .activityStatus !=
-                                                                                "draft" ||
+                                                                                "draft" &&
                                                                             controller.checklistData![index]
                                                                                     .activityStatus !=
-                                                                                "submit" ||
+                                                                                "submit" &&
                                                                             controller.checklistData![index]
                                                                                     .activityStatus !=
                                                                                 "checked"))
@@ -512,19 +512,19 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                                   "draft") ||
                                                                           (preferences.getString(SharedPreference.userType) ==
                                                                                   "checker" &&
-                                                                              (res.checklistData!.listChecklistData![index].activityStatus != "draft" ||
+                                                                              (res.checklistData!.listChecklistData![index].activityStatus != "draft" &&
                                                                                   res.checklistData!.listChecklistData![index].activityStatus !=
                                                                                       "submit")) ||
                                                                           (preferences.getString(SharedPreference.userType) ==
                                                                                   "approver" &&
                                                                               (res.checklistData!.listChecklistData![index].activityStatus !=
-                                                                                      "draft" ||
+                                                                                      "draft" &&
                                                                                   res
                                                                                           .checklistData!
                                                                                           .listChecklistData![
                                                                                               index]
                                                                                           .activityStatus !=
-                                                                                      "submit" ||
+                                                                                      "submit" &&
                                                                                   res
                                                                                           .checklistData!
                                                                                           .listChecklistData![index]

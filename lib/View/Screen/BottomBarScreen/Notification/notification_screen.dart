@@ -74,7 +74,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             Padding(
                               padding: EdgeInsets.symmetric(vertical: h * 0.02),
                               child: SearchAndFilterRow(
-                                  type: TextInputType.number,
+                                  type: TextInputType.text,
                                   onChanged: (p0) {
                                     controller.searchData();
                                   },
@@ -117,7 +117,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               ),
                                             ),
                                             child: Row(
-                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
                                                 Center(
@@ -134,12 +134,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                 ),
                                                 (h * 0.01).addWSpace(),
                                                 Expanded(
-                                                  child: "${controller.searchNotificationData[index].title}"
-                                                      .regularRobotoTextStyle(
-                                                          textOverflow: TextOverflow.ellipsis,
-                                                          fontSize: 14,
-                                                          maxLine: 5,
-                                                          fontColor: Colors.grey.shade700),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      "${controller.searchNotificationData[index].title}"
+                                                          .regularRobotoTextStyle(
+                                                              textOverflow: TextOverflow.ellipsis,
+                                                              fontSize: 14,
+                                                              maxLine: 5,
+                                                              fontColor: Colors.grey.shade700),
+                                                      "Sequence Number : ${controller.searchNotificationData[index].seq_no}"
+                                                          .regularRobotoTextStyle(
+                                                              fontSize: 14, fontColor: Colors.grey.shade700)
+                                                    ],
+                                                  ),
                                                 ),
                                                 (h * 0.005).addWSpace(),
                                                 Builder(builder: (context) {

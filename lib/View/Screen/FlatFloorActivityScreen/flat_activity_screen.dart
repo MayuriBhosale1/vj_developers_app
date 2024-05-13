@@ -220,7 +220,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                                                         controller
                                                                                     .searchListOfActivityData[
                                                                                         index]
-                                                                                    .activity_type_status !=
+                                                                                    .activity_type_status ==
                                                                                 true
                                                                             ? Row(
                                                                                 children: [

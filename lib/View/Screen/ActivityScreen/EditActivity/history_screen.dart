@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -123,6 +125,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                   mainAxisSpacing: h * 0.018,
                                                   childAspectRatio: 1.2),
                                               itemBuilder: (context, index1) {
+                                                log('controller.history[index].imageList[index1]==========>>>>>> ${controller.history[index].imageList}');
+
                                                 return Stack(
                                                   clipBehavior: Clip.none,
                                                   children: [
