@@ -6,6 +6,7 @@ import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -17,7 +18,8 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  ProfileScreenController profileScreenController = Get.put(ProfileScreenController());
+  ProfileScreenController profileScreenController =
+      Get.put(ProfileScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
           leading: false,
           centerTitle: false,
           title: AppString.profile.boldRobotoTextStyle(fontSize: 20),
+          action: [
+            Center(
+              child: PopupMenuButton(
+                iconColor: Colors.black,
+                initialValue: profileScreenController.selectedItem,
+                onSelected: (item) {
+                  profileScreenController.selectedItem = item;
+                  profileScreenController.update();
+                  if (item == 1) {
+                    /// Change Password
+                    Get.toNamed(Routes.updatePasswordScreen);
+                    profileScreenController.selectedItem = 0;
+                    profileScreenController.update();
+                  } else {
+                    preferences.logOut();
+                    profileScreenController.selectedItem = 0;
+                    profileScreenController.update();
+                  }
+                },
+                position: PopupMenuPosition.under,
+                itemBuilder: (BuildContext context) => <PopupMenuEntry>[
+                  if (preferences.getString(SharedPreference.userType) ==
+                      "maker")
+                    PopupMenuItem(
+                      value: 1,
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.edit,
+                            color: Colors.black,
+                            size: Responsive.isTablet(context)
+                                ? h * 0.031
+                                : h * 0.025,
+                          ),
+                          (w * 0.03).addWSpace(),
+                          "Change Password".regularRobotoTextStyle(
+                              fontSize: 16, fontColor: Colors.grey.shade600),
+                        ],
+                      ),
+                    ),
+                  PopupMenuItem(
+                    value: 2,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.exit_to_app,
+                          color: Colors.black,
+                          size: Responsive.isTablet(context)
+                              ? h * 0.031
+                              : h * 0.025,
+                        ),
+                        (w * 0.03).addWSpace(),
+                        "Logout".regularRobotoTextStyle(
+                            fontSize: 16, fontColor: Colors.grey.shade600),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
         backgroundColor: backGroundColor,
         body: GetBuilder<ProfileScreenController>(
@@ -67,67 +130,111 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                     width: w,
-                    child: Column(
-                      children: [
-                        (h * 0.03).addHSpace(),
-                        ListTile(
-                          leading: Icon(
-                            Icons.account_circle_outlined,
-                            size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
-                          ),
-                          title: "Name".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
-                          trailing: (controller.profileData?.name ?? "").boldRobotoTextStyle(fontSize: 18),
-                        ),
-                        const Divider(),
-                        ListTile(
-                          leading: Icon(
-                            Icons.switch_account_outlined,
-                            size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
-                          ),
-                          title: "Username"
-                              .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
-                          trailing:
-                              (controller.profileData?.username ?? "").boldRobotoTextStyle(fontSize: 18),
-                        ),
-                        const Divider(),
-                        ListTile(
-                          leading: Icon(
-                            Icons.badge,
-                            size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
-                          ),
-                          title: "User type"
-                              .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
-                          trailing:
-                              (controller.profileData?.userType ?? "").boldRobotoTextStyle(fontSize: 18),
-                        ),
-                        (h * 0.01).addHSpace(),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.05),
-                          child: MaterialButton(
-                            onPressed: () async {
-                              preferences.logOut();
-                            },
-                            color: Colors.black,
-                            height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          (h * 0.03).addHSpace(),
+                          ListTile(
+                            leading: Icon(
+                              Icons.account_circle_outlined,
+                              size: Responsive.isTablet(context)
+                                  ? h * 0.031
+                                  : h * 0.025,
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                AppString.logOut
-                                    .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
-                                (w * 0.02).addWSpace(),
-                                Icon(
-                                  Icons.exit_to_app,
-                                  color: Colors.white,
-                                  size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
-                                ),
-                              ],
+                            title: SizedBox(
+                                width: w * 0.058,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: "Name".regularRobotoTextStyle(
+                                      fontSize: 18,
+                                      fontColor: Colors.grey.shade600),
+                                )),
+                            trailing: SizedBox(
+                              width: w * 0.4,
+                              child: Align(
+                                alignment: Alignment.centerRight,
+                                child: (controller.profileData?.name ?? '')
+                                    .boldRobotoTextStyle(fontSize: 18),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          const Divider(),
+                          ListTile(
+                            leading: Icon(
+                              Icons.switch_account_outlined,
+                              size: Responsive.isTablet(context)
+                                  ? h * 0.031
+                                  : h * 0.025,
+                            ),
+                            title: "Username".regularRobotoTextStyle(
+                                fontSize: 18, fontColor: Colors.grey.shade600),
+                            trailing: SizedBox(
+                                width: w * 0.4,
+                                child: Align(
+                                    alignment: Alignment.centerRight,
+                                    child: (controller.profileData?.username ??
+                                            "")
+                                        .boldRobotoTextStyle(fontSize: 18))),
+                          ),
+                          const Divider(),
+                          ListTile(
+                            leading: Icon(
+                              Icons.badge,
+                              size: Responsive.isTablet(context)
+                                  ? h * 0.031
+                                  : h * 0.025,
+                            ),
+                            title: SizedBox(
+                              width: w * 0.2,
+                              child: "User type".regularRobotoTextStyle(
+                                  fontSize: 18,
+                                  fontColor: Colors.grey.shade600),
+                            ),
+                            trailing: SizedBox(
+                                width: w * 0.4,
+                                child: Align(
+                                    alignment: Alignment.centerRight,
+                                    child: (controller.profileData?.userType ??
+                                            "")
+                                        .boldRobotoTextStyle(fontSize: 18))),
+                          ),
+                          (h * 0.01).addHSpace(),
+
+                          /// logout
+                          // Padding(
+                          //   padding: EdgeInsets.symmetric(horizontal: w * 0.18)
+                          //       .copyWith(top: h * 0.05),
+                          //   child: MaterialButton(
+                          //     onPressed: () async {
+                          //       preferences.logOut();
+                          //     },
+                          //     color: Colors.black,
+                          //     height: Responsive.isDesktop(context)
+                          //         ? h * 0.078
+                          //         : h * 0.058,
+                          //     shape: RoundedRectangleBorder(
+                          //       borderRadius: BorderRadius.circular(10),
+                          //     ),
+                          //     child: Row(
+                          //       mainAxisAlignment: MainAxisAlignment.center,
+                          //       children: [
+                          //         AppString.logOut.boldRobotoTextStyle(
+                          //             fontSize: 16, fontColor: backGroundColor),
+                          //         (w * 0.02).addWSpace(),
+                          //         Icon(
+                          //           Icons.exit_to_app,
+                          //           color: Colors.white,
+                          //           size: Responsive.isTablet(context)
+                          //               ? h * 0.031
+                          //               : h * 0.025,
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
+                          // (h * 0.1).addHSpace(),
+                        ],
+                      ),
                     ),
                   ),
                 )

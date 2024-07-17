@@ -52,6 +52,8 @@ class _SaveActivityScreenState extends State<SaveActivityScreen> {
     setState(() {
       showLoader = false;
     });
+    log('data--SaveActivityScreen--- $data');
+    log('data---------savedChecklist-- ${json.encode(data)}');
   }
 
   @override
@@ -77,6 +79,8 @@ class _SaveActivityScreenState extends State<SaveActivityScreen> {
                 shrinkWrap: true,
                 itemCount: savedChecklist.length,
                 itemBuilder: (context, index) {
+                  log('savedChecklist----------- ${savedChecklist[index].toJson()}');
+
                   return GestureDetector(
                     onTap: () async {
                       final data = ConstDataModel(
@@ -100,6 +104,7 @@ class _SaveActivityScreenState extends State<SaveActivityScreen> {
                           screen: 'save',
                           activityName:
                               "${savedChecklist[index].activityName}");
+                      log('data--------activityName--- ${data.activityName}');
 
                       final result = await Get.toNamed(
                         Routes.activityDetailsScreen,

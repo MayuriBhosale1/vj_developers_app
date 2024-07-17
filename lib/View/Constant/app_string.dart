@@ -25,6 +25,7 @@ class AppString {
   static const backToHome = "Back to home";
   static const projects = "Projects";
   static const profile = "Profile";
+  static const changePassword = "Change Password";
   static const userDetails = "User Details";
   static const dashBoard = "Dashboard";
   static const notification = "Notification";
@@ -45,12 +46,19 @@ class AppString {
   static const selectActivityType = "Select Activity Type";
   static const selectChecklist = "Select Checklist";
   static const selectFlat = "Select Flat";
+  static const selectInspection = "Select Inspection";
+  static const work = "work";
+  static const material = "Material";
+  static const selectStatus = "Select Status";
+  static const pending = "Pending";
+  static const completed = "Completed";
 
   static const flat = "FLAT";
   static const floor = "FLOOR";
   static const towerName = "Tower A";
   static const activities = "Activities";
   static const lastUpdateTime = "Last Updated : ";
+  static const createdAt = "Created At : ";
   static const dummyActivityName = "Activity Name Here";
   static const isOkayText = "Is white paper ok ?";
   static const cmtAndRemark = "Comment / Remark";
@@ -59,6 +67,7 @@ class AppString {
   static const writeHere = "Write here";
   static const capturePhoto = "Add Photo";
   static const submit = "Submit";
+  static const update = "Update";
   static const submitted = "You have already submitted this checklist";
   static const rejected = "You have rejected this checklist";
   static const reject = "Send Back";
@@ -74,8 +83,10 @@ class AppString {
   static const sameImage = "Save Photo";
   static const penRemark = "Pen Remark";
   static const cancel = "Cancel";
-  static const dummyActivityDesc = "Short description of the activity in 2-liner";
-  static const projectAddress = "Address Line Number 1,\nAddress Line Number 1,";
+  static const dummyActivityDesc =
+      "Short description of the activity in 2-liner";
+  static const projectAddress =
+      "Address Line Number 1,\nAddress Line Number 1,";
   static const forgotPassword = "Forgot Password";
   static const numberText = "Mobile Number*";
   static const userText = "UserType*";
@@ -88,6 +99,9 @@ class AppString {
   static const description = "Description";
   static const activity = "Activity :";
   static const towerDetails = "Tower Details";
+  static const materialInspection = "Material Inspection";
+  static const workInspection = "Work Inspection";
+  static const materialInspectionReport = "Material Inspection Report";
   static const flatActivity = "Flat Activity";
   static const viewPdf = "View Pdf";
   static const floorActivity = "Floor Activity";
@@ -98,17 +112,23 @@ class AppString {
   static const saveAsOffline = "Save for offline use";
   static const close = "Close";
   static const noChecklistData = "No any checklist data!";
-  static const dummyText = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
+  static const dummyText =
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.";
   static const dummyTitle = "Lorem title";
-  static const waitWhileGettingData = "Please wait while we getting data and store to use for offline usage.";
+  static const waitWhileGettingData =
+      "Please wait while we getting data and store to use for offline usage.";
   static const waitWhileSyncingData = "Please wait while we syncing your data.";
   static const overAllRemark = "Overall Remark";
+  static const overAllImage = "Overall Image";
   static const totalNc = "Total NC";
   static const yellowCard = "Yellow Card";
   static const orangeCard = "Orange Card";
   static const redCard = "Red Card";
   static const greenCard = "Green Card";
   static const filter = "Filter";
+  static const oldPassword = "Old Password";
+  static const newPassword = "New Password";
+  static const reEnterNewPassword = "Re Enter New Password";
 }
 
 List<String> onBoardTitle = [
@@ -123,7 +143,11 @@ List<String> onBoardDescription = [
   'Find the Ideal place according to your needs and Expectations'
 ];
 
-List<String> onBoardImage = [AppAssets.building1, AppAssets.building2, AppAssets.building3];
+List<String> onBoardImage = [
+  AppAssets.building1,
+  AppAssets.building2,
+  AppAssets.building3
+];
 
 List<Map<String, dynamic>> dataModel = [
   {"image": AppAssets.engineer, "title": "Work Inspection"},

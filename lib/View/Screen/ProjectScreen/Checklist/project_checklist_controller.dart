@@ -9,6 +9,7 @@ import 'package:vj_developers_app/View/Controller/network_controller.dart';
 
 class ProjectCheckListController extends GetxController {
   String projectId = "${Get.arguments['id'] ?? 0}";
+  String projectName = "${Get.arguments['name'] ?? 0}";
   int count = Get.arguments['count'] ?? 0;
   NetworkController networkController = Get.put(NetworkController());
   ProjectDetailsResponseModel? projectDetailsRes;

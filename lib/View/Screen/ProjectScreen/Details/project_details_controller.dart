@@ -12,6 +12,7 @@ import 'package:vj_developers_app/View/Controller/network_controller.dart';
 class ProjectDetailsController extends GetxController {
   var checkListId = Get.arguments['cId'];
   var projectId = Get.arguments['pId'];
+  var projectName = Get.arguments['pName'];
   final searchController = TextEditingController();
   bool isFavorite = true;
   NetworkController networkController = Get.put(NetworkController());

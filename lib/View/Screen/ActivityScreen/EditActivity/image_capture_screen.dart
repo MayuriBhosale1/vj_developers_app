@@ -7,6 +7,7 @@ import 'package:vj_developers_app/View/Screen/ActivityScreen/EditActivity/edit_a
 import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
+import 'package:vj_developers_app/View/Screen/ActivityScreen/EditActivity/image_capture__screen_controller.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
@@ -20,12 +21,12 @@ class ImageCaptureScreen extends StatefulWidget {
 }
 
 class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
-  EditActivityController editActivityController = Get.find();
+  ImageCaptureScreenController imageCaptureScreenController = Get.put(ImageCaptureScreenController());
   final _imageKey = GlobalKey<ImagePainterState>();
   bool isEdit = false;
-
+  String imagePath = "";
   void saveImage() async {
-    editActivityController.loader(true);
+    imageCaptureScreenController.loader(true);
     final image = await _imageKey.currentState?.exportImage();
     final directory = (await getApplicationDocumentsDirectory()).path;
     await Directory(directory).create(recursive: true);
@@ -33,14 +34,14 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
     final imgFile = File(fullPath);
     if (image != null) {
       imgFile.writeAsBytesSync(image);
-      editActivityController.imgFile = fullPath;
+      imagePath = fullPath;
       if (!mounted) return;
     } else {
-      editActivityController.imgFile = widget.image.path;
+      imagePath = widget.image.path;
       if (!mounted) return;
     }
-    editActivityController.loader(false);
-    Navigator.pop(context);
+    imageCaptureScreenController.loader(false);
+    Navigator.pop(context, {"image": imagePath});
   }
 
   @override
@@ -154,7 +155,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                   )
                 ],
               ),
-              GetBuilder<EditActivityController>(builder: (controller) {
+              GetBuilder<ImageCaptureScreenController>(builder: (controller) {
                 return controller.imageSaver
                     ? Container(
                         color: scaffoldColor.withOpacity(0.4),

@@ -4,7 +4,9 @@ import 'package:vj_developers_app/Api/ResponseModel/get_checkpoint_details_by_ac
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_material_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_tower_checklist_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/material_inspection_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/project_details_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/project_screen_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
@@ -15,11 +17,13 @@ import '../Services/base_service.dart';
 
 class ProjectRepo {
   Map<String, String> header = {
-    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// GET PROJECT ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -34,7 +38,8 @@ class ProjectRepo {
 
     log('projectScreenResponseModel --- response>> $response');
 
-    AssignedProjectResponseModel projectScreenResponseModel = AssignedProjectResponseModel.fromJson(response);
+    AssignedProjectResponseModel projectScreenResponseModel =
+        AssignedProjectResponseModel.fromJson(response);
 
     log('projectScreenResponseModel --- response>> $response');
 
@@ -53,7 +58,8 @@ class ProjectRepo {
 
     log('projectDetailsResponseModel --- response>> $response');
 
-    ProjectDetailsResponseModel projectDetailsResponseModel = ProjectDetailsResponseModel.fromJson(response);
+    ProjectDetailsResponseModel projectDetailsResponseModel =
+        ProjectDetailsResponseModel.fromJson(response);
 
     log('projectDetailsResponseModel --- response>> $response');
 
@@ -100,6 +106,26 @@ class ProjectRepo {
     return getFlatFloorDataResponseModel;
   }
 
+  /// GET Material Inspection::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> getMaterialInspection({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getMaterialInspection,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getMaterialInspectionResponse --- response>> $response');
+
+    MaterialInspectionResponseModel materialInspectionResponseModel =
+        MaterialInspectionResponseModel.fromJson(response);
+
+    log('getMaterialInspectionResponse --- response>> $response');
+
+    return materialInspectionResponseModel;
+  }
+
   /// GET FLOOR DETAILS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getFloorRepo({Map<String, dynamic>? body}) async {
@@ -112,7 +138,8 @@ class ProjectRepo {
 
     log('getFloorDataResponseModel --- response>> $response');
 
-    GetFloorDataResponseModel getFloorDataResponseModel = GetFloorDataResponseModel.fromJson(response);
+    GetFloorDataResponseModel getFloorDataResponseModel =
+        GetFloorDataResponseModel.fromJson(response);
 
     log('getFloorDataResponseModel --- response>> $response');
 
@@ -131,7 +158,8 @@ class ProjectRepo {
 
     log('getFlatDataResponseModel --- response>> $response');
 
-    GetFlatDataResponseModel getFlatDataResponseModel = GetFlatDataResponseModel.fromJson(response);
+    GetFlatDataResponseModel getFlatDataResponseModel =
+        GetFlatDataResponseModel.fromJson(response);
 
     log('getFlatDataResponseModel --- response>> $response');
 
@@ -158,24 +186,92 @@ class ProjectRepo {
     return getActivityChecklistResponseModel;
   }
 
-  /// UPLOAD CHECKER DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  /// GET Material Inspection Check List :::::::::::::::::::::::::::::::::::::::::::::::::::
 
-  Future<dynamic> uploadCheckerDataRepo({Map<String, dynamic>? body}) async {
+  Future<dynamic> getMaterialInspectionCheckList() async {
     var response = await APIService().getResponse(
-      url: ApiRouts.updateCheckerData,
+        url: ApiRouts.getMaterialInspectionCheckList,
+        apiType: APIType.aPost,
+        header: header1,
+        body: {});
+
+    log('getMaterialInspectionCheckList --- response>> $response');
+
+    MaterialInspectionPointsModel getMaterialInspectionCheckList =
+        MaterialInspectionPointsModel.fromJson(response);
+
+    log('getMaterialInspectionCheckList --- response>> $response');
+
+    return getMaterialInspectionCheckList;
+  }
+
+  /// Create Material Inspection :::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> createMaterialInspection({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.createMaterialInspection,
       apiType: APIType.aPost,
       body: body,
       header: header1,
     );
 
-    log('successDataResponseModel --- response>> $response');
-
-    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
-
-    log('successDataResponseModel --- response>> $response');
-
+    log('createMaterialInspection --- response>> $response');
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+    log('createMaterialInspection --- response>> $response');
     return successDataResponseModel;
   }
+
+  /// Delete Material Inspection :::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> deleteMaterialInspection({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.deleteMaterialInspection,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('deleteMaterialInspection --- response>> $response');
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+    log('deleteMaterialInspection --- response>> $response');
+    return successDataResponseModel;
+  }
+
+  /// Replicate Material Inspection :::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> replicateMaterialInspection(
+      {Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.replicateMaterialInspection,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('replicateMaterialInspection --- response>> $response');
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+    log('replicateMaterialInspection --- response>> $response');
+    return successDataResponseModel;
+  }
+
+  /// Update Material inspection ::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  // Future<dynamic> updateMaterialInspection({Map<String, dynamic>? body}) async {
+  //   var response = await APIService().getResponse(
+  //     url: ApiRouts.updateMaterialInspection,
+  //     apiType: APIType.aPost,
+  //     body: body,
+  //     header: header1,
+  //   );
+  //
+  //   log('updateMaterialInspection --- response>> $response');
+  //   SuccessDataResponseModel successDataResponseModel =
+  //       SuccessDataResponseModel.fromJson(response);
+  //   log('updateMaterialInspection --- response>> $response');
+  //   return successDataResponseModel;
+  // }
 
   /// UPLOAD DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -193,7 +289,8 @@ class ProjectRepo {
 
     log('successDataResponseModel --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $response');
 
@@ -214,7 +311,8 @@ class ProjectRepo {
 
     log('successDataResponseModel --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $response');
 
@@ -223,7 +321,8 @@ class ProjectRepo {
 
   /// GET CHECKLIST BY ACTIVITY_TYPE_ID DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-  Future<dynamic> getChecklistByActivityTypeId({Map<String, dynamic>? body}) async {
+  Future<dynamic> getChecklistByActivityTypeId(
+      {Map<String, dynamic>? body}) async {
     var response = await APIService().getResponse(
       url: ApiRouts.projectChecklistByAc,
       apiType: APIType.aPost,
@@ -253,7 +352,8 @@ class ProjectRepo {
 
     log('duplicateActivityRepo --- response>> $response');
 
-    SuccessDataResponseModel duplicateActivityRepo = SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel duplicateActivityRepo =
+        SuccessDataResponseModel.fromJson(response);
 
     log('duplicateActivityRepo --- response>> $response');
 
@@ -272,10 +372,74 @@ class ProjectRepo {
 
     log('duplicateActivityRepo --- response>> $response');
 
-    SuccessDataResponseModel duplicateActivityRepo = SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel duplicateActivityRepo =
+        SuccessDataResponseModel.fromJson(response);
 
     log('duplicateActivityRepo --- response>> $response');
 
     return duplicateActivityRepo;
+  }
+
+  /// MATERIAL INSPECTION DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> updateMaterialRepo({Map<String, dynamic>? body}) async {
+    log('body----------updateMaterialRepo- ${body}');
+
+    var response = await APIService().getResponse(
+      url: preferences.getString(SharedPreference.userType) == "checker"
+          ? ApiRouts.updateChecker
+          : preferences.getString(SharedPreference.userType) == "approver"
+              ? ApiRouts.updateApprover
+              : ApiRouts.updateMaker,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+    log('successDataResponseModel --- response>> $response');
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+    log('successDataResponseModel --- response>> $response');
+    return successDataResponseModel;
+  }
+
+  /// REJECT
+  Future<dynamic> rejectMakerRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: preferences.getString(SharedPreference.userType) == "checker"
+          ? ApiRouts.rejectChecker
+          : ApiRouts.rejectApprover,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response>> $response');
+
+    return successDataResponseModel;
+  }
+
+  /// UPLOAD DATA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> changePasswordRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.changePassword,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('successDataResponseModel --- response changePasswordRepo>> $response');
+
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('successDataResponseModel --- response changePasswordRepo>> $response');
+
+    return successDataResponseModel;
   }
 }

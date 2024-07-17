@@ -600,6 +600,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                 child: MaterialButton(
                                   onPressed: () async {
                                     controller.clearFilter();
+                                    Get.back();
                                   },
                                   color: Colors.black,
                                   height: Responsive.isDesktop(context)

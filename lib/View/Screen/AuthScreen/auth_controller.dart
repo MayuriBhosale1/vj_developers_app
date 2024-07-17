@@ -47,74 +47,164 @@ class AuthController extends GetxController {
 
   /// LOGIN VIEW MODEl
 
-  ApiResponse _loginApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _loginApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get loginApiResponse => _loginApiResponse;
 
-  Future<dynamic> userLogin() async {
+  Future<dynamic> userLogin({String? screen}) async {
     hideKeyBoard(Get.overlayContext!);
-    if (loginEmailController.text.isEmpty && passwordController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter login details');
-    } else if (loginEmailController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter email address');
-    }
-    // else if (!loginEmailController.text.isValidEmail()) {
-    //   showERRORSnackBar('Please enter valid email address');
-    // }
-    else if (passwordController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter password');
-    } else {
-      _loginApiResponse = ApiResponse.loading(message: 'Loading');
-      update();
-      try {
-        Map<String, dynamic> body = {
-          "db": ApiRouts.databaseName,
-          "login": loginEmailController.text.toString().trim(),
-          "password": passwordController.text.toString().trim(),
-        };
-        LoginResponseModel response = await AuthRepo().loginRepo(body: body);
-        _loginApiResponse = ApiResponse.complete(response);
 
-        if (response.uid != null) {
-          preferences.putString(SharedPreference.isLogin, "true");
-          preferences.putBool(SharedPreference.isAdmin, response.isAdmin ?? false);
-          preferences.putString(SharedPreference.userLoginData, jsonEncode(response));
-          preferences.putString(SharedPreference.userId, response.uid.toString());
-          preferences.putString(SharedPreference.userType, response.userType ?? "");
-          preferences.putBool(SharedPreference.del_activity_users, response.del_activity_users ?? false);
-          log('USERTYPE-----LOGIN_BUTTON------ ${preferences.getString(SharedPreference.userType)}');
+    if (screen == "change_password") {
+      if (preferences.getString(SharedPreference.userName).toString().isEmpty) {
+        errorSnackBar("Required Field", 'Please enter login details');
+      } else if (preferences
+          .getString(SharedPreference.userPassword)
+          .toString()
+          .isEmpty) {
+        errorSnackBar("Required Field", 'Please enter password');
+      } else {
+        _loginApiResponse = ApiResponse.loading(message: 'Loading');
+        update();
+        try {
+          Map<String, dynamic> body = {
+            "db": ApiRouts.databaseName,
+            "login":
+                preferences.getString(SharedPreference.userName).toString(),
+            "password":
+                preferences.getString(SharedPreference.userPassword).toString(),
+          };
+          log('body==========>>>>>> ${body}');
 
-          Get.offAllNamed(Routes.bottomBar);
-          Future.delayed(
-            const Duration(milliseconds: 500),
-          ).then(
-            (value) => successSnackBar("Success", 'Welcome, Login successfully'),
-          );
+          LoginResponseModel response = await AuthRepo().loginRepo(body: body);
+          _loginApiResponse = ApiResponse.complete(response);
+
+          log('response==========>>>>>> ${response}');
 
           if (response.uid != null) {
-            sendOneSignalData(response.uid);
+            // preferences.putString(SharedPreference.isLogin, "true");
+            // preferences.putBool(SharedPreference.isAdmin, response.isAdmin ?? false);
+            preferences.putString(
+                SharedPreference.userLoginData, jsonEncode(response));
+            preferences.putString(
+                SharedPreference.userId, response.uid.toString());
+            preferences.putString(
+                SharedPreference.userType, response.userType ?? "");
+            // preferences.putString(SharedPreference.userPassword,
+            //     passwordController.text.toString().trim());
+            preferences.putString(
+                SharedPreference.userName, response.username ?? '');
+            // preferences.putBool(SharedPreference.del_activity_users,
+            //     response.del_activity_users ?? false);
+            // Get.offAllNamed(Routes.bottomBar);
+            // Future.delayed(
+            //   const Duration(milliseconds: 500),
+            // ).then(
+            //   (value) =>
+            //       successSnackBar("Success", 'Welcome, Login successfully'),
+            // );
+
+            if (response.uid != null) {
+              sendOneSignalData(response.uid);
+            }
+          } else {
+            errorSnackBar(
+                "Login Failed", 'Please enter correct username and password');
+            preferences.logOut();
           }
-        } else {
-          errorSnackBar("Login Failed", 'Please enter correct username and password');
-        }
 
-        log("_loginApiResponse==>$response");
-      } catch (e) {
-        _loginApiResponse = ApiResponse.error(message: e.toString());
-        if (e.toString() == "Error During Communication:No Internet access") {
-          errorSnackBar("Login Failed", "Please turn on your internet!");
+          log("_loginApiResponse==>$response");
+        } catch (e) {
+          _loginApiResponse = ApiResponse.error(message: e.toString());
+          if (e.toString() == "Error During Communication:No Internet access") {
+            errorSnackBar("Login Failed", "Please turn on your internet!");
+          }
+          preferences.logOut();
+          log("_loginApiResponse=ERROR=>$e");
         }
-
-        log("_loginApiResponse=ERROR=>$e");
       }
-    }
 
-    update();
+      update();
+    } else {
+      if (loginEmailController.text.isEmpty &&
+          passwordController.text.isEmpty) {
+        errorSnackBar("Required Field", 'Please enter login details');
+      } else if (loginEmailController.text.isEmpty) {
+        errorSnackBar("Required Field", 'Please enter email address');
+      }
+      // else if (!loginEmailController.text.isValidEmail()) {
+      //   showERRORSnackBar('Please enter valid email address');
+      // }
+      else if (passwordController.text.isEmpty) {
+        errorSnackBar("Required Field", 'Please enter password');
+      } else {
+        _loginApiResponse = ApiResponse.loading(message: 'Loading');
+        update();
+        try {
+          Map<String, dynamic> body = {
+            "db": ApiRouts.databaseName,
+            "login": loginEmailController.text.toString().trim(),
+            "password": passwordController.text.toString().trim(),
+          };
+
+          log('body==========>>>>>> ${body}');
+
+          LoginResponseModel response = await AuthRepo().loginRepo(body: body);
+          _loginApiResponse = ApiResponse.complete(response);
+
+          log('response==========>>>>>> ${response}');
+
+          if (response.uid != null) {
+            preferences.putString(SharedPreference.isLogin, "true");
+            preferences.putBool(
+                SharedPreference.isAdmin, response.isAdmin ?? false);
+            preferences.putString(
+                SharedPreference.userLoginData, jsonEncode(response));
+            preferences.putString(
+                SharedPreference.userId, response.uid.toString());
+            preferences.putString(
+                SharedPreference.userType, response.userType ?? "");
+            preferences.putString(SharedPreference.userPassword,
+                passwordController.text.toString().trim());
+            preferences.putString(
+                SharedPreference.userName, response.username ?? '');
+            preferences.putBool(SharedPreference.del_activity_users,
+                response.del_activity_users ?? false);
+            Get.offAllNamed(Routes.bottomBar);
+            Future.delayed(
+              const Duration(milliseconds: 500),
+            ).then(
+              (value) =>
+                  successSnackBar("Success", 'Welcome, Login successfully'),
+            );
+
+            if (response.uid != null) {
+              sendOneSignalData(response.uid);
+            }
+          } else {
+            errorSnackBar(
+                "Login Failed", 'Please enter correct username and password');
+          }
+
+          log("_loginApiResponse==>$response");
+        } catch (e) {
+          _loginApiResponse = ApiResponse.error(message: e.toString());
+          if (e.toString() == "Error During Communication:No Internet access") {
+            errorSnackBar("Login Failed", "Please turn on your internet!");
+          }
+
+          log("_loginApiResponse=ERROR=>$e");
+        }
+      }
+
+      update();
+    }
   }
 
   /// REGISTER VIEW MODEl
 
-  ApiResponse _registerApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _registerApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get registerApiResponse => _registerApiResponse;
 
@@ -149,13 +239,15 @@ class AuthController extends GetxController {
           if (selectType == "Checker") "checker": 1,
           if (selectType == "Approver") "approver": 1,
         };
-        RegisterResponseModel response = await AuthRepo().registerRepo(body: body);
+        RegisterResponseModel response =
+            await AuthRepo().registerRepo(body: body);
 
         _registerApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS") {
-          Future.delayed(const Duration(milliseconds: 500))
-              .then((value) => successSnackBar("Register Success", 'Register successfully, Please login'));
+          Future.delayed(const Duration(milliseconds: 500)).then((value) =>
+              successSnackBar(
+                  "Register Success", 'Register successfully, Please login'));
           Get.offAllNamed(Routes.loginScreen);
         } else {
           errorSnackBar("Register Failed", '${response.message}');
@@ -178,7 +270,8 @@ class AuthController extends GetxController {
 
   /// SEND ONE SIGNAL DATA
 
-  ApiResponse _sendOneSignalDataApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _sendOneSignalDataApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get sendOneSignalDataApiResponse => _sendOneSignalDataApiResponse;
 
@@ -195,7 +288,8 @@ class AuthController extends GetxController {
         "player_id": playerId.toString(),
         "token": token.toString(),
       };
-      SuccessDataResponseModel response = await AuthRepo().sendOneSignalData(body: body);
+      SuccessDataResponseModel response =
+          await AuthRepo().sendOneSignalData(body: body);
 
       _sendOneSignalDataApiResponse = ApiResponse.complete(response);
 

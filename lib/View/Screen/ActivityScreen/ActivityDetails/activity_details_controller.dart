@@ -54,7 +54,7 @@ class ActivityDetailsController extends GetxController {
     } catch (e) {
       _getActivityChecklistApiResponse =
           ApiResponse.error(message: e.toString());
-      log("_getActivityChecklistApiResponse=ERROR=>$e");
+      log("_getActivityChecklistApiResponse=ERROR=getActivityChecklistController>$e");
     }
     update();
   }

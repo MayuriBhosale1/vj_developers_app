@@ -26,16 +26,19 @@ class _CommonBackToHomeButtonState extends State<CommonBackToHomeButton> {
       },
       child: Container(
         height: h * 0.060,
-        width: w / 2.5,
+        width: w / 2.2,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(35)),
           color: blackColor,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(CupertinoIcons.home, color: Colors.white),
-            AppString.backToHome.regularRobotoTextStyle(fontSize: 16, fontColor: Colors.white)
+            (w * 0.01).addWSpace(),
+            AppString.backToHome
+                .regularRobotoTextStyle(fontSize: 16, fontColor: Colors.white)
           ],
         ),
       ),

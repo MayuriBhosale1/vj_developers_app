@@ -7,7 +7,8 @@ import 'dart:convert';
 GetFlatDataResponseModel getFlatDataResponseModelFromJson(String str) =>
     GetFlatDataResponseModel.fromJson(json.decode(str));
 
-String getFlatDataResponseModelToJson(GetFlatDataResponseModel data) => json.encode(data.toJson());
+String getFlatDataResponseModelToJson(GetFlatDataResponseModel data) =>
+    json.encode(data.toJson());
 
 class GetFlatDataResponseModel {
   String? status;
@@ -20,10 +21,13 @@ class GetFlatDataResponseModel {
     this.activityData,
   });
 
-  factory GetFlatDataResponseModel.fromJson(Map<String, dynamic> json) => GetFlatDataResponseModel(
+  factory GetFlatDataResponseModel.fromJson(Map<String, dynamic> json) =>
+      GetFlatDataResponseModel(
         status: json["status"].toString(),
         message: json["message"].toString(),
-        activityData: json["activity_data"] == null ? null : ActivityData.fromJson(json["activity_data"]),
+        activityData: json["activity_data"] == null
+            ? null
+            : ActivityData.fromJson(json["activity_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -37,11 +41,13 @@ class ActivityData {
   String? flatName;
   int? flatId;
   List<ListFlatData>? listFlatData;
+  String? totalCount;
 
   ActivityData({
     this.flatName,
     this.flatId,
     this.listFlatData,
+    this.totalCount,
   });
 
   factory ActivityData.fromJson(Map<String, dynamic> json) => ActivityData(
@@ -49,14 +55,18 @@ class ActivityData {
         flatId: json["flat_id"],
         listFlatData: json["list_flat_data"] == null
             ? []
-            : List<ListFlatData>.from(json["list_flat_data"]!.map((x) => ListFlatData.fromJson(x))),
+            : List<ListFlatData>.from(
+                json["list_flat_data"]!.map((x) => ListFlatData.fromJson(x))),
+        totalCount: json["total_count"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
         "flat_name": flatName,
         "flat_id": flatId,
-        "list_flat_data":
-            listFlatData == null ? [] : List<dynamic>.from(listFlatData!.map((x) => x.toJson())),
+        "list_flat_data": listFlatData == null
+            ? []
+            : List<dynamic>.from(listFlatData!.map((x) => x.toJson())),
+        "total_count": totalCount,
       };
 }
 
@@ -67,6 +77,7 @@ class ListFlatData {
   String? progress;
   DateTime? writeDate;
   bool? activity_type_status;
+  String? color;
 
   ListFlatData({
     this.name,
@@ -75,6 +86,7 @@ class ListFlatData {
     this.progress,
     this.activityId,
     this.writeDate,
+    this.color,
   });
 
   factory ListFlatData.fromJson(Map<String, dynamic> json) => ListFlatData(
@@ -83,7 +95,10 @@ class ListFlatData {
         activity_type_status: json["activity_type_status"] ?? false,
         activityId: json["activity_id"],
         progress: json["progress"].toString(),
-        writeDate: json["write_date"] == null ? null : DateTime.parse(json["write_date"]),
+        writeDate: json["write_date"] == null
+            ? null
+            : DateTime.parse(json["write_date"]),
+        color: json["color"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -93,5 +108,6 @@ class ListFlatData {
         "activity_type_status": activity_type_status,
         "activity_id": activityId,
         "write_date": writeDate?.toIso8601String(),
+        "color": color,
       };
 }

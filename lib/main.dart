@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -6,6 +7,7 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Screen/MaterialInspectionScreen/material_inspection_screen_controller.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 
 void main() async {
@@ -50,9 +52,17 @@ class _MyAppState extends State<MyApp> {
           useMaterial3: false,
           colorScheme: ColorScheme.fromSeed(seedColor: appColor),
         ),
+        initialBinding: BaseBinding(),
         initialRoute: Routes.splashScreen,
         getPages: Routes.routes,
       ),
     );
+  }
+}
+
+class BaseBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut(() => MaterialInspectionScreenController(), fenix: true);
   }
 }

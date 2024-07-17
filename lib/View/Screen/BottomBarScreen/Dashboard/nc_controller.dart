@@ -277,7 +277,7 @@ class NcController extends GetxController {
       "project_id": int.parse(projectId),
       "tower_id": selectedTower?.towerId,
       "floor_id": selectedFloorData?.floorId,
-      "activity_id": selectedFlatActivity?.activityId
+      "activity_id": selectedFloorActivity?.activityId
     });
   }
 
@@ -296,7 +296,7 @@ class NcController extends GetxController {
       "project_id": int.parse(projectId),
       "tower_id": selectedTower?.towerId,
       "floor_id": selectedFloorData?.floorId,
-      "activity_id": selectedFlatActivity?.activityId,
+      "activity_id": selectedFloorActivity?.activityId,
       "type_id": selectedFloorActivityType?.activityTypeId
     });
   }
@@ -313,7 +313,7 @@ class NcController extends GetxController {
       "project_id": int.parse(projectId),
       "tower_id": selectedTower?.towerId,
       "floor_id": selectedFloorData?.floorId,
-      "activity_id": selectedFlatActivity?.activityId,
+      "activity_id": selectedFloorActivity?.activityId,
       "type_id": selectedFloorActivityType?.activityTypeId,
       "checklist_id": selectedFloorChecklist?.checklistId
     });
@@ -467,6 +467,8 @@ class NcController extends GetxController {
     _getFloorAcNCApiResponse = ApiResponse.loading(message: 'Loading');
     floorActivityTypeList = [];
     update();
+    log('body--------getFloorAcNcController--- ${body}');
+
     try {
       activityNcResponseModel = await NcRepo().ncFloorAcRepo(body: body);
       _getFloorAcNCApiResponse = ApiResponse.complete(activityNcResponseModel);

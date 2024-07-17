@@ -17,12 +17,24 @@ class ApiRouts {
   static String registerAPI = '$baseUrl/signup';
   static String logOutAPI = '$baseUrl/logout';
   static String getAssignedProject = '$baseUrl/get/assigned/projects';
+  static String changePassword = '$baseUrl/change_password';
+
+  ///
+  static String getMaterialInspection = '$baseUrl/get/material/inspection';
   static String projectDetails = '$baseUrl/get/project_info';
   static String towerInfoCheckList = '$baseUrl/get/checklist/tower';
   static String getFlatFloor = '$baseUrl/get/flat/floor';
   static String getFlatActivity = '$baseUrl/get/flat/activites';
   static String getFloorActivity = '$baseUrl/get/floor/activites';
   static String getCheckListByActivity = '$baseUrl/get/checklist';
+  static String getMaterialInspectionCheckList = '$baseUrl/get/mi/checklist';
+  static String createMaterialInspection =
+      '$baseUrl/create/material/inspection';
+  static String deleteMaterialInspection = '$baseUrl/delete/mi';
+  static String replicateMaterialInspection = '$baseUrl/replicate/mi';
+
+  ///----
+  static String updateMaterialInspection = '$baseUrl/update/mi';
   static String updateCheckerData = '$baseUrl/checker/checklist/update';
   static String updateMakerData = '$baseUrl/maker/checklist/update';
   static String updateApproverData = '$baseUrl/approver/checklist/update';
@@ -41,8 +53,10 @@ class ApiRouts {
   static String offlineFloor = '$baseUrl/get/floors/offline';
   static String offlineFlatActivity = '$baseUrl/get/flats/activities/offline';
   static String offlineFloorActivity = '$baseUrl/get/floors/activities/offline';
-  static String offlineFloorActivityType = '$baseUrl/get/floors/activities/types/offline';
-  static String offlineFlatActivityType = '$baseUrl/get/flats/activities/types/offline';
+  static String offlineFloorActivityType =
+      '$baseUrl/get/floors/activities/types/offline';
+  static String offlineFlatActivityType =
+      '$baseUrl/get/flats/activities/types/offline';
 
   /// NC
 
@@ -59,4 +73,11 @@ class ApiRouts {
 
   static String duplicateActivity = '$baseUrl/duplicate/activities/create';
   static String deleteActivity = '$baseUrl/delete/activity';
+
+  ///---
+  static String updateMaker = '$baseUrl/maker/mi/update';
+  static String updateChecker = '$baseUrl/checker/mi/update';
+  static String updateApprover = '$baseUrl/approver/mi/update';
+  static String rejectChecker = '$baseUrl/checker/mi/reject';
+  static String rejectApprover = '$baseUrl/approver/mi/reject';
 }

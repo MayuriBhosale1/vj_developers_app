@@ -14,7 +14,8 @@ class AuthRepo {
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// LOGIN REPO
@@ -29,7 +30,8 @@ class AuthRepo {
 
     log('loginResponseModel----123----response>> $response');
 
-    LoginResponseModel loginResponseModel = LoginResponseModel.fromJson(response);
+    LoginResponseModel loginResponseModel =
+        LoginResponseModel.fromJson(response);
 
     log('loginResponseModel --- response>> $loginResponseModel');
 
@@ -48,7 +50,8 @@ class AuthRepo {
 
     log('registerResponseModel --- response>> $response');
 
-    RegisterResponseModel registerResponseModel = RegisterResponseModel.fromJson(response);
+    RegisterResponseModel registerResponseModel =
+        RegisterResponseModel.fromJson(response);
 
     log('registerResponseModel --- response>> $response');
 
@@ -67,7 +70,8 @@ class AuthRepo {
 
     log('response --- response>> $response');
 
-    SuccessDataResponseModel successDataResponseModel = SuccessDataResponseModel.fromJson(response);
+    SuccessDataResponseModel successDataResponseModel =
+        SuccessDataResponseModel.fromJson(response);
 
     log('successDataResponseModel --- response>> $successDataResponseModel');
 

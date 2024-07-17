@@ -31,8 +31,7 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
           backgroundColor: backGroundColor,
           body: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: w * 0.065)
-                  .copyWith(top: h * 0.026, bottom: h * 0.01),
+              padding: EdgeInsets.symmetric(horizontal: w * 0.065).copyWith(top: h * 0.026, bottom: h * 0.01),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -43,14 +42,11 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                     child: const Icon(Icons.arrow_back_ios, size: 22),
                   ),
                   Center(child: assetImage(AppAssets.appLogo, scale: 2.5)),
-                  AppString.forgotPassword
-                      .boldRobotoTextStyle(fontSize: 22)
-                      .paddingOnly(top: h * 0.055),
+                  AppString.forgotPassword.boldRobotoTextStyle(fontSize: 22).paddingOnly(top: h * 0.055),
                   Padding(
                     padding: EdgeInsets.only(top: h * 0.045),
                     child: AppString.numberText
-                        .semiBoldBarlowTextStyle(
-                            fontSize: 15, fontColor: greyTextColor)
+                        .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                         .paddingSymmetric(horizontal: w * 0.015),
                   ),
                   AppTextField(
@@ -69,16 +65,12 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                         ? GestureDetector(
                             onTap: () {},
                             child: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  vertical: 5, horizontal: 7),
-                              decoration: BoxDecoration(
-                                  color: blackColor,
-                                  borderRadius: BorderRadius.circular(12)),
+                              margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 7),
+                              decoration:
+                                  BoxDecoration(color: blackColor, borderRadius: BorderRadius.circular(12)),
                               child: Center(
                                 child: AppString.otpText
-                                    .semiBoldBarlowTextStyle(
-                                        fontSize: 10,
-                                        fontColor: backGroundColor),
+                                    .semiBoldBarlowTextStyle(fontSize: 10, fontColor: backGroundColor),
                               ),
                             ),
                           )
@@ -86,13 +78,9 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                     hintText: AppString.numberTextHint,
                   ),
                   Padding(
-                    padding: EdgeInsets.only(
-                        top: Responsive.isDesktop(context)
-                            ? h * 0.04
-                            : h * 0.015),
+                    padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.04 : h * 0.015),
                     child: AppString.otpTextData
-                        .semiBoldBarlowTextStyle(
-                            fontSize: 15, fontColor: greyTextColor)
+                        .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                         .paddingSymmetric(horizontal: w * 0.015),
                   ),
                   AppTextField(
@@ -103,26 +91,23 @@ class _ForGotPasswordScreenState extends State<ForGotPasswordScreen> {
                     icon: const SizedBox(),
                     hintText: AppString.otpTextHint,
                   ),
-                  (Responsive.isDesktop(context) ? h * 0.09 : h * 0.05)
-                      .addHSpace(),
+                  (Responsive.isDesktop(context) ? h * 0.09 : h * 0.05).addHSpace(),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: w * 0.03)
-                        .copyWith(bottom: h * 0.15),
+                    padding: EdgeInsets.symmetric(horizontal: w * 0.03).copyWith(bottom: h * 0.15),
                     child: MaterialButton(
                       onPressed: () {
                         Get.offAllNamed(Routes.homeScreen);
                       },
                       color: Colors.black,
-                      height:
-                          Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                      height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          AppString.forgotPassword.boldRobotoTextStyle(
-                              fontSize: 16, fontColor: backGroundColor),
+                          AppString.forgotPassword
+                              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                         ],
                       ),
                     ),
