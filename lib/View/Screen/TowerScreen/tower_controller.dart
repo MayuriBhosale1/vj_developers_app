@@ -4,17 +4,11 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
-// import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart' as flatFloor;
-// import 'package:vj_developers_app/SQL/Model/flat_data_model.dart';
-// import 'package:vj_developers_app/SQL/Model/floor_data_model.dart';
-// import 'package:vj_developers_app/SQL/Model/tower_data_model.dart';
-import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
 
 class TowerController extends GetxController {
   String towerId = Get.arguments['towerId'];
   GetFlatFloorDataResponseModel? flatFloorRes;
   final searchController = TextEditingController();
-  final dbHelper = DatabaseHelper();
   bool loading = false;
   List<ListFloor> listFloorData = [];
   List<ListFloor> listFlatData = [];
@@ -169,7 +163,8 @@ class TowerController extends GetxController {
   }
 
   /// API
-  ApiResponse _getFlatFlorApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getFlatFlorApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getFlatFlorApiResponse => _getFlatFlorApiResponse;
 
@@ -182,7 +177,8 @@ class TowerController extends GetxController {
     update();
 
     try {
-      flatFloorRes = await ProjectRepo().getFlatFloorRepo(body: {"tower_id": towerId});
+      flatFloorRes =
+          await ProjectRepo().getFlatFloorRepo(body: {"tower_id": towerId});
 
       listFloorData = flatFloorRes?.towerData?.listFloorData ?? [];
       listFlatData = flatFloorRes?.towerData?.listFlatData ?? [];

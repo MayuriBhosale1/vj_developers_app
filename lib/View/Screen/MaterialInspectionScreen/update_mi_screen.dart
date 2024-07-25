@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/ResponseModel/material_inspection_response_model.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
@@ -18,14 +19,11 @@ class UpdateMaterialInspectionScreen extends StatefulWidget {
   const UpdateMaterialInspectionScreen({super.key});
 
   @override
-  State<UpdateMaterialInspectionScreen> createState() =>
-      _UpdateMaterialInspectionScreenState();
+  State<UpdateMaterialInspectionScreen> createState() => _UpdateMaterialInspectionScreenState();
 }
 
-class _UpdateMaterialInspectionScreenState
-    extends State<UpdateMaterialInspectionScreen> {
-  MaterialInspectionScreenController materialInspectionScreenController =
-      Get.find();
+class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectionScreen> {
+  MaterialInspectionScreenController materialInspectionScreenController = Get.find();
   final formKey = GlobalKey<FormState>();
   var miId = Get.arguments["id"];
   var screen = Get.arguments["screen"];
@@ -46,8 +44,7 @@ class _UpdateMaterialInspectionScreenState
 
   loadData() async {
     await materialInspectionScreenController.getMaterialInspectionCheckPoints();
-    await materialInspectionScreenController.setData(
-        screen: screen, miId: miId);
+    await materialInspectionScreenController.setData(screen: screen, miId: miId);
   }
 
   @override
@@ -58,19 +55,13 @@ class _UpdateMaterialInspectionScreenState
     return Form(
       key: formKey,
       child: Scaffold(
-        appBar: AppBarWidget(
-            title: AppString.materialInspectionReport
-                .boldRobotoTextStyle(fontSize: 20)),
+        appBar: AppBarWidget(title: AppString.materialInspectionReport.boldRobotoTextStyle(fontSize: 20)),
         body: SafeArea(
-          child: GetBuilder<MaterialInspectionScreenController>(
-              builder: (controller) {
-            if (controller.getMaterialInspectionCheckListResponse.status ==
-                    Status.LOADING ||
+          child: GetBuilder<MaterialInspectionScreenController>(builder: (controller) {
+            if (controller.getMaterialInspectionCheckListResponse.status == Status.LOADING ||
                 controller.isLoading == true) {
               return showCircular();
-            } else if (controller
-                    .getMaterialInspectionCheckListResponse.status ==
-                Status.COMPLETE) {
+            } else if (controller.getMaterialInspectionCheckListResponse.status == Status.COMPLETE) {
               return Stack(
                 children: [
                   Padding(
@@ -86,9 +77,7 @@ class _UpdateMaterialInspectionScreenState
                               ? Padding(
                                   padding: EdgeInsets.only(top: h * 0.02),
                                   child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: h * 0.035,
-                                        horizontal: w * 0.05),
+                                    padding: EdgeInsets.symmetric(vertical: h * 0.035, horizontal: w * 0.05),
                                     decoration: BoxDecoration(
                                       color: containerColor,
                                       border: Border.all(
@@ -98,24 +87,16 @@ class _UpdateMaterialInspectionScreenState
                                     ),
                                     child: Center(
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           Expanded(
-                                            child: "Sequence Number"
-                                                .toString()
-                                                .semiBoldBarlowTextStyle(
-                                                    fontSize: 18),
+                                            child: "Sequence Number".toString().semiBoldBarlowTextStyle(fontSize: 18),
                                           ),
                                           SizedBox(width: w * 0.025),
                                           SizedBox(
                                             width: w * 0.34,
-                                            //   color: Colors.red,
-                                            child: controller.seqNo
-                                                .semiBoldBarlowTextStyle(
-                                                    fontSize: 17),
+                                            child: controller.seqNo.semiBoldBarlowTextStyle(fontSize: 17),
                                           ),
                                         ],
                                       ),
@@ -164,31 +145,23 @@ class _UpdateMaterialInspectionScreenState
                             onTap: !controller.isEdit
                                 ? null
                                 : () async {
-                                    DateTime? selectedDate =
-                                        await showDatePicker(
+                                    DateTime? selectedDate = await showDatePicker(
                                       context: context,
                                       firstDate: DateTime(2000),
                                       lastDate: DateTime(3000),
-                                      initialDate:
-                                          controller.dateOfMaterialRecive,
+                                      initialDate: controller.dateOfMaterialRecive,
                                       currentDate: controller.inspectionDate,
                                       builder: (context, child) {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                primary: blackColor.withOpacity(
-                                                    0.9), // header background color
-                                                onPrimary: Colors
-                                                    .white, // header text color
-                                                onSurface:
-                                                    blackColor.withOpacity(
-                                                        0.9), // body text color
+                                                primary: blackColor.withOpacity(0.9), // header background color
+                                                onPrimary: Colors.white, // header text color
+                                                onSurface: blackColor.withOpacity(0.9), // body text color
                                               ),
-                                              textButtonTheme:
-                                                  TextButtonThemeData(
+                                              textButtonTheme: TextButtonThemeData(
                                                 style: TextButton.styleFrom(
-                                                  foregroundColor: Colors
-                                                      .black, // button text color
+                                                  foregroundColor: Colors.black, // button text color
                                                 ),
                                               ),
                                             ),
@@ -200,8 +173,7 @@ class _UpdateMaterialInspectionScreenState
                                     }
 
                                     controller.inspectionDateController.text =
-                                        DateFormat("dd-MM-yyyy")
-                                            .format(controller.inspectionDate);
+                                        DateFormat("dd-MM-yyyy").format(controller.inspectionDate);
                                   },
                           ),
                           (h * 0.02).addHSpace(),
@@ -210,23 +182,19 @@ class _UpdateMaterialInspectionScreenState
                               maxLine: 1,
                               isReadOnly: !controller.isEdit,
                               hintText: "Enter Material Description",
-                              validationText:
-                                  "Please Enter Material Description"),
+                              validationText: "Please Enter Material Description"),
                           (h * 0.02).addHSpace(),
                           inputTextField(w, h,
                               controller: controller.invoiceNoController,
                               hintText: "Enter Challan / Invoice No",
                               isReadOnly: !controller.isEdit,
-                              validationText:
-                                  "Please Enter Challan / Invoice No"),
+                              validationText: "Please Enter Challan / Invoice No"),
                           (h * 0.02).addHSpace(),
                           inputTextField(w, h,
-                              controller:
-                                  controller.quantityPerInvoiceController,
+                              controller: controller.quantityPerInvoiceController,
                               isReadOnly: !controller.isEdit,
                               hintText: "Enter Quantity as per Challan",
-                              validationText:
-                                  "Please Enter Quantity as per Challan"),
+                              validationText: "Please Enter Quantity as per Challan"),
                           (h * 0.02).addHSpace(),
                           inputTextField(w, h,
                               controller: controller.vehicleNoController,
@@ -237,12 +205,10 @@ class _UpdateMaterialInspectionScreenState
                           inputTextField(
                             w,
                             h,
-                            controller:
-                                controller.dateOfMaterialReciveController,
+                            controller: controller.dateOfMaterialReciveController,
                             hintText: "Enter Date of Material Received at Site",
                             isReadOnly: true,
-                            validationText:
-                                "Please Enter Date of Material Received at Site",
+                            validationText: "Please Enter Date of Material Received at Site",
                             suffixIcon: Icon(
                               Icons.calendar_today,
                               color: blackColor,
@@ -250,26 +216,20 @@ class _UpdateMaterialInspectionScreenState
                             onTap: !controller.isEdit
                                 ? null
                                 : () async {
-                                    DateTime? selectedDate =
-                                        await showDatePicker(
+                                    DateTime? selectedDate = await showDatePicker(
                                       context: context,
                                       firstDate: DateTime(2000),
                                       lastDate: DateTime(3000),
-                                      initialDate:
-                                          controller.dateOfMaterialRecive,
-                                      currentDate:
-                                          controller.dateOfMaterialRecive,
+                                      initialDate: controller.dateOfMaterialRecive,
+                                      currentDate: controller.dateOfMaterialRecive,
                                       builder: (context, child) {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                  primary: blackColor
-                                                      .withOpacity(0.9),
+                                                  primary: blackColor.withOpacity(0.9),
                                                   onPrimary: Colors.white,
-                                                  onSurface: blackColor
-                                                      .withOpacity(0.9)),
-                                              textButtonTheme:
-                                                  TextButtonThemeData(
+                                                  onSurface: blackColor.withOpacity(0.9)),
+                                              textButtonTheme: TextButtonThemeData(
                                                 style: TextButton.styleFrom(
                                                   foregroundColor: Colors.black,
                                                 ),
@@ -279,13 +239,10 @@ class _UpdateMaterialInspectionScreenState
                                       },
                                     );
                                     if (selectedDate != null) {
-                                      controller.dateOfMaterialRecive =
-                                          selectedDate;
+                                      controller.dateOfMaterialRecive = selectedDate;
                                     }
-                                    controller.dateOfMaterialReciveController
-                                            .text =
-                                        DateFormat("dd-MM-yyyy").format(
-                                            controller.dateOfMaterialRecive);
+                                    controller.dateOfMaterialReciveController.text =
+                                        DateFormat("dd-MM-yyyy").format(controller.dateOfMaterialRecive);
                                   },
                           ),
 
@@ -299,10 +256,7 @@ class _UpdateMaterialInspectionScreenState
                           (h * 0.04).addHSpace(),
 
                           (controller.selectedReportCheckListData.isEmpty) ||
-                                  (controller
-                                          .getMaterialInspectionCheckListResponseModel
-                                          ?.miChecklist
-                                          ?.isEmpty ??
+                                  (controller.getMaterialInspectionCheckListResponseModel?.miChecklist?.isEmpty ??
                                       false)
                               ? const SizedBox()
                               : Container(
@@ -314,154 +268,104 @@ class _UpdateMaterialInspectionScreenState
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
                                       (h * 0.02).addHSpace(),
-                                      "ACTION"
-                                          .boldRobotoTextStyle(fontSize: 18)
-                                          .paddingOnly(bottom: h * 0.01),
+                                      "ACTION".boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
                                       1.0.appDivider(color: Colors.grey),
                                       ListView.separated(
                                           itemBuilder: (context, index) {
-                                            final data = controller
-                                                    .selectedReportCheckListData[
-                                                index];
+                                            final data = controller.selectedReportCheckListData[index];
                                             return Container(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: h * 0.005,
-                                                  horizontal: w * 0.02),
+                                              padding: EdgeInsets.symmetric(vertical: h * 0.005, horizontal: w * 0.02),
                                               child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Padding(
-                                                    padding: EdgeInsets.only(
-                                                        top: h * 0.012),
+                                                    padding: EdgeInsets.only(top: h * 0.012),
                                                     child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
                                                         Row(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
                                                           children: [
-                                                            const Icon(CupertinoIcons
-                                                                    .arrow_right_square_fill)
-                                                                .paddingOnly(
-                                                                    top: h *
-                                                                        0.002),
-                                                            (w * 0.01)
-                                                                .addWSpace(),
+                                                            const Icon(CupertinoIcons.arrow_right_square_fill)
+                                                                .paddingOnly(top: h * 0.002),
+                                                            (w * 0.01).addWSpace(),
                                                             Expanded(
                                                               child: "${data.name}"
                                                                   .capitalizeFirst
                                                                   .toString()
                                                                   .regularBarlowTextStyle(
-                                                                      fontSize:
-                                                                          16,
-                                                                      maxLine:
-                                                                          10,
-                                                                      textOverflow:
-                                                                          TextOverflow
-                                                                              .ellipsis),
+                                                                      fontSize: 16,
+                                                                      maxLine: 10,
+                                                                      textOverflow: TextOverflow.ellipsis),
                                                             ),
                                                           ],
                                                         ),
                                                         (w * 0.02).addWSpace(),
                                                         Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      w * 0.05),
+                                                          padding: EdgeInsets.symmetric(horizontal: w * 0.05),
                                                           child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
+                                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w *
-                                                                        0.08,
-                                                                    child:
-                                                                        Radio(
-                                                                      activeColor:
-                                                                          appColor,
-                                                                      value:
-                                                                          "yes",
-                                                                      groupValue: data
-                                                                          .isPass
-                                                                          .toLowerCase(),
-                                                                      onChanged: !controller
-                                                                              .isEdit
+                                                                    width: w * 0.08,
+                                                                    child: Radio(
+                                                                      activeColor: appColor,
+                                                                      value: "yes",
+                                                                      groupValue: data.isPass.toLowerCase(),
+                                                                      onChanged: !controller.isEdit
                                                                           ? null
                                                                           : (value) {
-                                                                              controller.changeDropDownValue(index, value.toString());
+                                                                              controller.changeUpdateDropDownValue(
+                                                                                  index, value.toString());
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  const Text(
-                                                                      "Yes")
+                                                                  (w * 0.02).addWSpace(),
+                                                                  const Text("Yes")
                                                                 ],
                                                               ),
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w *
-                                                                        0.08,
-                                                                    child:
-                                                                        Radio(
-                                                                      activeColor:
-                                                                          appColor,
-                                                                      value:
-                                                                          "no",
-                                                                      groupValue: data
-                                                                          .isPass
-                                                                          .toLowerCase(),
-                                                                      onChanged: !controller
-                                                                              .isEdit
+                                                                    width: w * 0.08,
+                                                                    child: Radio(
+                                                                      activeColor: appColor,
+                                                                      value: "no",
+                                                                      groupValue: data.isPass.toLowerCase(),
+                                                                      onChanged: !controller.isEdit
                                                                           ? null
                                                                           : (value) {
-                                                                              controller.changeDropDownValue(index, value.toString());
+                                                                              controller.changeUpdateDropDownValue(
+                                                                                  index, value.toString());
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  const Text(
-                                                                      "No")
+                                                                  (w * 0.02).addWSpace(),
+                                                                  const Text("No")
                                                                 ],
                                                               ),
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w *
-                                                                        0.08,
-                                                                    child:
-                                                                        Radio(
-                                                                      activeColor:
-                                                                          appColor,
-                                                                      value:
-                                                                          "na",
-                                                                      groupValue: data
-                                                                          .isPass
-                                                                          .toString(),
-                                                                      onChanged: !controller
-                                                                              .isEdit
+                                                                    width: w * 0.08,
+                                                                    child: Radio(
+                                                                      activeColor: appColor,
+                                                                      value: "na",
+                                                                      groupValue: data.isPass.toString(),
+                                                                      onChanged: !controller.isEdit
                                                                           ? null
                                                                           : (value) {
-                                                                              controller.changeDropDownValue(
+                                                                              controller.changeUpdateDropDownValue(
                                                                                 index,
                                                                                 value.toString(),
                                                                               );
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  const Text(
-                                                                      "NA")
+                                                                  (w * 0.02).addWSpace(),
+                                                                  const Text("NA")
                                                                 ],
                                                               ),
                                                             ],
@@ -470,26 +374,19 @@ class _UpdateMaterialInspectionScreenState
                                                       ],
                                                     ),
                                                   ),
-                                                  commentRemarkText(
-                                                      controller, index, h),
-                                                  commentTextField(data,
-                                                      !controller.isEdit, w, h),
+                                                  commentRemarkText(controller, index, h),
+                                                  commentTextField(data, !controller.isEdit, w, h),
                                                 ],
                                               ),
                                             );
                                           },
                                           separatorBuilder: (context, index) {
-                                            return 1.0
-                                                .appDivider(color: Colors.grey);
+                                            return 1.0.appDivider(color: Colors.grey);
                                           },
-                                          padding:
-                                              EdgeInsets.only(bottom: h * 0.02),
-                                          physics:
-                                              const BouncingScrollPhysics(),
+                                          padding: EdgeInsets.only(bottom: h * 0.02),
+                                          physics: const BouncingScrollPhysics(),
                                           shrinkWrap: true,
-                                          itemCount: controller
-                                              .selectedReportCheckListData
-                                              .length),
+                                          itemCount: controller.selectedReportCheckListData.length),
                                     ],
                                   ),
                                 ),
@@ -497,69 +394,121 @@ class _UpdateMaterialInspectionScreenState
 
                           /// OVERALL REMARK TEXT
 
-                          AppString.overAllRemark
-                              .boldRobotoTextStyle(fontSize: 18)
-                              .paddingOnly(bottom: h * 0.01),
+                          AppString.overAllRemark.boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
 
                           /// OVERALL REMARK TEXTFIELD
-                          overAllRemark(controller.overAllRemarkController, w,
-                              h, !controller.isEdit),
+                          overAllRemark(controller.overAllRemarkController, w, h, !controller.isEdit),
 
-                          inputTextField(
-                            w,
-                            h,
-                            controller: TextEditingController(
-                                text: controller.image.isEmpty
-                                    ? "Select Image"
-                                    : "Image Selected"),
-                            isReadOnly: true,
-                            validation: (p0) {
-                              if (controller.image.isEmpty) {
-                                return "Please Select Image";
-                              }
-                              return null;
-                            },
-                            suffixIcon: controller.image.isEmpty
-                                ? IconButton(
-                                    onPressed: () async {
-                                      await controller.capturePhoto(
-                                          context: context);
-                                    },
-                                    icon: Icon(
-                                      Icons.add_a_photo,
-                                      color: blackColor,
-                                    ))
-                                : Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      InkWell(
-                                        onTap: () {
-                                          showImageDialog(h, w,
-                                              image: controller.image,
-                                              isNetwork: controller.image
-                                                  .contains("http://"));
-                                        },
-                                        child: Icon(
-                                          Icons.visibility,
-                                          color: blackColor,
-                                        ),
-                                      ),
-                                      (w * 0.02).addWSpace(),
-                                      if (controller.isEdit)
-                                        GestureDetector(
-                                          onTap: () {
-                                            controller.updateImage("");
+                          // inputTextField(
+                          //   w,
+                          //   h,
+                          //   controller: TextEditingController(
+                          //       text: controller.image.isEmpty ? "Select Image" : "Image Selected"),
+                          //   isReadOnly: true,
+                          //   validation: (p0) {
+                          //     if (controller.image.isEmpty) {
+                          //       return "Please Select Image";
+                          //     }
+                          //     return null;
+                          //   },
+                          //   suffixIcon: controller.image.isEmpty
+                          //       ? IconButton(
+                          //           onPressed: () async {
+                          //             await controller.capturePhoto(context: context);
+                          //           },
+                          //           icon: Icon(
+                          //             Icons.add_a_photo,
+                          //             color: blackColor,
+                          //           ))
+                          //       : Row(
+                          //           mainAxisSize: MainAxisSize.min,
+                          //           children: [
+                          //             InkWell(
+                          //               onTap: () {
+                          //                 log('controller.image----------- ${controller.image}');
+                          //                 log(' controller.image.contains("http://")----------- ${controller.image.contains("http://")}');
+                          //
+                          //                 showImageDialog(h, w,
+                          //                     image: controller.image, isNetwork: controller.image.contains("http://"));
+                          //               },
+                          //               child: Icon(
+                          //                 Icons.visibility,
+                          //                 color: blackColor,
+                          //               ),
+                          //             ),
+                          //             (w * 0.02).addWSpace(),
+                          //             if (controller.isEdit)
+                          //               GestureDetector(
+                          //                 onTap: () {
+                          //                   controller.updateImage("");
+                          //                 },
+                          //                 child: Icon(
+                          //                   Icons.close,
+                          //                   color: blackColor,
+                          //                 ),
+                          //               ),
+                          //             (w * 0.02).addWSpace(),
+                          //           ],
+                          //         ),
+                          // ),
+
+                          /// Overall Images
+                          (h * 0.02).addHSpace(),
+                          AppString.overAllImage.boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
+                          Container(
+                            decoration:
+                                BoxDecoration(color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
+                            padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                /// OVERALL IMAGE GRID VIEW
+
+                                if (controller.selectedReport?.imageUrlData != null) ...[
+                                  overallImageGridView(controller, h, context, w).paddingOnly(bottom: h * 0.01)
+                                ],
+                                if (controller.selectedReport!.imageUrlData!.isEmpty && !controller.isEdit) ...[
+                                  Center(
+                                    child: AppString.noImage
+                                        .boldRobotoTextStyle(fontSize: 18)
+                                        .paddingOnly(bottom: h * 0.01),
+                                  ),
+                                ],
+
+                                /// CAPTURE IMAGE BUTTON
+
+                                controller.isEdit
+                                    ? Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.03),
+                                        child: MaterialButton(
+                                          onPressed: () {
+                                            controller.captureOverallImage(
+                                                context: context, screen: "UpdateMaterialInspectionScreen");
                                           },
-                                          child: Icon(
-                                            Icons.close,
-                                            color: blackColor,
+                                          color: Colors.black,
+                                          height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(10),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Padding(
+                                                padding: EdgeInsets.only(right: w * 0.04),
+                                                child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                              ),
+                                              AppString.capturePhoto
+                                                  .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                            ],
                                           ),
                                         ),
-                                      (w * 0.02).addWSpace(),
-                                    ],
-                                  ),
+                                      )
+                                    : const SizedBox(),
+                              ],
+                            ),
                           ),
                           (h * 0.03).addHSpace(),
+
                           !controller.isEdit
                               ? alreadySubmitted(h, w)
                               : Column(
@@ -571,28 +520,19 @@ class _UpdateMaterialInspectionScreenState
                                     Row(
                                       children: [
                                         /// REJECT (SENT BACK)
-                                        if (preferences.getString(
-                                                SharedPreference.userType) !=
-                                            "maker") ...[
+                                        if (preferences.getString(SharedPreference.userType) != "maker") ...[
                                           rejectButton(controller, h, context),
                                           (w * 0.03).addWSpace()
                                         ],
 
                                         /// SUBMIT
-                                        preferences.getString(SharedPreference
-                                                        .userType) ==
-                                                    "maker" &&
-                                                controller.selectedReport
-                                                        ?.lineData!
-                                                        .any((element) =>
-                                                            element.observation
-                                                                ?.toLowerCase()
-                                                                .toString() ==
-                                                            "no") ==
+                                        preferences.getString(SharedPreference.userType) == "maker" &&
+                                                controller.selectedReportCheckListData.any((element) {
+                                                      return element.isPass.toLowerCase().toString() == "no";
+                                                    }) ==
                                                     true
                                             ? (0.0).addHSpace()
-                                            : submitButton(
-                                                controller, h, context)
+                                            : submitButton(controller, h, context)
                                       ],
                                     ),
                                   ],
@@ -604,8 +544,7 @@ class _UpdateMaterialInspectionScreenState
                     ),
                   ),
                   controller.createMiResponse.status == Status.LOADING ||
-                          controller.updateMiResponse.status ==
-                              Status.LOADING ||
+                          controller.updateMiResponse.status == Status.LOADING ||
                           controller.rejectMiResponse.status == Status.LOADING
                       ? Container(
                           color: blackColor.withOpacity(0.2),
@@ -616,9 +555,7 @@ class _UpdateMaterialInspectionScreenState
                       : const SizedBox()
                 ],
               );
-            } else if (controller
-                    .getMaterialInspectionCheckListResponse.status ==
-                Status.ERROR) {
+            } else if (controller.getMaterialInspectionCheckListResponse.status == Status.ERROR) {
               return const Center(child: Text('Server Error'));
             } else {
               return const Center(child: Text('Something went wrong'));
@@ -631,8 +568,7 @@ class _UpdateMaterialInspectionScreenState
 
   /// SAVE AS DRAFT
 
-  Widget saveAsDraftButton(double h,
-      MaterialInspectionScreenController controller, BuildContext context) {
+  Widget saveAsDraftButton(double h, MaterialInspectionScreenController controller, BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: h * 0.025),
       child: MaterialButton(
@@ -643,8 +579,7 @@ class _UpdateMaterialInspectionScreenState
         height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Center(
-          child: AppString.saveAsDraft
-              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          child: AppString.saveAsDraft.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
         ),
       ),
     );
@@ -652,8 +587,7 @@ class _UpdateMaterialInspectionScreenState
 
   /// REJECT BUTTON
 
-  Widget rejectButton(MaterialInspectionScreenController controller, double h,
-      BuildContext context) {
+  Widget rejectButton(MaterialInspectionScreenController controller, double h, BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
@@ -663,19 +597,16 @@ class _UpdateMaterialInspectionScreenState
           },
           color: redColor,
           height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           child: Center(
-            child: AppString.reject
-                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.reject.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
     );
   }
 
-  commentRemarkField(double w, double h,
-      {bool isReadOnly = false, required TextEditingController controller}) {
+  commentRemarkField(double w, double h, {bool isReadOnly = false, required TextEditingController controller}) {
     return TextFormField(
       readOnly: isReadOnly,
       controller: controller,
@@ -688,8 +619,7 @@ class _UpdateMaterialInspectionScreenState
         fillColor: containerColor,
         hintText: AppString.writeHere,
         hintStyle: textFieldHintTextStyle,
-        contentPadding:
-            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -743,10 +673,9 @@ class _UpdateMaterialInspectionScreenState
             filled: true,
             suffixIcon: suffixIcon,
             fillColor: containerColor,
-            hintText: isReadOnly ? "" : hintText ?? AppString.writeHere,
-            hintStyle: textFieldHintTextStyle,
-            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
-                .copyWith(top: h * 0.03),
+            // hintText: isReadOnly ? "" : hintText ?? AppString.writeHere,
+            // hintStyle: textFieldHintTextStyle,
+            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
@@ -793,13 +722,12 @@ class _UpdateMaterialInspectionScreenState
       decoration: InputDecoration(
         filled: true,
         fillColor: containerColor,
-        hintText: AppString.writeHere,
-        hintStyle: textFieldHintTextStyle,
+        // hintText: AppString.writeHere,
+        // hintStyle: textFieldHintTextStyle,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-        contentPadding:
-            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -824,8 +752,7 @@ class _UpdateMaterialInspectionScreenState
 
   /// COMMENT TEXT
 
-  Widget commentRemarkText(
-      MaterialInspectionScreenController controller, int index, double h) {
+  Widget commentRemarkText(MaterialInspectionScreenController controller, int index, double h) {
     return Row(
       children: [
         AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
@@ -833,8 +760,7 @@ class _UpdateMaterialInspectionScreenState
     ).paddingOnly(bottom: h * 0.01);
   }
 
-  Widget overAllRemark(
-      TextEditingController controller, double w, double h, bool readOnly) {
+  Widget overAllRemark(TextEditingController controller, double w, double h, bool readOnly) {
     return TextFormField(
       readOnly: readOnly,
       controller: controller,
@@ -851,10 +777,9 @@ class _UpdateMaterialInspectionScreenState
       decoration: InputDecoration(
         filled: true,
         fillColor: containerColor,
-        hintText: AppString.writeHere,
-        hintStyle: textFieldHintTextStyle,
-        contentPadding:
-            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        // hintText: AppString.writeHere,
+        // hintStyle: textFieldHintTextStyle,
+        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
@@ -882,8 +807,7 @@ class _UpdateMaterialInspectionScreenState
 
   /// SUBMIT BUTTON
 
-  Widget submitButton(MaterialInspectionScreenController controller, double h,
-      BuildContext context) {
+  Widget submitButton(MaterialInspectionScreenController controller, double h, BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
@@ -897,8 +821,7 @@ class _UpdateMaterialInspectionScreenState
             borderRadius: BorderRadius.circular(10),
           ),
           child: Center(
-            child: AppString.submit
-                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.submit.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
@@ -913,15 +836,12 @@ class _UpdateMaterialInspectionScreenState
       margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
       decoration: const BoxDecoration(color: appColor),
       alignment: Alignment.center,
-      child: AppString.submitted.boldRobotoTextStyle(
-          fontSize: 15,
-          fontColor: backGroundColor,
-          textAlign: TextAlign.center),
+      child: AppString.submitted
+          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor, textAlign: TextAlign.center),
     );
   }
 
-  showImageDialog(double h, double w,
-      {required String image, bool? isNetwork = false}) {
+  showImageDialog(double h, double w, {required String image, bool? isNetwork = false}) {
     showDialog(
       context: context,
       builder: (context) {
@@ -939,9 +859,7 @@ class _UpdateMaterialInspectionScreenState
               border: Border.all(color: blackColor, width: 1.2),
               borderRadius: BorderRadius.circular(15),
               image: DecorationImage(
-                image: isNetwork == true
-                    ? NetworkImage(image)
-                    : FileImage(File(image)) as ImageProvider,
+                image: isNetwork == true ? NetworkImage("${image}") : FileImage(File(image)) as ImageProvider,
                 fit: BoxFit.fill,
               ),
             ),
@@ -970,4 +888,153 @@ class _UpdateMaterialInspectionScreenState
       },
     );
   }
+}
+
+/// OVERALL IMAGE GRIDVIEW
+
+Widget overallImageGridView(MaterialInspectionScreenController controller, double h, BuildContext context, double w) {
+  final data = controller.selectedReport?.imageUrlData ?? [];
+  return GridView.builder(
+    itemCount: controller.selectedReport?.imageUrlData?.length ?? 0,
+    // (controller.isNetwork.isNotEmpty &&
+    //         controller.savedLineData.isNotEmpty)
+    //     ? data?.imageData.length
+    //     : data?.imageList.length,
+    physics: const NeverScrollableScrollPhysics(),
+    padding: const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
+    shrinkWrap: true,
+    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
+        crossAxisSpacing: w * 0.04,
+        mainAxisSpacing: h * 0.018,
+        childAspectRatio: 1.2),
+    itemBuilder: (context, index1) {
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: blackColor, width: 1.2),
+              borderRadius: BorderRadius.circular(10),
+              image: DecorationImage(
+                  image: controller.selectedReport?.imageUrlData![index1].contains('http://') ?? false
+                      ? NetworkImage(controller.selectedReport?.imageUrlData![index1] ?? '')
+                      : FileImage(
+                          File(controller.selectedReport?.imageUrlData?[index1] ?? ""),
+                        ) as ImageProvider,
+                  // (controller.isNetwork.isNotEmpty &&
+                  //         controller.savedLineData.isNotEmpty)
+                  //     ?  controller.activityData?.overallImagesList != null?[index1].contains('http://')
+                  //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
+                  //         : MemoryImage(
+                  //                 base64Decode( controller.activityData?.overallImagesList?[index1] ?? ""))
+                  //             as ImageProvider
+                  //     : controller.activityData?.overallImagesList?[index1].contains('http://')
+                  //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
+                  //         : FileImage(
+                  //             File( controller.activityData?.overallImagesList?[index1] ?? ""),
+                  //           ) as ImageProvider ,
+                  fit: BoxFit.fill),
+            ),
+          ),
+          Positioned(
+            bottom: 1,
+            left: 1.1,
+            right: 1.1,
+            child: GestureDetector(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Dialog(
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(15.0),
+                        ),
+                      ),
+                      backgroundColor: Colors.white,
+                      child: Container(
+                        height: h * 0.52,
+                        width: Responsive.isDesktop(context) ? w * 0.5 : w,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: blackColor, width: 1.2),
+                          borderRadius: BorderRadius.circular(15),
+                          image: DecorationImage(
+                            image: controller.selectedReport?.imageUrlData?[index1].contains('http://') ?? false
+                                ? NetworkImage(controller.selectedReport?.imageUrlData?[index1] ?? '')
+                                : FileImage(
+                                    File(controller.selectedReport?.imageUrlData?[index1] ?? ""),
+                                  ) as ImageProvider,
+                            // (controller.isNetwork.isNotEmpty &&
+                            //         controller.savedLineData.isNotEmpty)
+                            //     ?  controller.activityData?.overallImagesList != null?[index1].contains('http://')
+                            //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
+                            //         : MemoryImage(base64Decode(
+                            //     controller.activityData?.overallImagesList?[index1] ?? ""))
+                            //             as ImageProvider
+                            //     :  controller.activityData?.overallImagesList?[index1].contains('http://')
+                            //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
+                            //         : FileImage(
+                            //             File( controller.activityData?.overallImagesList?[index1] ?? ""),
+                            //           ) as ImageProvider,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: GestureDetector(
+                            onTap: () {
+                              Get.back();
+                            },
+                            child: Container(
+                              height: h * 0.052,
+                              width: h * 0.052,
+                              margin: const EdgeInsets.all(10),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: blackColor),
+                              ),
+                              child: const Icon(Icons.close, color: Colors.black),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: appColor,
+                  borderRadius: BorderRadius.only(
+                    bottomRight: Radius.circular(10),
+                    bottomLeft: Radius.circular(10),
+                  ),
+                ),
+                child: Icon(Icons.remove_red_eye,
+                    size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+              ),
+            ),
+          ),
+
+          /// remove image
+          if (controller.selectedReport?.imageUrlData?[index1].contains('http://') == false)
+            Positioned(
+              right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
+              top: -h * 0.008,
+              child: !controller.isEdit
+                  ? const SizedBox()
+                  : GestureDetector(
+                      onTap: () {
+                        controller.removeOverallImage(index1, "UpdateMaterialInspectionScreen");
+                      },
+                      child: Center(child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
+                    ),
+            ),
+        ],
+      );
+    },
+  );
 }

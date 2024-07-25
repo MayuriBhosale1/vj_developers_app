@@ -59,27 +59,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        "Submitted By : ".boldRobotoTextStyle(fontSize: 18),
+                                        controller.history[index].isPass.toString().toLowerCase() == "no"
+                                            ? "Rejected By : ".boldRobotoTextStyle(fontSize: 18)
+                                            : "Submitted By : ".boldRobotoTextStyle(fontSize: 18),
                                         Row(
                                           children: [
                                             "Name : ".boldRobotoTextStyle(fontSize: 16),
                                             "${controller.history[index].submittedBy?.name} (${controller.history[index].submittedBy?.role})"
                                                 .toString()
                                                 .regularBarlowTextStyle(
-                                                    fontSize: 16,
-                                                    maxLine: 10,
-                                                    textOverflow: TextOverflow.ellipsis),
+                                                    fontSize: 16, maxLine: 10, textOverflow: TextOverflow.ellipsis),
                                           ],
                                         ).paddingOnly(top: h * 0.01),
                                         (1.0).appDivider(color: Colors.black),
                                         "${controller.history[index].name} (Value : ${controller.history[index].isPass == "nop" ? "Not Applicable" : controller.history[index].isPass.toString().capitalizeFirst})"
                                             .toString()
                                             .regularBarlowTextStyle(
-                                                fontSize: 16,
-                                                maxLine: 10,
-                                                textOverflow: TextOverflow.ellipsis),
-                                        if (controller.history[index].isPass.toString().toLowerCase() ==
-                                            "no") ...[
+                                                fontSize: 16, maxLine: 10, textOverflow: TextOverflow.ellipsis),
+                                        if (controller.history[index].isPass.toString().toLowerCase() == "no") ...[
                                           (h * 0.015).addHSpace(),
                                           AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
                                           (h * 0.015).addHSpace(),
@@ -95,8 +92,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                               fillColor: containerColor,
                                               hintText: AppString.writeHere,
                                               hintStyle: textFieldHintTextStyle,
-                                              contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
-                                                  .copyWith(top: h * 0.03),
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius: BorderRadius.circular(10),
                                                 borderSide: const BorderSide(
@@ -154,24 +151,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
                                                               return Dialog(
                                                                 shape: const RoundedRectangleBorder(
-                                                                  borderRadius: BorderRadius.all(
-                                                                    Radius.circular(15.0),
-                                                                  ),
+                                                                  borderRadius: BorderRadius.all(Radius.circular(15.0)),
                                                                 ),
                                                                 backgroundColor: Colors.white,
                                                                 child: Container(
                                                                   height: h * 0.52,
-                                                                  width: Responsive.isDesktop(context)
-                                                                      ? w * 0.5
-                                                                      : w,
+                                                                  width: Responsive.isDesktop(context) ? w * 0.5 : w,
                                                                   decoration: BoxDecoration(
-                                                                    border: Border.all(
-                                                                        color: blackColor, width: 1.2),
+                                                                    border: Border.all(color: blackColor, width: 1.2),
                                                                     borderRadius: BorderRadius.circular(15),
                                                                     image: DecorationImage(
                                                                         image: NetworkImage(controller
-                                                                            .history[index]
-                                                                            .imageList[index1]),
+                                                                            .history[index].imageList[index1]),
                                                                         fit: BoxFit.fill),
                                                                   ),
                                                                   child: Align(
@@ -187,13 +178,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                                         decoration: BoxDecoration(
                                                                           color: Colors.white,
                                                                           shape: BoxShape.circle,
-                                                                          border:
-                                                                              Border.all(color: blackColor),
+                                                                          border: Border.all(color: blackColor),
                                                                         ),
-                                                                        child: Center(
-                                                                          child: const Icon(Icons.close,
-                                                                                  color: Colors.black)
-                                                                              .paddingAll(10),
+                                                                        alignment: Alignment.center,
+                                                                        child: const Center(
+                                                                          child: Icon(Icons.close, color: Colors.black),
                                                                         ),
                                                                       ),
                                                                     ),
@@ -212,9 +201,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                             ),
                                                           ),
                                                           child: Icon(Icons.remove_red_eye,
-                                                              size: Responsive.isDesktop(context)
-                                                                  ? h * 0.037
-                                                                  : h * 0.025,
+                                                              size:
+                                                                  Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
                                                               color: Colors.white),
                                                         ),
                                                       ),

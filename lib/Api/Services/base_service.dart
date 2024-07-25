@@ -42,21 +42,8 @@ class ApiRouts {
   static String rejectCheckerData = '$baseUrl/approver/checklist/reject';
   static String oneSignal = '${base}onesignal/my_endpoint';
   static String notification = '${base}get/user/notifications';
-  // static String offlineGetAllProject = '${base}get/all/projects';
-  // static String offlineGetAllProjectTowerChecklist = '${base}get/all/projects/towers/checklist';
-  // static String offlineGetAllProjectFlatFloor = '${base}get/all/projects/flats/floors';
   static String projectChecklistByAc = '${base}get/activity/details';
   // static String userLocation = '$baseUrl/update/user/location';
-  static String offlineProject = '$baseUrl/get/projects/offline';
-  static String offlineTower = '$baseUrl/get/tower/offline';
-  static String offlineFlat = '$baseUrl/get/flats/offline';
-  static String offlineFloor = '$baseUrl/get/floors/offline';
-  static String offlineFlatActivity = '$baseUrl/get/flats/activities/offline';
-  static String offlineFloorActivity = '$baseUrl/get/floors/activities/offline';
-  static String offlineFloorActivityType =
-      '$baseUrl/get/floors/activities/types/offline';
-  static String offlineFlatActivityType =
-      '$baseUrl/get/flats/activities/types/offline';
 
   /// NC
 
@@ -81,3 +68,5 @@ class ApiRouts {
   static String rejectChecker = '$baseUrl/checker/mi/reject';
   static String rejectApprover = '$baseUrl/approver/mi/reject';
 }
+
+/// get/material/inspection

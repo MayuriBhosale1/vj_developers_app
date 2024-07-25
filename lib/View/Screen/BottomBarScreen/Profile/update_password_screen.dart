@@ -115,7 +115,7 @@ Widget passwordTextField(TextEditingController controller, double w, double h) {
     decoration: InputDecoration(
       filled: true,
       fillColor: containerColor,
-      hintText: AppString.writeHere,
+      hintText: "Enter Password",
       hintStyle: textFieldHintTextStyle,
       contentPadding:
           EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
@@ -147,7 +147,6 @@ Widget passwordObsecureTextField(
         style: textFieldTextStyle,
         cursorWidth: 2,
         obscureText: !authController.isVisible,
-        obscuringCharacter: "*",
         decoration: InputDecoration(
           suffixIcon: GestureDetector(
             onTap: () {
@@ -167,7 +166,7 @@ Widget passwordObsecureTextField(
           ),
           filled: true,
           fillColor: containerColor,
-          hintText: AppString.writeHere,
+          hintText: "Enter Password",
           hintStyle: textFieldHintTextStyle,
           contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
               .copyWith(top: h * 0.03),

@@ -37,8 +37,7 @@ class EditActivityController extends GetxController {
   List<History> history = [];
   // List overallImageList = [];
 
-  ActivityDetailsController activityDetailsController =
-      Get.put(ActivityDetailsController());
+  ActivityDetailsController activityDetailsController = Get.put(ActivityDetailsController());
 
   loader(bool value) {
     imageSaver = value;
@@ -58,15 +57,12 @@ class EditActivityController extends GetxController {
     constData = Get.arguments["model"];
     activityId = constData?.activityId.toString();
     activityData = constData?.activityData;
-    String resData =
-        preferences.getString(SharedPreference.savedActivityData).toString();
+    String resData = preferences.getString(SharedPreference.savedActivityData).toString();
 
     if (resData.isNotEmpty) {
       List existingData = jsonDecode(resData);
-      final data1 = existingData
-          .where((element) =>
-              element["activity_type_id"] == activityData?.activityTypeId)
-          .toList();
+      final data1 =
+          existingData.where((element) => element["activity_type_id"] == activityData?.activityTypeId).toList();
 
       if (data1.isNotEmpty) {
         overallRemark = data1.first["overall_remarks"];
@@ -106,8 +102,7 @@ class EditActivityController extends GetxController {
       getCheckpointDataController(id).then(
         (value) {
           if (getCheckpointDataApiResponse.status == Status.COMPLETE) {
-            GetCheckPointDetailsByActivityTypeId res =
-                getCheckpointDataApiResponse.data;
+            GetCheckPointDetailsByActivityTypeId res = getCheckpointDataApiResponse.data;
             activityData = res.activityData;
             status = activityData?.activityStatus == "draft"
                 ? 'maker'
@@ -116,8 +111,7 @@ class EditActivityController extends GetxController {
                     : 'approver';
             if (activityData?.activityStatus == "approve") {
               isEdit = false;
-            } else if (preferences.getString(SharedPreference.userType) ==
-                status) {
+            } else if (preferences.getString(SharedPreference.userType) == status) {
               isEdit = true;
             } else {
               isEdit = false;
@@ -156,17 +150,14 @@ class EditActivityController extends GetxController {
 
   capturePhoto({required int index, required BuildContext context}) async {
     final ImagePicker picker = ImagePicker();
-    XFile? image = await picker
-        .pickImage(imageQuality: 15, source: ImageSource.camera)
-        .then(
+    XFile? image = await picker.pickImage(imageQuality: 15, source: ImageSource.camera).then(
       (value) {
         if (value != null) {
           return Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => ImageCaptureScreen(
-                  image: File(value.path.toString()),
-                  title: (constData?.flatFloorName ?? "").toString()),
+                  image: File(value.path.toString()), title: (constData?.flatFloorName ?? "").toString()),
             ),
           ).then(
             (value1) {
@@ -197,17 +188,14 @@ class EditActivityController extends GetxController {
   /// Overall Image Capture
   captureOverallImage({required BuildContext context}) async {
     final ImagePicker picker = ImagePicker();
-    XFile? image = await picker
-        .pickImage(imageQuality: 15, source: ImageSource.camera)
-        .then(
+    XFile? image = await picker.pickImage(imageQuality: 15, source: ImageSource.camera).then(
       (value) {
         if (value != null) {
           return Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => ImageCaptureScreen(
-                  image: File(value.path.toString()),
-                  title: (constData?.flatFloorName ?? "").toString()),
+                  image: File(value.path.toString()), title: (constData?.flatFloorName ?? "").toString()),
             ),
           ).then(
             (value1) {
@@ -236,8 +224,7 @@ class EditActivityController extends GetxController {
     update();
   }
 
-  changeDropDownValue(
-      int index, ListChecklistDataByAc activityData, String newValue) {
+  changeDropDownValue(int index, ListChecklistDataByAc activityData, String newValue) {
     activityData.lineData?[index].value = newValue;
     update();
   }
@@ -246,29 +233,23 @@ class EditActivityController extends GetxController {
 
   /// UPLOAD DATA
 
-  ApiResponse _uploadDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _uploadDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
 
   Future<dynamic> uploadCheckListController({required String isDraft}) async {
-    if (activityData?.lineData?.any((element) =>
-            element.controller.text.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    if (activityData?.lineData
+            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter description for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData?.any((element) =>
-            element.imageList.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData
+            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter at least one image for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else if (preferences.getString(SharedPreference.userType) == "maker" &&
         (activityData?.overallImagesList!.isEmpty)!) {
-      errorSnackBar(
-          "Required Field", "Please enter at least one Overall image");
+      errorSnackBar("Required Field", "Please enter at least one Overall image");
     } else {
       _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -296,16 +277,14 @@ class EditActivityController extends GetxController {
                 : element.value.toLowerCase() == "no"
                     ? 'no'
                     : 'nop',
-            if (element.value.toLowerCase() == "no")
+            if (element.value.toLowerCase() == "no") "reason": element.controller.text,
+            if (element.value.toLowerCase() == "yes" && element.controller.text.isNotEmpty)
               "reason": element.controller.text,
-            if (element.value.toLowerCase() == "yes" &&
-                element.controller.text.isNotEmpty)
-              "reason": element.controller.text,
-            if (element.value.toLowerCase() == "no")
-              "image_data": element.imageData,
-            if (element.value.toLowerCase() == "yes" &&
-                element.imageData.isNotEmpty &&
-                element.imageData.contains('http://'))
+            // "image_data": element.imageData,
+            if (element.value.toLowerCase() == "no") "image_data": element.imageData,
+            if (element.value.toLowerCase() == "yes" && element.imageData.isNotEmpty
+                // && element.imageData.contains('http://')
+                )
               "image_data": element.imageData,
           },
         );
@@ -332,24 +311,19 @@ class EditActivityController extends GetxController {
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
         "overall_remarks": activityData?.controller.text.toString().trim(),
-        if (preferences.getString(SharedPreference.userType) == "maker" &&
-            overallImageListData.isNotEmpty)
+        if (preferences.getString(SharedPreference.userType) == "maker" && overallImageListData.isNotEmpty)
           "overall_images": overallImageListData,
       };
 
       try {
-        SuccessDataResponseModel response =
-            await ProjectRepo().updateChecklistRepo(body: body);
+        SuccessDataResponseModel response = await ProjectRepo().updateChecklistRepo(body: body);
         _uploadDataApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS" || response.status == "Maker") {
           Get.back();
           await Future.delayed(const Duration(milliseconds: 500));
-          successSnackBar(
-              "Success",
-              isDraft == "yes"
-                  ? 'Checklist data saved successfully'
-                  : 'Checklist data updated successfully');
+          successSnackBar("Success",
+              isDraft == "yes" ? 'Checklist data saved successfully' : 'Checklist data updated successfully');
         }
         log("_makerUploadDataApiResponse==>$response");
       } catch (e) {
@@ -478,34 +452,27 @@ class EditActivityController extends GetxController {
 
   /// REJECT DATA
 
-  ApiResponse _rejectDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _rejectDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get rejectDataApiResponse => _rejectDataApiResponse;
 
   Future<dynamic> rejectCheckListController() async {
-    int? con = activityData?.lineData
-        ?.indexWhere((element) => (element.value.toLowerCase() == "no"));
+    int? con = activityData?.lineData?.indexWhere((element) => (element.value.toLowerCase() == "no"));
 
     if (con! < 0) {
-      errorSnackBar("Alert !",
-          'You can not reject or sent back this checklist because not any points select as "No"');
+      errorSnackBar("Alert !", 'You can not reject or sent back this checklist because not any points select as "No"');
       return;
     }
 
-    if (activityData?.lineData?.any((element) =>
-            element.controller.text.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    if (activityData?.lineData
+            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter description for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData?.any((element) =>
-            element.imageList.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData
+            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter at least one image for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else {
       _rejectDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -535,16 +502,11 @@ class EditActivityController extends GetxController {
                 : element.value.toLowerCase() == "no"
                     ? 'no'
                     : 'nop',
-            if (element.value.toLowerCase() == "no")
+            if (element.value.toLowerCase() == "no") "reason": element.controller.text,
+            if (element.value.toLowerCase() == "yes" && element.controller.text.isNotEmpty)
               "reason": element.controller.text,
-            if (element.value.toLowerCase() == "yes" &&
-                element.controller.text.isNotEmpty)
-              "reason": element.controller.text,
-            if (element.value.toLowerCase() == "no")
-              "image_data": element.imageData,
-            if (element.value.toLowerCase() == "yes" &&
-                element.imageData.isNotEmpty)
-              "image_data": element.imageData,
+            if (element.value.toLowerCase() == "no") "image_data": element.imageData,
+            if (element.value.toLowerCase() == "yes" && element.imageData.isNotEmpty) "image_data": element.imageData,
           },
         );
       });
@@ -557,8 +519,7 @@ class EditActivityController extends GetxController {
       };
 
       try {
-        SuccessDataResponseModel response =
-            await ProjectRepo().rejectChecklistRepo(body: body);
+        SuccessDataResponseModel response = await ProjectRepo().rejectChecklistRepo(body: body);
         _rejectDataApiResponse = ApiResponse.complete(response);
 
         if (response.status == "SUCCESS") {
@@ -577,8 +538,7 @@ class EditActivityController extends GetxController {
 
   /// GET CHECKPOINT DARA BY ACTIVITY TYPE ID
 
-  ApiResponse _getCheckpointDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getCheckpointDataApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getCheckpointDataApiResponse => _getCheckpointDataApiResponse;
 
@@ -591,8 +551,7 @@ class EditActivityController extends GetxController {
     log('body==========>>>>>> ${body}');
 
     try {
-      GetCheckPointDetailsByActivityTypeId response =
-          await ProjectRepo().getChecklistByActivityTypeId(body: body);
+      GetCheckPointDetailsByActivityTypeId response = await ProjectRepo().getChecklistByActivityTypeId(body: body);
       _getCheckpointDataApiResponse = ApiResponse.complete(response);
 
       log("_getCheckpointDataApiResponse==>$response");
@@ -605,29 +564,24 @@ class EditActivityController extends GetxController {
 
   saveData(bool isReject) async {
     if (isReject == true) {
-      int? con = activityData?.lineData
-          ?.indexWhere((element) => (element.value.toLowerCase() == "no"));
+      int? con = activityData?.lineData?.indexWhere((element) => (element.value.toLowerCase() == "no"));
 
       if (con! < 0) {
-        errorSnackBar("Alert !",
-            'You can not reject or sent back this checklist because not any points select as "No"');
+        errorSnackBar(
+            "Alert !", 'You can not reject or sent back this checklist because not any points select as "No"');
         return;
       }
     }
 
-    if (activityData?.lineData?.any((element) =>
-            element.controller.text.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    if (activityData?.lineData
+            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter description for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
       log('Hello description validation');
-    } else if (activityData?.lineData?.any((element) =>
-            element.imageList.isEmpty &&
-            (element.value == "No" || element.value == "no")) ==
+    } else if (activityData?.lineData
+            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
-      errorSnackBar("Required Field",
-          "Please enter at least one image for 'No' selected checkpoints");
+      errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else
 
     /// Overall image
@@ -664,16 +618,11 @@ class EditActivityController extends GetxController {
                 : element.value.toLowerCase() == "no"
                     ? 'no'
                     : 'nop',
-            if (element.value.toLowerCase() == "no")
+            if (element.value.toLowerCase() == "no") "reason": element.controller.text,
+            if (element.value.toLowerCase() == "yes" && element.controller.text.isNotEmpty)
               "reason": element.controller.text,
-            if (element.value.toLowerCase() == "yes" &&
-                element.controller.text.isNotEmpty)
-              "reason": element.controller.text,
-            if (element.value.toLowerCase() == "no")
-              "image_data": element.imageData,
-            if (element.value.toLowerCase() == "yes" &&
-                element.imageData.isNotEmpty)
-              "image_data": element.imageData,
+            if (element.value.toLowerCase() == "no") "image_data": element.imageData,
+            if (element.value.toLowerCase() == "yes" && element.imageData.isNotEmpty) "image_data": element.imageData,
           },
         );
       });
@@ -691,11 +640,9 @@ class EditActivityController extends GetxController {
                 : 'approve',
         "isReject": isReject,
       };
-      String resData =
-          preferences.getString(SharedPreference.savedActivityData).toString();
+      String resData = preferences.getString(SharedPreference.savedActivityData).toString();
       if (resData.isEmpty) {
-        preferences.putString(
-            SharedPreference.savedActivityData, jsonEncode([body]));
+        preferences.putString(SharedPreference.savedActivityData, jsonEncode([body]));
         activityDetailsController.checklistData?.forEach((element) {
           if (element.activityTypeId == activityData?.activityTypeId) {
             element.activityStatus = activityData?.activityStatus == "draft"
@@ -707,8 +654,7 @@ class EditActivityController extends GetxController {
         });
       } else {
         List existingData = jsonDecode(resData);
-        existingData.removeWhere((element) =>
-            element["activity_type_id"] == activityData?.activityTypeId);
+        existingData.removeWhere((element) => element["activity_type_id"] == activityData?.activityTypeId);
         activityDetailsController.checklistData?.forEach((element) {
           if (element.activityTypeId == activityData?.activityTypeId) {
             element.activityStatus = activityData?.activityStatus == "draft"
@@ -719,8 +665,7 @@ class EditActivityController extends GetxController {
           }
         });
         existingData.add(body);
-        preferences.putString(
-            SharedPreference.savedActivityData, jsonEncode(existingData));
+        preferences.putString(SharedPreference.savedActivityData, jsonEncode(existingData));
       }
 
       Get.back();

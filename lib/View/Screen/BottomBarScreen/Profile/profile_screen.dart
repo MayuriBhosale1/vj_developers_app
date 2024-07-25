@@ -61,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.edit,
+                            Icons.lock_open,
                             color: Colors.black,
                             size: Responsive.isTablet(context)
                                 ? h * 0.031

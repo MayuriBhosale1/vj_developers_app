@@ -39,13 +39,15 @@ class MaterialInspectionScreenController extends GetxController {
   bool isEdit = false;
   String status = '';
   bool isLoading = false;
+  String? imgFile;
+  List<String>? overAllImagesList = [];
 
   /// Controllers
 
-  TextEditingController inspectionDateController = TextEditingController(
-      text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
-  TextEditingController dateOfMaterialReciveController = TextEditingController(
-      text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
+  TextEditingController inspectionDateController =
+      TextEditingController(text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
+  TextEditingController dateOfMaterialReciveController =
+      TextEditingController(text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
   TextEditingController mirNoController = TextEditingController();
   TextEditingController projectNameController = TextEditingController();
   TextEditingController companyNameController = TextEditingController();
@@ -84,28 +86,66 @@ class MaterialInspectionScreenController extends GetxController {
     } else {
       isEdit = false;
     }
+    update();
+  }
+
+  /// Overall Image Capture
+  captureOverallImage({required BuildContext context, String? screen}) async {
+    final ImagePicker picker = ImagePicker();
+    XFile? image = await picker.pickImage(imageQuality: 15, source: ImageSource.camera).then(
+      (value) {
+        if (value != null) {
+          return Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ImageCaptureScreen(
+                  image: File(value.path.toString()),
+                  title: screen == "CreateMaterialInspectionScreen"
+                      ? "Test Project"
+                      : (selectedReport?.seqNo ?? "").toString()),
+            ),
+          ).then(
+            (value1) {
+              if (value1 != true) {
+                imgFile = value1["image"];
+
+                log('imgFile==========>>>>>> ${imgFile}');
+                screen == "CreateMaterialInspectionScreen"
+                    ? overAllImagesList?.add(imgFile!)
+                    : selectedReport?.imageUrlData?.add(imgFile!);
+              }
+              return;
+            },
+          );
+        } else {
+          return value;
+        }
+      },
+    );
 
     update();
   }
 
-  ApiResponse _getMaterialInspectionResponse =
-      ApiResponse.initial(message: 'Initialization');
+  removeOverallImage(int id, String? screen) {
+    screen == "CreateMaterialInspectionScreen"
+        ? overAllImagesList?.removeAt(id)
+        : selectedReport?.imageUrlData?.removeAt(id);
+    update();
+  }
 
-  ApiResponse get getMaterialInspectionResponse =>
-      _getMaterialInspectionResponse;
+  ApiResponse _getMaterialInspectionResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getMaterialInspectionResponse => _getMaterialInspectionResponse;
 
   Future<void> getMaterialInspection({bool? towerIds, String? miIds}) async {
     _getMaterialInspectionResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      materialInspectionResponseModel = await ProjectRepo()
-          .getMaterialInspection(
-              body: {"tower_id": towerIds ?? towerId, "mi_id": miIds ?? false});
-      searchMaterialInspectionResponseModel =
-          materialInspectionResponseModel?.miData?.materialInspection ?? [];
+      materialInspectionResponseModel =
+          await ProjectRepo().getMaterialInspection(body: {"tower_id": towerIds ?? towerId, "mi_id": miIds ?? false});
+      searchMaterialInspectionResponseModel = materialInspectionResponseModel?.miData?.materialInspection ?? [];
 
-      _getMaterialInspectionResponse =
-          ApiResponse.complete(materialInspectionResponseModel);
+      _getMaterialInspectionResponse = ApiResponse.complete(materialInspectionResponseModel);
     } catch (e) {
       _getMaterialInspectionResponse = ApiResponse.error(message: e.toString());
       log("mIResponse=ERROR=>$e");
@@ -113,33 +153,26 @@ class MaterialInspectionScreenController extends GetxController {
     update();
   }
 
-  ApiResponse _getMaterialInspectionCheckListResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getMaterialInspectionCheckListResponse = ApiResponse.initial(message: 'Initialization');
 
-  ApiResponse get getMaterialInspectionCheckListResponse =>
-      _getMaterialInspectionCheckListResponse;
+  ApiResponse get getMaterialInspectionCheckListResponse => _getMaterialInspectionCheckListResponse;
 
   Future<void> getMaterialInspectionCheckPoints() async {
-    _getMaterialInspectionCheckListResponse =
-        ApiResponse.loading(message: 'Loading');
+    _getMaterialInspectionCheckListResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      getMaterialInspectionCheckListResponseModel =
-          await ProjectRepo().getMaterialInspectionCheckList();
+      getMaterialInspectionCheckListResponseModel = await ProjectRepo().getMaterialInspectionCheckList();
 
-      _getMaterialInspectionCheckListResponse =
-          ApiResponse.complete(getMaterialInspectionCheckListResponseModel);
+      _getMaterialInspectionCheckListResponse = ApiResponse.complete(getMaterialInspectionCheckListResponseModel);
     } catch (e) {
-      _getMaterialInspectionCheckListResponse =
-          ApiResponse.error(message: e.toString());
+      _getMaterialInspectionCheckListResponse = ApiResponse.error(message: e.toString());
       log("mIResponse=ERROR=>$e");
     }
     update();
   }
 
   /// Create Material Inspection
-  ApiResponse _createMiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _createMiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get createMiResponse => _createMiResponse;
 
@@ -149,8 +182,8 @@ class MaterialInspectionScreenController extends GetxController {
     log(' requestBody(isDraft: isDraft)----------- ${requestBody(isDraft: isDraft)}');
 
     try {
-      SuccessDataResponseModel successDataResponseModel = await ProjectRepo()
-          .createMaterialInspection(body: requestBody(isDraft: isDraft));
+      SuccessDataResponseModel successDataResponseModel =
+          await ProjectRepo().createMaterialInspection(body: requestBody(isDraft: isDraft));
       if (successDataResponseModel.status == "SUCCESS") {
         Get.back();
         successSnackBar("Success", "Material Inspection Created");
@@ -158,8 +191,7 @@ class MaterialInspectionScreenController extends GetxController {
       } else {
         log('successDataResponseModel.message----------- ${successDataResponseModel.message}');
 
-        errorSnackBar(
-            "Something Went Wrong", successDataResponseModel.message ?? "");
+        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
       }
       _createMiResponse = ApiResponse.complete(successDataResponseModel);
     } catch (e) {
@@ -170,8 +202,7 @@ class MaterialInspectionScreenController extends GetxController {
   }
 
   /// Update Material Inspection
-  ApiResponse _updateMiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _updateMiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get updateMiResponse => _updateMiResponse;
 
@@ -183,12 +214,11 @@ class MaterialInspectionScreenController extends GetxController {
     try {
       log('requestUpdateBody----------- ${jsonEncode(requestUpdateBody(isDraft: isDraft))}');
 
-      SuccessDataResponseModel successDataResponseModel = await ProjectRepo()
-          .updateMaterialRepo(body: requestUpdateBody(isDraft: isDraft));
+      SuccessDataResponseModel successDataResponseModel =
+          await ProjectRepo().updateMaterialRepo(body: requestUpdateBody(isDraft: isDraft));
       log('successDataResponseModel----------- ${successDataResponseModel.toJson()}');
 
-      if (successDataResponseModel.status == "SUCCESS" ||
-          successDataResponseModel.status == "success") {
+      if (successDataResponseModel.status == "SUCCESS" || successDataResponseModel.status == "success") {
         Get.back();
         successSnackBar("Success", "Material Inspection Updated");
         if (screen == 'notification') {
@@ -197,8 +227,7 @@ class MaterialInspectionScreenController extends GetxController {
           getMaterialInspection();
         }
       } else {
-        errorSnackBar(
-            "Something Went Wrong", successDataResponseModel.message ?? "");
+        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
       }
       _updateMiResponse = ApiResponse.complete(successDataResponseModel);
     } catch (e) {
@@ -209,8 +238,7 @@ class MaterialInspectionScreenController extends GetxController {
   }
 
   /// Reject Material Inspection
-  ApiResponse _rejectMiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  ApiResponse _rejectMiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get rejectMiResponse => _rejectMiResponse;
 
@@ -218,8 +246,8 @@ class MaterialInspectionScreenController extends GetxController {
     _rejectMiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      SuccessDataResponseModel successDataResponseModel = await ProjectRepo()
-          .rejectMakerRepo(body: requestUpdateBody(isDraft: isDraft));
+      SuccessDataResponseModel successDataResponseModel =
+          await ProjectRepo().rejectMakerRepo(body: requestUpdateBody(isDraft: isDraft));
       if (successDataResponseModel.status == "SUCCESS") {
         Get.back();
         successSnackBar("Success", "Material Inspection Rejected");
@@ -229,8 +257,7 @@ class MaterialInspectionScreenController extends GetxController {
           getMaterialInspection();
         }
       } else {
-        errorSnackBar(
-            "Something Went Wrong", successDataResponseModel.message ?? "");
+        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
       }
       _rejectMiResponse = ApiResponse.complete(successDataResponseModel);
     } catch (e) {
@@ -244,8 +271,7 @@ class MaterialInspectionScreenController extends GetxController {
     int index,
     String newValue,
   ) {
-    getMaterialInspectionCheckListResponseModel?.miChecklist?[index].isPass =
-        newValue;
+    getMaterialInspectionCheckListResponseModel?.miChecklist?[index].isPass = newValue;
 
     update();
   }
@@ -261,11 +287,9 @@ class MaterialInspectionScreenController extends GetxController {
   search(String query) {
     searchMaterialInspectionResponseModel = [];
     if (query.trim().isEmpty) {
-      searchMaterialInspectionResponseModel =
-          materialInspectionResponseModel?.miData?.materialInspection ?? [];
+      searchMaterialInspectionResponseModel = materialInspectionResponseModel?.miData?.materialInspection ?? [];
     } else {
-      materialInspectionResponseModel?.miData?.materialInspection
-          ?.forEach((element) {
+      materialInspectionResponseModel?.miData?.materialInspection?.forEach((element) {
         if (element.seqNo!.toLowerCase().contains(query.toLowerCase())) {
           searchMaterialInspectionResponseModel.add(element);
         }
@@ -286,6 +310,7 @@ class MaterialInspectionScreenController extends GetxController {
       update();
     }
 
+    final selectedReport = this.selectedReport;
     if (selectedReport != null) {
       // titleController.text = selectedReport?.title ?? "";
       seqNo = selectedReport?.seqNo ?? "";
@@ -295,34 +320,29 @@ class MaterialInspectionScreenController extends GetxController {
       supplierNameController.text = selectedReport?.supplierName ?? "";
       materialDiscController.text = selectedReport?.materialDesc ?? "";
       invoiceNoController.text = selectedReport?.invoiceNo ?? "";
-      quantityPerInvoiceController.text =
-          selectedReport?.qualityAsPerChallanInv ?? "";
+      quantityPerInvoiceController.text = selectedReport?.qualityAsPerChallanInv ?? "";
       vehicleNoController.text = selectedReport?.vehicleNo ?? "";
       lotNoController.text = selectedReport?.batchNo ?? "";
       overAllRemarkController.text = selectedReport?.remark ?? "";
       image = selectedReport?.image ?? "";
       inspectionDate = DateTime.parse(selectedReport?.dateOfInsp ?? "");
-      inspectionDateController.text =
-          DateFormat("dd-MM-yyyy").format(inspectionDate);
-      dateOfMaterialRecive =
-          DateTime.parse(selectedReport?.dateOfMaterial ?? "");
-      dateOfMaterialReciveController.text =
-          DateFormat("dd-MM-yyyy").format(dateOfMaterialRecive);
+      inspectionDateController.text = DateFormat("dd-MM-yyyy").format(inspectionDate);
+      dateOfMaterialRecive = DateTime.parse(selectedReport?.dateOfMaterial ?? "");
+      dateOfMaterialReciveController.text = DateFormat("dd-MM-yyyy").format(dateOfMaterialRecive);
       selectedReport?.lineData?.forEach((element1) {
-        getMaterialInspectionCheckListResponseModel?.miChecklist
-            ?.forEach((element) {
+        getMaterialInspectionCheckListResponseModel?.miChecklist?.forEach((element) {
           if (element.id == element1.checklistId) {
             selectedReportCheckListData.add(MiChecklist(
                 id: element1.id,
                 name: element.name,
                 checklistId: element1.checklistId,
-                controller: TextEditingController.fromValue(
-                    TextEditingValue(text: element1.remark ?? "")),
+                controller: TextEditingController.fromValue(TextEditingValue(text: element1.remark ?? "")),
                 isPass: element1.observation ?? ""));
           }
         });
       });
       log('selectedReportCheckListData==========>>>>>> ${selectedReportCheckListData.length}');
+      log('selectedReportCheckListData==========>>>>>> ${selectedReport.imageUrlData?.length}');
 
       update();
     }
@@ -330,8 +350,7 @@ class MaterialInspectionScreenController extends GetxController {
 
   requestBody({required String isDraft}) {
     List<Map<String, dynamic>> checkListResponse = [];
-    getMaterialInspectionCheckListResponseModel?.miChecklist
-        ?.forEach((element) {
+    getMaterialInspectionCheckListResponseModel?.miChecklist?.forEach((element) {
       checkListResponse.add({
         "mi_checklist_id": element.id,
         "is_pass": element.isPass.toLowerCase() == "yes"
@@ -351,6 +370,21 @@ class MaterialInspectionScreenController extends GetxController {
       base64String = base64Encode(fileBytes);
     }
 
+    /// Overall Image add
+    List overallImageListData = [];
+    overAllImagesList?.forEach((element) {
+      if (!element.contains('http://')) {
+        String base64String = '';
+        File path = File(element);
+        if (path.existsSync()) {
+          List<int> fileBytes = path.readAsBytesSync();
+          base64String = base64Encode(fileBytes);
+        }
+        overallImageListData.add(base64String);
+        update();
+      }
+    });
+
     Map<String, dynamic> body = {
       "isDraft": isDraft,
       "company_name": companyNameController.text.trim(),
@@ -364,14 +398,13 @@ class MaterialInspectionScreenController extends GetxController {
       "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
       "vehicle_no": vehicleNoController.text.trim(),
       "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
-      "date_of_material_received":
-          DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
+      "date_of_material_received": DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
       "batch_no": lotNoController.text.trim(),
       "checklist_data": checkListResponse,
       "overall_remark": overAllRemarkController.text.trim(),
-      "check_by":
-          int.parse(preferences.getString(SharedPreference.userId).toString()),
-      "image": base64String
+      "check_by": int.parse(preferences.getString(SharedPreference.userId).toString()),
+      "image": "", // base64String.isEmpty ? image : base64String
+      if (overallImageListData.isNotEmpty) "image_data": overallImageListData,
     };
     log('body----------- ${body}');
 
@@ -400,16 +433,29 @@ class MaterialInspectionScreenController extends GetxController {
       base64String = base64Encode(fileBytes);
     }
 
+    /// Overall Image add
+    List overallImageListData = [];
+    selectedReport?.imageUrlData?.forEach((element) {
+      if (!element.contains('http://')) {
+        String base64String = '';
+        File path = File(element);
+        if (path.existsSync()) {
+          List<int> fileBytes = path.readAsBytesSync();
+          base64String = base64Encode(fileBytes);
+        }
+        overallImageListData.add(base64String);
+        update();
+      }
+    });
+
     Map<String, dynamic> body = {
       "mi_id": selectedReport?.id,
-      "user_id":
-          int.parse(preferences.getString(SharedPreference.userId).toString()),
+      "user_id": int.parse(preferences.getString(SharedPreference.userId).toString()),
       "is_draft": isDraft,
       "company_name": companyNameController.text.trim(),
       "mir_no": mirNoController.text.trim(),
       "tower_id": int.parse(towerId ?? "${selectedReport?.towerId}"),
-      "project_info_id":
-          int.parse(projectId ?? "${selectedReport?.projectInfoId}"),
+      "project_info_id": int.parse(projectId ?? "${selectedReport?.projectInfoId}"),
       "supplier_name": supplierNameController.text.trim(),
       "project_name": projectNameController.text.trim(),
       "material_description": materialDiscController.text.trim(),
@@ -417,12 +463,13 @@ class MaterialInspectionScreenController extends GetxController {
       "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
       "vehicle_no": vehicleNoController.text.trim(),
       "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
-      "date_of_material_received":
-          DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
+      "date_of_material_received": DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
       "batch_no": lotNoController.text.trim(),
       "checklist_line": checkListResponse,
       "overall_remark": overAllRemarkController.text.trim(),
-      "image": base64String.isEmpty ? image : base64String
+      "image": "", // base64String.isEmpty ? image : base64String
+
+      if (overallImageListData.isNotEmpty) "image_data": overallImageListData,
     };
     log('body----------- ${body}');
 
@@ -498,11 +545,9 @@ class MaterialInspectionScreenController extends GetxController {
     overAllRemarkController.clear();
     image = "";
     dateOfMaterialRecive = DateTime.now();
-    dateOfMaterialReciveController.text =
-        DateFormat("dd-MM-yyyy").format(DateTime.now());
+    dateOfMaterialReciveController.text = DateFormat("dd-MM-yyyy").format(DateTime.now());
     inspectionDate = DateTime.now();
-    inspectionDateController.text =
-        DateFormat("dd-MM-yyyy").format(DateTime.now());
+    inspectionDateController.text = DateFormat("dd-MM-yyyy").format(DateTime.now());
   }
 
   updateImage(String image) {
@@ -525,8 +570,7 @@ class MaterialInspectionScreenController extends GetxController {
         successSnackBar("Success", "Material Inspection Deleted");
         getMaterialInspection();
       } else {
-        errorSnackBar(
-            "Something Went Wrong", successDataResponseModel.message ?? "");
+        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
       }
       _deleteMi = ApiResponse.complete(successDataResponseModel);
     } catch (e) {
@@ -551,8 +595,7 @@ class MaterialInspectionScreenController extends GetxController {
         successSnackBar("Success", "Material Inspection Replicated");
         getMaterialInspection();
       } else {
-        errorSnackBar(
-            "Something Went Wrong", successDataResponseModel.message ?? "");
+        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
       }
       _replicateMi = ApiResponse.complete(successDataResponseModel);
     } catch (e) {
@@ -568,9 +611,7 @@ class MaterialInspectionScreenController extends GetxController {
   /// Capture Image
   capturePhoto({required BuildContext context}) async {
     final ImagePicker picker = ImagePicker();
-    XFile? image = await picker
-        .pickImage(imageQuality: 15, source: ImageSource.camera)
-        .then(
+    XFile? image = await picker.pickImage(imageQuality: 15, source: ImageSource.camera).then(
       (value) {
         if (value != null) {
           return Navigator.push(

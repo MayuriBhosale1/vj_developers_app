@@ -4,13 +4,10 @@
 
 import 'dart:convert';
 
-MaterialInspectionResponseModel materialInspectionResponseModelFromJson(
-        String str) =>
+MaterialInspectionResponseModel materialInspectionResponseModelFromJson(String str) =>
     MaterialInspectionResponseModel.fromJson(json.decode(str));
 
-String materialInspectionResponseModelToJson(
-        MaterialInspectionResponseModel data) =>
-    json.encode(data.toJson());
+String materialInspectionResponseModelToJson(MaterialInspectionResponseModel data) => json.encode(data.toJson());
 
 class MaterialInspectionResponseModel {
   String? status;
@@ -23,12 +20,10 @@ class MaterialInspectionResponseModel {
     this.miData,
   });
 
-  factory MaterialInspectionResponseModel.fromJson(Map<String, dynamic> json) =>
-      MaterialInspectionResponseModel(
+  factory MaterialInspectionResponseModel.fromJson(Map<String, dynamic> json) => MaterialInspectionResponseModel(
         status: json["status"],
         message: json["message"],
-        miData:
-            json["mi_data"] == null ? null : MiData.fromJson(json["mi_data"]),
+        miData: json["mi_data"] == null ? null : MiData.fromJson(json["mi_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -48,14 +43,12 @@ class MiData {
   factory MiData.fromJson(Map<String, dynamic> json) => MiData(
         materialInspection: json["material_inspection"] == null
             ? []
-            : List<MaterialInspection>.from(json["material_inspection"]!
-                .map((x) => MaterialInspection.fromJson(x))),
+            : List<MaterialInspection>.from(json["material_inspection"]!.map((x) => MaterialInspection.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "material_inspection": materialInspection == null
-            ? []
-            : List<dynamic>.from(materialInspection!.map((x) => x.toJson())),
+        "material_inspection":
+            materialInspection == null ? [] : List<dynamic>.from(materialInspection!.map((x) => x.toJson())),
       };
 }
 
@@ -81,32 +74,34 @@ class MaterialInspection {
   int? checkedBy;
   String? status;
   List<LineData>? lineData;
+  List<String>? imageUrlData;
 
-  MaterialInspection(
-      {this.id,
-      this.projectInfoId,
-      this.seqNo,
-      this.title,
-      this.companyName,
-      this.towerId,
-      this.mirNo,
-      this.supplierName,
-      this.materialDesc,
-      this.projectName,
-      this.invoiceNo,
-      this.qualityAsPerChallanInv,
-      this.batchNo,
-      this.vehicleNo,
-      this.dateOfInsp,
-      this.dateOfMaterial,
-      this.remark,
-      this.checkedBy,
-      this.image,
-      this.lineData,
-      this.status});
+  MaterialInspection({
+    this.id,
+    this.projectInfoId,
+    this.seqNo,
+    this.title,
+    this.companyName,
+    this.towerId,
+    this.mirNo,
+    this.supplierName,
+    this.materialDesc,
+    this.projectName,
+    this.invoiceNo,
+    this.qualityAsPerChallanInv,
+    this.batchNo,
+    this.vehicleNo,
+    this.dateOfInsp,
+    this.dateOfMaterial,
+    this.remark,
+    this.checkedBy,
+    this.image,
+    this.lineData,
+    this.status,
+    this.imageUrlData,
+  });
 
-  factory MaterialInspection.fromJson(Map<String, dynamic> json) =>
-      MaterialInspection(
+  factory MaterialInspection.fromJson(Map<String, dynamic> json) => MaterialInspection(
         id: json["id"],
         projectInfoId: json["project_info_id"],
 
@@ -127,12 +122,11 @@ class MaterialInspection {
         dateOfMaterial: json["date_of_material"],
         remark: json["remark"],
         checkedBy: json["checked_by"],
-        image: json["image"],
+        image: json["image"] ?? "",
         status: json["status"] ?? "",
-        lineData: json["line_data"] == null
-            ? []
-            : List<LineData>.from(
-                json["line_data"]!.map((x) => LineData.fromJson(x))),
+        lineData:
+            json["line_data"] == null ? [] : List<LineData>.from(json["line_data"]!.map((x) => LineData.fromJson(x))),
+        imageUrlData: json["image_url_data"] == null ? [] : List<String>.from(json["image_url_data"]!.map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -156,9 +150,8 @@ class MaterialInspection {
         "checked_by": checkedBy,
         "image": image,
         "status": status,
-        "line_data": lineData == null
-            ? []
-            : List<dynamic>.from(lineData!.map((x) => x.toJson())),
+        "line_data": lineData == null ? [] : List<dynamic>.from(lineData!.map((x) => x.toJson())),
+        "image_url_data": imageUrlData == null ? [] : List<dynamic>.from(imageUrlData!.map((x) => x)),
       };
 }
 

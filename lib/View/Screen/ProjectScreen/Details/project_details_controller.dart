@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_tower_checklist_res_model.dart';
-import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 
@@ -16,7 +15,6 @@ class ProjectDetailsController extends GetxController {
   final searchController = TextEditingController();
   bool isFavorite = true;
   NetworkController networkController = Get.put(NetworkController());
-  final dbHelper = DatabaseHelper();
   GetTowerInfoChecklistResponseModel? towerDataRes;
   bool loading = false;
 
@@ -72,7 +70,8 @@ class ProjectDetailsController extends GetxController {
 
   /// API
 
-  ApiResponse _getTowerChecklistResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getTowerChecklistResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getTowerChecklistResponse => _getTowerChecklistResponse;
 
@@ -82,7 +81,8 @@ class ProjectDetailsController extends GetxController {
     try {
       towerDataRes = await ProjectRepo().towerInfoChecklistRepo(body: {
         "checklist_id": checkListId,
-        "user_id": int.parse(preferences.getString(SharedPreference.userId) ?? "0")
+        "user_id":
+            int.parse(preferences.getString(SharedPreference.userId) ?? "0")
       });
       _getTowerChecklistResponse = ApiResponse.complete(towerDataRes);
 

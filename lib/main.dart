@@ -14,10 +14,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await preferences.init();
   OneSignal.initialize("3dbd7654-0443-42a0-b8f1-10f0b4770d8d");
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // SystemChrome.setPreferredOrientations([
+  //   DeviceOrientation.portraitUp,
+  //   DeviceOrientation.portraitDown,
+  // ]);
   OneSignal.Notifications.addClickListener((event) {
     // Get.to(() => const HomeScreen());
     log("NOTIFICATION :::::::::: ${event.notification}");

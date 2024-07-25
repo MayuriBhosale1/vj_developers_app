@@ -24,8 +24,7 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  NotificationController notificationController =
-      Get.put(NotificationController());
+  NotificationController notificationController = Get.put(NotificationController());
   NetworkController networkController = Get.put(NetworkController());
 
   @override
@@ -76,12 +75,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     padding: EdgeInsets.symmetric(horizontal: w * 0.05),
                     child: GetBuilder<NotificationController>(
                       builder: (controller) {
-                        if (controller.getNotificationApiResponse.status ==
-                            Status.LOADING) {
+                        if (controller.getNotificationApiResponse.status == Status.LOADING) {
                           return showCircular();
-                        } else if (controller
-                                .getNotificationApiResponse.status ==
-                            Status.COMPLETE) {
+                        } else if (controller.getNotificationApiResponse.status == Status.COMPLETE) {
                           return Column(
                             children: [
                               // Padding(
@@ -90,7 +86,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                               //   child: SearchAndFilterRow(
                               //     type: TextInputType.text,
                               //     onChanged: (p0) {
-                              //       controller.searchData();
+                              //       controller.searchData(false);
                               //     },
                               //     isFilter: false,
                               //     controller: controller.searchController,
@@ -104,8 +100,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                               ///  Search and Filter worked
                               Padding(
-                                padding:
-                                    EdgeInsets.symmetric(vertical: h * 0.02),
+                                padding: EdgeInsets.symmetric(vertical: h * 0.02),
                                 child: SearchAndFilterRow(
                                   type: TextInputType.text,
                                   onChanged: (p0) {
@@ -115,8 +110,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                   controller: controller.searchController,
                                   hintText: "Search sequence no..",
                                   onTap: () {
-                                    Get.toNamed(
-                                        Routes.notificationFilterScreen);
+                                    Get.toNamed(Routes.notificationFilterScreen);
                                   },
                                 ),
                               ),
@@ -126,45 +120,28 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         child: Text('No Notification!'),
                                       ).paddingOnly(bottom: h * 0.15)
                                     : ListView.builder(
-                                        padding: EdgeInsets.zero
-                                            .copyWith(bottom: h * 0.12),
+                                        padding: EdgeInsets.zero.copyWith(bottom: h * 0.12),
                                         physics: const BouncingScrollPhysics(),
-                                        itemCount: controller
-                                            .searchNotificationData.length,
+                                        itemCount: controller.searchNotificationData.length,
                                         shrinkWrap: true,
                                         itemBuilder: (context, index) {
                                           return GestureDetector(
                                             onTap: () async {
-                                              if (controller
-                                                  .searchNotificationData[index]
-                                                  .redirectId!
-                                                  .isNotEmpty) {
-                                                if (controller
-                                                        .searchNotificationData[
-                                                            index]
-                                                        .detailLine
+                                              if (controller.searchNotificationData[index].redirectId!.isNotEmpty) {
+                                                if (controller.searchNotificationData[index].detailLine
                                                         ?.toLowerCase() ==
                                                     "mi") {
-                                                  Get.toNamed(
-                                                      Routes
-                                                          .updateMaterialInspectionScreen,
-                                                      arguments: {
-                                                        "screen":
-                                                            "notification",
-                                                        "id": controller
-                                                            .searchNotificationData[
-                                                                index]
-                                                            .redirectId
-                                                      });
+                                                  Get.toNamed(Routes.updateMaterialInspectionScreen, arguments: {
+                                                    "screen": "notification",
+                                                    "id": controller.searchNotificationData[index].redirectId
+                                                  });
                                                 } else {
                                                   await Get.toNamed(
                                                     Routes.editActivityScreen,
                                                     arguments: {
                                                       "screen": "notification",
-                                                      "activity_type_id": controller
-                                                          .searchNotificationData[
-                                                              index]
-                                                          .redirectId
+                                                      "activity_type_id":
+                                                          controller.searchNotificationData[index].redirectId
                                                     },
                                                   );
                                                 }
@@ -172,23 +149,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                             },
                                             child: Container(
                                               padding: EdgeInsets.all(w * 0.02),
-                                              margin: EdgeInsets.only(
-                                                  bottom: w * 0.038),
+                                              margin: EdgeInsets.only(bottom: w * 0.038),
                                               decoration: BoxDecoration(
                                                 color: containerColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
+                                                borderRadius: BorderRadius.circular(10),
                                                 border: Border.all(
-                                                  color:
-                                                      const Color(0xffE6E6E6),
+                                                  color: const Color(0xffE6E6E6),
                                                 ),
                                               ),
                                               child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
                                                   Center(
                                                     child: Container(
@@ -196,66 +167,41 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                       width: h * 0.047,
                                                       decoration: BoxDecoration(
                                                         color: appColor,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(10),
+                                                        borderRadius: BorderRadius.circular(10),
                                                       ),
-                                                      child: const Icon(
-                                                          Icons
-                                                              .notifications_none,
-                                                          color: Colors.white),
+                                                      child: const Icon(Icons.notifications_none, color: Colors.white),
                                                     ),
                                                   ),
                                                   (h * 0.01).addWSpace(),
                                                   Expanded(
                                                     child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
                                                         "${controller.searchNotificationData[index].title}"
                                                             .regularRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
+                                                                textOverflow: TextOverflow.ellipsis,
                                                                 fontSize: 14,
                                                                 maxLine: 5,
-                                                                fontColor: Colors
-                                                                    .grey
-                                                                    .shade700),
+                                                                fontColor: Colors.grey.shade700),
                                                         "Sequence Number : ${controller.searchNotificationData[index].seq_no}"
                                                             .regularRobotoTextStyle(
-                                                                fontSize: 14,
-                                                                fontColor: Colors
-                                                                    .grey
-                                                                    .shade700)
+                                                                fontSize: 14, fontColor: Colors.grey.shade700)
                                                       ],
                                                     ),
                                                   ),
                                                   (h * 0.005).addWSpace(),
                                                   Builder(
                                                     builder: (context) {
-                                                      String formattedDateTime = DateFormat(
-                                                              'dd MMM, hh:mm a')
-                                                          .format(DateTime.parse(
+                                                      String formattedDateTime = DateFormat('dd MMM, hh:mm a').format(
+                                                          DateTime.parse(
                                                                   "${controller.searchNotificationData[index].notificationDt}")
-                                                              .add(
-                                                                  const Duration(
-                                                                      hours: 5,
-                                                                      minutes:
-                                                                          30)));
+                                                              .add(const Duration(hours: 5, minutes: 30)));
 
                                                       return Padding(
-                                                        padding:
-                                                            EdgeInsets.only(
-                                                                bottom:
-                                                                    h * 0.025),
+                                                        padding: EdgeInsets.only(bottom: h * 0.025),
                                                         child: formattedDateTime
                                                             .toString()
-                                                            .boldRobotoTextStyle(
-                                                                fontSize: 10,
-                                                                fontColor:
-                                                                    appColor),
+                                                            .boldRobotoTextStyle(fontSize: 10, fontColor: appColor),
                                                       );
                                                     },
                                                   )
@@ -268,9 +214,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                               ),
                             ],
                           );
-                        } else if (controller
-                                .getNotificationApiResponse.status ==
-                            Status.ERROR) {
+                        } else if (controller.getNotificationApiResponse.status == Status.ERROR) {
                           return const Center(
                             child: Text('Server Error'),
                           );

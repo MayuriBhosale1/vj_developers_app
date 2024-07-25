@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/project_details_res_model.dart';
-import 'package:vj_developers_app/SQL/sqflite_database_helper.dart';
 import 'package:vj_developers_app/View/Controller/network_controller.dart';
 
 class ProjectCheckListController extends GetxController {
@@ -14,7 +13,6 @@ class ProjectCheckListController extends GetxController {
   NetworkController networkController = Get.put(NetworkController());
   ProjectDetailsResponseModel? projectDetailsRes;
   bool loading = false;
-  final dbHelper = DatabaseHelper();
 
   // fetchSqlData() async {
   //   loading = true;
@@ -61,7 +59,8 @@ class ProjectCheckListController extends GetxController {
 
   /// API
 
-  ApiResponse _projectDetailsResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _projectDetailsResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get projectDetailsResponse => _projectDetailsResponse;
 
@@ -69,7 +68,8 @@ class ProjectCheckListController extends GetxController {
     _projectDetailsResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      projectDetailsRes = await ProjectRepo().projectDetailsRepo(body: {"project_id": projectId});
+      projectDetailsRes = await ProjectRepo()
+          .projectDetailsRepo(body: {"project_id": projectId});
       _projectDetailsResponse = ApiResponse.complete(projectDetailsRes);
       log("_projectDetailsResponse==>$projectDetailsRes");
     } catch (e) {

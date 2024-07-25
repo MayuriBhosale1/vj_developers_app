@@ -1,12 +1,20 @@
+import 'dart:convert';
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/notification_repo.dart';
+import 'package:vj_developers_app/Api/Repo/project_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/get_tower_checklist_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/notification_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/project_details_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/project_screen_res_model.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen_controller.dart';
 
 class NotificationController extends GetxController {
+  HomeScreenController homeScreenController = Get.find();
+
   /// GET NOTIFICATION
   List<NotificationData> notificationData = [];
   List<NotificationData> searchNotificationData = [];
@@ -17,8 +25,24 @@ class NotificationController extends GetxController {
   int selectInspection = 0;
   int selectStatus = 0;
 
-  /// SELECTION Inspections
+  List<ProjectDetails> projectList = [];
+  ProjectDetails? selectedProject;
 
+  List<TowerData> towerList = [];
+  TowerData? selectedTower;
+
+  ProjectDetailsResponseModel? projectDetailsRes;
+  GetTowerInfoChecklistResponseModel? towerDataRes;
+
+  List checklistStatusList = [
+    "Draft",
+    "Submit",
+    "Checked",
+    "Approved",
+  ];
+  String selectedCheckListStatus = '';
+
+  /// SELECTION Inspections
   selectInspections(int index) {
     selectInspection = index;
     update();
@@ -35,31 +59,183 @@ class NotificationController extends GetxController {
     selectInspection = 0;
     selectStatus = 0;
     searchController.clear();
-    notificationFilterData = [];
+    selectedProject = null;
+    selectedTower = null;
+    towerList = [];
+    selectedCheckListStatus = '';
     searchNotificationData = notificationData;
+    notificationFilterData = [];
     update();
   }
 
   /// APPLY FILTER
   applyFilter() {
+    final temp = notificationData;
+    searchController.clear();
     searchNotificationData = [];
     notificationFilterData = [];
-    searchController.clear();
-    for (var element in notificationData) {
-      if (element.detailLine
-          .toString()
-          .toLowerCase()
-          .contains(selectInspection == 1 ? "mi" : 'wi')) {
+
+    for (var element in temp) {
+      if (element.detailLine == (selectInspection == 1 ? "mi" : 'wi')) {
         searchNotificationData.add(element);
         notificationFilterData.add(element);
       }
     }
     update();
+    log('searchNotificationData----------11- ${searchNotificationData.length}');
+
+    /// select Project
+
+    if (selectedProject != null) {
+      List<NotificationData> projectList = searchNotificationData;
+      update();
+      log('projectList----------- ${projectList.length}');
+      log('projectList----------- ${projectList[0].projectId}');
+
+      searchNotificationData = [];
+      notificationFilterData = [];
+      for (var element in projectList) {
+        if ((element.projectId!.isNotEmpty ? int.parse("${element.projectId}") : element.projectId) ==
+            selectedProject?.projectId) {
+          searchNotificationData.add(element);
+          notificationFilterData.add(element);
+        }
+      }
+      update();
+    }
+    log('searchNotificationData----------22- ${searchNotificationData.length}');
+
+    /// select Tower
+
+    if (selectedTower != null) {
+      List<NotificationData> towerList = searchNotificationData;
+      update();
+      searchNotificationData = [];
+      notificationFilterData = [];
+      for (var element in towerList) {
+        if ((element.towerId!.isNotEmpty ? int.parse("${element.towerId}") : element.towerId) ==
+            selectedTower?.towerId) {
+          searchNotificationData.add(element);
+          notificationFilterData.add(element);
+        }
+      }
+      update();
+    }
+    log('searchNotificationData----------33- ${searchNotificationData.length}');
+
+    /// select CheckList Status
+
+    if (selectedCheckListStatus != '') {
+      List<NotificationData> checkList = searchNotificationData;
+      update();
+      searchNotificationData = [];
+      notificationFilterData = [];
+      for (var element in checkList) {
+        if (element.checklistStatus == selectedCheckListStatus.toLowerCase()) {
+          searchNotificationData.add(element);
+          notificationFilterData.add(element);
+        }
+      }
+      update();
+    }
+    log('searchNotificationData----------44- ${searchNotificationData.length}');
+
     Get.back();
   }
 
-  ApiResponse _getNotificationApiResponse =
-      ApiResponse.initial(message: 'Initialization');
+  getProjectData() {
+    if (homeScreenController.projectData.isNotEmpty) {
+      print("**TRUE**DATA::::${json.encode(homeScreenController.projectData)}");
+      projectList = homeScreenController.projectData;
+    } else {
+      log("**FALSE");
+      homeScreenController
+          .getAssignedProjectController()
+          .then((value) => projectList = homeScreenController.projectData);
+    }
+  }
+
+  selectProject(int id) async {
+    for (var element in projectList) {
+      if (element.projectId == id) {
+        selectedProject = element;
+      }
+    }
+    update();
+
+    await projectDetailsContro();
+  }
+
+  selectTower(int id) async {
+    for (var element in towerList) {
+      if (element.towerId == id) {
+        selectedTower = element;
+      }
+    }
+    update();
+  }
+
+  selectCheckListStatus(String value) async {
+    for (var element in checklistStatusList) {
+      if (element == value) {
+        selectedCheckListStatus = element;
+      }
+    }
+    update();
+  }
+
+  searchData() {
+    if (notificationFilterData.isNotEmpty) {
+      if (searchController.text.isNotEmpty) {
+        searchNotificationData = [];
+        for (var element in notificationFilterData) {
+          if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+            searchNotificationData.add(element);
+          }
+        }
+      } else {}
+    } else {
+      if (searchController.text.isNotEmpty) {
+        searchNotificationData = [];
+        for (var element in notificationData) {
+          if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+            searchNotificationData.add(element);
+          }
+        }
+      }
+    }
+    update();
+  }
+
+  // searchData(bool val) {
+  //   if (searchController.text.isNotEmpty) {
+  //     searchNotificationData = [];
+  //
+  //     if (notificationFilterData.isEmpty) {
+  //       for (var element in notificationData) {
+  //         if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+  //           searchNotificationData.add(element);
+  //         }
+  //       }
+  //     } else {
+  //       for (var element in notificationFilterData) {
+  //         if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+  //           searchNotificationData.add(element);
+  //         }
+  //       }
+  //     }
+  //   } else {
+  //     searchNotificationData = notificationData;
+  //   }
+  //   update();
+  //   // if (val) {
+  //   //   applyFilter();
+  //   // }
+  // }
+
+  /// API
+
+  ApiResponse _getNotificationApiResponse = ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getNotificationApiResponse => _getNotificationApiResponse;
 
@@ -69,8 +245,7 @@ class NotificationController extends GetxController {
     _getNotificationApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      NotificationResModel response =
-          await NotificationRepo().getNotificationRepo();
+      NotificationResModel response = await NotificationRepo().getNotificationRepo();
       _getNotificationApiResponse = ApiResponse.complete(response);
       notificationData = response.notificationData!;
       searchNotificationData = notificationData;
@@ -82,30 +257,72 @@ class NotificationController extends GetxController {
     update();
   }
 
-  searchData() {
-    if (searchController.text.isNotEmpty) {
-      searchNotificationData = [];
-      if (notificationFilterData.isEmpty) {
-        for (var element in notificationData) {
-          if (element.seq_no
-              .toString()
-              .toLowerCase()
-              .contains(searchController.text.toString().toLowerCase())) {
-            searchNotificationData.add(element);
-          }
+  /// API
+
+  ApiResponse _projectDetailsResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get projectDetailsResponse => _projectDetailsResponse;
+
+  Future<dynamic> projectDetailsContro() async {
+    _projectDetailsResponse = ApiResponse.loading(message: 'Loading');
+    update();
+    try {
+      projectDetailsRes = await ProjectRepo().projectDetailsRepo(body: {"project_id": selectedProject?.projectId ?? 0});
+      _projectDetailsResponse = ApiResponse.complete(projectDetailsRes);
+      update();
+
+      /// get Tower List API
+      await getTowerChecklistController();
+      log("_projectDetailsResponse=11=>$projectDetailsRes");
+    } catch (e) {
+      _projectDetailsResponse = ApiResponse.error(message: e.toString());
+      log("_projectDetailsResponse=ERROR=11=>$e");
+    }
+    update();
+  }
+
+  /// API
+
+  ApiResponse _getTowerChecklistResponse = ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getTowerChecklistResponse => _getTowerChecklistResponse;
+
+  Future<dynamic> getTowerChecklistController() async {
+    _getTowerChecklistResponse = ApiResponse.loading(message: 'Loading');
+    update();
+    int? checklistId;
+
+    projectDetailsRes?.projectData?.checklistData?.forEach((element) {
+      if (selectInspection == 1) {
+        if (element.name!.contains("Material Inspection")) {
+          checklistId = element.checklistId;
+          update();
         }
       } else {
-        for (var element in notificationFilterData) {
-          if (element.seq_no
-              .toString()
-              .toLowerCase()
-              .contains(searchController.text.toString().toLowerCase())) {
-            searchNotificationData.add(element);
-          }
+        if (element.name!.contains("Work Inspection")) {
+          checklistId = element.checklistId;
+          update();
         }
       }
-    } else {
-      searchNotificationData = notificationData;
+    });
+
+    try {
+      towerDataRes = await ProjectRepo().towerInfoChecklistRepo(body: {
+        "checklist_id": checklistId ?? 0,
+        "user_id": int.parse(preferences.getString(SharedPreference.userId) ?? "0")
+      });
+      _getTowerChecklistResponse = ApiResponse.complete(towerDataRes);
+
+      log("_getTowerChecklistResponse=11=>$towerDataRes");
+
+      if (towerDataRes?.status == "SUCCESS" && towerDataRes?.projectData != null) {
+        towerList = towerDataRes?.projectData?.towerData ?? [];
+        update();
+        log('towerList--2323--------- ${towerList}');
+      }
+    } catch (e) {
+      _getTowerChecklistResponse = ApiResponse.error(message: e.toString());
+      log("_getTowerChecklistResponse=ERROR=11=>$e");
     }
     update();
   }
