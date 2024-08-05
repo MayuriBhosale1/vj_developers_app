@@ -238,18 +238,16 @@ class EditActivityController extends GetxController {
   ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
 
   Future<dynamic> uploadCheckListController({required String isDraft}) async {
-    if (activityData?.lineData
-            ?.any((element) => element.controller.text.isEmpty && (element.value == "No" || element.value == "no")) ==
-        true) {
-      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
-      log('Hello description validation');
+    if (activityData?.lineData?.any((element) => (element.value == "No" || element.value == "no")) == true) {
+      errorSnackBar("Alert !", 'You can not Submit this checklist because You Selected "No" checkpoints');
     } else if (activityData?.lineData
             ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
-    } else if (preferences.getString(SharedPreference.userType) == "maker" &&
-        (activityData?.overallImagesList!.isEmpty)!) {
+    } else if ((activityData?.overallImagesList!.isEmpty)!) {
       errorSnackBar("Required Field", "Please enter at least one Overall image");
+    } else if (activityData!.controller.text.toString().trim().isEmpty) {
+      errorSnackBar("Required Field", "Please enter Overall Remark");
     } else {
       _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
@@ -473,6 +471,10 @@ class EditActivityController extends GetxController {
             ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
+    } else if ((activityData?.overallImagesList!.isEmpty)!) {
+      errorSnackBar("Required Field", "Please enter at least one Overall image");
+    } else if (activityData!.controller.text.toString().trim().isEmpty) {
+      errorSnackBar("Required Field", "Please enter Overall Remark");
     } else {
       _rejectDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();

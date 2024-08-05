@@ -18,8 +18,7 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  ProfileScreenController profileScreenController =
-      Get.put(ProfileScreenController());
+  ProfileScreenController profileScreenController = Get.put(ProfileScreenController());
 
   @override
   Widget build(BuildContext context) {
@@ -54,25 +53,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 },
                 position: PopupMenuPosition.under,
                 itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-                  if (preferences.getString(SharedPreference.userType) ==
-                      "maker")
-                    PopupMenuItem(
-                      value: 1,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.lock_open,
-                            color: Colors.black,
-                            size: Responsive.isTablet(context)
-                                ? h * 0.031
-                                : h * 0.025,
-                          ),
-                          (w * 0.03).addWSpace(),
-                          "Change Password".regularRobotoTextStyle(
-                              fontSize: 16, fontColor: Colors.grey.shade600),
-                        ],
-                      ),
+                  PopupMenuItem(
+                    value: 1,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.lock_open,
+                          color: Colors.black,
+                          size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
+                        ),
+                        (w * 0.03).addWSpace(),
+                        "Change Password".regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
+                      ],
                     ),
+                  ),
                   PopupMenuItem(
                     value: 2,
                     child: Row(
@@ -80,13 +74,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Icon(
                           Icons.exit_to_app,
                           color: Colors.black,
-                          size: Responsive.isTablet(context)
-                              ? h * 0.031
-                              : h * 0.025,
+                          size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                         ),
                         (w * 0.03).addWSpace(),
-                        "Logout".regularRobotoTextStyle(
-                            fontSize: 16, fontColor: Colors.grey.shade600),
+                        "Logout".regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
                       ],
                     ),
                   ),
@@ -137,24 +128,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ListTile(
                             leading: Icon(
                               Icons.account_circle_outlined,
-                              size: Responsive.isTablet(context)
-                                  ? h * 0.031
-                                  : h * 0.025,
+                              size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                             ),
                             title: SizedBox(
                                 width: w * 0.058,
                                 child: Align(
                                   alignment: Alignment.centerLeft,
-                                  child: "Name".regularRobotoTextStyle(
-                                      fontSize: 18,
-                                      fontColor: Colors.grey.shade600),
+                                  child: "Name".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                                 )),
                             trailing: SizedBox(
                               width: w * 0.4,
                               child: Align(
                                 alignment: Alignment.centerRight,
-                                child: (controller.profileData?.name ?? '')
-                                    .boldRobotoTextStyle(fontSize: 18),
+                                child: (controller.profileData?.name ?? '').boldRobotoTextStyle(fontSize: 18),
                               ),
                             ),
                           ),
@@ -162,41 +148,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ListTile(
                             leading: Icon(
                               Icons.switch_account_outlined,
-                              size: Responsive.isTablet(context)
-                                  ? h * 0.031
-                                  : h * 0.025,
+                              size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                             ),
-                            title: "Username".regularRobotoTextStyle(
-                                fontSize: 18, fontColor: Colors.grey.shade600),
+                            title: "Username".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                             trailing: SizedBox(
                                 width: w * 0.4,
                                 child: Align(
                                     alignment: Alignment.centerRight,
-                                    child: (controller.profileData?.username ??
-                                            "")
-                                        .boldRobotoTextStyle(fontSize: 18))),
+                                    child: (controller.profileData?.username ?? "").boldRobotoTextStyle(fontSize: 18))),
                           ),
                           const Divider(),
                           ListTile(
                             leading: Icon(
                               Icons.badge,
-                              size: Responsive.isTablet(context)
-                                  ? h * 0.031
-                                  : h * 0.025,
+                              size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                             ),
                             title: SizedBox(
                               width: w * 0.2,
-                              child: "User type".regularRobotoTextStyle(
-                                  fontSize: 18,
-                                  fontColor: Colors.grey.shade600),
+                              child: "User type".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                             ),
                             trailing: SizedBox(
                                 width: w * 0.4,
                                 child: Align(
                                     alignment: Alignment.centerRight,
-                                    child: (controller.profileData?.userType ??
-                                            "")
-                                        .boldRobotoTextStyle(fontSize: 18))),
+                                    child: (controller.profileData?.userType ?? "").boldRobotoTextStyle(fontSize: 18))),
                           ),
                           (h * 0.01).addHSpace(),
 

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +49,6 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
             return showCircular();
           } else {
             double per = double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
-
             return Scaffold(
               backgroundColor: backGroundColor,
               appBar: AppBarWidget(
@@ -89,7 +87,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                     children: [
                                       (controller.constData?.flatFloorName?.isNotEmpty ?? false
                                               ? controller.constData?.flatFloorName ?? ""
-                                              : controller.activityData?.flooName)
+                                              : controller.activityData?.flooName != "false"
+                                                  ? controller.activityData?.flooName
+                                                  : controller.activityData?.flatName)
                                           .toString()
                                           .boldRobotoTextStyle(fontSize: 25),
                                       (h * 0.005).addHSpace(),
@@ -165,7 +165,6 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                             (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
                                                 ? controller.savedLineData[index]
                                                 : controller.activityData?.lineData?[index];
-                                        log('controller.activityData?.wiStatus----------- ${controller.activityData?.wiStatus}');
 
                                         return Container(
                                           decoration: BoxDecoration(
@@ -331,7 +330,24 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                                 /// COMMENT TEXT FILED
 
-                                                commentTextField(controller, index, w, h, true),
+                                                commentTextField(
+                                                  controller,
+                                                  index,
+                                                  w,
+                                                  h,
+                                                  ((preferences.getString(SharedPreference.userType).toString() ==
+                                                                  "maker" &&
+                                                              controller.activityData?.wiStatus == "checker_reject") ||
+                                                          (preferences
+                                                                          .getString(SharedPreference.userType)
+                                                                          .toString() ==
+                                                                      "checker" &&
+                                                                  controller.activityData?.wiStatus ==
+                                                                      "approver_reject") ==
+                                                              true
+                                                      ? false
+                                                      : true),
+                                                ),
 
                                                 /// IMAGE GRID VIEW
 

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -480,13 +482,15 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                               child: Row(
                                                                 children: [
                                                                   CircleAvatar(
-                                                                    backgroundColor:
-                                                                        controller.checklistData?[index].color == 'red'
-                                                                            ? redColor
-                                                                            : controller.checklistData?[index].color ==
-                                                                                    'green'
-                                                                                ? greenColor
-                                                                                : orangeColor,
+                                                                    backgroundColor: res.checklistData
+                                                                                ?.listChecklistData?[index].color ==
+                                                                            'red'
+                                                                        ? redColor
+                                                                        : res.checklistData?.listChecklistData?[index]
+                                                                                    .color ==
+                                                                                'green'
+                                                                            ? greenColor
+                                                                            : orangeColor,
                                                                     radius: 7,
                                                                   ),
                                                                   (w * 0.03).addWSpace(),

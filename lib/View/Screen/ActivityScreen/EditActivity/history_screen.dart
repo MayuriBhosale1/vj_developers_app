@@ -76,7 +76,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                             .toString()
                                             .regularBarlowTextStyle(
                                                 fontSize: 16, maxLine: 10, textOverflow: TextOverflow.ellipsis),
-                                        if (controller.history[index].isPass.toString().toLowerCase() == "no") ...[
+                                        if (controller.history[index].isPass.toString().toLowerCase() == "no" ||
+                                            controller.history[index].imageList.isNotEmpty) ...[
                                           (h * 0.015).addHSpace(),
                                           AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
                                           (h * 0.015).addHSpace(),

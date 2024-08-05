@@ -207,34 +207,39 @@ class MaterialInspectionScreenController extends GetxController {
   ApiResponse get updateMiResponse => _updateMiResponse;
 
   Future<void> updateMi({required String isDraft}) async {
-    _updateMiResponse = ApiResponse.loading(message: 'Loading');
-    update();
-    log('isDraft----------updateMi- ${isDraft}');
+    if (selectedReportCheckListData.any((element) => (element.isPass == "No" || element.isPass == "no")) == true) {
+      errorSnackBar("Alert !", 'You can not Submit this checklist because You Selected "No" checkpoints');
+    } else if (selectedReportCheckListData.any((element) => element.controller.text.isEmpty) == true) {
+      errorSnackBar("Required Field", "Please enter description");
+    } else {
+      _updateMiResponse = ApiResponse.loading(message: 'Loading');
+      update();
 
-    try {
-      log('requestUpdateBody----------- ${jsonEncode(requestUpdateBody(isDraft: isDraft))}');
+      try {
+        log('requestUpdateBody----------- ${jsonEncode(requestUpdateBody(isDraft: isDraft))}');
 
-      SuccessDataResponseModel successDataResponseModel =
-          await ProjectRepo().updateMaterialRepo(body: requestUpdateBody(isDraft: isDraft));
-      log('successDataResponseModel----------- ${successDataResponseModel.toJson()}');
+        SuccessDataResponseModel successDataResponseModel =
+            await ProjectRepo().updateMaterialRepo(body: requestUpdateBody(isDraft: isDraft));
+        log('successDataResponseModel----------- ${successDataResponseModel.toJson()}');
 
-      if (successDataResponseModel.status == "SUCCESS" || successDataResponseModel.status == "success") {
-        Get.back();
-        successSnackBar("Success", "Material Inspection Updated");
-        if (screen == 'notification') {
-          getMaterialInspection(towerIds: false, miIds: miId);
+        if (successDataResponseModel.status == "SUCCESS" || successDataResponseModel.status == "success") {
+          Get.back();
+          successSnackBar("Success", "Material Inspection Updated");
+          if (screen == 'notification') {
+            getMaterialInspection(towerIds: false, miIds: miId);
+          } else {
+            getMaterialInspection();
+          }
         } else {
-          getMaterialInspection();
+          errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
         }
-      } else {
-        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
+        _updateMiResponse = ApiResponse.complete(successDataResponseModel);
+      } catch (e) {
+        _updateMiResponse = ApiResponse.error(message: e.toString());
+        log("Update Mi Response Error=>$e");
       }
-      _updateMiResponse = ApiResponse.complete(successDataResponseModel);
-    } catch (e) {
-      _updateMiResponse = ApiResponse.error(message: e.toString());
-      log("Update Mi Response Error=>$e");
+      update();
     }
-    update();
   }
 
   /// Reject Material Inspection
@@ -243,29 +248,130 @@ class MaterialInspectionScreenController extends GetxController {
   ApiResponse get rejectMiResponse => _rejectMiResponse;
 
   Future<void> rejectMi({required String isDraft}) async {
-    _rejectMiResponse = ApiResponse.loading(message: 'Loading');
-    update();
-    try {
-      SuccessDataResponseModel successDataResponseModel =
-          await ProjectRepo().rejectMakerRepo(body: requestUpdateBody(isDraft: isDraft));
-      if (successDataResponseModel.status == "SUCCESS") {
-        Get.back();
-        successSnackBar("Success", "Material Inspection Rejected");
-        if (screen == 'notification') {
-          getMaterialInspection(towerIds: false, miIds: miId);
-        } else {
-          getMaterialInspection();
-        }
-      } else {
-        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
-      }
-      _rejectMiResponse = ApiResponse.complete(successDataResponseModel);
-    } catch (e) {
-      _rejectMiResponse = ApiResponse.error(message: e.toString());
-      log("Reject Mi Response Error=>$e");
+    int? con = selectedReportCheckListData.indexWhere((element) => (element.isPass.toLowerCase() == "no"));
+
+    if (con < 0) {
+      errorSnackBar("Alert !", 'You can not reject or sent back this checklist because not any points select as "No"');
+      return;
     }
-    update();
+
+    if (selectedReportCheckListData
+            .any((element) => element.controller.text.isEmpty && (element.isPass == "No" || element.isPass == "no")) ==
+        true) {
+      errorSnackBar("Required Field", "Please enter description for 'No' selected checkpoints");
+      log('Hello description validation');
+    } else if (selectedReportCheckListData.any((element) => element.controller.text.isEmpty) == true) {
+      errorSnackBar("Required Field", "Please enter description");
+    } else {
+      log("SUBMITTED");
+      List<Map<String, dynamic>> checkListResponse = [];
+      for (var element in selectedReportCheckListData) {
+        checkListResponse.add({
+          "mi_checklist_id": element.checklistId,
+          "is_pass": element.isPass.toLowerCase() == "yes"
+              ? 'yes'
+              : element.isPass.toLowerCase() == "no"
+                  ? 'no'
+                  : 'na',
+          "remark": element.controller.text.trim(),
+          "line_id": element.id
+        });
+      }
+      String base64String = "";
+
+      if (!image.contains("http://") && image.isNotEmpty) {
+        File path = File(image);
+        List<int> fileBytes = path.readAsBytesSync();
+        base64String = base64Encode(fileBytes);
+      }
+
+      /// Overall Image add
+      List overallImageListData = [];
+      selectedReport?.imageUrlData?.forEach((element) {
+        if (!element.contains('http://')) {
+          String base64String = '';
+          File path = File(element);
+          if (path.existsSync()) {
+            List<int> fileBytes = path.readAsBytesSync();
+            base64String = base64Encode(fileBytes);
+          }
+          overallImageListData.add(base64String);
+          update();
+        }
+      });
+
+      Map<String, dynamic> body = {
+        "mi_id": selectedReport?.id,
+        "user_id": int.parse(preferences.getString(SharedPreference.userId).toString()),
+        "is_draft": isDraft,
+        "company_name": companyNameController.text.trim(),
+        "mir_no": mirNoController.text.trim(),
+        "tower_id": int.parse(towerId ?? "${selectedReport?.towerId}"),
+        "project_info_id": int.parse(projectId ?? "${selectedReport?.projectInfoId}"),
+        "supplier_name": supplierNameController.text.trim(),
+        "project_name": projectNameController.text.trim(),
+        "material_description": materialDiscController.text.trim(),
+        "invoice_no": invoiceNoController.text.trim(),
+        "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
+        "vehicle_no": vehicleNoController.text.trim(),
+        "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
+        "date_of_material_received": DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
+        "batch_no": lotNoController.text.trim(),
+        "checklist_line": checkListResponse,
+        "overall_remark": overAllRemarkController.text.trim(),
+        "image": "", // base64String.isEmpty ? image : base64String
+
+        if (overallImageListData.isNotEmpty) "image_data": overallImageListData,
+      };
+      log('body-------REJECT MI---- ${body}');
+
+      _rejectMiResponse = ApiResponse.loading(message: 'Loading');
+      update();
+      try {
+        SuccessDataResponseModel successDataResponseModel = await ProjectRepo().rejectMakerRepo(body: body);
+        if (successDataResponseModel.status == "SUCCESS") {
+          Get.back();
+          successSnackBar("Success", "Material Inspection Rejected");
+          if (screen == 'notification') {
+            getMaterialInspection(towerIds: false, miIds: miId);
+          } else {
+            getMaterialInspection();
+          }
+        } else {
+          errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
+        }
+        _rejectMiResponse = ApiResponse.complete(successDataResponseModel);
+      } catch (e) {
+        _rejectMiResponse = ApiResponse.error(message: e.toString());
+        log("Reject Mi Response Error=>$e");
+      }
+      update();
+    }
   }
+  // Future<void> rejectMi({required String isDraft}) async {
+  //   _rejectMiResponse = ApiResponse.loading(message: 'Loading');
+  //   update();
+  //   try {
+  //     SuccessDataResponseModel successDataResponseModel =
+  //         await ProjectRepo().rejectMakerRepo(body: requestUpdateBody(isDraft: isDraft));
+  //     if (successDataResponseModel.status == "SUCCESS") {
+  //       Get.back();
+  //       successSnackBar("Success", "Material Inspection Rejected");
+  //       if (screen == 'notification') {
+  //         getMaterialInspection(towerIds: false, miIds: miId);
+  //       } else {
+  //         getMaterialInspection();
+  //       }
+  //     } else {
+  //       errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
+  //     }
+  //     _rejectMiResponse = ApiResponse.complete(successDataResponseModel);
+  //   } catch (e) {
+  //     _rejectMiResponse = ApiResponse.error(message: e.toString());
+  //     log("Reject Mi Response Error=>$e");
+  //   }
+  //   update();
+  // }
 
   changeDropDownValue(
     int index,

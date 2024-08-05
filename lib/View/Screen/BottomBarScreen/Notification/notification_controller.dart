@@ -42,6 +42,8 @@ class NotificationController extends GetxController {
   ];
   String selectedCheckListStatus = '';
 
+  bool isFilterApply = false;
+
   /// SELECTION Inspections
   selectInspections(int index) {
     selectInspection = index;
@@ -56,6 +58,7 @@ class NotificationController extends GetxController {
 
   /// CLEAR FILTER
   clearFilter() {
+    isFilterApply = false;
     selectInspection = 0;
     selectStatus = 0;
     searchController.clear();
@@ -70,6 +73,7 @@ class NotificationController extends GetxController {
 
   /// APPLY FILTER
   applyFilter() {
+    isFilterApply = true;
     final temp = notificationData;
     searchController.clear();
     searchNotificationData = [];
@@ -82,15 +86,12 @@ class NotificationController extends GetxController {
       }
     }
     update();
-    log('searchNotificationData----------11- ${searchNotificationData.length}');
 
     /// select Project
 
     if (selectedProject != null) {
       List<NotificationData> projectList = searchNotificationData;
       update();
-      log('projectList----------- ${projectList.length}');
-      log('projectList----------- ${projectList[0].projectId}');
 
       searchNotificationData = [];
       notificationFilterData = [];
@@ -103,7 +104,6 @@ class NotificationController extends GetxController {
       }
       update();
     }
-    log('searchNotificationData----------22- ${searchNotificationData.length}');
 
     /// select Tower
 
@@ -121,7 +121,6 @@ class NotificationController extends GetxController {
       }
       update();
     }
-    log('searchNotificationData----------33- ${searchNotificationData.length}');
 
     /// select CheckList Status
 
@@ -138,17 +137,14 @@ class NotificationController extends GetxController {
       }
       update();
     }
-    log('searchNotificationData----------44- ${searchNotificationData.length}');
 
     Get.back();
   }
 
   getProjectData() {
     if (homeScreenController.projectData.isNotEmpty) {
-      print("**TRUE**DATA::::${json.encode(homeScreenController.projectData)}");
       projectList = homeScreenController.projectData;
     } else {
-      log("**FALSE");
       homeScreenController
           .getAssignedProjectController()
           .then((value) => projectList = homeScreenController.projectData);
@@ -196,10 +192,12 @@ class NotificationController extends GetxController {
       } else {}
     } else {
       if (searchController.text.isNotEmpty) {
-        searchNotificationData = [];
-        for (var element in notificationData) {
-          if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
-            searchNotificationData.add(element);
+        if (isFilterApply == false) {
+          searchNotificationData = [];
+          for (var element in notificationData) {
+            if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+              searchNotificationData.add(element);
+            }
           }
         }
       }
