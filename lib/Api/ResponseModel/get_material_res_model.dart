@@ -121,7 +121,7 @@ class MaterialInspection {
         dateOfInsp: json["date_of_insp"],
         dateOfMaterial: json["date_of_material"],
         remark: json["remark"],
-        checkedBy: json["checked_by"],
+        checkedBy: json["checked_by"] == "" ? 0 : json["checked_by"],
         image: json["image"] ?? "",
         status: json["status"] ?? "",
         lineData:

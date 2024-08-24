@@ -35,6 +35,7 @@ class EditActivityController extends GetxController {
   bool imageSaver = false;
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
   List<History> history = [];
+
   // List overallImageList = [];
 
   ActivityDetailsController activityDetailsController = Get.put(ActivityDetailsController());
@@ -241,7 +242,7 @@ class EditActivityController extends GetxController {
     if (activityData?.lineData?.any((element) => (element.value == "No" || element.value == "no")) == true) {
       errorSnackBar("Alert !", 'You can not Submit this checklist because You Selected "No" checkpoints');
     } else if (activityData?.lineData
-            ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
+            ?.any((element) => element.imageList.isNotEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
     } else if ((activityData?.overallImagesList!.isEmpty)!) {
@@ -249,6 +250,15 @@ class EditActivityController extends GetxController {
     } else if (activityData!.controller.text.toString().trim().isEmpty) {
       errorSnackBar("Required Field", "Please enter Overall Remark");
     } else {
+      if (activityData!.lineData!.any((element) => element.history!.isNotEmpty)) {
+        if (activityData?.lineData?.any((element) =>
+                element.history?.first.isPass?.toLowerCase() == "no" &&
+                !element.imageList.any((element1) => !element1.contains('http://'))) ==
+            true) {
+          errorSnackBar("Required Field", "Please enter at least one image for recently 'Yes' selected checkpoints");
+          return;
+        }
+      }
       _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
       List<Map<String, dynamic>> checkListData = [];
@@ -332,122 +342,6 @@ class EditActivityController extends GetxController {
     }
   }
 
-  /// OLD CODE
-  // /// UPLOAD DATA
-  //
-  // ApiResponse _uploadDataApiResponse =
-  //     ApiResponse.initial(message: 'Initialization');
-  //
-  // ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
-  //
-  // Future<dynamic> uploadCheckListController({required String isDraft}) async {
-  //   if (activityData?.lineData?.any((element) =>
-  //           element.controller.text.isEmpty &&
-  //           (element.value == "No" || element.value == "no")) ==
-  //       true) {
-  //     errorSnackBar("Required Field",
-  //         "Please enter description for 'No' selected checkpoints");
-  //     log('Hello description validation');
-  //   } else if (activityData?.lineData?.any((element) =>
-  //           element.imageList.isEmpty &&
-  //           (element.value == "No" || element.value == "no")) ==
-  //       true) {
-  //     errorSnackBar("Required Field",
-  //         "Please enter at least one image for 'No' selected checkpoints");
-  //   } else
-  //
-  //
-  //   {
-  //     _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
-  //     update();
-  //     List<Map<String, dynamic>> checkListData = [];
-  //
-  //     activityData?.lineData?.forEach((element) {
-  //       element.imageData = [];
-  //       for (var element1 in element.imageList) {
-  //         if (!element1.contains('http://')) {
-  //           String base64String = '';
-  //           File path = File(element1);
-  //           if (path.existsSync()) {
-  //             List<int> fileBytes = path.readAsBytesSync();
-  //             base64String = base64Encode(fileBytes);
-  //           }
-  //           element.imageData.add(base64String);
-  //         }
-  //       }
-  //
-  //       checkListData.add(
-  //         {
-  //           "line_id": element.lineId,
-  //           "is_pass": element.value.toLowerCase() == "yes"
-  //               ? 'yes'
-  //               : element.value.toLowerCase() == "no"
-  //                   ? 'no'
-  //                   : 'nop',
-  //           if (element.value.toLowerCase() == "no")
-  //             "reason": element.controller.text,
-  //           if (element.value.toLowerCase() == "yes" &&
-  //               element.controller.text.isNotEmpty)
-  //             "reason": element.controller.text,
-  //           if (element.value.toLowerCase() == "no")
-  //             "image_data": element.imageData,
-  //           if (element.value.toLowerCase() == "yes" &&
-  //               element.imageData.isNotEmpty &&
-  //               element.imageData.contains('http://'))
-  //             "image_data": element.imageData,
-  //         },
-  //       );
-  //     });
-  //
-  //     /// Overall Image add
-  //     List overallImageListData = [];
-  //     activityData?.overallImagesList?.forEach((element) {
-  //       if (!element.contains('http://')) {
-  //         String base64String = '';
-  //         File path = File(element);
-  //         if (path.existsSync()) {
-  //           List<int> fileBytes = path.readAsBytesSync();
-  //           base64String = base64Encode(fileBytes);
-  //         }
-  //         overallImageListData.add(base64String);
-  //         update();
-  //       }
-  //     });
-  //
-  //     Map<String, dynamic> body = {
-  //       "user_id": userId,
-  //       "is_draft": isDraft,
-  //       "activity_type_id": activityData?.activityTypeId,
-  //       "checklist_line": checkListData,
-  //       "overall_remarks": activityData?.controller.text.toString().trim(),
-  //       if (preferences.getString(SharedPreference.userType) == "maker" &&
-  //           overallImageListData.isNotEmpty)
-  //         "overall_images": overallImageListData,
-  //     };
-  //
-  //     try {
-  //       SuccessDataResponseModel response =
-  //           await ProjectRepo().updateChecklistRepo(body: body);
-  //       _uploadDataApiResponse = ApiResponse.complete(response);
-  //
-  //       if (response.status == "SUCCESS" || response.status == "Maker") {
-  //         Get.back();
-  //         await Future.delayed(const Duration(milliseconds: 500));
-  //         successSnackBar(
-  //             "Success",
-  //             isDraft == "yes"
-  //                 ? 'Checklist data saved successfully'
-  //                 : 'Checklist data updated successfully');
-  //       }
-  //       log("_makerUploadDataApiResponse==>$response");
-  //     } catch (e) {
-  //       _uploadDataApiResponse = ApiResponse.error(message: e.toString());
-  //       log("_makerUploadDataApiResponse=ERROR=>$e");
-  //     }
-  //     update();
-  //   }
-  // }
-
   /// REJECT DATA
 
   ApiResponse _rejectDataApiResponse = ApiResponse.initial(message: 'Initialization');
@@ -471,11 +365,15 @@ class EditActivityController extends GetxController {
             ?.any((element) => element.imageList.isEmpty && (element.value == "No" || element.value == "no")) ==
         true) {
       errorSnackBar("Required Field", "Please enter at least one image for 'No' selected checkpoints");
-    } else if ((activityData?.overallImagesList!.isEmpty)!) {
-      errorSnackBar("Required Field", "Please enter at least one Overall image");
-    } else if (activityData!.controller.text.toString().trim().isEmpty) {
-      errorSnackBar("Required Field", "Please enter Overall Remark");
-    } else {
+    } else
+
+    /// Require Overall Image and Overall Remark **********************
+    //   if ((activityData?.overallImagesList!.isEmpty)!) {
+    //   errorSnackBar("Required Field", "Please enter at least one Overall image");
+    // } else if (activityData!.controller.text.toString().trim().isEmpty) {
+    //   errorSnackBar("Required Field", "Please enter Overall Remark");
+    // } else
+    {
       _rejectDataApiResponse = ApiResponse.loading(message: 'Loading');
       update();
 

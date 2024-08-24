@@ -148,7 +148,7 @@ class MaterialInspectionScreenController extends GetxController {
       _getMaterialInspectionResponse = ApiResponse.complete(materialInspectionResponseModel);
     } catch (e) {
       _getMaterialInspectionResponse = ApiResponse.error(message: e.toString());
-      log("mIResponse=ERROR=>$e");
+      log("mIResponsesdfsdf=ERROR=>$e");
     }
     update();
   }
@@ -177,26 +177,52 @@ class MaterialInspectionScreenController extends GetxController {
   ApiResponse get createMiResponse => _createMiResponse;
 
   Future<void> createMaterialInspection({required String isDraft}) async {
-    _createMiResponse = ApiResponse.loading(message: 'Loading');
     update();
     log(' requestBody(isDraft: isDraft)----------- ${requestBody(isDraft: isDraft)}');
 
-    try {
-      SuccessDataResponseModel successDataResponseModel =
-          await ProjectRepo().createMaterialInspection(body: requestBody(isDraft: isDraft));
-      if (successDataResponseModel.status == "SUCCESS") {
-        Get.back();
-        successSnackBar("Success", "Material Inspection Created");
-        getMaterialInspection();
-      } else {
-        log('successDataResponseModel.message----------- ${successDataResponseModel.message}');
+    // if(getMaterialInspectionCheckListResponseModel?.miChecklist?.any((element) => element.isPass.toLowerCase() == "no" && element.))
+    if (mirNoController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Mir no');
+    } else if (companyNameController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Company Name');
+    } else if (supplierNameController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Supplier Name');
+    } else if (materialDiscController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Material Discription');
+    } else if (invoiceNoController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Invoice No');
+    } else if (quantityPerInvoiceController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Quantity as Per Challan');
+    } else if (vehicleNoController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter vehicle no');
+    } else if (lotNoController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter batch no');
+    } else if (overAllRemarkController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter overall remark');
+    } else if (getMaterialInspectionCheckListResponseModel!.miChecklist!
+        .any((element) => element.controller.text.isEmpty)) {
+      errorSnackBar("Required Field", 'Please enter Comment/Remark');
+    } else if ((overAllImagesList ?? []).isEmpty) {
+      errorSnackBar("Required Field", 'Please Select Overall Image');
+    } else {
+      _createMiResponse = ApiResponse.loading(message: 'Loading');
+      try {
+        SuccessDataResponseModel successDataResponseModel =
+            await ProjectRepo().createMaterialInspection(body: requestBody(isDraft: isDraft));
+        if (successDataResponseModel.status == "SUCCESS") {
+          Get.back();
+          successSnackBar("Success", "Material Inspection Created");
+          getMaterialInspection();
+        } else {
+          log('successDataResponseModel.message----------- ${successDataResponseModel.message}');
 
-        errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
+          errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
+        }
+        _createMiResponse = ApiResponse.complete(successDataResponseModel);
+      } catch (e) {
+        _createMiResponse = ApiResponse.error(message: e.toString());
+        log("Create Mi Response Erorr=>$e");
       }
-      _createMiResponse = ApiResponse.complete(successDataResponseModel);
-    } catch (e) {
-      _createMiResponse = ApiResponse.error(message: e.toString());
-      log("Create Mi Response Erorr=>$e");
     }
     update();
   }

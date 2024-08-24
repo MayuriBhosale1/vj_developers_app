@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,11 +34,15 @@ class NotificationController extends GetxController {
   GetTowerInfoChecklistResponseModel? towerDataRes;
 
   List checklistStatusList = [
-    "Draft",
-    "Submit",
-    "Checked",
-    "Approved",
+    "Pending",
+    "Completed",
   ];
+  // List checklistStatusList = [
+  //   "Draft",
+  //   "Submit",
+  //   "Checked",
+  //   "Approved",
+  // ];
   String selectedCheckListStatus = '';
 
   bool isFilterApply = false;
@@ -130,13 +133,72 @@ class NotificationController extends GetxController {
       searchNotificationData = [];
       notificationFilterData = [];
       for (var element in checkList) {
-        if (element.checklistStatus == selectedCheckListStatus.toLowerCase()) {
-          searchNotificationData.add(element);
-          notificationFilterData.add(element);
+        /// Maker
+        if (preferences.getString(SharedPreference.userType) == "maker") {
+          if (selectedCheckListStatus == "Pending") {
+            if (element.checklistStatus?.toLowerCase() == "draft") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          } else {
+            if (element.checklistStatus?.toLowerCase() == "submit") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          }
+        }
+
+        /// Checker
+        if (preferences.getString(SharedPreference.userType) == "checker") {
+          if (selectedCheckListStatus == "Pending") {
+            if (element.checklistStatus?.toLowerCase() == "submit") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          } else {
+            if (element.checklistStatus?.toLowerCase() == "checked") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          }
+        }
+
+        /// Approver
+        if (preferences.getString(SharedPreference.userType) == "approver") {
+          if (selectedCheckListStatus == "Pending") {
+            if (element.checklistStatus?.toLowerCase() == "checked") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          } else {
+            if (element.checklistStatus?.toLowerCase() == "approve") {
+              searchNotificationData.add(element);
+              notificationFilterData.add(element);
+            }
+          }
         }
       }
       update();
+      log('searchNotificationData----------- ${searchNotificationData.length}');
+      log('notificationFilterData----------- ${notificationFilterData.length}');
     }
+
+    /// old Code
+    // /// select CheckList Status
+    //
+    // if (selectedCheckListStatus != '') {
+    //   List<NotificationData> checkList = searchNotificationData;
+    //   update();
+    //   searchNotificationData = [];
+    //   notificationFilterData = [];
+    //   for (var element in checkList) {
+    //     if (element.checklistStatus == selectedCheckListStatus.toLowerCase()) {
+    //       searchNotificationData.add(element);
+    //       notificationFilterData.add(element);
+    //     }
+    //   }
+    //   update();
+    // }
 
     Get.back();
   }
@@ -316,7 +378,6 @@ class NotificationController extends GetxController {
       if (towerDataRes?.status == "SUCCESS" && towerDataRes?.projectData != null) {
         towerList = towerDataRes?.projectData?.towerData ?? [];
         update();
-        log('towerList--2323--------- ${towerList}');
       }
     } catch (e) {
       _getTowerChecklistResponse = ApiResponse.error(message: e.toString());
