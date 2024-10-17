@@ -67,6 +67,11 @@ class ApiRouts {
   static String updateApprover = '$baseUrl/approver/mi/update';
   static String rejectChecker = '$baseUrl/checker/mi/reject';
   static String rejectApprover = '$baseUrl/approver/mi/reject';
+
+  ///Report
+  static String getTower = '$baseUrl/get/towers';
+  static String addCheckReport = '$baseUrl/create/training/report';
+  static String getReport = '$baseUrl/get/training/report';
 }
 
 /// get/material/inspection

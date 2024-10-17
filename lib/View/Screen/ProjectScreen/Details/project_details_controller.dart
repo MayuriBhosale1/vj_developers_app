@@ -16,6 +16,7 @@ class ProjectDetailsController extends GetxController {
   bool isFavorite = true;
   NetworkController networkController = Get.put(NetworkController());
   GetTowerInfoChecklistResponseModel? towerDataRes;
+
   bool loading = false;
 
   // fetchSqlData() async {
@@ -81,11 +82,11 @@ class ProjectDetailsController extends GetxController {
     try {
       towerDataRes = await ProjectRepo().towerInfoChecklistRepo(body: {
         "checklist_id": checkListId,
-        "user_id":
-            int.parse(preferences.getString(SharedPreference.userId) ?? "0")
+        "user_id": int.parse(preferences.getString(SharedPreference.userId) ?? "0")
       });
+      log('checkListId==========>>>>>$checkListId');
+      log('int.parse(preferences.getString(SharedPreference.userId) ?? "0")==========>>>>>${int.parse(preferences.getString(SharedPreference.userId) ?? "0")}');
       _getTowerChecklistResponse = ApiResponse.complete(towerDataRes);
-
       log("_getTowerChecklistResponse==>$towerDataRes");
     } catch (e) {
       _getTowerChecklistResponse = ApiResponse.error(message: e.toString());

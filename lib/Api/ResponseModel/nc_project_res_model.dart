@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-ProjectNcResponseModel projectNcResponseModelFromJson(String str) =>
-    ProjectNcResponseModel.fromJson(json.decode(str));
+ProjectNcResponseModel projectNcResponseModelFromJson(String str) => ProjectNcResponseModel.fromJson(json.decode(str));
 
-String projectNcResponseModelToJson(ProjectNcResponseModel data) =>
-    json.encode(data.toJson());
+String projectNcResponseModelToJson(ProjectNcResponseModel data) => json.encode(data.toJson());
 
 class ProjectNcResponseModel {
   String? status;
@@ -17,13 +15,10 @@ class ProjectNcResponseModel {
     this.projectData,
   });
 
-  factory ProjectNcResponseModel.fromJson(Map<String, dynamic> json) =>
-      ProjectNcResponseModel(
+  factory ProjectNcResponseModel.fromJson(Map<String, dynamic> json) => ProjectNcResponseModel(
         status: json["status"],
         message: json["message"],
-        projectData: json["project_data"] == null
-            ? null
-            : NCProjectData.fromJson(json["project_data"]),
+        projectData: json["project_data"] == null ? null : NCProjectData.fromJson(json["project_data"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -42,6 +37,7 @@ class NCProjectData {
   int? redFlagCount;
   int? greenFlagCount;
   List<NCTowerDataList>? towerData;
+  double? progress;
 
   NCProjectData({
     this.projectName,
@@ -52,6 +48,7 @@ class NCProjectData {
     this.redFlagCount,
     this.greenFlagCount,
     this.towerData,
+    this.progress,
   });
 
   factory NCProjectData.fromJson(Map<String, dynamic> json) => NCProjectData(
@@ -62,10 +59,9 @@ class NCProjectData {
         orangeFlagCount: json["orange_flag_count"],
         redFlagCount: json["red_flag_count"],
         greenFlagCount: json["green_flag_count"],
-        towerData: json["tower_data"] == null
-            ? []
-            : List<NCTowerDataList>.from(
-                json["tower_data"]!.map((x) => NCTowerDataList.fromJson(x))),
+        progress: json["progress"] == null ? 0.0 : json["progress"],
+        towerData:
+            json["tower_data"] == null ? [] : List<NCTowerDataList>.from(json["tower_data"]!.map((x) => NCTowerDataList.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -76,9 +72,8 @@ class NCProjectData {
         "orange_flag_count": orangeFlagCount,
         "red_flag_count": redFlagCount,
         "green_flag_count": greenFlagCount,
-        "tower_data": towerData == null
-            ? []
-            : List<dynamic>.from(towerData!.map((x) => x.toJson())),
+        "progress": progress,
+        "tower_data": towerData == null ? [] : List<dynamic>.from(towerData!.map((x) => x.toJson())),
       };
 }
 
@@ -91,8 +86,7 @@ class NCTowerDataList {
     this.towerId,
   });
 
-  factory NCTowerDataList.fromJson(Map<String, dynamic> json) =>
-      NCTowerDataList(
+  factory NCTowerDataList.fromJson(Map<String, dynamic> json) => NCTowerDataList(
         towerName: json["tower_name"],
         towerId: json["tower_id"],
       );

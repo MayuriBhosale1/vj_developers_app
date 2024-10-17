@@ -37,12 +37,6 @@ class NotificationController extends GetxController {
     "Pending",
     "Completed",
   ];
-  // List checklistStatusList = [
-  //   "Draft",
-  //   "Submit",
-  //   "Checked",
-  //   "Approved",
-  // ];
   String selectedCheckListStatus = '';
 
   bool isFilterApply = false;
@@ -99,7 +93,9 @@ class NotificationController extends GetxController {
       searchNotificationData = [];
       notificationFilterData = [];
       for (var element in projectList) {
-        if ((element.projectId!.isNotEmpty ? int.parse("${element.projectId}") : element.projectId) ==
+        if ((element.projectId!.isNotEmpty
+                ? int.parse("${element.projectId}")
+                : element.projectId) ==
             selectedProject?.projectId) {
           searchNotificationData.add(element);
           notificationFilterData.add(element);
@@ -116,7 +112,9 @@ class NotificationController extends GetxController {
       searchNotificationData = [];
       notificationFilterData = [];
       for (var element in towerList) {
-        if ((element.towerId!.isNotEmpty ? int.parse("${element.towerId}") : element.towerId) ==
+        if ((element.towerId!.isNotEmpty
+                ? int.parse("${element.towerId}")
+                : element.towerId) ==
             selectedTower?.towerId) {
           searchNotificationData.add(element);
           notificationFilterData.add(element);
@@ -179,27 +177,7 @@ class NotificationController extends GetxController {
         }
       }
       update();
-      log('searchNotificationData----------- ${searchNotificationData.length}');
-      log('notificationFilterData----------- ${notificationFilterData.length}');
     }
-
-    /// old Code
-    // /// select CheckList Status
-    //
-    // if (selectedCheckListStatus != '') {
-    //   List<NotificationData> checkList = searchNotificationData;
-    //   update();
-    //   searchNotificationData = [];
-    //   notificationFilterData = [];
-    //   for (var element in checkList) {
-    //     if (element.checklistStatus == selectedCheckListStatus.toLowerCase()) {
-    //       searchNotificationData.add(element);
-    //       notificationFilterData.add(element);
-    //     }
-    //   }
-    //   update();
-    // }
-
     Get.back();
   }
 
@@ -247,7 +225,10 @@ class NotificationController extends GetxController {
       if (searchController.text.isNotEmpty) {
         searchNotificationData = [];
         for (var element in notificationFilterData) {
-          if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+          if (element.seq_no
+              .toString()
+              .toLowerCase()
+              .contains(searchController.text.toString().toLowerCase())) {
             searchNotificationData.add(element);
           }
         }
@@ -257,7 +238,10 @@ class NotificationController extends GetxController {
         if (isFilterApply == false) {
           searchNotificationData = [];
           for (var element in notificationData) {
-            if (element.seq_no.toString().toLowerCase().contains(searchController.text.toString().toLowerCase())) {
+            if (element.seq_no
+                .toString()
+                .toLowerCase()
+                .contains(searchController.text.toString().toLowerCase())) {
               searchNotificationData.add(element);
             }
           }
@@ -295,7 +279,8 @@ class NotificationController extends GetxController {
 
   /// API
 
-  ApiResponse _getNotificationApiResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getNotificationApiResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getNotificationApiResponse => _getNotificationApiResponse;
 
@@ -305,7 +290,8 @@ class NotificationController extends GetxController {
     _getNotificationApiResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      NotificationResModel response = await NotificationRepo().getNotificationRepo();
+      NotificationResModel response =
+          await NotificationRepo().getNotificationRepo();
       _getNotificationApiResponse = ApiResponse.complete(response);
       notificationData = response.notificationData!;
       searchNotificationData = notificationData;
@@ -319,7 +305,8 @@ class NotificationController extends GetxController {
 
   /// API
 
-  ApiResponse _projectDetailsResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _projectDetailsResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get projectDetailsResponse => _projectDetailsResponse;
 
@@ -327,7 +314,8 @@ class NotificationController extends GetxController {
     _projectDetailsResponse = ApiResponse.loading(message: 'Loading');
     update();
     try {
-      projectDetailsRes = await ProjectRepo().projectDetailsRepo(body: {"project_id": selectedProject?.projectId ?? 0});
+      projectDetailsRes = await ProjectRepo().projectDetailsRepo(
+          body: {"project_id": selectedProject?.projectId ?? 0});
       _projectDetailsResponse = ApiResponse.complete(projectDetailsRes);
       update();
 
@@ -343,7 +331,8 @@ class NotificationController extends GetxController {
 
   /// API
 
-  ApiResponse _getTowerChecklistResponse = ApiResponse.initial(message: 'Initialization');
+  ApiResponse _getTowerChecklistResponse =
+      ApiResponse.initial(message: 'Initialization');
 
   ApiResponse get getTowerChecklistResponse => _getTowerChecklistResponse;
 
@@ -369,13 +358,15 @@ class NotificationController extends GetxController {
     try {
       towerDataRes = await ProjectRepo().towerInfoChecklistRepo(body: {
         "checklist_id": checklistId ?? 0,
-        "user_id": int.parse(preferences.getString(SharedPreference.userId) ?? "0")
+        "user_id":
+            int.parse(preferences.getString(SharedPreference.userId) ?? "0")
       });
       _getTowerChecklistResponse = ApiResponse.complete(towerDataRes);
 
       log("_getTowerChecklistResponse=11=>$towerDataRes");
 
-      if (towerDataRes?.status == "SUCCESS" && towerDataRes?.projectData != null) {
+      if (towerDataRes?.status == "SUCCESS" &&
+          towerDataRes?.projectData != null) {
         towerList = towerDataRes?.projectData?.towerData ?? [];
         update();
       }

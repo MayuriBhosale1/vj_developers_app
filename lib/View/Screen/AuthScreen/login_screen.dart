@@ -50,15 +50,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: assetImage(AppAssets.appLogo, scale: 2.5),
                         ),
                       ),
-                      AppString.loginHeadingText
-                          .boldRobotoTextStyle(fontSize: 22),
-                      AppString.loginSubHeadingText
-                          .regularBarlowTextStyle(fontSize: 15),
+                      AppString.loginHeadingText.boldRobotoTextStyle(fontSize: 22),
+                      AppString.loginSubHeadingText.regularBarlowTextStyle(fontSize: 15),
                       Padding(
                         padding: EdgeInsets.only(top: h * 0.045),
-                        child: AppString.emailText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                        child: AppString.userName
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -70,20 +67,14 @@ class _LoginScreenState extends State<LoginScreen> {
                               : Responsive.isTablet(context)
                                   ? h * 0.031
                                   : h * 0.025,
-                        ).paddingOnly(
-                            right:
-                                Responsive.isDesktop(context) ? w * 0.02 : 0),
+                        ).paddingOnly(right: Responsive.isDesktop(context) ? w * 0.02 : 0),
                         // icon: Image.asset(AppAssets.mailIcon, scale: 2),
                         hintText: AppString.emailEnterText,
                       ),
                       Padding(
-                        padding: EdgeInsets.only(
-                            top: Responsive.isDesktop(context)
-                                ? h * 0.03
-                                : h * 0.015),
+                        padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.03 : h * 0.015),
                         child: AppString.passwordText
-                            .semiBoldBarlowTextStyle(
-                                fontSize: 15, fontColor: greyTextColor)
+                            .semiBoldBarlowTextStyle(fontSize: 15, fontColor: greyTextColor)
                             .paddingSymmetric(horizontal: w * 0.015),
                       ),
                       AppTextField(
@@ -94,47 +85,33 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller.isObSecure();
                           },
                           child: Icon(
-                            controller.isVisible
-                                ? Icons.remove_red_eye_outlined
-                                : Icons.visibility_off_outlined,
+                            controller.isVisible ? Icons.remove_red_eye_outlined : Icons.visibility_off_outlined,
                             color: Colors.black,
                             size: Responsive.isDesktop(context)
                                 ? h * 0.04
                                 : Responsive.isTablet(context)
                                     ? h * 0.031
                                     : h * 0.025,
-                          ).paddingOnly(
-                              right:
-                                  Responsive.isDesktop(context) ? w * 0.02 : 0),
+                          ).paddingOnly(right: Responsive.isDesktop(context) ? w * 0.02 : 0),
                         ),
                         hintText: AppString.passwordHint,
                       ),
                       Padding(
-                        padding: EdgeInsets.only(
-                            top: Responsive.isDesktop(context)
-                                ? h * 0.04
-                                : h * 0.015,
-                            bottom: h * 0.037),
+                        padding: EdgeInsets.only(top: Responsive.isDesktop(context) ? h * 0.04 : h * 0.015, bottom: h * 0.037),
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: GestureDetector(
                             onTap: () {
                               Get.toNamed(Routes.forGotPasswordScreen);
                             },
-                            child: AppString.forgotPasswordText
-                                .semiBoldBarlowTextStyle(
-                                    fontSize: 14, fontColor: greyTextColor),
+                            child: AppString.forgotPasswordText.semiBoldBarlowTextStyle(fontSize: 14, fontColor: greyTextColor),
                           ),
                         ),
                       ),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: w * 0.03)
-                            .copyWith(
-                                bottom: Responsive.isDesktop(context)
-                                    ? h * 0.08
-                                    : h * 0.14),
-                        child: controller.loginApiResponse.status ==
-                                Status.LOADING
+                            .copyWith(bottom: Responsive.isDesktop(context) ? h * 0.08 : h * 0.14),
+                        child: controller.loginApiResponse.status == Status.LOADING
                             ? showCircular()
                             : MaterialButton(
                                 onPressed: () async {
@@ -142,24 +119,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                   // await controller.locationData();
                                 },
                                 color: Colors.black,
-                                height: Responsive.isDesktop(context)
-                                    ? h * 0.078
-                                    : h * 0.058,
+                                height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(width: w * 0.05),
-                                    AppString.signInText.boldRobotoTextStyle(
-                                        fontSize: 16,
-                                        fontColor: backGroundColor),
+                                    AppString.signInText.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                     Padding(
                                       padding: EdgeInsets.only(right: w * 0.03),
-                                      child: assetImage(AppAssets.arrowIcon,
-                                          height: h * 0.015),
+                                      child: assetImage(AppAssets.arrowIcon, height: h * 0.015),
                                     )
                                   ],
                                 ),
@@ -168,15 +139,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       Center(
                         child: Column(
                           children: [
-                            AppString.dontHaveAccountText
-                                .regularRobotoTextStyle(fontSize: 15),
+                            AppString.dontHaveAccountText.regularRobotoTextStyle(fontSize: 15),
                             GestureDetector(
                               onTap: () {
                                 Get.toNamed(Routes.registerScreen);
                               },
-                              child: AppString.signUpText
-                                  .boldRobotoTextStyle(fontSize: 17)
-                                  .paddingOnly(top: h * 0.0045),
+                              child: AppString.signUpText.boldRobotoTextStyle(fontSize: 17).paddingOnly(top: h * 0.0045),
                             ),
                           ],
                         ),

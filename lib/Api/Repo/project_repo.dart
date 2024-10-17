@@ -22,8 +22,7 @@ class ProjectRepo {
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie':
-        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// GET PROJECT ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

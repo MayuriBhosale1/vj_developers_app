@@ -39,6 +39,7 @@ class GetFlatFloorDataResponseModel {
 class TowerData {
   dynamic towerName;
   int? towerId;
+  double? progress;
   List<ListFloor>? listFloorData;
   List<ListFloor>? listFlatData;
   int? towerTotalCount;
@@ -57,6 +58,7 @@ class TowerData {
   TowerData({
     this.towerName,
     this.towerId,
+    this.progress,
     this.listFloorData,
     this.listFlatData,
     this.towerTotalCount,
@@ -76,6 +78,7 @@ class TowerData {
   factory TowerData.fromJson(Map<String, dynamic> json) => TowerData(
         towerName: json["tower_name"].toString(),
         towerId: json["tower_id"],
+         progress: json["progress"],
         listFloorData: json["list_floor_data"] == null
             ? []
             : List<ListFloor>.from(
@@ -101,6 +104,7 @@ class TowerData {
   Map<String, dynamic> toJson() => {
         "tower_name": towerName,
         "tower_id": towerId,
+        "progress": progress,
         "list_floor_data": listFloorData == null
             ? []
             : List<dynamic>.from(listFloorData!.map((x) => x.toJson())),

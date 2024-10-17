@@ -177,9 +177,8 @@ class TowerController extends GetxController {
     update();
 
     try {
-      flatFloorRes =
-          await ProjectRepo().getFlatFloorRepo(body: {"tower_id": towerId});
-
+      flatFloorRes = await ProjectRepo().getFlatFloorRepo(body: {"tower_id": towerId});
+      log('towerId==========>>>>>$towerId');
       listFloorData = flatFloorRes?.towerData?.listFloorData ?? [];
       listFlatData = flatFloorRes?.towerData?.listFlatData ?? [];
       searchListFloorData = listFloorData;

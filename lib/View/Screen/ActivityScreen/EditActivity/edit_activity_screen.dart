@@ -534,11 +534,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                             /// CAPTURE IMAGE BUTTON
 
-                                            controller.isEdit &&
-                                                    (controller.activityData?.overallImagesList?.length)! < 2
+                                            controller.isEdit && (controller.activityData?.overallImagesList?.length)! < 2
                                                 ? Padding(
-                                                    padding: EdgeInsets.symmetric(horizontal: w * 0.18)
-                                                        .copyWith(top: h * 0.03),
+                                                    padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.03),
                                                     child: MaterialButton(
                                                       onPressed: () {
                                                         controller.captureOverallImage(context: context);
@@ -566,68 +564,9 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                         ),
                                       ),
 
-                                      // AppString.overAllImage
-                                      //     .boldRobotoTextStyle(fontSize: 18)
-                                      //     .paddingOnly(bottom: h * 0.01),
-                                      //
-                                      // /// OVERALL IMAGE
-                                      // /// IMAGE GRID VIEW
-                                      //
-                                      // if (controller.activityData
-                                      //         ?.overallImagesList !=
-                                      //     null) ...[
-                                      //   overallImageGridView(
-                                      //       controller, h, context, w)
-                                      // ],
-                                      //
-                                      // /// CAPTURE IMAGE BUTTON
-                                      //
-                                      // controller.isEdit &&
-                                      //         (controller
-                                      //                 .activityData
-                                      //                 ?.overallImagesList
-                                      //                 ?.length)! <
-                                      //             2
-                                      //     ? Padding(
-                                      //         padding: EdgeInsets.symmetric(
-                                      //                 horizontal: w * 0.18)
-                                      //             .copyWith(top: h * 0.03),
-                                      //         child: MaterialButton(
-                                      //           onPressed: () {
-                                      //             controller
-                                      //                 .captureOverallImage(
-                                      //                     context: context);
-                                      //           },
-                                      //           color: Colors.black,
-                                      //           height: Responsive.isDesktop(
-                                      //                   context)
-                                      //               ? h * 0.078
-                                      //               : h * 0.058,
-                                      //           shape: RoundedRectangleBorder(
-                                      //             borderRadius:
-                                      //                 BorderRadius.circular(10),
-                                      //           ),
-                                      //           child: Row(
-                                      //             mainAxisAlignment:
-                                      //                 MainAxisAlignment.center,
-                                      //             children: [
-                                      //               Padding(
-                                      //                 padding: EdgeInsets.only(
-                                      //                     right: w * 0.04),
-                                      //                 child: assetImage(
-                                      //                     AppAssets.cameraIcon,
-                                      //                     scale: 2),
-                                      //               ),
-                                      //               AppString.capturePhoto
-                                      //                   .boldRobotoTextStyle(
-                                      //                       fontSize: 16,
-                                      //                       fontColor:
-                                      //                           backGroundColor),
-                                      //             ],
-                                      //           ),
-                                      //         ),
-                                      //       )
-                                      //     : const SizedBox(),
+
+
+
 
                                       (h * 0.03).addHSpace()
                                     ],
@@ -653,6 +592,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                           ],
                                         ),
                                       ),
+
+
+
+
+
+
+
+
+
 
                                       // AppString.overAllImage
                                       //     .boldRobotoTextStyle(fontSize: 18)
@@ -956,18 +904,6 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                         : FileImage(
                             File(controller.activityData?.overallImagesList?[index1] ?? ""),
                           ) as ImageProvider,
-                    // (controller.isNetwork.isNotEmpty &&
-                    //         controller.savedLineData.isNotEmpty)
-                    //     ?  controller.activityData?.overallImagesList != null?[index1].contains('http://')
-                    //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
-                    //         : MemoryImage(
-                    //                 base64Decode( controller.activityData?.overallImagesList?[index1] ?? ""))
-                    //             as ImageProvider
-                    //     : controller.activityData?.overallImagesList?[index1].contains('http://')
-                    //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
-                    //         : FileImage(
-                    //             File( controller.activityData?.overallImagesList?[index1] ?? ""),
-                    //           ) as ImageProvider ,
                     fit: BoxFit.fill),
               ),
             ),
@@ -986,31 +922,18 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             Radius.circular(15.0),
                           ),
                         ),
+                        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
                         backgroundColor: Colors.white,
                         child: Container(
-                          height: h * 0.52,
-                          width: Responsive.isDesktop(context) ? w * 0.5 : w,
+                          height:  h * 0.65 ,
+                         // width: Responsive.isDesktop(context) ? w * 0.6 : w,
                           decoration: BoxDecoration(
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
                               image: controller.activityData?.overallImagesList?[index1].contains('http://')
                                   ? NetworkImage(controller.activityData?.overallImagesList?[index1])
-                                  : FileImage(
-                                      File(controller.activityData?.overallImagesList?[index1] ?? ""),
-                                    ) as ImageProvider,
-                              // (controller.isNetwork.isNotEmpty &&
-                              //         controller.savedLineData.isNotEmpty)
-                              //     ?  controller.activityData?.overallImagesList != null?[index1].contains('http://')
-                              //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
-                              //         : MemoryImage(base64Decode(
-                              //     controller.activityData?.overallImagesList?[index1] ?? ""))
-                              //             as ImageProvider
-                              //     :  controller.activityData?.overallImagesList?[index1].contains('http://')
-                              //         ? NetworkImage( controller.activityData?.overallImagesList?[index1])
-                              //         : FileImage(
-                              //             File( controller.activityData?.overallImagesList?[index1] ?? ""),
-                              //           ) as ImageProvider,
+                                  : FileImage(File(controller.activityData?.overallImagesList?[index1] ?? "")) as ImageProvider,
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -1038,6 +961,7 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                       );
                     },
                   );
+
                 },
                 child: Container(
                   decoration: const BoxDecoration(

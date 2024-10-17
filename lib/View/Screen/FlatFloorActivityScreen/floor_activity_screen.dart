@@ -252,8 +252,6 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                     itemBuilder: (context, index) {
                                       return GestureDetector(
                                         onTap: () async {
-                                          log('activityName------123----- ${controller.searchListFloorOfActivityData[index].name}');
-
                                           final data = ConstDataModel(
                                             towerName:
                                                 constData.towerName ?? "",
@@ -277,8 +275,6 @@ class _FlatActivityScreenState extends State<FloorActivityScreen> {
                                             Routes.activityDetailsScreen,
                                             arguments: {"model": data},
                                           );
-
-                                          log('result==========>>>>>> $result');
                                         },
                                         child: Column(
                                           children: [

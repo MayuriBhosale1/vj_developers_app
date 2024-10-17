@@ -44,12 +44,14 @@ class ProjectData {
   String? checklistName;
   String? imageUrl;
   int? checklistId;
+  double? progress;
   List<TowerData>? towerData;
 
   ProjectData({
     this.checklistName,
     this.imageUrl,
     this.checklistId,
+    this.progress,
     this.towerData,
   });
 
@@ -57,6 +59,7 @@ class ProjectData {
         checklistName: json["checklist_name"].toString(),
         imageUrl: json["image_url"].toString(),
         checklistId: json["checklist_id"],
+        progress: json["progress"],
         towerData: json["tower_data"] == null
             ? []
             : List<TowerData>.from(
@@ -67,6 +70,7 @@ class ProjectData {
         "checklist_name": checklistName,
         "image_url": imageUrl,
         "checklist_id": checklistId,
+        "progress": progress,
         "tower_data": towerData == null
             ? []
             : List<dynamic>.from(towerData!.map((x) => x.toJson())),
@@ -76,19 +80,23 @@ class ProjectData {
 class TowerData {
   String? name;
   int? towerId;
-
+  double? progress;
   TowerData({
     this.name,
     this.towerId,
+    this.progress,
   });
 
   factory TowerData.fromJson(Map<String, dynamic> json) => TowerData(
         name: json["name"].toString(),
         towerId: json["tower_id"],
+        progress: json["progress"],
+
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "tower_id": towerId,
+        "progress": progress,
       };
 }

@@ -12,6 +12,7 @@ import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/nc_detai
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notification_filter_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Profile/update_password_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/report_details_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/floor_activity_screen.dart';
 import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/pdf_view_screen.dart';
@@ -59,6 +60,7 @@ class Routes {
       "/updateMaterialInspectionScreen";
   static String notificationFilterScreen = "/notificationFilterScreen";
   static String updatePasswordScreen = "/updatePasswordScreen";
+  static String reportDetailScreen = "/reportDetailScreen";
 
   static List<GetPage> routes = [
     GetPage(
@@ -193,6 +195,11 @@ class Routes {
     GetPage(
       name: updatePasswordScreen,
       page: () => const UpdatePasswordScreen(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: reportDetailScreen,
+      page: () => const ReportDetailScreen(),
       transition: Transition.fadeIn,
     ),
   ];

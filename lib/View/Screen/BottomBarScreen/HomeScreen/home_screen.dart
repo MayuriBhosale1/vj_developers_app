@@ -19,6 +19,8 @@ import 'package:vj_developers_app/View/Widgets/app_bar.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
+import '../../../Constant/shared_prefs.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -33,7 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     getData();
-    super.initState();
+    log('preferences.getString(SharedPreference.sessionId==========>>>>>${preferences.getString(SharedPreference.sessionId)}');
+        super.initState();
   }
 
   getData() async {

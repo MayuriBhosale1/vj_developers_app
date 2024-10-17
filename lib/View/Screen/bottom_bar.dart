@@ -3,10 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/dashboard_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/HomeScreen/home_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notification_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Profile/profile_screen.dart';
+import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/report_screen.dart';
 
 import '../Constant/app_assets.dart';
 
@@ -29,12 +31,21 @@ class _BottomBarState extends State<BottomBar> {
     super.dispose();
   }
 
-  final List<Widget> bottomBarPages = [
-    const HomeScreen(),
-    const DashboardScreen(),
-    const NotificationScreen(),
-    const ProfileScreen(),
-  ];
+  final List<Widget> bottomBarPages =
+      preferences.getString(SharedPreference.userType) == "checker"
+          ? [
+              const HomeScreen(),
+              const DashboardScreen(),
+              const NotificationScreen(),
+              const ReportScreen(),
+              const ProfileScreen(),
+            ]
+          : [
+              const HomeScreen(),
+              const DashboardScreen(),
+              const NotificationScreen(),
+              const ProfileScreen(),
+            ];
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +54,8 @@ class _BottomBarState extends State<BottomBar> {
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
-        children: List.generate(bottomBarPages.length, (index) => bottomBarPages[index]),
+        children: List.generate(
+            bottomBarPages.length, (index) => bottomBarPages[index]),
       ),
       extendBody: true,
       bottomNavigationBar: AnimatedNotchBottomBar(
@@ -54,48 +66,108 @@ class _BottomBarState extends State<BottomBar> {
         removeMargins: false,
         bottomBarWidth: MediaQuery.of(context).size.width,
         durationInMilliSeconds: 300,
-        bottomBarItems: [
-          const BottomBarItem(
-            inActiveItem: Icon(
-              CupertinoIcons.home,
-              color: Colors.black,
-            ),
-            activeItem: Icon(
-              CupertinoIcons.home,
-              color: Colors.white,
-            ),
-          ),
-          BottomBarItem(
-            inActiveItem: SvgPicture.asset(
-              AppAssets.bottom2,
-              colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
-            ),
-            activeItem: SvgPicture.asset(
-              AppAssets.bottom2,
-              colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-            ),
-          ),
-          BottomBarItem(
-            inActiveItem: SvgPicture.asset(
-              AppAssets.bottom3,
-              colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
-            ),
-            activeItem: SvgPicture.asset(
-              AppAssets.bottom3,
-              colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-            ),
-          ),
-          BottomBarItem(
-            inActiveItem: SvgPicture.asset(
-              AppAssets.bottom4,
-              colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
-            ),
-            activeItem: SvgPicture.asset(
-              AppAssets.bottom4,
-              colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-            ),
-          ),
-        ],
+        bottomBarItems: preferences.getString(SharedPreference.userType) ==
+                "checker"
+            ? [
+                const BottomBarItem(
+                  inActiveItem: Icon(
+                    CupertinoIcons.home,
+                    color: Colors.black,
+                  ),
+                  activeItem: Icon(
+                    CupertinoIcons.home,
+                    color: Colors.white,
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom2,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom2,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom3,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom3,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                ),
+                const BottomBarItem(
+                  inActiveItem: Icon(
+                    CupertinoIcons.doc_text,
+                    color: Colors.black,
+                  ),
+                  activeItem: Icon(
+                    CupertinoIcons.doc_text,
+                    color: Colors.white,
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom4,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom4,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                )
+              ]
+            : [
+                const BottomBarItem(
+                  inActiveItem: Icon(
+                    CupertinoIcons.home,
+                    color: Colors.black,
+                  ),
+                  activeItem: Icon(
+                    CupertinoIcons.home,
+                    color: Colors.white,
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom2,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom2,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom3,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom3,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                ),
+                BottomBarItem(
+                  inActiveItem: SvgPicture.asset(
+                    AppAssets.bottom4,
+                    colorFilter: ColorFilter.mode(blackColor, BlendMode.srcIn),
+                  ),
+                  activeItem: SvgPicture.asset(
+                    AppAssets.bottom4,
+                    colorFilter:
+                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  ),
+                ),
+              ],
         onTap: (index) {
           _pageController.jumpToPage(index);
         },
