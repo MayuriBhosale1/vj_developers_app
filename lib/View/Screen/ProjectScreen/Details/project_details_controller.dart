@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
@@ -70,7 +69,6 @@ class ProjectDetailsController extends GetxController {
   }
 
   /// API
-
   ApiResponse _getTowerChecklistResponse =
       ApiResponse.initial(message: 'Initialization');
 

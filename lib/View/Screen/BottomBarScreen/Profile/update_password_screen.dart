@@ -8,7 +8,6 @@ import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
-import 'package:vj_developers_app/View/Widgets/text_field.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
 class UpdatePasswordScreen extends StatefulWidget {

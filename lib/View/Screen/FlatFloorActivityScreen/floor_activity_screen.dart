@@ -1,8 +1,4 @@
-import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -17,10 +13,10 @@ import 'package:vj_developers_app/View/Screen/FlatFloorActivityScreen/flat_floor
 import 'package:vj_developers_app/View/Utils/app_layout.dart';
 import 'package:vj_developers_app/View/Utils/app_routes.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
+import 'package:vj_developers_app/View/Widgets/back_to_home_button.dart';
 import 'package:vj_developers_app/View/Widgets/search_filter_row.dart';
 import 'package:vj_developers_app/View/utils/extension.dart';
 
-import '../../Widgets/back_to_home_button.dart';
 
 class FloorActivityScreen extends StatefulWidget {
   const FloorActivityScreen({super.key});

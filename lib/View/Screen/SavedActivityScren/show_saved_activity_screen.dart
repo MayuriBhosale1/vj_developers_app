@@ -1,11 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';

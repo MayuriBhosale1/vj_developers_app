@@ -72,6 +72,7 @@ class ApiRouts {
   static String getTower = '$baseUrl/get/towers';
   static String addCheckReport = '$baseUrl/create/training/report';
   static String getReport = '$baseUrl/get/training/report';
+  static String updateReport = '$baseUrl/update/training/report';
 }
 
 /// get/material/inspection

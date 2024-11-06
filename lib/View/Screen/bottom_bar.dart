@@ -2,6 +2,7 @@ import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_not
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:vj_developers_app/View/Constant/app_assets.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Dashboard/dashboard_screen.dart';
@@ -10,7 +11,6 @@ import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notif
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Profile/profile_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/report_screen.dart';
 
-import '../Constant/app_assets.dart';
 
 class BottomBar extends StatefulWidget {
   const BottomBar({Key? key}) : super(key: key);

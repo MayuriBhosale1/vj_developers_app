@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
@@ -160,7 +159,13 @@ class MaterialInspectionScreenController extends GetxController {
               body: {"tower_id": towerIds ?? towerId, "mi_id": miIds ?? false});
       searchMaterialInspectionResponseModel =
           materialInspectionResponseModel?.miData?.materialInspection ?? [];
+      log('materialInspectionResponseModel::::::::::::::::${materialInspectionResponseModel?.toJson()}');
 
+      materialInspectionResponseModel?.miData?.materialInspection?.sort(
+        (b, a) => DateFormat('yyyy-MM-dd')
+            .parse(a.dateOfInsp ?? "")
+            .compareTo(DateFormat('yyyy-MM-dd').parse(b.dateOfInsp ?? "")),
+      );
       _getMaterialInspectionResponse =
           ApiResponse.complete(materialInspectionResponseModel);
     } catch (e) {
@@ -419,6 +424,7 @@ class MaterialInspectionScreenController extends GetxController {
       update();
     }
   }
+
   // Future<void> rejectMi({required String isDraft}) async {
   //   _rejectMiResponse = ApiResponse.loading(message: 'Loading');
   //   update();

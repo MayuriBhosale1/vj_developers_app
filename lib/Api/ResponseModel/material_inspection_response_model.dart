@@ -1,9 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-MaterialInspectionPointsModel materialInspectionPointsModelFromJson(String str) =>
-    MaterialInspectionPointsModel.fromJson(json.decode(str));
+MaterialInspectionPointsModel materialInspectionPointsModelFromJson(String str) => MaterialInspectionPointsModel.fromJson(json.decode(str));
 
 String materialInspectionPointsModelToJson(MaterialInspectionPointsModel data) => json.encode(data.toJson());
 
@@ -21,10 +21,9 @@ class MaterialInspectionPointsModel {
   factory MaterialInspectionPointsModel.fromJson(Map<String, dynamic> json) => MaterialInspectionPointsModel(
         status: json["status"].toString(),
         message: json["message"].toString(),
-        miChecklist:
-            json["mi_checklist"] == null || json["mi_checklist"] == [] || json["mi_checklist"].isEmpty
-                ? []
-                : List<MiChecklist>.from(json["mi_checklist"]!.map((x) => MiChecklist.fromJson(x))),
+        miChecklist: json["mi_checklist"] == null || json["mi_checklist"] == [] || json["mi_checklist"].isEmpty
+            ? []
+            : List<MiChecklist>.from(json["mi_checklist"]!.map((x) => MiChecklist.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +50,5 @@ class MiChecklist {
         checklistId: json["checklist_id"] ?? 0,
       );
 
-  Map<String, dynamic> toJson() =>
-      {"id": id, "name": name, "controller": controller, "isPass": isPass, "checklist_id": checklistId};
+  Map<String, dynamic> toJson() => {"id": id, "name": name, "controller": controller, "isPass": isPass, "checklist_id": checklistId};
 }
