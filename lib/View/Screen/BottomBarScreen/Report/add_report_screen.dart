@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,31 +31,33 @@ class _AddReportScreenState extends State<AddReportScreen> {
 
   @override
   void initState() {
+    // TODO: implement initState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       reportController.clearData();
-      reportController.startTime = TimeOfDay.now();
+      reportController.startTime=TimeOfDay.now();
       for (int i = 0; i < 1; i++) {
         reportController.trainingController.add(TextEditingController());
         reportController.focusNodes.add(FocusNode());
         reportController.trainingValues.add(null);
         reportController.update();
       }
-      // . reportController.trainingController.add(TextEditingController());
-      //  FocusNode newFocusNode = FocusNode();
-      //  reportController.focusNodes.add(newFocusNode);
-      //  WidgetsBinding.instance
-      //      .addPostFrameCallback((_) {
-      //    FocusScope.of(context)
-      //        .requestFocus(newFocusNode);
-      //  });
-      //  reportController.trainingValues.add(null);
-      //  reportController.update();
+     // . reportController.trainingController.add(TextEditingController());
+     //  FocusNode newFocusNode = FocusNode();
+     //  reportController.focusNodes.add(newFocusNode);
+     //  WidgetsBinding.instance
+     //      .addPostFrameCallback((_) {
+     //    FocusScope.of(context)
+     //        .requestFocus(newFocusNode);
+     //  });
+     //  reportController.trainingValues.add(null);
+     //  reportController.update();
     });
     super.initState();
   }
 
   @override
   void dispose() {
+    // TODO: implement dispose
     super.dispose();
     reportController.trainingController.clear();
     reportController.trainingValues.clear();
@@ -71,7 +74,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
           color: backGroundColor,
           child: Scaffold(
             backgroundColor: const Color(0xffFDFDFD),
-            appBar: AppBarWidget(title: AppString.addReport.boldRobotoTextStyle(fontSize: 20)),
+            appBar: AppBarWidget(
+                title: AppString.addReport.boldRobotoTextStyle(fontSize: 20)),
             body: netController.isResult == true
                 ? NoInternetWidget(
                     h: h,
@@ -94,32 +98,46 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                 (h * 0.02).addHSpace(),
 
                                 /// Select Project
-                                "${AppString.selectProject} :".semiBoldBarlowTextStyle(fontSize: 14),
+                                "${AppString.selectProject} :"
+                                    .semiBoldBarlowTextStyle(fontSize: 14),
                                 InnerShadowContainer(
                                   child: Padding(
                                     padding: EdgeInsets.symmetric(
-                                        horizontal: Responsive.isDesktop(context)
-                                            ? w * 0.0155
-                                            : Responsive.isTablet(context)
-                                                ? w * 0.035
-                                                : w * 0.047),
+                                        horizontal:
+                                            Responsive.isDesktop(context)
+                                                ? w * 0.0155
+                                                : Responsive.isTablet(context)
+                                                    ? w * 0.035
+                                                    : w * 0.047),
                                     child: Center(
                                       child: DropdownButton(
                                         isExpanded: true,
-                                        hint: Text(controller.selectProject?.name.toString() ?? "Select Project",
-                                            style: controller.selectProject?.name != "Select Project"
+                                        hint: Text(
+                                            controller.selectProject?.name
+                                                    .toString() ??
+                                                "Select Project",
+                                            style: controller
+                                                        .selectProject?.name !=
+                                                    "Select Project"
                                                 ? textFieldTextStyle
                                                 : textFieldHintTextStyle),
                                         underline: const SizedBox(),
                                         icon: Icon(
                                           Icons.keyboard_arrow_down,
                                           color: blackColor,
-                                          size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
+                                          size: Responsive.isTablet(context)
+                                              ? h * 0.031
+                                              : h * 0.025,
                                         ),
-                                        items: controller.homeScreenController.projectData.map((ProjectDetails items) {
+                                        items: controller
+                                            .homeScreenController.projectData
+                                            .map((ProjectDetails items) {
                                           return DropdownMenuItem(
                                             value: items,
-                                            child: items.name.toString().regularBarlowTextStyle(fontSize: 16),
+                                            child: items.name
+                                                .toString()
+                                                .regularBarlowTextStyle(
+                                                    fontSize: 16),
                                           );
                                         }).toList(),
                                         onChanged: (newValue) {
@@ -146,7 +164,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                     color: blackColor,
                                   ),
                                   onTap: () async {
-                                    DateTime? selectedDate = await showDatePicker(
+                                    DateTime? selectedDate =
+                                        await showDatePicker(
                                       context: context,
                                       firstDate: DateTime(2000),
                                       lastDate: DateTime(3000),
@@ -156,10 +175,13 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                  primary: blackColor.withOpacity(0.9),
+                                                  primary: blackColor
+                                                      .withOpacity(0.9),
                                                   onPrimary: Colors.white,
-                                                  onSurface: blackColor.withOpacity(0.9)),
-                                              textButtonTheme: TextButtonThemeData(
+                                                  onSurface: blackColor
+                                                      .withOpacity(0.9)),
+                                              textButtonTheme:
+                                                  TextButtonThemeData(
                                                 style: TextButton.styleFrom(
                                                   foregroundColor: Colors.black,
                                                 ),
@@ -170,7 +192,9 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                     );
 
                                     if (selectedDate != null) {
-                                      controller.trainingDateController.text = DateFormat("dd-MM-yyyy").format(selectedDate);
+                                      controller.trainingDateController.text =
+                                          DateFormat("dd-MM-yyyy")
+                                              .format(selectedDate);
                                     }
                                   },
                                 ),
@@ -181,22 +205,32 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                 inputTextField(w, h,
                                     controller: controller.topicController,
                                     hintText: "Topic of Training :",
-                                    validationText: "Please Enter Topic of Training"),
+                                    validationText:
+                                        "Please Enter Topic of Training"),
                                 (h * 0.02).addHSpace(),
 
                                 ///Building Name
 
-                                "${AppString.selectTower} :".semiBoldBarlowTextStyle(fontSize: 14),
+                                "${AppString.selectTower} :"
+                                    .semiBoldBarlowTextStyle(fontSize: 14),
                                 Opacity(
-                                  opacity: controller.getTowerResponse.status == Status.LOADING || controller.towerData!.isEmpty ? 0.6 : 1,
+                                  opacity: controller.getTowerResponse.status ==
+                                              Status.LOADING ||
+                                          controller.towerData!.isEmpty
+                                      ? 0.6
+                                      : 1,
                                   child: IgnorePointer(
-                                    ignoring: controller.getTowerResponse.status == Status.LOADING || controller.towerData!.isEmpty
-                                        ? true
-                                        : false,
+                                    ignoring:
+                                        controller.getTowerResponse.status ==
+                                                    Status.LOADING ||
+                                                controller.towerData!.isEmpty
+                                            ? true
+                                            : false,
                                     child: InnerShadowContainer(
                                       child: Padding(
                                         padding: EdgeInsets.symmetric(
-                                            horizontal: Responsive.isDesktop(context)
+                                            horizontal: Responsive.isDesktop(
+                                                    context)
                                                 ? w * 0.0155
                                                 : Responsive.isTablet(context)
                                                     ? w * 0.035
@@ -204,20 +238,31 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                         child: Center(
                                           child: DropdownButton(
                                             isExpanded: true,
-                                            hint: Text(controller.selectTower?.name.toString() ?? "Select Tower",
-                                                style: controller.selectTower?.name != "Select Tower"
+                                            hint: Text(
+                                                controller.selectTower?.name
+                                                        .toString() ??
+                                                    "Select Tower",
+                                                style: controller.selectTower
+                                                            ?.name !=
+                                                        "Select Tower"
                                                     ? textFieldTextStyle
                                                     : textFieldHintTextStyle),
                                             underline: const SizedBox(),
                                             icon: Icon(
                                               Icons.keyboard_arrow_down,
                                               color: blackColor,
-                                              size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
+                                              size: Responsive.isTablet(context)
+                                                  ? h * 0.031
+                                                  : h * 0.025,
                                             ),
-                                            items: controller.towerData?.map((TowerDatum items) {
+                                            items: controller.towerData
+                                                ?.map((TowerDatum items) {
                                               return DropdownMenuItem(
                                                 value: items,
-                                                child: items.name.toString().regularBarlowTextStyle(fontSize: 16),
+                                                child: items.name
+                                                    .toString()
+                                                    .regularBarlowTextStyle(
+                                                        fontSize: 16),
                                               );
                                             }).toList(),
                                             onChanged: (newValue) {
@@ -244,104 +289,123 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                 inputTextField(w, h,
                                     controller: controller.tNameController,
                                     hintText: "Trainer Name :",
-                                    validationText: "Please Enter Trainer Name"),
+                                    validationText:
+                                        "Please Enter Trainer Name"),
                                 (h * 0.02).addHSpace(),
 
                                 ///Training Given to Name List
 
-                                "${AppString.trainingGiven} :".semiBoldBarlowTextStyle(fontSize: 14),
+                                "${AppString.trainingGiven} :"
+                                    .semiBoldBarlowTextStyle(fontSize: 14),
                                 (h * 0.01).addHSpace(),
 
-                                controller.trainingValues.isEmpty || controller.trainingController.isEmpty
-                                    ? const Text("")
-                                    : ListView.builder(
-                                        itemCount: controller.trainingValues.length,
-                                        shrinkWrap: true,
-                                        padding: const EdgeInsets.only(bottom: 10),
-                                        physics: const NeverScrollableScrollPhysics(),
-                                        itemBuilder: (context, index) {
-                                          return Padding(
-                                            padding: EdgeInsets.only(bottom: h * 0.02),
-                                            child: Column(
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Container(
-                                                      decoration: BoxDecoration(
-                                                          color: containerColor,
-                                                          borderRadius: BorderRadius.circular(13),
-                                                          border: Border.all(color: Colors.grey.shade200, width: 2)),
-                                                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 17),
-                                                      child: "${index + 1}".semiBoldBarlowTextStyle(fontSize: 14),
+                                controller.trainingValues.isEmpty||controller.trainingController.isEmpty?const Text(""):ListView.builder(
+                                  itemCount:
+                                      controller.trainingValues.length,
+                                  // itemCount:
+                                  //     1,
+                                  shrinkWrap: true,
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    return Padding(
+                                      padding: EdgeInsets.only(bottom: h*0.02),
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Container(
+                                                decoration: BoxDecoration(
+                                                    color: containerColor,
+                                                    borderRadius:
+                                                    BorderRadius.circular(13),
+                                                    border: Border.all(
+                                                        color: Colors.grey.shade200,
+                                                        width: 2)),
+                                                padding: const EdgeInsets.symmetric(
+                                                    vertical: 12, horizontal: 17),
+                                                child: "${index + 1}"
+                                                    .semiBoldBarlowTextStyle(
+                                                    fontSize: 14),
+                                              ),
+                                              const SizedBox(
+                                                width: 5,
+                                              ),
+                                              Expanded(
+                                                child: DropdownButtonFormField(
+                                                  value: controller.trainingValues[index],
+                                                  items: controller.trainingGivenList.map((e) {
+                                                    return DropdownMenuItem(
+                                                        value: e, child: Text("$e"));
+                                                  }).toList(),
+                                                  onChanged: (value) {
+                                                    controller.trainingValues[index]=value;
+                                                  },
+                                                  decoration: InputDecoration(
+                                                    filled: true,
+                                                    fillColor: containerColor.withOpacity(0.7),
+                                                    hintText: "Organization",
+                                                    hintStyle: textFieldTextStyle,
+                                                    contentPadding: EdgeInsets.symmetric(
+                                                        horizontal: w * 0.045)
+                                                        .copyWith(top: h * 0.03),
+                                                    enabledBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      borderSide: BorderSide(
+                                                          color: Colors.grey.shade200,
+                                                          width: 2),
                                                     ),
-                                                    const SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    Expanded(
-                                                      child: DropdownButtonFormField(
-                                                        value: controller.trainingValues[index],
-                                                        items: controller.trainingGivenList.map((e) {
-                                                          return DropdownMenuItem(value: e, child: Text("$e"));
-                                                        }).toList(),
-                                                        onChanged: (value) {
-                                                          controller.trainingValues[index] = value;
-                                                        },
-                                                        decoration: InputDecoration(
-                                                          filled: true,
-                                                          fillColor: containerColor.withOpacity(0.7),
-                                                          hintText: "Organization",
-                                                          hintStyle: textFieldTextStyle,
-                                                          contentPadding:
-                                                              EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
-                                                          enabledBorder: OutlineInputBorder(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                            borderSide: BorderSide(color: Colors.grey.shade200, width: 2),
-                                                          ),
-                                                          errorBorder: OutlineInputBorder(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                            borderSide: BorderSide(
-                                                              color: Colors.red.shade600,
-                                                            ),
-                                                          ),
-                                                          border: OutlineInputBorder(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                          ),
-                                                          focusedBorder: OutlineInputBorder(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                            borderSide: BorderSide(color: Colors.grey.shade200, width: 2),
-                                                          ),
-                                                        ),
+                                                    errorBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      borderSide: BorderSide(
+                                                        color: Colors.red.shade600,
                                                       ),
                                                     ),
-                                                  ],
+                                                    border: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(15),
+                                                    ),
+                                                    focusedBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      borderSide: BorderSide(
+                                                          color: Colors.grey.shade200,
+                                                          width: 2),
+                                                    ),
+                                                  ),
                                                 ),
-                                                inputTextField(w, h,
-                                                    controller: controller.trainingController[index],
-                                                    focusNode: controller.focusNodes[index], onChanged: (p0) {
-                                                  controller.getNonEmptyTextFieldsCount();
+                                              ),
+                                            ],
+                                          ),
+                                          inputTextField(w, h,
+                                              controller: controller
+                                                  .trainingController[index],
+                                              focusNode: controller
+                                                  .focusNodes[index],
+                                              onChanged: (p0) {
+                                            controller.getNonEmptyTextFieldsCount();
+                                            },
+                                              suffixIcon: GestureDetector(
+                                                onTap: () {
+                                                  if (controller.trainingController.length > 1) {
+                                                    controller.trainingController.removeAt(index);
+                                                    controller.focusNodes.removeAt(index);
+                                                    controller.trainingValues.removeAt(index);
+                                                    controller.update();
+                                                    controller.getNonEmptyTextFieldsCount();
+                                                  }
                                                 },
-                                                    suffixIcon: GestureDetector(
-                                                      onTap: () {
-                                                        if (controller.trainingController.length > 1) {
-                                                          controller.trainingController.removeAt(index);
-                                                          controller.focusNodes.removeAt(index);
-                                                          controller.trainingValues.removeAt(index);
-                                                          controller.update();
-                                                          controller.getNonEmptyTextFieldsCount();
-                                                        }
-                                                      },
-                                                      child: Icon(
-                                                        Icons.remove,
-                                                        color: blackColor,
-                                                      ),
-                                                    ),
-                                                    isList: true,
-                                                    validationText: "Please Enter Training Given Name"),
-                                              ],
-                                            ),
-                                          );
-                                        },
+                                                child: Icon(
+                                                  Icons.remove,
+                                                  color: blackColor,
+                                                ),
+                                              ),
+                                              isList: true,
+                                              validationText:
+                                                  "Please Enter Training Given Name"),
+                                        ],
                                       ),
+                                    );
+                                  },
+                                ),
 
                                 ///Add Name Controller
 
@@ -349,11 +413,13 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                   alignment: Alignment.centerRight,
                                   child: GestureDetector(
                                     onTap: () {
-                                      controller.trainingController.add(TextEditingController());
+                                       controller.trainingController.add(TextEditingController());
                                       FocusNode newFocusNode = FocusNode();
                                       controller.focusNodes.add(newFocusNode);
-                                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                                        FocusScope.of(context).requestFocus(newFocusNode);
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                        FocusScope.of(context)
+                                            .requestFocus(newFocusNode);
                                       });
                                       controller.trainingValues.add(null);
                                       controller.update();
@@ -377,7 +443,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                 inputTextField(
                                   w,
                                   h,
-                                  controller: controller.trainingStartController,
+                                  controller:
+                                      controller.trainingStartController,
                                   hintText: "Select Training Start Time :",
                                   isReadOnly: true,
                                   validationText: "Please Enter Training Date",
@@ -393,10 +460,13 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                  primary: blackColor.withOpacity(0.9),
+                                                  primary: blackColor
+                                                      .withOpacity(0.9),
                                                   onPrimary: Colors.white,
-                                                  onSurface: blackColor.withOpacity(0.9)),
-                                              textButtonTheme: TextButtonThemeData(
+                                                  onSurface: blackColor
+                                                      .withOpacity(0.9)),
+                                              textButtonTheme:
+                                                  TextButtonThemeData(
                                                 style: TextButton.styleFrom(
                                                   foregroundColor: Colors.black,
                                                 ),
@@ -405,6 +475,11 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                             child: child!);
                                       },
                                     );
+
+
+
+                                    print('startTime======>${startTime}');
+                                    log('startTime======>${startTime}');
 
                                     if (startTime != null) {
                                       controller.startTime = startTime;
@@ -437,10 +512,13 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                  primary: blackColor.withOpacity(0.9),
+                                                  primary: blackColor
+                                                      .withOpacity(0.9),
                                                   onPrimary: Colors.white,
-                                                  onSurface: blackColor.withOpacity(0.9)),
-                                              textButtonTheme: TextButtonThemeData(
+                                                  onSurface: blackColor
+                                                      .withOpacity(0.9)),
+                                              textButtonTheme:
+                                                  TextButtonThemeData(
                                                 style: TextButton.styleFrom(
                                                   foregroundColor: Colors.black,
                                                 ),
@@ -450,14 +528,20 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                       },
                                     );
 
+                                    print('endTime======>${endTime}');
+                                    log('endTime======>${endTime}');
+
                                     if (endTime != null) {
-                                      if (controller.isTimeValid(endTime, controller.startTime)) {
+                                      if (controller.isTimeValid(
+                                          endTime, controller.startTime)) {
                                         controller.endTime = endTime;
-                                        controller.trainingEndController.text = endTime.format(context);
+                                        controller.trainingEndController.text =
+                                            endTime.format(context);
                                         controller.calculateTimeOfDayDifference();
                                         controller.update();
                                       } else {
-                                        errorSnackBar("Warning", "End time must be after the start time.");
+                                        errorSnackBar("Warning",
+                                            "End time must be after the start time.");
                                       }
                                     }
                                   },
@@ -470,7 +554,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                     controller: controller.tDurationController,
                                     hintText: "Total Duration :",
                                     isReadOnly: true,
-                                    validationText: "Please Enter Total Duration"),
+                                    validationText:
+                                        "Please Enter Total Duration"),
                                 (h * 0.02).addHSpace(),
 
                                 ///Main Hours
@@ -479,13 +564,15 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                     controller: controller.tManHourController,
                                     isReadOnly: true,
                                     hintText: "Total Manhours :",
-                                    validationText: "Please Enter Total Manhours"),
+                                    validationText:
+                                        "Please Enter Total Manhours"),
                                 (h * 0.02).addHSpace(),
 
                                 ///Description
 
                                 inputTextField(w, h,
-                                    controller: controller.descriptionController,
+                                    controller:
+                                        controller.descriptionController,
                                     hintText: "Description :",
                                     validationText: "Please Enter Description",
                                     maxLine: 5),
@@ -493,39 +580,64 @@ class _AddReportScreenState extends State<AddReportScreen> {
 
                                 ///OverAll Images
 
-                                "${AppString.overAllImage} :".semiBoldBarlowTextStyle(fontSize: 14).paddingOnly(bottom: h * 0.01),
+                                "${AppString.overAllImage} :"
+                                    .semiBoldBarlowTextStyle(fontSize: 14)
+                                    .paddingOnly(bottom: h * 0.01),
                                 Container(
-                                  decoration: BoxDecoration(color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
-                                  padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                  decoration: BoxDecoration(
+                                      color: Colors.blueGrey.shade100,
+                                      borderRadius: BorderRadius.circular(10)),
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: h * 0.02, horizontal: w * 0.02),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       /// OVERALL IMAGE GRID VIEW
 
-                                      if (controller.overallImages != []) ...[overallImageGridView(controller, h, context, w)],
+                                      if (controller.overallImages != []) ...[
+                                        overallImageGridView(
+                                            controller, h, context, w)
+                                      ],
 
                                       /// CAPTURE IMAGE BUTTON
 
                                       controller.overallImages.length < 2
                                           ? Padding(
-                                              padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.03),
+                                              padding: EdgeInsets.symmetric(
+                                                      horizontal: w * 0.18)
+                                                  .copyWith(top: h * 0.03),
                                               child: MaterialButton(
                                                 onPressed: () {
-                                                  controller.captureOverallImage(context: context);
+                                                  controller
+                                                      .captureOverallImage(
+                                                          context: context);
                                                 },
                                                 color: Colors.black,
-                                                height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                                                height: Responsive.isDesktop(
+                                                        context)
+                                                    ? h * 0.078
+                                                    : h * 0.058,
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(10),
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
                                                 ),
                                                 child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
                                                   children: [
                                                     Padding(
-                                                      padding: EdgeInsets.only(right: w * 0.04),
-                                                      child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                      padding: EdgeInsets.only(
+                                                          right: w * 0.04),
+                                                      child: assetImage(
+                                                          AppAssets.cameraIcon,
+                                                          scale: 2),
                                                     ),
-                                                    AppString.capturePhoto.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                                    AppString.capturePhoto
+                                                        .boldRobotoTextStyle(
+                                                            fontSize: 16,
+                                                            fontColor:
+                                                                backGroundColor),
                                                   ],
                                                 ),
                                               ),
@@ -535,7 +647,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                   ),
                                 ),
                                 (h * 0.02).addHSpace(),
-                                controller.addReportResponse.status == Status.LOADING
+                                controller.addReportResponse.status ==
+                                        Status.LOADING
                                     ? showCircular()
                                     : submitButton(controller, h, context),
                                 (h * 0.02).addHSpace(),
@@ -554,7 +667,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
 
   /// SUBMIT BUTTON
 
-  Widget submitButton(ReportController controller, double h, BuildContext context) {
+  Widget submitButton(
+      ReportController controller, double h, BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
       child: MaterialButton(
@@ -569,7 +683,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Center(
-          child: AppString.submit.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          child: AppString.submit
+              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
         ),
       ),
     );
@@ -577,11 +692,13 @@ class _AddReportScreenState extends State<AddReportScreen> {
 
   /// OVERALL IMAGE GRIDVIEW
 
-  Widget overallImageGridView(ReportController controller, double h, BuildContext context, double w) {
+  Widget overallImageGridView(
+      ReportController controller, double h, BuildContext context, double w) {
     return GridView.builder(
-      itemCount: controller.overallImages.length,
+      itemCount: controller.overallImages.length ?? 0,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
+      padding:
+          const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
@@ -614,9 +731,12 @@ class _AddReportScreenState extends State<AddReportScreen> {
                     builder: (context) {
                       return Dialog(
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(15.0)),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15.0),
+                          ),
                         ),
-                        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+                        insetPadding:
+                            const EdgeInsets.symmetric(horizontal: 20),
                         backgroundColor: Colors.white,
                         child: Container(
                           height: h * 0.65,
@@ -625,7 +745,9 @@ class _AddReportScreenState extends State<AddReportScreen> {
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                              image: FileImage(File(controller.overallImages[index1] ?? "")) as ImageProvider,
+                              image: FileImage(File(
+                                      controller.overallImages[index1] ?? ""))
+                                  as ImageProvider,
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -645,7 +767,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                   shape: BoxShape.circle,
                                   border: Border.all(color: blackColor),
                                 ),
-                                child: const Icon(Icons.close, color: Colors.black),
+                                child: const Icon(Icons.close,
+                                    color: Colors.black),
                               ),
                             ),
                           ),
@@ -662,7 +785,10 @@ class _AddReportScreenState extends State<AddReportScreen> {
                       bottomLeft: Radius.circular(10),
                     ),
                   ),
-                  child: Icon(Icons.remove_red_eye, size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+                  child: Icon(Icons.remove_red_eye,
+                      size:
+                          Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                      color: Colors.white),
                 ),
               ),
             ),
@@ -675,7 +801,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
                 onTap: () {
                   controller.removeOverallImage(index1);
                 },
-                child: Center(child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
+                child: Center(
+                    child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
               ),
             ),
           ],
@@ -726,7 +853,8 @@ class _AddReportScreenState extends State<AddReportScreen> {
             fillColor: containerColor.withOpacity(0.7),
             hintText: AppString.writeHere,
             hintStyle: textFieldHintTextStyle,
-            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
+                .copyWith(top: h * 0.03),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
               borderSide: BorderSide(color: Colors.grey.shade200, width: 2),

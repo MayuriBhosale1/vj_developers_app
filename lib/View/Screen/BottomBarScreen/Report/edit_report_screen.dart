@@ -35,21 +35,33 @@ class _EditReportScreenState extends State<EditReportScreen> {
     setState(() {
       isLoading = true;
     });
-    _reportController.topicController.text = widget.towerDatum.topicOfTraining.toString();
-    _reportController.locationController.text = widget.towerDatum.location.toString();
-    _reportController.tNameController.text = widget.towerDatum.trainerName.toString();
-    _reportController.trainingStartController.text = widget.towerDatum.trainingStartTime.toString();
-    _reportController.trainingEndController.text = widget.towerDatum.trainingEndTime.toString();
+    _reportController.topicController.text =
+        widget.towerDatum.topicOfTraining.toString();
+    _reportController.locationController.text =
+        widget.towerDatum.location.toString();
+    _reportController.tNameController.text =
+        widget.towerDatum.trainerName.toString();
+    _reportController.trainingStartController.text =
+        widget.towerDatum.trainingStartTime.toString();
+    _reportController.trainingEndController.text =
+        widget.towerDatum.trainingEndTime.toString();
     _reportController.difference = DateFormat('HH:mm')
         .parse(widget.towerDatum.trainingEndTime.toString())
-        .difference(DateFormat('HH:mm').parse(widget.towerDatum.trainingStartTime.toString()));
-    _reportController.tDurationController.text = widget.towerDatum.totalDuration.toString();
-    _reportController.tManHourController.text = widget.towerDatum.totalManhours.toString();
-    _reportController.descriptionController.text = widget.towerDatum.description.toString();
+        .difference(DateFormat('HH:mm')
+            .parse(widget.towerDatum.trainingStartTime.toString()));
+    _reportController.tDurationController.text =
+        widget.towerDatum.totalDuration.toString();
+    _reportController.tManHourController.text =
+        widget.towerDatum.totalManhours.toString();
+    _reportController.descriptionController.text =
+        widget.towerDatum.description.toString();
     for (var i = 0; i < widget.towerDatum.trainingGivenTo!.length; i++) {
-      _reportController.trainingValues
-          .add(widget.towerDatum.trainingGivenTo?[i].tag.toString() == "contractor" ? "Contractor" : "VJ Developers");
-      _reportController.trainingController.add(TextEditingController(text: widget.towerDatum.trainingGivenTo?[i].name));
+      _reportController.trainingValues.add(
+          widget.towerDatum.trainingGivenTo?[i].tag.toString() == "contractor"
+              ? "Contractor"
+              : "VJ Developers");
+      _reportController.trainingController.add(TextEditingController(
+          text: widget.towerDatum.trainingGivenTo?[i].name));
       _reportController.focusNodes.add(FocusNode());
     }
     setState(() {
@@ -59,6 +71,7 @@ class _EditReportScreenState extends State<EditReportScreen> {
 
   @override
   void dispose() {
+    // TODO: implement dispose
     super.dispose();
     _reportController.trainingValues.clear();
     _reportController.trainingController.clear();
@@ -74,25 +87,28 @@ class _EditReportScreenState extends State<EditReportScreen> {
           appBar: AppBarWidget(
             title: "Edit Report".boldRobotoTextStyle(fontSize: 20),
           ),
-          bottomNavigationBar: controller.updateReportResponse.status == Status.LOADING
-              ? showCircular()
-              : updateButton(
-                  h,
-                  w,
-                  context,
-                  controller,
-                  widget.towerDatum.overallImages,
-                  widget.towerDatum.trainingDatedOn ?? DateTime.now(),
-                  widget.towerDatum.trainingReportId ?? 0,
-                  int.parse(widget.towerDatum.projectInfoId.toString()),
-                  int.parse(widget.towerDatum.towerId.toString())),
+          bottomNavigationBar:
+              controller.updateReportResponse.status == Status.LOADING
+                  ? showCircular()
+                  : updateButton(
+                      h,
+                      w,
+                      context,
+                      controller,
+                      widget.towerDatum.overallImages,
+                      widget.towerDatum.trainingDatedOn ?? DateTime.now(),
+                      widget.towerDatum.trainingReportId ?? 0,
+                      int.parse(widget.towerDatum.projectInfoId.toString()),
+                      int.parse(widget.towerDatum.towerId.toString())),
           body: isLoading
               ? Center(
                   child: showCircular(),
                 )
-              : controller.trainingValues.isEmpty || controller.trainingController.isEmpty
+              : controller.trainingValues.isEmpty ||
+                      controller.trainingController.isEmpty
                   ? Center(
-                      child: "No Training Data Found!".boldRobotoTextStyle(fontSize: 20),
+                      child: "No Training Data Found"
+                          .boldRobotoTextStyle(fontSize: 20),
                     )
                   : SingleChildScrollView(
                       child: Form(
@@ -100,11 +116,12 @@ class _EditReportScreenState extends State<EditReportScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            "${AppString.trainingGiven} :".semiBoldBarlowTextStyle(fontSize: 16),
+                            "${AppString.trainingGiven} :"
+                                .semiBoldBarlowTextStyle(fontSize: 16),
                             (h * 0.03).addHSpace(),
                             ListView.builder(
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: controller.trainingValues.length,
+                              itemCount: controller.trainingValues.length ?? 0,
                               shrinkWrap: true,
                               padding: const EdgeInsets.only(bottom: 10),
                               itemBuilder: (context, index) {
@@ -117,57 +134,92 @@ class _EditReportScreenState extends State<EditReportScreen> {
                                           Container(
                                             decoration: BoxDecoration(
                                                 color: containerColor,
-                                                borderRadius: BorderRadius.circular(13),
-                                                border: Border.all(color: Colors.grey.shade200, width: 2)),
-                                            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 17),
-                                            child: "${index + 1}".semiBoldBarlowTextStyle(fontSize: 14),
+                                                borderRadius:
+                                                    BorderRadius.circular(13),
+                                                border: Border.all(
+                                                    color: Colors.grey.shade200,
+                                                    width: 2)),
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 12, horizontal: 17),
+                                            child: "${index + 1}"
+                                                .semiBoldBarlowTextStyle(
+                                                    fontSize: 14),
                                           ),
                                           const SizedBox(
                                             width: 5,
                                           ),
                                           Expanded(
                                             child: DropdownButtonFormField(
-                                              value: controller.trainingValues[index],
+                                              value: controller
+                                                  .trainingValues[index],
                                               validator: (value) {
-                                                if (controller.trainingValues[index] == null) {
+                                                if (controller.trainingValues[
+                                                        index] ==
+                                                    null) {
                                                   return "Please Enter Training Given Tag";
                                                 }
                                                 return null;
                                               },
-                                              items: controller.trainingGivenList.map((e) {
-                                                return DropdownMenuItem(value: e, child: Text("$e"));
+                                              items: controller
+                                                  .trainingGivenList
+                                                  .map((e) {
+                                                return DropdownMenuItem(
+                                                    value: e,
+                                                    child: Text("$e"));
                                               }).toList(),
                                               onChanged: (value) {
-                                                controller.trainingValues[index] = null;
+                                                controller
+                                                        .trainingValues[index] =
+                                                    null;
                                                 // if(value.toString()=='Contractor'){
                                                 //   controller.trainingValues[index] ='contractor';
                                                 // }else{
                                                 //   controller.trainingValues[index] ='vjd';
                                                 // }
-                                                controller.trainingValues[index] = value.toString();
+                                                controller
+                                                        .trainingValues[index] =
+                                                    value.toString();
                                               },
                                               decoration: InputDecoration(
                                                 filled: true,
-                                                fillColor: containerColor.withOpacity(0.7),
+                                                fillColor: containerColor
+                                                    .withOpacity(0.7),
                                                 hintText: "Organization",
                                                 hintStyle: textFieldTextStyle,
-                                                contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
-                                                enabledBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(15),
-                                                  borderSide: BorderSide(color: Colors.grey.shade200, width: 2),
+                                                contentPadding:
+                                                    EdgeInsets.symmetric(
+                                                            horizontal:
+                                                                w * 0.045)
+                                                        .copyWith(
+                                                            top: h * 0.03),
+                                                enabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade200,
+                                                      width: 2),
                                                 ),
                                                 errorBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(15),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
                                                   borderSide: BorderSide(
                                                     color: Colors.red.shade600,
                                                   ),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(15),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
                                                 ),
-                                                focusedBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(15),
-                                                  borderSide: BorderSide(color: Colors.grey.shade200, width: 2),
+                                                focusedBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade200,
+                                                      width: 2),
                                                 ),
                                               ),
                                             ),
@@ -175,18 +227,27 @@ class _EditReportScreenState extends State<EditReportScreen> {
                                         ],
                                       ),
                                       inputTextField(w, h,
-                                          controller: controller.trainingController[index],
-                                          focusNode: controller.focusNodes[index], onChanged: (p0) {
+                                          controller: controller
+                                              .trainingController[index],
+                                          focusNode:
+                                              controller.focusNodes[index],
+                                          onChanged: (p0) {
                                         controller.getNonEmptyTextFieldsCount();
                                       },
                                           suffixIcon: GestureDetector(
                                             onTap: () {
-                                              if (controller.trainingController.length > 1) {
-                                                controller.focusNodes.removeAt(index);
-                                                controller.trainingController.removeAt(index);
-                                                controller.trainingValues.removeAt(index);
+                                              if (controller.trainingController
+                                                      .length >
+                                                  1) {
+                                                controller.focusNodes
+                                                    .removeAt(index);
+                                                controller.trainingController
+                                                    .removeAt(index);
+                                                controller.trainingValues
+                                                    .removeAt(index);
                                                 controller.update();
-                                                controller.getNonEmptyTextFieldsCount();
+                                                controller
+                                                    .getNonEmptyTextFieldsCount();
                                               }
                                             },
                                             child: Icon(
@@ -195,7 +256,8 @@ class _EditReportScreenState extends State<EditReportScreen> {
                                             ),
                                           ),
                                           isList: true,
-                                          validationText: "Please Enter Training Given Name"),
+                                          validationText:
+                                              "Please Enter Training Given Name"),
                                     ],
                                   ),
                                 );
@@ -208,11 +270,14 @@ class _EditReportScreenState extends State<EditReportScreen> {
                               alignment: Alignment.centerRight,
                               child: GestureDetector(
                                 onTap: () {
-                                  controller.trainingController.add(TextEditingController());
+                                  controller.trainingController
+                                      .add(TextEditingController());
                                   FocusNode newFocusNode = FocusNode();
                                   controller.focusNodes.add(newFocusNode);
-                                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                                    FocusScope.of(context).requestFocus(newFocusNode);
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    FocusScope.of(context)
+                                        .requestFocus(newFocusNode);
                                   });
                                   controller.trainingValues.add(null);
                                   controller.update();
@@ -230,7 +295,8 @@ class _EditReportScreenState extends State<EditReportScreen> {
                               ),
                             ),
                           ],
-                        ).paddingSymmetric(horizontal: w * 0.05, vertical: h * 0.015),
+                        ).paddingSymmetric(
+                            horizontal: w * 0.05, vertical: h * 0.015),
                       ),
                     ));
     });
@@ -277,7 +343,8 @@ class _EditReportScreenState extends State<EditReportScreen> {
             fillColor: containerColor.withOpacity(0.7),
             hintText: AppString.writeHere,
             hintStyle: textFieldHintTextStyle,
-            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
+                .copyWith(top: h * 0.03),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
               borderSide: BorderSide(color: Colors.grey.shade200, width: 2),
@@ -332,8 +399,16 @@ class _EditReportScreenState extends State<EditReportScreen> {
   //   );
   // }
 
-  Widget updateButton(double h, double w, BuildContext context, ReportController controller, List<String>? overallImages,
-      DateTime trainingDateData, int trainingId, int projectId, int towerId) {
+  Widget updateButton(
+      double h,
+      double w,
+      BuildContext context,
+      ReportController controller,
+      List<String>? overallImages,
+      DateTime trainingDateData,
+      int trainingId,
+      int projectId,
+      int towerId) {
     return Padding(
       padding: EdgeInsets.only(
         top: h * 0.015,
@@ -344,15 +419,18 @@ class _EditReportScreenState extends State<EditReportScreen> {
       child: InkWell(
         onTap: () async {
           if (controller.formKey.currentState!.validate()) {
-            controller.updateReportDetail(overallImages, trainingDateData, trainingId, projectId, towerId);
+            controller.updateReportDetail(overallImages, trainingDateData,
+                trainingId, projectId, towerId);
           }
         },
         child: Container(
           height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
           width: w,
-          decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(
+              color: Colors.black, borderRadius: BorderRadius.circular(10)),
           child: Center(
-            child: AppString.update.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.update
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),

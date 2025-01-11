@@ -33,9 +33,15 @@ class NotificationController extends GetxController {
   ProjectDetailsResponseModel? projectDetailsRes;
   GetTowerInfoChecklistResponseModel? towerDataRes;
 
-  List checklistStatusList = [
+/*  List checklistStatusList = [
     "Pending",
     "Completed",
+  ];*/
+
+  List checklistStatusList1 = [
+    "Submit",
+    "Checked",
+    "Approved",
   ];
   String selectedCheckListStatus = '';
 
@@ -131,8 +137,26 @@ class NotificationController extends GetxController {
       searchNotificationData = [];
       notificationFilterData = [];
       for (var element in checkList) {
+        if (selectedCheckListStatus == "Submit") {
+          if (element.checklistStatus?.toLowerCase() == "submit") {
+            searchNotificationData.add(element);
+            notificationFilterData.add(element);
+          }
+        } else if (selectedCheckListStatus == "Checked") {
+          if (element.checklistStatus?.toLowerCase() == "checked") {
+            searchNotificationData.add(element);
+            notificationFilterData.add(element);
+          }
+        } else {
+          if (element.checklistStatus?.toLowerCase() == "approve") {
+            searchNotificationData.add(element);
+            notificationFilterData.add(element);
+          }
+        }
+
+        ///
         /// Maker
-        if (preferences.getString(SharedPreference.userType) == "maker") {
+        /*if (preferences.getString(SharedPreference.userType) == "maker") {
           if (selectedCheckListStatus == "Pending") {
             if (element.checklistStatus?.toLowerCase() == "draft") {
               searchNotificationData.add(element);
@@ -174,7 +198,7 @@ class NotificationController extends GetxController {
               notificationFilterData.add(element);
             }
           }
-        }
+        }*/
       }
       update();
     }
@@ -212,7 +236,7 @@ class NotificationController extends GetxController {
   }
 
   selectCheckListStatus(String value) async {
-    for (var element in checklistStatusList) {
+    for (var element in checklistStatusList1) {
       if (element == value) {
         selectedCheckListStatus = element;
       }

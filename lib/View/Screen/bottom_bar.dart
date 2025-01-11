@@ -11,7 +11,6 @@ import 'package:vj_developers_app/View/Screen/BottomBarScreen/Notification/notif
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Profile/profile_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/report_screen.dart';
 
-
 class BottomBar extends StatefulWidget {
   const BottomBar({Key? key}) : super(key: key);
 

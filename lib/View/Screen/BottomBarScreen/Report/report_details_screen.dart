@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
+import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/edit_report_screen.dart';
 import 'package:vj_developers_app/View/Screen/BottomBarScreen/Report/report_controller.dart';
 import 'package:vj_developers_app/View/Widgets/app_bar.dart';
@@ -21,6 +22,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
 
   @override
   void initState() {
+    // TODO: implement initState
     reportController.selectedTowerData = Get.arguments;
     super.initState();
   }
@@ -39,16 +41,27 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
           return Scaffold(
             backgroundColor: backGroundColor,
             appBar: AppBarWidget(
-              title: (controller.selectedTowerData?.trainerName.toString() ?? '').capitalizeFirst?.boldRobotoTextStyle(fontSize: 20),
+              title: controller.selectedTowerData!.trainerName
+                  .toString()
+                  .capitalizeFirst
+                  ?.boldRobotoTextStyle(fontSize: 20),
               action: [
-                InkWell(
-                    onTap: () {
-                      if (controller.selectedTowerData != null) {
-                        Navigator.push(
-                            context, MaterialPageRoute(builder: (context) => EditReportScreen(towerDatum: controller.selectedTowerData!)));
-                      }
-                    },
-                    child: const Icon(Icons.edit_outlined, size: 23, color: Colors.black).paddingOnly(right: w * 0.02))
+                preferences.getString(SharedPreference.userType) == "checker"
+                    ? InkWell(
+                        onTap: () {
+                          if (controller.selectedTowerData != null) {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => EditReportScreen(
+                                        towerDatum:
+                                            controller.selectedTowerData!)));
+                          }
+                        },
+                        child: const Icon(Icons.edit_outlined,
+                                size: 23, color: Colors.black)
+                            .paddingOnly(right: w * 0.02))
+                    : const SizedBox()
               ],
             ),
             body: Stack(
@@ -63,63 +76,129 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       children: [
                         (h * 0.03).addHSpace(),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: w * 0.06, vertical: w * 0.026),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: w * 0.06, vertical: w * 0.026),
                           decoration: BoxDecoration(
                               color: containerColor,
-                              border: Border.all(color: const Color(0xffE6E6E6)),
+                              border:
+                                  Border.all(color: const Color(0xffE6E6E6)),
                               borderRadius: BorderRadius.circular(16)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
-                                    child: (controller.selectedTowerData?.topicOfTraining ?? '').boldRobotoTextStyle(fontSize: 18),
+                                    child: controller
+                                        .selectedTowerData!.topicOfTraining
+                                        .toString()
+                                        .boldRobotoTextStyle(fontSize: 18),
                                   ),
                                   Builder(
                                     builder: (context) {
-                                      String formattedDateTime = DateFormat('dd MMM,yyyy')
-                                          .format(DateTime.parse("${controller.selectedTowerData?.trainingDatedOn}"));
+                                      String formattedDateTime = DateFormat(
+                                              'dd MMM,yyyy')
+                                          .format(DateTime.parse(
+                                              "${controller.selectedTowerData!.trainingDatedOn}"));
 
-                                      return formattedDateTime.toString().boldRobotoTextStyle(fontSize: 10, fontColor: appColor);
+                                      return formattedDateTime
+                                          .toString()
+                                          .boldRobotoTextStyle(
+                                              fontSize: 10,
+                                              fontColor: appColor);
                                     },
                                   )
                                 ],
                               ),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Project Name : ", subTitle: controller.selectedTowerData?.projectName ?? ''),
+                              buildRow(
+                                  title: "Project Name : ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.projectName}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Tower Name : ", subTitle: controller.selectedTowerData?.towerName ?? ''),
+                              buildRow(
+                                  title: "Tower Name : ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.towerName}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Location : ", subTitle: controller.selectedTowerData?.location ?? ''),
+                              buildRow(
+                                  title: "Location : ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.location}"),
                               (h * 0.007).addHSpace(),
                               buildRow(
                                   title: "Training Date : ",
                                   subTitle:
-                                      DateFormat('dd-MM-yyyy').format(controller.selectedTowerData?.trainingDatedOn ?? DateTime.now())),
+                                      "${DateFormat('dd-MM-yyyy').format(controller.selectedTowerData!.trainingDatedOn!)}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Trainer Name : ", subTitle: controller.selectedTowerData?.trainerName ?? ''),
+                              buildRow(
+                                  title: "Trainer Name : ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.trainerName}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Topic of Training : ", subTitle: controller.selectedTowerData?.topicOfTraining ?? ''),
+                              buildRow(
+                                  title: "Topic of Training : ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.topicOfTraining}"),
                               (h * 0.007).addHSpace(),
                               buildRow(
                                   title: "Start Time : ",
-                                  subTitle: formattedDateTime
-                                      .format(DateFormat('HH:mm').parse(controller.selectedTowerData?.trainingStartTime!.trim() ?? ''))),
+                                  subTitle:
+                                      "${formattedDateTime.format(DateFormat('HH:mm').parse(controller.selectedTowerData!.trainingStartTime!.trim()))}"),
                               (h * 0.007).addHSpace(),
                               buildRow(
                                   title: "End Time : ",
-                                  subTitle: formattedDateTime
-                                      .format(DateFormat('HH:mm').parse(controller.selectedTowerData?.trainingEndTime.toString() ?? ''))),
+                                  subTitle:
+                                      "${formattedDateTime.format(DateFormat('HH:mm').parse(controller.selectedTowerData!.trainingEndTime.toString()))}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Total Duration: ", subTitle: controller.selectedTowerData?.totalDuration ?? ''),
+                              buildRow(
+                                  title: "Total Duration: ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.totalDuration}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Total Manhours: ", subTitle: controller.selectedTowerData?.totalManhours ?? ''),
+                              buildRow(
+                                  title: "Total Manhours: ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.totalManhours}"),
                               (h * 0.007).addHSpace(),
-                              buildRow(title: "Description: ", subTitle: controller.selectedTowerData?.description ?? ''),
+                              buildRow(
+                                  title: "Description: ",
+                                  subTitle:
+                                      "${controller.selectedTowerData!.description}"),
                               (h * 0.007).addHSpace(),
-                              "Training given to: ".toString().boldRobotoTextStyle(fontSize: 13, textAlign: TextAlign.start),
+
+                              // Row(
+                              //   crossAxisAlignment: CrossAxisAlignment.start,
+                              //   children: [
+
+                              // Padding(
+                              //   padding: EdgeInsets.only(),
+                              //   child: InkWell(
+                              //     onTap: () {
+                              //       Navigator.push(context, MaterialPageRoute(builder: (context) => EditReportScreen(towerDatum: controller.selectedTowerData!)));
+                              //     },
+                              //     child: Container(
+                              //       width: w*0.08,
+                              //       height: h*0.038,
+                              //       decoration: BoxDecoration(
+                              //         color: blackColor,
+                              //         borderRadius: BorderRadius.circular(10)
+                              //       ),
+                              //       child: const Center(
+                              //         child: Icon(Icons.edit_outlined,size: 18,color: Colors.white),
+                              //       ),
+                              //     ),
+                              //   ),
+                              // )
+                              //   ],
+                              // ),
+                              "Training given to: "
+                                  .toString()
+                                  .boldRobotoTextStyle(
+                                      fontSize: 13, textAlign: TextAlign.start),
+
                               SizedBox(
                                 height: h * 0.01,
                               ),
@@ -133,30 +212,65 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                                 children: [
                                   TableRow(
                                     children: [
-                                      'Sr.'.boldRobotoTextStyle(fontSize: 13, textAlign: TextAlign.center),
-                                      'Name'.boldRobotoTextStyle(fontSize: 13, textAlign: TextAlign.center),
-                                      'Organization'.boldRobotoTextStyle(fontSize: 13, textAlign: TextAlign.center),
+                                      'Sr.'.boldRobotoTextStyle(
+                                          fontSize: 13,
+                                          textAlign: TextAlign.center),
+                                      'Name'.boldRobotoTextStyle(
+                                          fontSize: 13,
+                                          textAlign: TextAlign.center),
+                                      'Organization'.boldRobotoTextStyle(
+                                          fontSize: 13,
+                                          textAlign: TextAlign.center),
                                     ],
                                   ),
                                   ...List.generate(
-                                    controller.selectedTowerData?.trainingGivenTo?.length ?? 0,
-                                    (index) {
-                                      return TableRow(
-                                        children: [
-                                          Text("${index + 1}", textAlign: TextAlign.center),
-                                          Text(controller.selectedTowerData?.trainingGivenTo?[index].name ?? '',
-                                              textAlign: TextAlign.center),
-                                          Text(
-                                              (controller.selectedTowerData?.trainingGivenTo?[index].tag ?? '') == "contractor"
-                                                  ? "Contractor"
-                                                  : "VJ Developers",
-                                              textAlign: TextAlign.center),
-                                        ],
-                                      );
-                                    },
-                                  ),
+                                      controller.selectedTowerData
+                                              ?.trainingGivenTo?.length ??
+                                          0, (index) {
+                                    return TableRow(children: [
+                                      Text("${index + 1}",
+                                          textAlign: TextAlign.center),
+                                      Text(
+                                          controller
+                                                  .selectedTowerData
+                                                  ?.trainingGivenTo?[index]
+                                                  .name ??
+                                              '',
+                                          textAlign: TextAlign.center),
+                                      Text(
+                                          controller
+                                                      .selectedTowerData!
+                                                      .trainingGivenTo?[index]
+                                                      .tag ==
+                                                  "contractor"
+                                              ? "Contractor"
+                                              : "VJ Developers",
+                                          textAlign: TextAlign.center),
+                                    ]);
+                                  }),
                                 ],
                               ),
+                              //  Row(
+                              //   children: [
+                              //     Expanded(flex: 1,child: "Sr.".boldRobotoTextStyle(
+                              //       fontSize: 13,
+                              //     ),),
+                              //     Expanded(flex:2,child:"Name".boldRobotoTextStyle(
+                              //       fontSize: 13,
+                              //     )),
+                              //     Expanded(flex: 2,child: "Organization".boldRobotoTextStyle(
+                              //       fontSize: 13,
+                              //     )),
+                              //   ],
+                              // ).paddingOnly(left: w*0.01,right: w*0.01,bottom: h*0.005),
+                              // ListView.builder(
+                              //   itemCount: controller.selectedTowerData!
+                              //       .trainingGivenTo?.length,
+                              //   shrinkWrap: true,
+                              //   itemBuilder: (context, index) {
+                              //     return buildDemo(w: w,index: index,title:controller.selectedTowerData!.trainingGivenTo?[index].name,subTitle: controller.selectedTowerData!.trainingGivenTo?[index].tag=="contractor"?"Contractor":"VJ Developers" ).paddingSymmetric(horizontal: w*0.02);
+                              //   },
+                              // ),
                             ],
                           ),
                         ),
@@ -168,13 +282,24 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   (h * 0.03).addHSpace(),
-                                  AppString.overAllImage.boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
+                                  AppString.overAllImage
+                                      .boldRobotoTextStyle(fontSize: 18)
+                                      .paddingOnly(bottom: h * 0.01),
                                   Container(
-                                    decoration: BoxDecoration(color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
-                                    padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey.shade100,
+                                        borderRadius:
+                                            BorderRadius.circular(10)),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: h * 0.02,
+                                        horizontal: w * 0.02),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [overallImageGridView(controller, h, context, w)],
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        overallImageGridView(
+                                            controller, h, context, w)
+                                      ],
                                     ),
                                   ),
                                   (h * 0.03).addHSpace()
@@ -206,7 +331,11 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     );
   }
 
-  Container buildDemo({String? title, String? subTitle, required int index, required double w}) {
+  Container buildDemo(
+      {String? title,
+      String? subTitle,
+      required int index,
+      required double w}) {
     return Container(
       color: Colors.blueGrey.shade100,
       child: Row(
@@ -223,11 +352,13 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
 
   /// OVERALL IMAGE GRIDVIEW
 
-  Widget overallImageGridView(ReportController controller, double h, BuildContext context, double w) {
+  Widget overallImageGridView(
+      ReportController controller, double h, BuildContext context, double w) {
     return GridView.builder(
       itemCount: controller.selectedTowerData?.overallImages?.length ?? 0,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
+      padding:
+          const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
@@ -241,7 +372,10 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               decoration: BoxDecoration(
                 border: Border.all(color: blackColor, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
-                image: DecorationImage(image: NetworkImage(controller.selectedTowerData!.overallImages![index1]), fit: BoxFit.fill),
+                image: DecorationImage(
+                    image: NetworkImage(
+                        controller.selectedTowerData!.overallImages![index1]),
+                    fit: BoxFit.fill),
               ),
             ),
             Positioned(
@@ -259,7 +393,8 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                             Radius.circular(15.0),
                           ),
                         ),
-                        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+                        insetPadding:
+                            const EdgeInsets.symmetric(horizontal: 20),
                         backgroundColor: Colors.white,
                         child: Container(
                           height: h * 0.65,
@@ -268,7 +403,8 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                              image: NetworkImage(controller.selectedTowerData!.overallImages![index1]),
+                              image: NetworkImage(controller
+                                  .selectedTowerData!.overallImages![index1]),
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -288,7 +424,8 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                                   shape: BoxShape.circle,
                                   border: Border.all(color: blackColor),
                                 ),
-                                child: const Icon(Icons.close, color: Colors.black),
+                                child: const Icon(Icons.close,
+                                    color: Colors.black),
                               ),
                             ),
                           ),
@@ -305,7 +442,10 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       bottomLeft: Radius.circular(10),
                     ),
                   ),
-                  child: Icon(Icons.remove_red_eye, size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+                  child: Icon(Icons.remove_red_eye,
+                      size:
+                          Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                      color: Colors.white),
                 ),
               ),
             ),
