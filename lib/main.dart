@@ -63,7 +63,7 @@ class _MyAppState extends State<MyApp> {
                   ? 1.7
                   : 1.1)),
       child: GetMaterialApp(
-        title: 'Vilas Javdekar Developers',
+        title: 'VJ Quality App',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: false,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,11 @@ class EditActivityScreen extends StatefulWidget {
 }
 
 class _EditActivityScreenState extends State<EditActivityScreen> {
-  EditActivityController editActivityController = Get.put(EditActivityController());
+  EditActivityController editActivityController =
+      Get.put(EditActivityController());
+
+  final isCommonOrDevelopmentTab =
+      Get.arguments["isCommonOrDevelopmentTab"] ?? false; // Get flag
 
   @override
   void initState() {
@@ -48,7 +53,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
           if (controller.isNotification == true) {
             return showCircular();
           } else {
-            double per = double.parse(controller.activityData?.activityTypeProgress ?? "0.00");
+            double per = double.parse(
+                controller.activityData?.activityTypeProgress ?? "0.00");
             return Scaffold(
               backgroundColor: backGroundColor,
               appBar: AppBarWidget(
@@ -71,10 +77,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                         children: [
                           (h * 0.03).addHSpace(),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: w * 0.06, vertical: w * 0.026),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: w * 0.06, vertical: w * 0.026),
                             decoration: BoxDecoration(
                                 color: containerColor,
-                                border: Border.all(color: const Color(0xffE6E6E6)),
+                                border:
+                                    Border.all(color: const Color(0xffE6E6E6)),
                                 borderRadius: BorderRadius.circular(16)),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -82,20 +90,29 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                 SizedBox(
                                   width: w * 0.5,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      (controller.constData?.flatFloorName?.isNotEmpty ?? false
-                                              ? controller.constData?.flatFloorName ?? ""
-                                              : controller.activityData?.flooName != "false"
-                                                  ? controller.activityData?.flooName
-                                                  : controller.activityData?.flatName)
-                                          .toString()
-                                          .boldRobotoTextStyle(fontSize: 25),
+                                      if (!isCommonOrDevelopmentTab &&
+                                          controller.constData?.flatFloorName !=
+                                              "false" &&
+                                          controller.constData?.flatFloorName
+                                                  ?.isNotEmpty ==
+                                              true)
+                                        (controller.constData?.flatFloorName ??
+                                                "")
+                                            .toString()
+                                            .boldRobotoTextStyle(fontSize: 25),
                                       (h * 0.005).addHSpace(),
-                                      (controller.constData?.towerName?.isNotEmpty ?? false
-                                              ? controller.constData?.towerName ?? ""
-                                              : controller.activityData?.towerName)
+                                      (controller.constData?.towerName
+                                                      ?.isNotEmpty ??
+                                                  false
+                                              ? controller
+                                                      .constData?.towerName ??
+                                                  ""
+                                              : controller
+                                                  .activityData?.towerName)
                                           .toString()
                                           .regularBarlowTextStyle(fontSize: 14),
                                       (h * 0.007).addHSpace(),
@@ -111,12 +128,16 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       (per == 100.0) == true
-                                          ? "${per.toStringAsFixed(0)}%".boldRobotoTextStyle(fontSize: 25)
-                                          : "${per.toStringAsFixed(1)}%".boldRobotoTextStyle(fontSize: 25),
+                                          ? "${per.toStringAsFixed(0)}%"
+                                              .boldRobotoTextStyle(fontSize: 25)
+                                          : "${per.toStringAsFixed(1)}%"
+                                              .boldRobotoTextStyle(
+                                                  fontSize: 25),
                                       5.0.addHSpace(),
                                       StepProgressIndicator(
                                         totalSteps: 5,
@@ -143,51 +164,76 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                               ],
                             ),
                           ),
-                          ((controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+                          ((controller.isNetwork.isNotEmpty &&
+                                      controller.savedLineData.isNotEmpty)
                                   ? (controller.savedLineData.isNotEmpty)
-                                  : (controller.activityData?.lineData?.isNotEmpty ?? false))
+                                  : (controller
+                                          .activityData?.lineData?.isNotEmpty ??
+                                      false))
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     ListView.separated(
                                       separatorBuilder: (context, index) {
-                                        return 1.0.appDivider(color: Colors.grey);
+                                        return 1.0
+                                            .appDivider(color: Colors.grey);
                                       },
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.02),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.02),
                                       physics: const BouncingScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount:
-                                          (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+                                          (controller.isNetwork.isNotEmpty &&
+                                                  controller
+                                                      .savedLineData.isNotEmpty)
                                               ? controller.savedLineData.length
-                                              : controller.activityData?.lineData?.length ?? 0,
+                                              : controller.activityData
+                                                      ?.lineData?.length ??
+                                                  0,
                                       itemBuilder: (context, index) {
-                                        final data =
-                                            (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-                                                ? controller.savedLineData[index]
-                                                : controller.activityData?.lineData?[index];
+                                        final data = (controller
+                                                    .isNetwork.isNotEmpty &&
+                                                controller
+                                                    .savedLineData.isNotEmpty)
+                                            ? controller.savedLineData[index]
+                                            : controller
+                                                .activityData?.lineData?[index];
 
                                         return Container(
                                           decoration: BoxDecoration(
-                                            color: data?.value.toString().toLowerCase() == "no" ||
+                                            color: data?.value
+                                                            .toString()
+                                                            .toLowerCase() ==
+                                                        "no" ||
                                                     data!.imageList.isNotEmpty
                                                 ? Colors.blueGrey.shade100
                                                 : Colors.transparent,
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius:
+                                                BorderRadius.circular(10),
                                           ),
-                                          padding: EdgeInsets.symmetric(vertical: h * 0.01, horizontal: w * 0.02),
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: h * 0.01,
+                                              horizontal: w * 0.02),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Padding(
-                                                padding: EdgeInsets.only(top: h * 0.012),
+                                                padding: EdgeInsets.only(
+                                                    top: h * 0.012),
                                                 child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
                                                       children: [
-                                                        const Icon(CupertinoIcons.arrow_right_square_fill)
-                                                            .paddingOnly(top: h * 0.002),
+                                                        const Icon(CupertinoIcons
+                                                                .arrow_right_square_fill)
+                                                            .paddingOnly(
+                                                                top: h * 0.002),
                                                         (w * 0.01).addWSpace(),
                                                         Expanded(
                                                           child: "${data?.name}"
@@ -196,28 +242,40 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               .regularBarlowTextStyle(
                                                                   fontSize: 16,
                                                                   maxLine: 10,
-                                                                  textOverflow: TextOverflow.ellipsis),
+                                                                  textOverflow:
+                                                                      TextOverflow
+                                                                          .ellipsis),
                                                         ),
                                                       ],
                                                     ),
                                                     (w * 0.02).addWSpace(),
                                                     Padding(
-                                                      padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                              horizontal:
+                                                                  w * 0.05),
                                                       child: Row(
-                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
                                                         children: [
                                                           Row(
                                                             children: [
                                                               SizedBox(
                                                                 width: w * 0.08,
                                                                 child: Radio(
-                                                                  activeColor: appColor,
+                                                                  activeColor:
+                                                                      appColor,
                                                                   value: "yes",
-                                                                  groupValue: data?.value.toLowerCase(),
-                                                                  onChanged: !controller.isEdit
+                                                                  groupValue: data
+                                                                      ?.value
+                                                                      .toLowerCase(),
+                                                                  onChanged: !controller
+                                                                          .isEdit
                                                                       ? null
                                                                       : (value) {
-                                                                          controller.changeDropDownValue(
+                                                                          controller
+                                                                              .changeDropDownValue(
                                                                             index,
                                                                             controller.activityData!,
                                                                             value.toString(),
@@ -225,7 +283,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                         },
                                                                 ),
                                                               ),
-                                                              (w * 0.02).addWSpace(),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
                                                               const Text("Yes")
                                                             ],
                                                           ),
@@ -234,13 +293,18 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               SizedBox(
                                                                 width: w * 0.08,
                                                                 child: Radio(
-                                                                  activeColor: appColor,
+                                                                  activeColor:
+                                                                      appColor,
                                                                   value: "no",
-                                                                  groupValue: data?.value.toLowerCase(),
-                                                                  onChanged: !controller.isEdit
+                                                                  groupValue: data
+                                                                      ?.value
+                                                                      .toLowerCase(),
+                                                                  onChanged: !controller
+                                                                          .isEdit
                                                                       ? null
                                                                       : (value) {
-                                                                          controller.changeDropDownValue(
+                                                                          controller
+                                                                              .changeDropDownValue(
                                                                             index,
                                                                             controller.activityData!,
                                                                             value.toString(),
@@ -248,7 +312,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                         },
                                                                 ),
                                                               ),
-                                                              (w * 0.02).addWSpace(),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
                                                               const Text("No")
                                                             ],
                                                           ),
@@ -257,13 +322,17 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                               SizedBox(
                                                                 width: w * 0.08,
                                                                 child: Radio(
-                                                                  activeColor: appColor,
+                                                                  activeColor:
+                                                                      appColor,
                                                                   value: "nop",
-                                                                  groupValue: data?.value,
-                                                                  onChanged: !controller.isEdit
+                                                                  groupValue:
+                                                                      data?.value,
+                                                                  onChanged: !controller
+                                                                          .isEdit
                                                                       ? null
                                                                       : (value) {
-                                                                          controller.changeDropDownValue(
+                                                                          controller
+                                                                              .changeDropDownValue(
                                                                             index,
                                                                             controller.activityData!,
                                                                             value.toString(),
@@ -271,7 +340,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                                         },
                                                                 ),
                                                               ),
-                                                              (w * 0.02).addWSpace(),
+                                                              (w * 0.02)
+                                                                  .addWSpace(),
                                                               const Text("NA")
                                                             ],
                                                           ),
@@ -322,11 +392,16 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                               ),
 
                                               /// Selected Yes
-                                              if (data?.value.toString().toLowerCase() == "yes" &&
-                                                  data!.imageList.isNotEmpty) ...[
+                                              if (data?.value
+                                                          .toString()
+                                                          .toLowerCase() ==
+                                                      "yes" &&
+                                                  data!.imageList
+                                                      .isNotEmpty) ...[
                                                 /// COMMENT REMARK TEXT
 
-                                                commentRemarkText(controller, index, h),
+                                                commentRemarkText(
+                                                    controller, index, h),
 
                                                 /// COMMENT TEXT FILED
 
@@ -335,14 +410,24 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                                   index,
                                                   w,
                                                   h,
-                                                  ((preferences.getString(SharedPreference.userType).toString() ==
+                                                  ((preferences
+                                                                      .getString(
+                                                                          SharedPreference
+                                                                              .userType)
+                                                                      .toString() ==
                                                                   "maker" &&
-                                                              controller.activityData?.wiStatus == "checker_reject") ||
+                                                              controller
+                                                                      .activityData
+                                                                      ?.wiStatus ==
+                                                                  "checker_reject") ||
                                                           (preferences
-                                                                          .getString(SharedPreference.userType)
+                                                                          .getString(SharedPreference
+                                                                              .userType)
                                                                           .toString() ==
                                                                       "checker" &&
-                                                                  controller.activityData?.wiStatus ==
+                                                                  controller
+                                                                          .activityData
+                                                                          ?.wiStatus ==
                                                                       "approver_reject") ==
                                                               true
                                                       ? false
@@ -351,43 +436,89 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                                 /// IMAGE GRID VIEW
 
-                                                if (data.imageList.isNotEmpty || data.imageData.isNotEmpty) ...[
+                                                if (data.imageList.isNotEmpty ||
+                                                    data.imageData
+                                                        .isNotEmpty) ...[
                                                   AppString.images
-                                                      .boldRobotoTextStyle(fontSize: 16)
-                                                      .paddingOnly(top: h * 0.015),
-                                                  imageGridView(controller, index, h, context, w),
+                                                      .boldRobotoTextStyle(
+                                                          fontSize: 16)
+                                                      .paddingOnly(
+                                                          top: h * 0.015),
+                                                  imageGridView(controller,
+                                                      index, h, context, w),
 
                                                   /// CAPTURE IMAGE BUTTON
                                                   if (controller.isEdit &&
                                                           (preferences
-                                                                      .getString(SharedPreference.userType)
+                                                                      .getString(
+                                                                          SharedPreference
+                                                                              .userType)
                                                                       .toString() ==
                                                                   "maker" &&
-                                                              controller.activityData?.wiStatus == "checker_reject") ||
-                                                      (preferences.getString(SharedPreference.userType).toString() ==
+                                                              controller
+                                                                      .activityData
+                                                                      ?.wiStatus ==
+                                                                  "checker_reject") ||
+                                                      (preferences
+                                                                  .getString(
+                                                                      SharedPreference
+                                                                          .userType)
+                                                                  .toString() ==
                                                               "checker" &&
-                                                          controller.activityData?.wiStatus == "approver_reject"))
+                                                          controller
+                                                                  .activityData
+                                                                  ?.wiStatus ==
+                                                              "approver_reject"))
                                                     Padding(
-                                                      padding: EdgeInsets.symmetric(horizontal: w * 0.18)
-                                                          .copyWith(top: h * 0.03),
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      w * 0.18)
+                                                              .copyWith(
+                                                                  top:
+                                                                      h * 0.03),
                                                       child: MaterialButton(
                                                         onPressed: () {
-                                                          controller.capturePhoto(index: index, context: context);
+                                                          controller
+                                                              .capturePhoto(
+                                                                  index: index,
+                                                                  context:
+                                                                      context);
                                                         },
                                                         color: Colors.black,
-                                                        height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(10),
+                                                        height: Responsive
+                                                                .isDesktop(
+                                                                    context)
+                                                            ? h * 0.078
+                                                            : h * 0.058,
+                                                        shape:
+                                                            RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(10),
                                                         ),
                                                         child: Row(
-                                                          mainAxisAlignment: MainAxisAlignment.center,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
                                                           children: [
                                                             Padding(
-                                                              padding: EdgeInsets.only(right: w * 0.04),
-                                                              child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                              padding: EdgeInsets
+                                                                  .only(
+                                                                      right: w *
+                                                                          0.04),
+                                                              child: assetImage(
+                                                                  AppAssets
+                                                                      .cameraIcon,
+                                                                  scale: 2),
                                                             ),
-                                                            AppString.capturePhoto.boldRobotoTextStyle(
-                                                                fontSize: 16, fontColor: backGroundColor),
+                                                            AppString
+                                                                .capturePhoto
+                                                                .boldRobotoTextStyle(
+                                                                    fontSize:
+                                                                        16,
+                                                                    fontColor:
+                                                                        backGroundColor),
                                                           ],
                                                         ),
                                                       ),
@@ -427,48 +558,90 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                               ],
 
                                               /// Selected No
-                                              if (data?.value.toString().toLowerCase() == "no") ...[
+                                              if (data?.value
+                                                      .toString()
+                                                      .toLowerCase() ==
+                                                  "no") ...[
                                                 /// COMMENT REMARK TEXT
 
-                                                commentRemarkText(controller, index, h),
+                                                commentRemarkText(
+                                                    controller, index, h),
 
                                                 /// COMMENT TEXT FILED
 
-                                                commentTextField(controller, index, w, h, false),
+                                                commentTextField(controller,
+                                                    index, w, h, false),
 
                                                 /// IMAGE GRID VIEW
 
-                                                if (data!.imageList.isNotEmpty || data.imageData.isNotEmpty) ...[
+                                                if (data!
+                                                        .imageList.isNotEmpty ||
+                                                    data.imageData
+                                                        .isNotEmpty) ...[
                                                   AppString.images
-                                                      .boldRobotoTextStyle(fontSize: 16)
-                                                      .paddingOnly(top: h * 0.015),
-                                                  imageGridView(controller, index, h, context, w)
+                                                      .boldRobotoTextStyle(
+                                                          fontSize: 16)
+                                                      .paddingOnly(
+                                                          top: h * 0.015),
+                                                  imageGridView(controller,
+                                                      index, h, context, w)
                                                 ],
 
                                                 /// CAPTURE IMAGE BUTTON
 
                                                 controller.isEdit
                                                     ? Padding(
-                                                        padding: EdgeInsets.symmetric(horizontal: w * 0.18)
-                                                            .copyWith(top: h * 0.03),
+                                                        padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        w *
+                                                                            0.18)
+                                                            .copyWith(
+                                                                top: h * 0.03),
                                                         child: MaterialButton(
                                                           onPressed: () {
-                                                            controller.capturePhoto(index: index, context: context);
+                                                            controller
+                                                                .capturePhoto(
+                                                                    index:
+                                                                        index,
+                                                                    context:
+                                                                        context);
                                                           },
                                                           color: Colors.black,
-                                                          height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                          shape: RoundedRectangleBorder(
-                                                            borderRadius: BorderRadius.circular(10),
+                                                          height: Responsive
+                                                                  .isDesktop(
+                                                                      context)
+                                                              ? h * 0.078
+                                                              : h * 0.058,
+                                                          shape:
+                                                              RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10),
                                                           ),
                                                           child: Row(
-                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .center,
                                                             children: [
                                                               Padding(
-                                                                padding: EdgeInsets.only(right: w * 0.04),
-                                                                child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                                padding: EdgeInsets
+                                                                    .only(
+                                                                        right: w *
+                                                                            0.04),
+                                                                child: assetImage(
+                                                                    AppAssets
+                                                                        .cameraIcon,
+                                                                    scale: 2),
                                                               ),
-                                                              AppString.capturePhoto.boldRobotoTextStyle(
-                                                                  fontSize: 16, fontColor: backGroundColor),
+                                                              AppString
+                                                                  .capturePhoto
+                                                                  .boldRobotoTextStyle(
+                                                                      fontSize:
+                                                                          16,
+                                                                      fontColor:
+                                                                          backGroundColor),
                                                             ],
                                                           ),
                                                         ),
@@ -480,18 +653,28 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                               Padding(
                                                 padding: EdgeInsets.symmetric(
-                                                    vertical: data?.value.toString().toLowerCase() == "no" ||
-                                                            data!.imageList.isNotEmpty
+                                                    vertical: data?.value
+                                                                    .toString()
+                                                                    .toLowerCase() ==
+                                                                "no" ||
+                                                            data!.imageList
+                                                                .isNotEmpty
                                                         ? 10
                                                         : 0),
                                                 child: Align(
-                                                  alignment: Alignment.centerRight,
+                                                  alignment:
+                                                      Alignment.centerRight,
                                                   child: GestureDetector(
                                                     onTap: () {
-                                                      controller.history = data?.history ?? [];
-                                                      Get.toNamed(Routes.historyScreen);
+                                                      controller.history =
+                                                          data?.history ?? [];
+                                                      Get.toNamed(
+                                                          Routes.historyScreen);
                                                     },
-                                                    child: "View History".semiBoldBarlowTextStyle(fontColor: appColor),
+                                                    child: "View History"
+                                                        .semiBoldBarlowTextStyle(
+                                                            fontColor:
+                                                                appColor),
                                                   ),
                                                 ),
                                               ),
@@ -511,69 +694,185 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                     overAllRemark(controller, w, h),
 
                                     /// OVERALL IMAGE == maker
-                                    if (preferences.getString(SharedPreference.userType) == "maker" &&
+                                    if (preferences.getString(
+                                                SharedPreference.userType) ==
+                                            "maker" &&
                                         (controller.isEdit ||
-                                            controller.activityData!.overallImagesList!.isNotEmpty)) ...[
+                                            controller
+                                                .activityData!
+                                                .overallImagesList!
+                                                .isNotEmpty)) ...[
                                       (h * 0.03).addHSpace(),
                                       AppString.overAllImage
                                           .boldRobotoTextStyle(fontSize: 18)
                                           .paddingOnly(bottom: h * 0.01),
-
                                       Container(
                                         decoration: BoxDecoration(
-                                            color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
-                                        padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                            color: Colors.blueGrey.shade100,
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.02,
+                                            horizontal: w * 0.02),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             /// OVERALL IMAGE GRID VIEW
 
-                                            if (controller.activityData?.overallImagesList != null) ...[
-                                              overallImageGridView(controller, h, context, w)
+                                            if (controller.activityData
+                                                    ?.overallImagesList !=
+                                                null) ...[
+                                              overallImageGridView(
+                                                  controller, h, context, w)
                                             ],
 
                                             /// CAPTURE IMAGE BUTTON
 
-                                            controller.isEdit && (controller.activityData?.overallImagesList?.length)! < 2
+                                            /*   controller.isEdit &&
+                                                        (controller
+                                                                .activityData
+                                                                ?.overallImagesList
+                                                                ?.length)! <
+                                                            2 ||
+                                                    (controller.isNetwork ==
+                                                            "no" &&
+                                                        controller.offlineStatus
+                                                            .isNotEmpty)
                                                 ? Padding(
-                                                    padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.03),
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                                horizontal:
+                                                                    w * 0.18)
+                                                            .copyWith(
+                                                                top: h * 0.03),
                                                     child: MaterialButton(
                                                       onPressed: () {
-                                                        controller.captureOverallImage(context: context);
+                                                        controller
+                                                            .captureOverallImage(
+                                                                context:
+                                                                    context);
                                                       },
                                                       color: Colors.black,
-                                                      height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                                                      shape: RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.circular(10),
+                                                      height:
+                                                          Responsive.isDesktop(
+                                                                  context)
+                                                              ? h * 0.078
+                                                              : h * 0.058,
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
                                                       ),
                                                       child: Row(
-                                                        mainAxisAlignment: MainAxisAlignment.center,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
                                                         children: [
                                                           Padding(
-                                                            padding: EdgeInsets.only(right: w * 0.04),
-                                                            child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                            padding:
+                                                                EdgeInsets.only(
+                                                                    right: w *
+                                                                        0.04),
+                                                            child: assetImage(
+                                                                AppAssets
+                                                                    .cameraIcon,
+                                                                scale: 2),
                                                           ),
-                                                          AppString.capturePhoto.boldRobotoTextStyle(
-                                                              fontSize: 16, fontColor: backGroundColor),
+                                                          AppString.capturePhoto
+                                                              .boldRobotoTextStyle(
+                                                                  fontSize: 16,
+                                                                  fontColor:
+                                                                      backGroundColor),
                                                         ],
                                                       ),
                                                     ),
                                                   )
+                                                : const SizedBox(),*/
+
+                                            ///
+
+                                            controller.isEdit &&
+                                                    (controller
+                                                            .activityData
+                                                            ?.overallImagesList
+                                                            ?.length)! <
+                                                        2
+                                                ? (controller.isNetwork ==
+                                                            "no" &&
+                                                        controller.offlineStatus
+                                                            .isNotEmpty)
+                                                    ? const SizedBox()
+                                                    : Padding(
+                                                        padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        w *
+                                                                            0.18)
+                                                            .copyWith(
+                                                                top: h * 0.03),
+                                                        child: MaterialButton(
+                                                          onPressed: () {
+                                                            controller
+                                                                .captureOverallImage(
+                                                                    context:
+                                                                        context);
+                                                          },
+                                                          color: Colors.black,
+                                                          height: Responsive
+                                                                  .isDesktop(
+                                                                      context)
+                                                              ? h * 0.078
+                                                              : h * 0.058,
+                                                          shape:
+                                                              RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10),
+                                                          ),
+                                                          child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .center,
+                                                            children: [
+                                                              Padding(
+                                                                padding: EdgeInsets
+                                                                    .only(
+                                                                        right: w *
+                                                                            0.04),
+                                                                child: assetImage(
+                                                                    AppAssets
+                                                                        .cameraIcon,
+                                                                    scale: 2),
+                                                              ),
+                                                              AppString
+                                                                  .capturePhoto
+                                                                  .boldRobotoTextStyle(
+                                                                      fontSize:
+                                                                          16,
+                                                                      fontColor:
+                                                                          backGroundColor),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      )
                                                 : const SizedBox(),
+
+                                            ///
                                           ],
                                         ),
                                       ),
-
-
-
-
-
                                       (h * 0.03).addHSpace()
                                     ],
 
                                     /// OVERALL IMAGE == checker and approver
-                                    if (preferences.getString(SharedPreference.userType) != "maker" &&
-                                        controller.activityData!.overallImagesList!.isNotEmpty) ...[
+                                    if (preferences.getString(
+                                                SharedPreference.userType) !=
+                                            "maker" &&
+                                        controller.activityData!
+                                            .overallImagesList!.isNotEmpty) ...[
                                       (h * 0.03).addHSpace(),
                                       AppString.overAllImage
                                           .boldRobotoTextStyle(fontSize: 18)
@@ -581,26 +880,23 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
                                       Container(
                                         decoration: BoxDecoration(
-                                            color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
-                                        padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                                            color: Colors.blueGrey.shade100,
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: h * 0.02,
+                                            horizontal: w * 0.02),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             /// OVERALL IMAGE GRID VIEW
 
-                                            overallImageGridView(controller, h, context, w)
+                                            overallImageGridView(
+                                                controller, h, context, w)
                                           ],
                                         ),
                                       ),
-
-
-
-
-
-
-
-
-
 
                                       // AppString.overAllImage
                                       //     .boldRobotoTextStyle(fontSize: 18)
@@ -677,8 +973,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                       ? alreadySubmitted(h, w)
                                       : Row(
                                           children: [
-                                            if (preferences.getString(SharedPreference.userType) != "maker") ...[
-                                              saveRejectButton(h, controller, context),
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) !=
+                                                "maker") ...[
+                                              saveRejectButton(
+                                                  h, controller, context),
                                               (w * 0.03).addWSpace()
                                             ],
                                             saveButton(h, controller, context),
@@ -687,26 +987,43 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                   : Column(
                                       children: [
                                         /// SAVE AS DRAFT
-                                        saveAsDraftButton(h, controller, context),
+                                        saveAsDraftButton(
+                                            h, controller, context),
 
                                         /// REJECT AND SUBMIT
                                         Row(
                                           children: [
                                             /// REJECT (SENT BACK)
-                                            if (preferences.getString(SharedPreference.userType) != "maker") ...[
-                                              rejectButton(controller, h, context),
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) !=
+                                                "maker") ...[
+                                              rejectButton(
+                                                  controller, h, context),
                                               (w * 0.03).addWSpace()
                                             ],
 
                                             /// SUBMIT
-                                            preferences.getString(SharedPreference.userType) == "maker" &&
+                                            preferences.getString(SharedPreference.userType) ==
+                                                        "maker" &&
                                                     ((controller.isNetwork.isNotEmpty &&
-                                                            controller.savedLineData.isNotEmpty)
+                                                            controller
+                                                                .savedLineData
+                                                                .isNotEmpty)
                                                         ? controller.savedLineData.any((element) =>
-                                                                element.value.toLowerCase().toString() == "no") ==
+                                                                element.value
+                                                                    .toLowerCase()
+                                                                    .toString() ==
+                                                                "no") ==
                                                             true
-                                                        : controller.activityData!.lineData!.any((element) =>
-                                                                element.value.toLowerCase().toString() == "no") ==
+                                                        : controller
+                                                                .activityData!
+                                                                .lineData!
+                                                                .any((element) =>
+                                                                    element.value
+                                                                        .toLowerCase()
+                                                                        .toString() ==
+                                                                    "no") ==
                                                             true)
                                                 ? (0.0).addHSpace()
                                                 : submitButton(controller, h, context)
@@ -720,7 +1037,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                     ),
                   ),
                   controller.uploadDataApiResponse.status == Status.LOADING ||
-                          controller.rejectDataApiResponse.status == Status.LOADING
+                          controller.rejectDataApiResponse.status ==
+                              Status.LOADING
                       ? Container(
                           color: blackColor.withOpacity(0.2),
                           child: Center(
@@ -739,16 +1057,25 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// IMAGE GRIDVIEW
 
-  Widget imageGridView(EditActivityController controller, int index, double h, BuildContext context, double w) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData[index]
-        : controller.activityData?.lineData?[index];
+  Widget imageGridView(EditActivityController controller, int index, double h,
+      BuildContext context, double w) {
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
+
+    // print(
+    //     'controller.savedLineData[index]==============>>>${controller.savedLineData[index].toJson()}');
+    print('data?.imageData==============>>>${data?.imageData.length}');
+    print('data?.imageList==============>>>${data?.imageList.length}');
     return GridView.builder(
-      itemCount: (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+      itemCount: (controller.isNetwork.isNotEmpty &&
+              controller.savedLineData.isNotEmpty)
           ? data?.imageData.length
           : data?.imageList.length,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
+      padding:
+          const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
@@ -764,10 +1091,17 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 border: Border.all(color: blackColor, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
                 image: DecorationImage(
-                    image: (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+                    image: (controller.isNetwork.isNotEmpty &&
+                            controller.savedLineData.isNotEmpty)
                         ? data?.imageData[index1].contains('http://')
                             ? NetworkImage(data?.imageData[index1])
-                            : MemoryImage(base64Decode(data?.imageData[index1] ?? "")) as ImageProvider
+                            : data?.imageData[index1].contains('/data/user/')
+                                ? FileImage(
+                                    File(data?.imageData[index1] ?? ""),
+                                  ) as ImageProvider
+                                : MemoryImage(base64Decode(
+                                        data?.imageData[index1] ?? ""))
+                                    as ImageProvider
                         : data?.imageList[index1].contains('http://')
                             ? NetworkImage(data?.imageList[index1])
                             : FileImage(
@@ -799,10 +1133,13 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                              image: (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+                              image: (controller.isNetwork.isNotEmpty &&
+                                      controller.savedLineData.isNotEmpty)
                                   ? data?.imageData[index1].contains('http://')
                                       ? NetworkImage(data?.imageData[index1])
-                                      : MemoryImage(base64Decode(data?.imageData[index1] ?? "")) as ImageProvider
+                                      : MemoryImage(base64Decode(
+                                              data?.imageData[index1] ?? ""))
+                                          as ImageProvider
                                   : data?.imageList[index1].contains('http://')
                                       ? NetworkImage(data?.imageList[index1])
                                       : FileImage(
@@ -827,7 +1164,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                   shape: BoxShape.circle,
                                   border: Border.all(color: blackColor),
                                 ),
-                                child: const Icon(Icons.close, color: Colors.black),
+                                child: const Icon(Icons.close,
+                                    color: Colors.black),
                               ),
                             ),
                           ),
@@ -845,25 +1183,73 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                     ),
                   ),
                   child: Icon(Icons.remove_red_eye,
-                      size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+                      size:
+                          Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                      color: Colors.white),
                 ),
               ),
             ),
 
             /// remove image
-            if (data?.imageList[index1].contains('http://') == false)
-              Positioned(
-                right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
-                top: -h * 0.008,
-                child: !controller.isEdit
-                    ? const SizedBox()
-                    : GestureDetector(
-                        onTap: () {
-                          controller.removeImage(index1, index);
-                        },
-                        child: Center(child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
-                      ),
-              ),
+
+            if (controller.isNetwork.isNotEmpty &&
+                controller.savedLineData.isNotEmpty) ...[
+              if (data?.imageData.isNotEmpty ?? false)
+                if (data?.imageData[index1].contains('http://') == false)
+                  Positioned(
+                    right:
+                        Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
+                    top: -h * 0.008,
+                    child: !controller.isEdit
+                        ? const SizedBox()
+                        : GestureDetector(
+                            onTap: () {
+                              controller.removeImage(index1, index);
+                            },
+                            child: Center(
+                                child: assetImage(AppAssets.closeIcon,
+                                    height: h * 0.035)),
+                          ),
+                  ),
+            ] else ...[
+              if (data?.imageList.isNotEmpty ?? false)
+                if (data?.imageList[index1].contains('http://') == false)
+                  Positioned(
+                    right:
+                        Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
+                    top: -h * 0.008,
+                    child: !controller.isEdit
+                        ? const SizedBox()
+                        : GestureDetector(
+                            onTap: () {
+                              controller.removeImage(index1, index);
+                            },
+                            child: Center(
+                                child: assetImage(AppAssets.closeIcon,
+                                    height: h * 0.035)),
+                          ),
+                  ),
+            ],
+
+            /*
+            /// remove image
+            if (data?.imageList.isNotEmpty ?? false)
+              if (data?.imageList[index1].contains('http://') == false)
+                Positioned(
+                  right:
+                      Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
+                  top: -h * 0.008,
+                  child: !controller.isEdit
+                      ? const SizedBox()
+                      : GestureDetector(
+                          onTap: () {
+                            controller.removeImage(index1, index);
+                          },
+                          child: Center(
+                              child: assetImage(AppAssets.closeIcon,
+                                  height: h * 0.035)),
+                        ),
+                ),*/
           ],
         );
       },
@@ -872,10 +1258,15 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// OVERALL IMAGE GRIDVIEW
 
-  Widget overallImageGridView(EditActivityController controller, double h, BuildContext context, double w) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData
-        : controller.activityData?.overallImagesList;
+  Widget overallImageGridView(EditActivityController controller, double h,
+      BuildContext context, double w) {
+    log('isEdit==============>>>${controller.isEdit}');
+    log('controller.isNetwork == "no"==============>>>${controller.isNetwork == "no"}');
+    log(' controller.offlineStatus.isNotEmpty==============>>>${controller.offlineStatus.isNotEmpty}');
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData
+            : controller.activityData?.overallImagesList;
     return GridView.builder(
       itemCount: controller.activityData?.overallImagesList?.length ?? 0,
       // (controller.isNetwork.isNotEmpty &&
@@ -883,7 +1274,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
       //     ? data?.imageData.length
       //     : data?.imageList.length,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
+      padding:
+          const EdgeInsets.symmetric(horizontal: 2).copyWith(top: h * 0.015),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: Responsive.isDesktop(context) ? 4 : 3,
@@ -899,10 +1291,14 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 border: Border.all(color: blackColor, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
                 image: DecorationImage(
-                    image: controller.activityData?.overallImagesList?[index1].contains('http://')
-                        ? NetworkImage(controller.activityData?.overallImagesList?[index1])
+                    image: controller.activityData?.overallImagesList?[index1]
+                            .contains('http://')
+                        ? NetworkImage(
+                            controller.activityData?.overallImagesList?[index1])
                         : FileImage(
-                            File(controller.activityData?.overallImagesList?[index1] ?? ""),
+                            File(controller
+                                    .activityData?.overallImagesList?[index1] ??
+                                ""),
                           ) as ImageProvider,
                     fit: BoxFit.fill),
               ),
@@ -922,18 +1318,24 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                             Radius.circular(15.0),
                           ),
                         ),
-                        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+                        insetPadding:
+                            const EdgeInsets.symmetric(horizontal: 20),
                         backgroundColor: Colors.white,
                         child: Container(
-                          height:  h * 0.65 ,
-                         // width: Responsive.isDesktop(context) ? w * 0.6 : w,
+                          height: h * 0.65,
+                          // width: Responsive.isDesktop(context) ? w * 0.6 : w,
                           decoration: BoxDecoration(
                             border: Border.all(color: blackColor, width: 1.2),
                             borderRadius: BorderRadius.circular(15),
                             image: DecorationImage(
-                              image: controller.activityData?.overallImagesList?[index1].contains('http://')
-                                  ? NetworkImage(controller.activityData?.overallImagesList?[index1])
-                                  : FileImage(File(controller.activityData?.overallImagesList?[index1] ?? "")) as ImageProvider,
+                              image: controller
+                                      .activityData?.overallImagesList?[index1]
+                                      .contains('http://')
+                                  ? NetworkImage(controller
+                                      .activityData?.overallImagesList?[index1])
+                                  : FileImage(File(controller.activityData
+                                          ?.overallImagesList?[index1] ??
+                                      "")) as ImageProvider,
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -953,7 +1355,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                                   shape: BoxShape.circle,
                                   border: Border.all(color: blackColor),
                                 ),
-                                child: const Icon(Icons.close, color: Colors.black),
+                                child: const Icon(Icons.close,
+                                    color: Colors.black),
                               ),
                             ),
                           ),
@@ -961,7 +1364,6 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                       );
                     },
                   );
-
                 },
                 child: Container(
                   decoration: const BoxDecoration(
@@ -972,23 +1374,35 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                     ),
                   ),
                   child: Icon(Icons.remove_red_eye,
-                      size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+                      size:
+                          Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                      color: Colors.white),
                 ),
               ),
             ),
 
             /// remove image
-            if (controller.activityData?.overallImagesList?[index1].contains('http://') == false)
+
+            // if(controller.isNetwork == "no"
+            //     ? controller.offlineStatus.isNotEmpty)
+
+            if (controller.activityData?.overallImagesList?[index1]
+                    .contains('http://') ==
+                false)
               Positioned(
                 right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
                 top: -h * 0.008,
-                child: !controller.isEdit
+                child: !controller.isEdit ||
+                        (controller.isNetwork == "no" &&
+                            controller.offlineStatus.isNotEmpty)
                     ? const SizedBox()
                     : GestureDetector(
                         onTap: () {
                           controller.removeOverallImage(index1);
                         },
-                        child: Center(child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
+                        child: Center(
+                            child: assetImage(AppAssets.closeIcon,
+                                height: h * 0.035)),
                       ),
               ),
           ],
@@ -999,10 +1413,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// COMMENT TEXTFIELD
 
-  Widget commentTextField(EditActivityController controller, int index, double w, double h, bool readOnly) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData[index]
-        : controller.activityData?.lineData?[index];
+  Widget commentTextField(EditActivityController controller, int index,
+      double w, double h, bool readOnly) {
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
     return TextFormField(
       readOnly: readOnly == true ? readOnly : !controller.isEdit,
       controller: data?.controller,
@@ -1015,7 +1431,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
         fillColor: containerColor,
         hintText: AppString.writeHere,
         hintStyle: textFieldHintTextStyle,
-        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding:
+            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -1034,10 +1451,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// COMMENT TEXT
 
-  Widget commentRemarkText(EditActivityController controller, int index, double h) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData[index]
-        : controller.activityData?.lineData?[index];
+  Widget commentRemarkText(
+      EditActivityController controller, int index, double h) {
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData[index]
+            : controller.activityData?.lineData?[index];
     return Row(
       children: [
         AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
@@ -1050,16 +1469,19 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// SUBMIT BUTTON
 
-  Widget submitButton(EditActivityController controller, double h, BuildContext context) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData
-        : controller.activityData?.lineData;
+  Widget submitButton(
+      EditActivityController controller, double h, BuildContext context) {
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData
+            : controller.activityData?.lineData;
     return Expanded(
       child: data?.isNotEmpty ?? false
           ? Padding(
               padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
               child: MaterialButton(
                 onPressed: () async {
+                //   controller.formSubmittedTime = DateTime.now(); 
                   await controller.uploadCheckListController(isDraft: "no");
                 },
                 color: Colors.black,
@@ -1068,7 +1490,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
-                  child: AppString.submit.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                  child: AppString.submit.boldRobotoTextStyle(
+                      fontSize: 16, fontColor: backGroundColor),
                 ),
               ),
             )
@@ -1078,10 +1501,12 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// REJECT BUTTON
 
-  Widget rejectButton(EditActivityController controller, double h, BuildContext context) {
-    final data = (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
-        ? controller.savedLineData
-        : controller.activityData?.lineData;
+  Widget rejectButton(
+      EditActivityController controller, double h, BuildContext context) {
+    final data =
+        (controller.isNetwork.isNotEmpty && controller.savedLineData.isNotEmpty)
+            ? controller.savedLineData
+            : controller.activityData?.lineData;
 
     return Expanded(
       child: data?.isNotEmpty ?? false
@@ -1093,9 +1518,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
                 },
                 color: redColor,
                 height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
                 child: Center(
-                  child: AppString.reject.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                  child: AppString.reject.boldRobotoTextStyle(
+                      fontSize: 16, fontColor: backGroundColor),
                 ),
               ),
             )
@@ -1105,7 +1532,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// SAVE AS DRAFT
 
-  Widget saveAsDraftButton(double h, EditActivityController controller, BuildContext context) {
+  Widget saveAsDraftButton(
+      double h, EditActivityController controller, BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: h * 0.025),
       child: MaterialButton(
@@ -1116,7 +1544,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
         height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Center(
-          child: AppString.saveAsDraft.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          child: AppString.saveAsDraft
+              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
         ),
       ),
     );
@@ -1124,7 +1553,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// SAVE AS DRAFT
 
-  Widget saveRejectButton(double h, EditActivityController controller, BuildContext context) {
+  Widget saveRejectButton(
+      double h, EditActivityController controller, BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.025),
@@ -1134,9 +1564,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
           },
           color: redColor,
           height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           child: Center(
-            child: AppString.reject.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.reject
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
@@ -1158,7 +1590,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
         fillColor: containerColor,
         hintText: AppString.writeHere,
         hintStyle: textFieldHintTextStyle,
-        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding:
+            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
@@ -1188,7 +1621,8 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
 
   /// SAVE AS DRAFT
 
-  Widget saveButton(double h, EditActivityController controller, BuildContext context) {
+  Widget saveButton(
+      double h, EditActivityController controller, BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.025),
@@ -1198,9 +1632,11 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
           },
           color: appColor,
           height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           child: Center(
-            child: AppString.save.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.save
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
@@ -1215,8 +1651,10 @@ class _EditActivityScreenState extends State<EditActivityScreen> {
       margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
       decoration: const BoxDecoration(color: appColor),
       alignment: Alignment.center,
-      child: AppString.submitted
-          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor, textAlign: TextAlign.center),
+      child: AppString.submitted.boldRobotoTextStyle(
+          fontSize: 15,
+          fontColor: backGroundColor,
+          textAlign: TextAlign.center),
     );
   }
 }

@@ -1,4 +1,12 @@
 import 'dart:developer';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/business_unit_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/document_no_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/material_description_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/supplier_name_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/ucom_code_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/common_activity_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/common_activity_type_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/development_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checkpoint_details_by_activity_type_id.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
@@ -22,7 +30,8 @@ class ProjectRepo {
   };
   Map<String, String> header1 = {
     'Content-Type': 'application/json',
-    'Cookie': 'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
+    'Cookie':
+        'Cookie_1=value; ${preferences.getString(SharedPreference.sessionId)}'
   };
 
   /// GET PROJECT ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -105,6 +114,69 @@ class ProjectRepo {
     return getFlatFloorDataResponseModel;
   }
 
+/////// GET COMMON CHECKLIST DETAILS :::::::::::::::::::::::::::::::::::::::
+//////////////for activity type ::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> getCommonActivityDataRepo(
+      {Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getCommonActivityData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getCommonActivityDataRepo --- response>> $response');
+
+    CommonActivityResponseModel commonActivityResponseModel =
+        CommonActivityResponseModel.fromJson(response);
+
+    log('commonActivityResponseModel --- response>> $response');
+
+    return commonActivityResponseModel;
+  }
+
+///////////// for activity type :::::::::::::::::::::::::::::
+
+  Future<dynamic> getCommonActivityTypeDataRepo(
+      {Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getCommonActivityTypeData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getCommonActivityTypeDataRepo --- response>> $response');
+
+    CommonActivityTypeResponseModel commonActivityTypeResponseModel =
+        CommonActivityTypeResponseModel.fromJson(response);
+
+    log('commonActivityTypeResponseModel --- response>> $response');
+
+    return commonActivityTypeResponseModel;
+  }
+
+///////////////// development tab
+  Future<dynamic> getDevelopmentActivityDataRepo(
+      {Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getDevelopmentActivityData,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getDevelopmentActivityDataRepo --- response>> $response');
+
+    DevelopmentResponseModel developmentResponseModel =
+        DevelopmentResponseModel.fromJson(response);
+
+    log('developmentResponseModel --- response>> $response');
+
+    return developmentResponseModel;
+  }
+
   /// GET Material Inspection::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
   Future<dynamic> getMaterialInspection({Map<String, dynamic>? body}) async {
@@ -124,6 +196,155 @@ class ProjectRepo {
 
     return materialInspectionResponseModel;
   }
+
+//// get project for material inspection ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  ///project name
+// Future<dynamic> getMaterialProjectRepo({Map<String, dynamic>? body}) async {
+//     var response = await APIService().getResponse(
+//       url: ApiRouts.getMaterialProject,
+//       apiType: APIType.aPost,
+//       body: body ?? {},
+//       header: header1,
+//     );
+
+//     log('getBusinessUnitResponseRepo --- response>> $response');
+
+//     BusinessUnitResponseModel businessUnitResponseModel =
+//         BusinessUnitResponseModel.fromJson(response);
+
+//     log('getBusinessUnitResponseRepo --- response>> $response');
+
+//     return businessUnitResponseModel;
+//   }
+
+////////////documnet number
+  Future<dynamic> getDocumentNumberRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getDocumentNo,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getDocumentNumberRepo --- response>> $response');
+
+    DocumnetNumberResponseModel documnetNumberResponseModel =
+        DocumnetNumberResponseModel.fromJson(response);
+
+    log('getDocumentNumberRepo --- parsed response>> ${documnetNumberResponseModel.toJson()}');
+
+    return documnetNumberResponseModel;
+  }
+
+////supplier name
+  Future<dynamic> getLedgerDescriptionRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getMaterialSupplierName,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getLedgerDescriptionRepo --- response>> $response');
+
+    LedgerDescriptionResponseModel ledgerDescriptionResponseModel =
+        LedgerDescriptionResponseModel.fromJson(response);
+
+    log('getLedgerDescriptionRepo --- parsed response>> ${ledgerDescriptionResponseModel.toJson()}');
+
+    return ledgerDescriptionResponseModel;
+  }
+
+//// material description
+  Future<dynamic> getMaterialDescriptionRepo(
+      {Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getMaterialdescription,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getMaterialDescriptionRepo --- response>> $response');
+
+    MaterialDescriptionResponseModel materialDescriptionResponseModel =
+        MaterialDescriptionResponseModel.fromJson(response);
+
+    log('getMaterialDescriptionRepo --- parsed response>> ${materialDescriptionResponseModel.toJson()}');
+
+    return materialDescriptionResponseModel;
+  }
+
+////// material quantity
+  // Future<dynamic> getMaterialquantityRepo({Map<String, dynamic>? body}) async {
+  //   var response = await APIService().getResponse(
+  //     url: ApiRouts.getMaterialquantity,
+  //     apiType: APIType.aPost,
+  //     body: body,
+  //     header: header1,
+  //   );
+
+  //   log('getMaterialquantityRepo --- response>> $response');
+
+  //   MaterialQuantityResponseModel materialQuantityResponseModel =
+  //       MaterialQuantityResponseModel.fromJson(response);
+
+  //   log('getMaterialquantityRepo --- parsed response>> ${materialQuantityResponseModel.toJson()}');
+
+  //   return materialQuantityResponseModel;
+  // }
+
+//// material  uomCode
+
+  Future<dynamic> getUomCodeRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getUomCode,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getUomCodeRepo --- response>> $response');
+
+    UomCodeResponseModel uomCodeResponseModel =
+        UomCodeResponseModel.fromJson(response);
+
+    log('getUomCodeRepo --- parsed response>> ${uomCodeResponseModel.toJson()}');
+
+    return uomCodeResponseModel;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   /// GET FLOOR DETAILS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -184,6 +405,43 @@ class ProjectRepo {
 
     return getActivityChecklistResponseModel;
   }
+
+
+
+//////// get activity for common and development
+  Future<dynamic> getActivityChecklistForCommonAndDEvelopmentRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.getCheckListByActivityForCAndD,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('getCommonActivityResponseModel --- response>> $response');
+
+    CommonActivityResponseModel getCommonActivityResponseModel =
+        CommonActivityResponseModel.fromJson(response);
+
+    log('getCommonActivityResponseModel --- response>> $response');
+
+    return getCommonActivityResponseModel;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   /// GET Material Inspection Check List :::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -358,6 +616,38 @@ class ProjectRepo {
 
     return duplicateActivityRepo;
   }
+
+
+
+
+
+
+
+
+  /// DUPLICATE ACTIVITY REPO ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Future<dynamic> duplicateActivityForCommonRepo({Map<String, dynamic>? body}) async {
+    var response = await APIService().getResponse(
+      url: ApiRouts.duplicateActivityForCommonAndDevelopment,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log('duplicateActivityForCommonRepo --- response>> $response');
+
+    SuccessDataResponseModel duplicateActivityForCommonRepo =
+        SuccessDataResponseModel.fromJson(response);
+
+    log('duplicateActivityForCommonRepo --- response>> $response');
+
+    return duplicateActivityForCommonRepo;
+  }
+
+
+
+
+
 
   /// DELETE ACTIVITY REPO ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 

@@ -63,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                         ),
                         (w * 0.03).addWSpace(),
-                        "Change Password".regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
+                        AppString.changePassword.regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
                       ],
                     ),
                   ),
@@ -77,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                         ),
                         (w * 0.03).addWSpace(),
-                        "Logout".regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
+                        AppString.logout.regularRobotoTextStyle(fontSize: 16, fontColor: Colors.grey.shade600),
                       ],
                     ),
                   ),
@@ -134,7 +134,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 width: w * 0.058,
                                 child: Align(
                                   alignment: Alignment.centerLeft,
-                                  child: "Name".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                                  child: AppString.name
+                                      .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                                 )),
                             trailing: SizedBox(
                               width: w * 0.4,
@@ -150,7 +151,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Icons.switch_account_outlined,
                               size: Responsive.isTablet(context) ? h * 0.031 : h * 0.025,
                             ),
-                            title: "Username".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                            title: AppString.username
+                                .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                             trailing: SizedBox(
                                 width: w * 0.4,
                                 child: Align(
@@ -165,7 +167,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             title: SizedBox(
                               width: w * 0.2,
-                              child: "User type".regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
+                              child: AppString.userType
+                                  .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                             ),
                             trailing: SizedBox(
                                 width: w * 0.4,

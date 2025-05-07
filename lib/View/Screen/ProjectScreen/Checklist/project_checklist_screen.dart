@@ -182,7 +182,8 @@ class _ProjectChecklistScreenState extends State<ProjectChecklistScreen> {
                                               'pId': controller.projectId,
                                               'pName': controller.projectName,
                                               "cName":
-                                                  "${controller.projectDetailsRes?.projectData?.checklistData![index].name}"
+                                                  "${controller.projectDetailsRes?.projectData?.checklistData![index].name}",
+                                                  "buId":controller.buId
                                             });
                                       },
                                       child: Container(

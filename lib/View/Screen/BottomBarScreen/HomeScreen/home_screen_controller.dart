@@ -104,6 +104,7 @@ class HomeScreenController extends GetxController {
           await ProjectRepo().getAssignedProjectRepo();
       projectData = response.projectData!;
       searchDataList = projectData;
+     
       _getAssignedProjectResponse = ApiResponse.complete(response);
     } catch (e) {
       _getAssignedProjectResponse = ApiResponse.error(message: e.toString());

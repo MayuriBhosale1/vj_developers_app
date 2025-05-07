@@ -269,7 +269,11 @@ class ReportController extends GetxController {
         errorSnackBar("Required Field", 'Please select project');
       } else if (selectTower == null) {
         errorSnackBar("Required Field", 'Please select tower');
-      } else {
+      } 
+      // else if (overallImages.isEmpty) {
+      //   errorSnackBar("Required Field", 'Please upload image');
+      //} 
+      else {
         _addReportResponse = ApiResponse.loading(message: 'Loading');
 
         ///training Date

@@ -41,7 +41,6 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
   }
 
   getFlatData() async {
-    // await flatFloorActivityController.fetchFlatActivityData(flatId: constData.id ?? "0");
     String flatId = constData.id ?? "";
     await flatFloorActivityController
         .getFlatController(body: {"flat_id": flatId});

@@ -65,6 +65,8 @@ class MaterialInspection {
   String? projectName;
   String? invoiceNo;
   String? qualityAsPerChallanInv;
+  double? enterQuantity;
+  String? pendingQuantity;
   String? batchNo;
   String? vehicleNo;
   String? dateOfInsp;
@@ -75,6 +77,9 @@ class MaterialInspection {
   String? status;
   List<LineData>? lineData;
   List<String>? imageUrlData;
+ String? selectedUomCode;
+ String? docNo;
+  
 
   MaterialInspection({
     this.id,
@@ -89,6 +94,8 @@ class MaterialInspection {
     this.projectName,
     this.invoiceNo,
     this.qualityAsPerChallanInv,
+    this.enterQuantity,
+    this.pendingQuantity,
     this.batchNo,
     this.vehicleNo,
     this.dateOfInsp,
@@ -99,39 +106,42 @@ class MaterialInspection {
     this.lineData,
     this.status,
     this.imageUrlData,
+    this.selectedUomCode,
+    this.docNo,
   });
 
   factory MaterialInspection.fromJson(Map<String, dynamic> json) => MaterialInspection(
-        id: json["id"],
-        projectInfoId: json["project_info_id"],
-
-        ///
-        seqNo: json["seq_no"],
-        title: json["title"] == false ? "" : json["title"],
-        companyName: json["company_name"],
-        towerId: json["tower_id"],
-        mirNo: json["mir_no"],
-        supplierName: json["supplier_name"],
-        materialDesc: json["material_desc"],
-        projectName: json["project_name"],
-        invoiceNo: json["invoice_no"],
-        qualityAsPerChallanInv: json["quality_as_per_challan_inv"],
-        batchNo: json["batch_no"],
-        vehicleNo: json["vehicle_no"],
-        dateOfInsp: json["date_of_insp"],
-        dateOfMaterial: json["date_of_material"],
-        remark: json["remark"],
-        checkedBy: json["checked_by"] == "" ? 0 : json["checked_by"],
-        image: json["image"] ?? "",
-        status: json["status"] ?? "",
-        lineData:
-            json["line_data"] == null ? [] : List<LineData>.from(json["line_data"]!.map((x) => LineData.fromJson(x))),
-        imageUrlData: json["image_url_data"] == null ? [] : List<String>.from(json["image_url_data"]!.map((x) => x)),
-      );
+    id: json["id"],
+    projectInfoId: json["project_info_id"],
+    seqNo: json["seq_no"],
+    title: json["title"] is String ? json["title"] : "",
+    companyName: json["company_name"],
+    towerId: json["tower_id"],
+    mirNo: json["mir_no"],
+    supplierName: json["supplier_name"],
+    materialDesc: json["material_desc"],
+    projectName: json["project_name"],
+    invoiceNo: json["invoice_no"],
+    selectedUomCode: json["uom_code"] is String ? json["uom_code"] : null,
+    docNo: json["doc_no"],
+    qualityAsPerChallanInv: json["quality_as_per_challan_inv"],
+    enterQuantity: (json['submitted_qty'] as num?)!.toDouble(),
+    pendingQuantity: json["pending_qty"] is String ? json["pending_qty"] : json["pending_qty"].toString(),
+    batchNo: json["batch_no"],
+    vehicleNo: json["vehicle_no"],
+    dateOfInsp: json["date_of_insp"],
+    dateOfMaterial: json["date_of_material"],
+    remark: json["remark"],
+    checkedBy: json["checked_by"] == "" ? 0 : json["checked_by"],
+    image: json["image"] ?? "",
+    status: json["status"] ?? "",
+    lineData: json["line_data"] == null ? [] : List<LineData>.from(json["line_data"]!.map((x) => LineData.fromJson(x))),
+    imageUrlData: json["image_url_data"] == null ? [] : List<String>.from(json["image_url_data"]!.map((x) => x)),
+);
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "project_info_id": projectInfoId,
+        "": projectInfoId,
         "seq_no": seqNo,
         "title": title,
         "company_name": companyName,
@@ -141,7 +151,10 @@ class MaterialInspection {
         "material_desc": materialDesc,
         "project_name": projectName,
         "invoice_no": invoiceNo,
+        "uom_code": selectedUomCode,
+        "doc_no": docNo,
         "quality_as_per_challan_inv": qualityAsPerChallanInv,
+        "submitted_qty" : enterQuantity,
         "batch_no": batchNo,
         "vehicle_no": vehicleNo,
         "date_of_insp": dateOfInsp,

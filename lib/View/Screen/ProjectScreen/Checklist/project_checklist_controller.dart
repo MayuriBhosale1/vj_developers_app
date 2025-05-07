@@ -9,6 +9,8 @@ class ProjectCheckListController extends GetxController {
   String projectId = "${Get.arguments['id'] ?? 0}";
   String projectName = "${Get.arguments['name'] ?? 0}";
   int count = Get.arguments['count'] ?? 0;
+  int buId = Get.arguments['buId'] ?? 0;
+
   NetworkController networkController = Get.put(NetworkController());
   ProjectDetailsResponseModel? projectDetailsRes;
   bool loading = false;

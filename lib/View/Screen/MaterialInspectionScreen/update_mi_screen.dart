@@ -19,11 +19,14 @@ class UpdateMaterialInspectionScreen extends StatefulWidget {
   const UpdateMaterialInspectionScreen({super.key});
 
   @override
-  State<UpdateMaterialInspectionScreen> createState() => _UpdateMaterialInspectionScreenState();
+  State<UpdateMaterialInspectionScreen> createState() =>
+      _UpdateMaterialInspectionScreenState();
 }
 
-class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectionScreen> {
-  MaterialInspectionScreenController materialInspectionScreenController = Get.find();
+class _UpdateMaterialInspectionScreenState
+    extends State<UpdateMaterialInspectionScreen> {
+  MaterialInspectionScreenController materialInspectionScreenController =
+      Get.find();
   final formKey = GlobalKey<FormState>();
   var miId = Get.arguments["id"];
   var screen = Get.arguments["screen"];
@@ -44,7 +47,9 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
   loadData() async {
     await materialInspectionScreenController.getMaterialInspectionCheckPoints();
-    await materialInspectionScreenController.setData(screen: screen, miId: miId);
+    await materialInspectionScreenController.setData(
+        screen: screen, miId: miId);
+        
   }
 
   @override
@@ -55,13 +60,19 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
     return Form(
       key: formKey,
       child: Scaffold(
-        appBar: AppBarWidget(title: AppString.materialInspectionReport.boldRobotoTextStyle(fontSize: 20)),
+        appBar: AppBarWidget(
+            title: AppString.materialInspectionReport
+                .boldRobotoTextStyle(fontSize: 20)),
         body: SafeArea(
-          child: GetBuilder<MaterialInspectionScreenController>(builder: (controller) {
-            if (controller.getMaterialInspectionCheckListResponse.status == Status.LOADING ||
+          child: GetBuilder<MaterialInspectionScreenController>(
+              builder: (controller) {
+            if (controller.getMaterialInspectionCheckListResponse.status ==
+                    Status.LOADING ||
                 controller.isLoading == true) {
               return showCircular();
-            } else if (controller.getMaterialInspectionCheckListResponse.status == Status.COMPLETE) {
+            } else if (controller
+                    .getMaterialInspectionCheckListResponse.status ==
+                Status.COMPLETE) {
               return Stack(
                 children: [
                   Padding(
@@ -77,7 +88,9 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                               ? Padding(
                                   padding: EdgeInsets.only(top: h * 0.02),
                                   child: Container(
-                                    padding: EdgeInsets.symmetric(vertical: h * 0.035, horizontal: w * 0.05),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: h * 0.035,
+                                        horizontal: w * 0.05),
                                     decoration: BoxDecoration(
                                       color: containerColor,
                                       border: Border.all(
@@ -87,16 +100,23 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                     ),
                                     child: Center(
                                       child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
                                           Expanded(
-                                            child: "Sequence Number".toString().semiBoldBarlowTextStyle(fontSize: 18),
+                                            child: "Sequence Number"
+                                                .toString()
+                                                .semiBoldBarlowTextStyle(
+                                                    fontSize: 18),
                                           ),
                                           SizedBox(width: w * 0.025),
                                           SizedBox(
                                             width: w * 0.34,
-                                            child: controller.seqNo.semiBoldBarlowTextStyle(fontSize: 17),
+                                            child: controller.seqNo
+                                                .semiBoldBarlowTextStyle(
+                                                    fontSize: 17),
                                           ),
                                         ],
                                       ),
@@ -119,18 +139,21 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                               isReadOnly: !controller.isEdit,
                               validationText: "Please Enter Project Name"),
                           (h * 0.02).addHSpace(),
-                          inputTextField(w, h,
-                              controller: controller.companyNameController,
-                              hintText: "Enter Company Name",
-                              isReadOnly: !controller.isEdit,
-                              validationText: "Please Enter Company Name"),
-                          (h * 0.02).addHSpace(),
+
                           inputTextField(w, h,
                               controller: controller.supplierNameController,
                               hintText: "Enter Supplier Name",
                               isReadOnly: !controller.isEdit,
                               validationText: "Please Enter Supplier Name"),
                           (h * 0.02).addHSpace(),
+
+                          inputTextField(w, h,
+                              controller: controller.docNumberController,
+                              hintText: "Enter Document Number",
+                              isReadOnly: !controller.isEdit,
+                              validationText: "Please Enter Document Number"),
+                          (h * 0.02).addHSpace(),
+
                           inputTextField(
                             w,
                             h,
@@ -145,23 +168,28 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                             onTap: !controller.isEdit
                                 ? null
                                 : () async {
-                                    DateTime? selectedDate = await showDatePicker(
+                                    DateTime? selectedDate =
+                                        await showDatePicker(
                                       context: context,
                                       firstDate: DateTime(2000),
                                       lastDate: DateTime(3000),
-                                      initialDate: controller.dateOfMaterialRecive,
+                                      initialDate:
+                                          controller.dateOfMaterialRecive,
                                       currentDate: controller.inspectionDate,
                                       builder: (context, child) {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                primary: blackColor.withOpacity(0.9), // header background color
-                                                onPrimary: Colors.white, // header text color
-                                                onSurface: blackColor.withOpacity(0.9), // body text color
+                                                primary:
+                                                    blackColor.withOpacity(0.9),
+                                                onPrimary: Colors.white,
+                                                onSurface:
+                                                    blackColor.withOpacity(0.9),
                                               ),
-                                              textButtonTheme: TextButtonThemeData(
+                                              textButtonTheme:
+                                                  TextButtonThemeData(
                                                 style: TextButton.styleFrom(
-                                                  foregroundColor: Colors.black, // button text color
+                                                  foregroundColor: Colors.black,
                                                 ),
                                               ),
                                             ),
@@ -173,7 +201,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                     }
 
                                     controller.inspectionDateController.text =
-                                        DateFormat("dd-MM-yyyy").format(controller.inspectionDate);
+                                        DateFormat("dd-MM-yyyy")
+                                            .format(controller.inspectionDate);
                                   },
                           ),
                           (h * 0.02).addHSpace(),
@@ -182,20 +211,49 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                               maxLine: 1,
                               isReadOnly: !controller.isEdit,
                               hintText: "Enter Material Description",
-                              validationText: "Please Enter Material Description"),
+                              validationText:
+                                  "Please Enter Material Description"),
                           (h * 0.02).addHSpace(),
+
+                          inputTextField(w, h,
+                              controller: controller.uomCodeController,
+                              maxLine: 1,
+                              isReadOnly: !controller.isEdit,
+                              hintText: "Enter UomCode",
+                              validationText: "Please Uom Code"),
+                          (h * 0.02).addHSpace(),
+
                           inputTextField(w, h,
                               controller: controller.invoiceNoController,
                               hintText: "Enter Challan / Invoice No",
                               isReadOnly: !controller.isEdit,
-                              validationText: "Please Enter Challan / Invoice No"),
+                              validationText:
+                                  "Please Enter Challan / Invoice No"),
                           (h * 0.02).addHSpace(),
+
                           inputTextField(w, h,
-                              controller: controller.quantityPerInvoiceController,
+                              controller:
+                                  controller.quantityPerInvoiceController,
                               isReadOnly: !controller.isEdit,
-                              hintText: "Enter Quantity as per Challan",
-                              validationText: "Please Enter Quantity as per Challan"),
+                              hintText: "Enter Quantity as per Challan/Invoice",
+                              validationText:
+                                  "Please Enter Quantity as per Challan"),
                           (h * 0.02).addHSpace(),
+
+                          inputTextField(w, h,
+                              controller: controller.pendingQuantityController,
+                              isReadOnly: true,
+                              hintText: "Pending Quantity.",
+                              validationText: "Please Enter Pending Quantity."),
+                          (h * 0.02).addHSpace(),
+
+                          inputTextField(w, h,
+                              controller: controller.enterQuantityController,
+                              isReadOnly: !controller.isEdit,
+                              hintText: "Enter Quantity.",
+                              validationText: "Please Enter Quantity."),
+                          (h * 0.02).addHSpace(),
+
                           inputTextField(w, h,
                               controller: controller.vehicleNoController,
                               isReadOnly: !controller.isEdit,
@@ -205,10 +263,12 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                           inputTextField(
                             w,
                             h,
-                            controller: controller.dateOfMaterialReciveController,
+                            controller:
+                                controller.dateOfMaterialReciveController,
                             hintText: "Enter Date of Material Received at Site",
                             isReadOnly: true,
-                            validationText: "Please Enter Date of Material Received at Site",
+                            validationText:
+                                "Please Enter Date of Material Received at Site",
                             suffixIcon: Icon(
                               Icons.calendar_today,
                               color: blackColor,
@@ -216,20 +276,26 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                             onTap: !controller.isEdit
                                 ? null
                                 : () async {
-                                    DateTime? selectedDate = await showDatePicker(
+                                    DateTime? selectedDate =
+                                        await showDatePicker(
                                       context: context,
                                       firstDate: DateTime(2000),
                                       lastDate: DateTime(3000),
-                                      initialDate: controller.dateOfMaterialRecive,
-                                      currentDate: controller.dateOfMaterialRecive,
+                                      initialDate:
+                                          controller.dateOfMaterialRecive,
+                                      currentDate:
+                                          controller.dateOfMaterialRecive,
                                       builder: (context, child) {
                                         return Theme(
                                             data: Theme.of(context).copyWith(
                                               colorScheme: ColorScheme.light(
-                                                  primary: blackColor.withOpacity(0.9),
+                                                  primary: blackColor
+                                                      .withOpacity(0.9),
                                                   onPrimary: Colors.white,
-                                                  onSurface: blackColor.withOpacity(0.9)),
-                                              textButtonTheme: TextButtonThemeData(
+                                                  onSurface: blackColor
+                                                      .withOpacity(0.9)),
+                                              textButtonTheme:
+                                                  TextButtonThemeData(
                                                 style: TextButton.styleFrom(
                                                   foregroundColor: Colors.black,
                                                 ),
@@ -239,10 +305,13 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                       },
                                     );
                                     if (selectedDate != null) {
-                                      controller.dateOfMaterialRecive = selectedDate;
+                                      controller.dateOfMaterialRecive =
+                                          selectedDate;
                                     }
-                                    controller.dateOfMaterialReciveController.text =
-                                        DateFormat("dd-MM-yyyy").format(controller.dateOfMaterialRecive);
+                                    controller.dateOfMaterialReciveController
+                                            .text =
+                                        DateFormat("dd-MM-yyyy").format(
+                                            controller.dateOfMaterialRecive);
                                   },
                           ),
 
@@ -256,7 +325,10 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                           (h * 0.04).addHSpace(),
 
                           (controller.selectedReportCheckListData.isEmpty) ||
-                                  (controller.getMaterialInspectionCheckListResponseModel?.miChecklist?.isEmpty ??
+                                  (controller
+                                          .getMaterialInspectionCheckListResponseModel
+                                          ?.miChecklist
+                                          ?.isEmpty ??
                                       false)
                               ? const SizedBox()
                               : Container(
@@ -268,93 +340,141 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
                                       (h * 0.02).addHSpace(),
-                                      "ACTION".boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
+                                      "ACTION"
+                                          .boldRobotoTextStyle(fontSize: 18)
+                                          .paddingOnly(bottom: h * 0.01),
                                       1.0.appDivider(color: Colors.grey),
                                       ListView.separated(
                                           itemBuilder: (context, index) {
-                                            final data = controller.selectedReportCheckListData[index];
+                                            final data = controller
+                                                    .selectedReportCheckListData[
+                                                index];
                                             return Container(
-                                              padding: EdgeInsets.symmetric(vertical: h * 0.005, horizontal: w * 0.02),
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: h * 0.005,
+                                                  horizontal: w * 0.02),
                                               child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Padding(
-                                                    padding: EdgeInsets.only(top: h * 0.012),
+                                                    padding: EdgeInsets.only(
+                                                        top: h * 0.012),
                                                     child: Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
                                                       children: [
                                                         Row(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
                                                           children: [
-                                                            const Icon(CupertinoIcons.arrow_right_square_fill)
-                                                                .paddingOnly(top: h * 0.002),
-                                                            (w * 0.01).addWSpace(),
+                                                            const Icon(CupertinoIcons
+                                                                    .arrow_right_square_fill)
+                                                                .paddingOnly(
+                                                                    top: h *
+                                                                        0.002),
+                                                            (w * 0.01)
+                                                                .addWSpace(),
                                                             Expanded(
                                                               child: "${data.name}"
                                                                   .capitalizeFirst
                                                                   .toString()
                                                                   .regularBarlowTextStyle(
-                                                                      fontSize: 16,
-                                                                      maxLine: 10,
-                                                                      textOverflow: TextOverflow.ellipsis),
+                                                                      fontSize:
+                                                                          16,
+                                                                      maxLine:
+                                                                          10,
+                                                                      textOverflow:
+                                                                          TextOverflow
+                                                                              .ellipsis),
                                                             ),
                                                           ],
                                                         ),
                                                         (w * 0.02).addWSpace(),
                                                         Padding(
-                                                          padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                                  horizontal:
+                                                                      w * 0.05),
                                                           child: Row(
-                                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
                                                             children: [
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w * 0.08,
-                                                                    child: Radio(
-                                                                      activeColor: appColor,
-                                                                      value: "yes",
-                                                                      groupValue: data.isPass.toLowerCase(),
-                                                                      onChanged: !controller.isEdit
+                                                                    width: w *
+                                                                        0.08,
+                                                                    child:
+                                                                        Radio(
+                                                                      activeColor:
+                                                                          appColor,
+                                                                      value:
+                                                                          "yes",
+                                                                      groupValue: data
+                                                                          .isPass
+                                                                          .toLowerCase(),
+                                                                      onChanged: !controller
+                                                                              .isEdit
                                                                           ? null
                                                                           : (value) {
-                                                                              controller.changeUpdateDropDownValue(
-                                                                                  index, value.toString());
+                                                                              controller.changeUpdateDropDownValue(index, value.toString());
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02).addWSpace(),
-                                                                  const Text("Yes")
+                                                                  (w * 0.02)
+                                                                      .addWSpace(),
+                                                                  const Text(
+                                                                      "Yes")
                                                                 ],
                                                               ),
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w * 0.08,
-                                                                    child: Radio(
-                                                                      activeColor: appColor,
-                                                                      value: "no",
-                                                                      groupValue: data.isPass.toLowerCase(),
-                                                                      onChanged: !controller.isEdit
+                                                                    width: w *
+                                                                        0.08,
+                                                                    child:
+                                                                        Radio(
+                                                                      activeColor:
+                                                                          appColor,
+                                                                      value:
+                                                                          "no",
+                                                                      groupValue: data
+                                                                          .isPass
+                                                                          .toLowerCase(),
+                                                                      onChanged: !controller
+                                                                              .isEdit
                                                                           ? null
                                                                           : (value) {
-                                                                              controller.changeUpdateDropDownValue(
-                                                                                  index, value.toString());
+                                                                              controller.changeUpdateDropDownValue(index, value.toString());
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02).addWSpace(),
-                                                                  const Text("No")
+                                                                  (w * 0.02)
+                                                                      .addWSpace(),
+                                                                  const Text(
+                                                                      "No")
                                                                 ],
                                                               ),
                                                               Row(
                                                                 children: [
                                                                   SizedBox(
-                                                                    width: w * 0.08,
-                                                                    child: Radio(
-                                                                      activeColor: appColor,
-                                                                      value: "na",
-                                                                      groupValue: data.isPass.toString(),
-                                                                      onChanged: !controller.isEdit
+                                                                    width: w *
+                                                                        0.08,
+                                                                    child:
+                                                                        Radio(
+                                                                      activeColor:
+                                                                          appColor,
+                                                                      value:
+                                                                          "na",
+                                                                      groupValue: data
+                                                                          .isPass
+                                                                          .toString(),
+                                                                      onChanged: !controller
+                                                                              .isEdit
                                                                           ? null
                                                                           : (value) {
                                                                               controller.changeUpdateDropDownValue(
@@ -364,8 +484,10 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                                                             },
                                                                     ),
                                                                   ),
-                                                                  (w * 0.02).addWSpace(),
-                                                                  const Text("NA")
+                                                                  (w * 0.02)
+                                                                      .addWSpace(),
+                                                                  const Text(
+                                                                      "NA")
                                                                 ],
                                                               ),
                                                             ],
@@ -374,19 +496,26 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                                       ],
                                                     ),
                                                   ),
-                                                  commentRemarkText(controller, index, h),
-                                                  commentTextField(data, !controller.isEdit, w, h),
+                                                  commentRemarkText(
+                                                      controller, index, h),
+                                                  commentTextField(data,
+                                                      !controller.isEdit, w, h),
                                                 ],
                                               ),
                                             );
                                           },
                                           separatorBuilder: (context, index) {
-                                            return 1.0.appDivider(color: Colors.grey);
+                                            return 1.0
+                                                .appDivider(color: Colors.grey);
                                           },
-                                          padding: EdgeInsets.only(bottom: h * 0.02),
-                                          physics: const BouncingScrollPhysics(),
+                                          padding:
+                                              EdgeInsets.only(bottom: h * 0.02),
+                                          physics:
+                                              const BouncingScrollPhysics(),
                                           shrinkWrap: true,
-                                          itemCount: controller.selectedReportCheckListData.length),
+                                          itemCount: controller
+                                              .selectedReportCheckListData
+                                              .length),
                                     ],
                                   ),
                                 ),
@@ -394,10 +523,13 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
                           /// OVERALL REMARK TEXT
 
-                          AppString.overAllRemark.boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
+                          AppString.overAllRemark
+                              .boldRobotoTextStyle(fontSize: 18)
+                              .paddingOnly(bottom: h * 0.01),
 
                           /// OVERALL REMARK TEXTFIELD
-                          overAllRemark(controller.overAllRemarkController, w, h, !controller.isEdit),
+                          overAllRemark(controller.overAllRemarkController, w,
+                              h, !controller.isEdit),
 
                           // inputTextField(
                           //   w,
@@ -454,20 +586,29 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
                           /// Overall Images
                           (h * 0.02).addHSpace(),
-                          AppString.overAllImage.boldRobotoTextStyle(fontSize: 18).paddingOnly(bottom: h * 0.01),
+                          AppString.overAllImage
+                              .boldRobotoTextStyle(fontSize: 18)
+                              .paddingOnly(bottom: h * 0.01),
                           Container(
-                            decoration:
-                                BoxDecoration(color: Colors.blueGrey.shade100, borderRadius: BorderRadius.circular(10)),
-                            padding: EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.02),
+                            decoration: BoxDecoration(
+                                color: Colors.blueGrey.shade100,
+                                borderRadius: BorderRadius.circular(10)),
+                            padding: EdgeInsets.symmetric(
+                                vertical: h * 0.02, horizontal: w * 0.02),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 /// OVERALL IMAGE GRID VIEW
 
-                                if (controller.selectedReport?.imageUrlData != null) ...[
-                                  overallImageGridView(controller, h, context, w).paddingOnly(bottom: h * 0.01)
+                                if (controller.selectedReport?.imageUrlData !=
+                                    null) ...[
+                                  overallImageGridView(
+                                          controller, h, context, w)
+                                      .paddingOnly(bottom: h * 0.01)
                                 ],
-                                if (controller.selectedReport!.imageUrlData!.isEmpty && !controller.isEdit) ...[
+                                if (controller.selectedReport!.imageUrlData!
+                                        .isEmpty &&
+                                    !controller.isEdit) ...[
                                   Center(
                                     child: AppString.noImage
                                         .boldRobotoTextStyle(fontSize: 18)
@@ -479,26 +620,40 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
                                 controller.isEdit
                                     ? Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: w * 0.18).copyWith(top: h * 0.03),
+                                        padding: EdgeInsets.symmetric(
+                                                horizontal: w * 0.18)
+                                            .copyWith(top: h * 0.03),
                                         child: MaterialButton(
                                           onPressed: () {
                                             controller.captureOverallImage(
-                                                context: context, screen: "UpdateMaterialInspectionScreen");
+                                                context: context,
+                                                screen:
+                                                    "UpdateMaterialInspectionScreen");
                                           },
                                           color: Colors.black,
-                                          height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
+                                          height: Responsive.isDesktop(context)
+                                              ? h * 0.078
+                                              : h * 0.058,
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius:
+                                                BorderRadius.circular(10),
                                           ),
                                           child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: [
                                               Padding(
-                                                padding: EdgeInsets.only(right: w * 0.04),
-                                                child: assetImage(AppAssets.cameraIcon, scale: 2),
+                                                padding: EdgeInsets.only(
+                                                    right: w * 0.04),
+                                                child: assetImage(
+                                                    AppAssets.cameraIcon,
+                                                    scale: 2),
                                               ),
                                               AppString.capturePhoto
-                                                  .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                                  .boldRobotoTextStyle(
+                                                      fontSize: 16,
+                                                      fontColor:
+                                                          backGroundColor),
                                             ],
                                           ),
                                         ),
@@ -520,19 +675,29 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                                     Row(
                                       children: [
                                         /// REJECT (SENT BACK)
-                                        if (preferences.getString(SharedPreference.userType) != "maker") ...[
+                                        if (preferences.getString(
+                                                SharedPreference.userType) !=
+                                            "maker") ...[
                                           rejectButton(controller, h, context),
                                           (w * 0.03).addWSpace()
                                         ],
 
                                         /// SUBMIT
-                                        preferences.getString(SharedPreference.userType) == "maker" &&
-                                                controller.selectedReportCheckListData.any((element) {
-                                                      return element.isPass.toLowerCase().toString() == "no";
+                                        preferences.getString(SharedPreference
+                                                        .userType) ==
+                                                    "maker" &&
+                                                controller
+                                                        .selectedReportCheckListData
+                                                        .any((element) {
+                                                      return element.isPass
+                                                              .toLowerCase()
+                                                              .toString() ==
+                                                          "no";
                                                     }) ==
                                                     true
                                             ? (0.0).addHSpace()
-                                            : submitButton(controller, h, context)
+                                            : submitButton(
+                                                controller, h, context)
                                       ],
                                     ),
                                   ],
@@ -544,7 +709,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                     ),
                   ),
                   controller.createMiResponse.status == Status.LOADING ||
-                          controller.updateMiResponse.status == Status.LOADING ||
+                          controller.updateMiResponse.status ==
+                              Status.LOADING ||
                           controller.rejectMiResponse.status == Status.LOADING
                       ? Container(
                           color: blackColor.withOpacity(0.2),
@@ -555,7 +721,9 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
                       : const SizedBox()
                 ],
               );
-            } else if (controller.getMaterialInspectionCheckListResponse.status == Status.ERROR) {
+            } else if (controller
+                    .getMaterialInspectionCheckListResponse.status ==
+                Status.ERROR) {
               return const Center(child: Text('Server Error'));
             } else {
               return const Center(child: Text('Something went wrong'));
@@ -568,7 +736,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
   /// SAVE AS DRAFT
 
-  Widget saveAsDraftButton(double h, MaterialInspectionScreenController controller, BuildContext context) {
+  Widget saveAsDraftButton(double h,
+      MaterialInspectionScreenController controller, BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: h * 0.025),
       child: MaterialButton(
@@ -579,7 +748,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
         height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Center(
-          child: AppString.saveAsDraft.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+          child: AppString.saveAsDraft
+              .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
         ),
       ),
     );
@@ -587,7 +757,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
   /// REJECT BUTTON
 
-  Widget rejectButton(MaterialInspectionScreenController controller, double h, BuildContext context) {
+  Widget rejectButton(MaterialInspectionScreenController controller, double h,
+      BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
@@ -597,16 +768,19 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
           },
           color: redColor,
           height: Responsive.isDesktop(context) ? h * 0.078 : h * 0.058,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           child: Center(
-            child: AppString.reject.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.reject
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
     );
   }
 
-  commentRemarkField(double w, double h, {bool isReadOnly = false, required TextEditingController controller}) {
+  commentRemarkField(double w, double h,
+      {bool isReadOnly = false, required TextEditingController controller}) {
     return TextFormField(
       readOnly: isReadOnly,
       controller: controller,
@@ -619,7 +793,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
         fillColor: containerColor,
         hintText: AppString.writeHere,
         hintStyle: textFieldHintTextStyle,
-        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding:
+            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -675,7 +850,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
             fillColor: containerColor,
             // hintText: isReadOnly ? "" : hintText ?? AppString.writeHere,
             // hintStyle: textFieldHintTextStyle,
-            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+            contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045)
+                .copyWith(top: h * 0.03),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
@@ -727,7 +903,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding:
+            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -752,7 +929,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
   /// COMMENT TEXT
 
-  Widget commentRemarkText(MaterialInspectionScreenController controller, int index, double h) {
+  Widget commentRemarkText(
+      MaterialInspectionScreenController controller, int index, double h) {
     return Row(
       children: [
         AppString.cmtAndRemark.boldRobotoTextStyle(fontSize: 16),
@@ -760,7 +938,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
     ).paddingOnly(bottom: h * 0.01);
   }
 
-  Widget overAllRemark(TextEditingController controller, double w, double h, bool readOnly) {
+  Widget overAllRemark(
+      TextEditingController controller, double w, double h, bool readOnly) {
     return TextFormField(
       readOnly: readOnly,
       controller: controller,
@@ -779,7 +958,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
         fillColor: containerColor,
         // hintText: AppString.writeHere,
         // hintStyle: textFieldHintTextStyle,
-        contentPadding: EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
+        contentPadding:
+            EdgeInsets.symmetric(horizontal: w * 0.045).copyWith(top: h * 0.03),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
@@ -807,7 +987,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
   /// SUBMIT BUTTON
 
-  Widget submitButton(MaterialInspectionScreenController controller, double h, BuildContext context) {
+  Widget submitButton(MaterialInspectionScreenController controller, double h,
+      BuildContext context) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(top: h * 0.015, bottom: h * 0.02),
@@ -821,7 +1002,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
             borderRadius: BorderRadius.circular(10),
           ),
           child: Center(
-            child: AppString.submit.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+            child: AppString.submit
+                .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
           ),
         ),
       ),
@@ -836,12 +1018,15 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
       margin: EdgeInsets.symmetric(horizontal: w * 0.02, vertical: h * 0.035),
       decoration: const BoxDecoration(color: appColor),
       alignment: Alignment.center,
-      child: AppString.submitted
-          .boldRobotoTextStyle(fontSize: 15, fontColor: backGroundColor, textAlign: TextAlign.center),
+      child: AppString.submitted.boldRobotoTextStyle(
+          fontSize: 15,
+          fontColor: backGroundColor,
+          textAlign: TextAlign.center),
     );
   }
 
-  showImageDialog(double h, double w, {required String image, bool? isNetwork = false}) {
+  showImageDialog(double h, double w,
+      {required String image, bool? isNetwork = false}) {
     showDialog(
       context: context,
       builder: (context) {
@@ -859,7 +1044,9 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
               border: Border.all(color: blackColor, width: 1.2),
               borderRadius: BorderRadius.circular(15),
               image: DecorationImage(
-                image: isNetwork == true ? NetworkImage("${image}") : FileImage(File(image)) as ImageProvider,
+                image: isNetwork == true
+                    ? NetworkImage("${image}")
+                    : FileImage(File(image)) as ImageProvider,
                 fit: BoxFit.fill,
               ),
             ),
@@ -892,7 +1079,8 @@ class _UpdateMaterialInspectionScreenState extends State<UpdateMaterialInspectio
 
 /// OVERALL IMAGE GRIDVIEW
 
-Widget overallImageGridView(MaterialInspectionScreenController controller, double h, BuildContext context, double w) {
+Widget overallImageGridView(MaterialInspectionScreenController controller,
+    double h, BuildContext context, double w) {
   final data = controller.selectedReport?.imageUrlData ?? [];
   return GridView.builder(
     itemCount: controller.selectedReport?.imageUrlData?.length ?? 0,
@@ -917,10 +1105,16 @@ Widget overallImageGridView(MaterialInspectionScreenController controller, doubl
               border: Border.all(color: blackColor, width: 1.2),
               borderRadius: BorderRadius.circular(10),
               image: DecorationImage(
-                  image: controller.selectedReport?.imageUrlData![index1].contains('http://') ?? false
-                      ? NetworkImage(controller.selectedReport?.imageUrlData![index1] ?? '')
+                  image: controller.selectedReport?.imageUrlData![index1]
+                              .contains('http://') ??
+                          false
+                      ? NetworkImage(
+                          controller.selectedReport?.imageUrlData![index1] ??
+                              '')
                       : FileImage(
-                          File(controller.selectedReport?.imageUrlData?[index1] ?? ""),
+                          File(controller
+                                  .selectedReport?.imageUrlData?[index1] ??
+                              ""),
                         ) as ImageProvider,
                   // (controller.isNetwork.isNotEmpty &&
                   //         controller.savedLineData.isNotEmpty)
@@ -960,10 +1154,17 @@ Widget overallImageGridView(MaterialInspectionScreenController controller, doubl
                           border: Border.all(color: blackColor, width: 1.2),
                           borderRadius: BorderRadius.circular(15),
                           image: DecorationImage(
-                            image: controller.selectedReport?.imageUrlData?[index1].contains('http://') ?? false
-                                ? NetworkImage(controller.selectedReport?.imageUrlData?[index1] ?? '')
+                            image: controller
+                                        .selectedReport?.imageUrlData?[index1]
+                                        .contains('http://') ??
+                                    false
+                                ? NetworkImage(controller.selectedReport
+                                        ?.imageUrlData?[index1] ??
+                                    '')
                                 : FileImage(
-                                    File(controller.selectedReport?.imageUrlData?[index1] ?? ""),
+                                    File(controller.selectedReport
+                                            ?.imageUrlData?[index1] ??
+                                        ""),
                                   ) as ImageProvider,
                             // (controller.isNetwork.isNotEmpty &&
                             //         controller.savedLineData.isNotEmpty)
@@ -996,7 +1197,8 @@ Widget overallImageGridView(MaterialInspectionScreenController controller, doubl
                                 shape: BoxShape.circle,
                                 border: Border.all(color: blackColor),
                               ),
-                              child: const Icon(Icons.close, color: Colors.black),
+                              child:
+                                  const Icon(Icons.close, color: Colors.black),
                             ),
                           ),
                         ),
@@ -1014,13 +1216,16 @@ Widget overallImageGridView(MaterialInspectionScreenController controller, doubl
                   ),
                 ),
                 child: Icon(Icons.remove_red_eye,
-                    size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025, color: Colors.white),
+                    size: Responsive.isDesktop(context) ? h * 0.037 : h * 0.025,
+                    color: Colors.white),
               ),
             ),
           ),
 
           /// remove image
-          if (controller.selectedReport?.imageUrlData?[index1].contains('http://') == false)
+          if (controller.selectedReport?.imageUrlData?[index1]
+                  .contains('http://') ==
+              false)
             Positioned(
               right: Responsive.isDesktop(context) ? -w * 0.010 : -w * 0.015,
               top: -h * 0.008,
@@ -1028,9 +1233,12 @@ Widget overallImageGridView(MaterialInspectionScreenController controller, doubl
                   ? const SizedBox()
                   : GestureDetector(
                       onTap: () {
-                        controller.removeOverallImage(index1, "UpdateMaterialInspectionScreen");
+                        controller.removeOverallImage(
+                            index1, "UpdateMaterialInspectionScreen");
                       },
-                      child: Center(child: assetImage(AppAssets.closeIcon, height: h * 0.035)),
+                      child: Center(
+                          child: assetImage(AppAssets.closeIcon,
+                              height: h * 0.035)),
                     ),
             ),
         ],

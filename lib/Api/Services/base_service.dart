@@ -3,18 +3,19 @@ class ApiRouts {
 
   /// TEST
 
-  // static String databaseName = 'vjtest1';
-  // static String base = 'http://167.71.233.13:8080/';
+  // static String databaseName = 'vj';
+  // static String base = 'http://146.190.140.251:8069/';
 
   /// LIVE
 
-  static String databaseName = 'qualityapp';
-  static String base = 'http://167.71.233.13:8069/';
+ static String databaseName = 'qualityapp';
+static String base = 'http://167.71.233.13:8069/';
   static String baseUrl = '${base}session/auth';
 
   /// APIS
   static String loginAPI = '$baseUrl/login';
-  static String registerAPI = '$baseUrl/signup';
+  
+  static String registerAPI = '$baseUrl/signup'; 
   static String logOutAPI = '$baseUrl/logout';
   static String getAssignedProject = '$baseUrl/get/assigned/projects';
   static String changePassword = '$baseUrl/change_password';
@@ -24,6 +25,11 @@ class ApiRouts {
   static String projectDetails = '$baseUrl/get/project_info';
   static String towerInfoCheckList = '$baseUrl/get/checklist/tower';
   static String getFlatFloor = '$baseUrl/get/flat/floor';
+  static String getCommonActivityData = '$baseUrl/get/activity/common';
+  static String getCommonActivityTypeData = '$baseUrl/get/checklist';
+  static String getDevelopmentActivityData =
+      '$baseUrl/get/activity/development';
+
   static String getFlatActivity = '$baseUrl/get/flat/activites';
   static String getFloorActivity = '$baseUrl/get/floor/activites';
   static String getCheckListByActivity = '$baseUrl/get/checklist';
@@ -61,6 +67,9 @@ class ApiRouts {
   static String duplicateActivity = '$baseUrl/duplicate/activities/create';
   static String deleteActivity = '$baseUrl/delete/activity';
 
+  static String duplicateActivityForCommonAndDevelopment = '$baseUrl/create/replicate/activitie/common/development';
+  static String getCheckListByActivityForCAndD = '$baseUrl/';
+
   ///---
   static String updateMaker = '$baseUrl/maker/mi/update';
   static String updateChecker = '$baseUrl/checker/mi/update';
@@ -73,6 +82,15 @@ class ApiRouts {
   static String addCheckReport = '$baseUrl/create/training/report';
   static String getReport = '$baseUrl/get/training/report';
   static String updateReport = '$baseUrl/update/training/report';
-}
 
-/// get/material/inspection
+  /// get/material/inspection
+  static String getMaterialProject = '$baseUrl/get/business/unit';
+  static String getMaterialSupplierName = '$baseUrl/get/ledger/description';
+ // static String getMaterialquantity = '$baseUrl/get/poline/qty';
+  static String getMaterialdescription = '$baseUrl/get/poline/material/description';
+  static String getUomCode = '$baseUrl/get/poline/uomcode';
+  static String getDocumentNo = '$baseUrl/get/po/docno';
+  static String getPendingQuantity = '$baseUrl/get/'; 
+  static String getFinalQuantity = '$baseUrl/get/';
+
+}

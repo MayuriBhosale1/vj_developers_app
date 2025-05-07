@@ -100,7 +100,7 @@ class Routes {
     ),
     GetPage(
       name: towerDetailsScreen,
-      page: () => const TowerDetailsScreen(),
+      page: () =>  TowerDetailsScreen(),
       transition: Transition.fadeIn,
     ),
     GetPage(
@@ -202,5 +202,7 @@ class Routes {
       page: () => const ReportDetailScreen(),
       transition: Transition.fadeIn,
     ),
+   
+    
   ];
 }

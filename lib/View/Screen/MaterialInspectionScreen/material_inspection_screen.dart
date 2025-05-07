@@ -94,31 +94,16 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                         if (preferences.getString(
                                                 SharedPreference.userType) ==
                                             "maker") {
-                                          if (index + 1 > 1
-                                              ? controller
-                                                      .materialInspectionResponseModel
-                                                      ?.miData
-                                                      ?.materialInspection![
-                                                          index - 1]
-                                                      .status ==
-                                                  "draft"
-                                              : controller
-                                                          .materialInspectionResponseModel
-                                                          ?.miData
-                                                          ?.materialInspection?[
-                                                              index]
-                                                          .status ==
-                                                      "draft" &&
-                                                  index > 0) {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection?[index - 1].seqNo?.toUpperCase()} first');
-
-                                            return;
-                                          }
+                                          // if (index + 1 > 1
+                                          //     ? controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].status == "draft"
+                                          //     : controller.materialInspectionResponseModel?.miData?.materialInspection?[index].status == "draft" && index > 0) {
+                                          //   errorSnackBar("Oops!",
+                                          //       'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection?[index - 1].seqNo?.toUpperCase()} first');
+                                          //   return;
+                                          // }
                                         }
 
                                         /// Checker
-
                                         if (preferences.getString(
                                                 SharedPreference.userType) ==
                                             "checker") {
@@ -131,30 +116,18 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until maker submit checklist!');
                                             return;
-                                          } else if (index <= 0) {
-                                          } else if (index + 1 > 1
-                                              ? controller
-                                                      .materialInspectionResponseModel
-                                                      ?.miData
-                                                      ?.materialInspection![
-                                                          index - 1]
-                                                      .status ==
-                                                  "submit"
-                                              : controller
-                                                      .materialInspectionResponseModel
-                                                      ?.miData
-                                                      ?.materialInspection?[
-                                                          index]
-                                                      .status ==
-                                                  "submit") {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].seqNo?.toUpperCase()} first');
-                                            return;
                                           }
+                                          // else if (index <= 0) {
+                                          // } else if (index + 1 > 1
+                                          //     ? controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].status == "submit"
+                                          //     : controller.materialInspectionResponseModel?.miData?.materialInspection?[index].status == "submit") {
+                                          //   errorSnackBar("Oops!",
+                                          //       'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].seqNo?.toUpperCase()} first');
+                                          //   return;
+                                          // }
                                         }
 
                                         /// Approver
-
                                         if (preferences.getString(
                                                 SharedPreference.userType) ==
                                             "approver") {
@@ -175,35 +148,19 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                             errorSnackBar("Stay Connected",
                                                 'Please wait, until maker and checker submit checklist!');
                                             return;
-                                          } else if (controller
-                                                  .materialInspectionResponseModel
-                                                  ?.miData
-                                                  ?.materialInspection![index]
-                                                  .status ==
-                                              "submit") {
-                                            errorSnackBar("Stay Connected",
-                                                'Please wait, until checker submit checklist!');
-                                            return;
-                                          } else if (index <= 0) {
-                                          } else if (index + 1 > 1
-                                              ? controller
-                                                      .materialInspectionResponseModel
-                                                      ?.miData
-                                                      ?.materialInspection![
-                                                          index - 1]
-                                                      .status ==
-                                                  "checked"
-                                              : controller
-                                                      .materialInspectionResponseModel
-                                                      ?.miData
-                                                      ?.materialInspection![
-                                                          index]
-                                                      .status ==
-                                                  "checked") {
-                                            errorSnackBar("Oops!",
-                                                'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].seqNo?.toUpperCase()} first');
-                                            return;
                                           }
+                                          // else if (controller.materialInspectionResponseModel?.miData?.materialInspection![index].status == "submit") {
+                                          //   errorSnackBar("Stay Connected", 'Please wait, until checker submit checklist!');
+                                          //   return;
+                                          // }
+                                          // else if (index <= 0) {
+                                          // } else if (index + 1 > 1
+                                          //     ? controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].status == "checked"
+                                          //     : controller.materialInspectionResponseModel?.miData?.materialInspection![index].status == "checked") {
+                                          //   errorSnackBar("Oops!",
+                                          //       'Please update ${controller.materialInspectionResponseModel?.miData?.materialInspection![index - 1].seqNo?.toUpperCase()} first');
+                                          //   return;
+                                          // }
                                         }
 
                                         controller.updateSelectedReport(controller
@@ -286,40 +243,6 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                                                       const Duration(
                                                                           milliseconds:
                                                                               300));
-
-                                                                  await controller
-                                                                      .replicateMaterialInspection(
-                                                                          "${controller.searchMaterialInspectionResponseModel[index].id}");
-                                                                },
-                                                                child: Row(
-                                                                  children: [
-                                                                    const Icon(
-                                                                        Icons
-                                                                            .copy,
-                                                                        color:
-                                                                            appColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .replicateAct
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              // if (preferences.getBool(SharedPreference
-                                                              //     .del_activity_users) ==
-                                                              //     true)
-                                                              //
-                                                              // /// delete
-                                                              PopupMenuItem(
-                                                                onTap:
-                                                                    () async {
-                                                                  await Future.delayed(
-                                                                      const Duration(
-                                                                          milliseconds:
-                                                                              300));
                                                                   await controller
                                                                       .deleteMaterialInspection(
                                                                           "${controller.searchMaterialInspectionResponseModel[index].id}");
@@ -341,7 +264,6 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                                                   ],
                                                                 ),
                                                               ),
-
                                                               PopupMenuItem(
                                                                 child: Row(
                                                                   children: [

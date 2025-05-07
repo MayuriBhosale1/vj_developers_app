@@ -21,7 +21,8 @@ class ActivityDetailsScreen extends StatefulWidget {
 }
 
 class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
-  ActivityDetailsController activityDetailsController = Get.put(ActivityDetailsController());
+  ActivityDetailsController activityDetailsController =
+      Get.put(ActivityDetailsController());
 
   @override
   void initState() {
@@ -57,7 +58,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                             children: [
                               (h * 0.03).addHSpace(),
                               Container(
-                                padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: w * 0.05),
                                 decoration: BoxDecoration(
                                   color: containerColor,
                                   borderRadius: BorderRadius.circular(10),
@@ -67,7 +69,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Padding(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.02),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.02),
                                       child: CircleAvatar(
                                         backgroundColor: greenColor,
                                         radius: 8,
@@ -75,19 +78,28 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                     ),
                                     (w * 0.04).addWSpace(),
                                     Padding(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.05),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.05),
                                       child: SizedBox(
                                         width: w * 0.63,
                                         child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              controller.constData.activityName ?? "",
+                                              controller
+                                                      .constData.activityName ??
+                                                  "",
                                               style: black15Bold,
                                             ),
                                             (h * 0.005).addHSpace(),
-                                            Text(controller.constData.flatFloorName ?? "", style: black11Bold),
+                                            Text(
+                                                controller.constData
+                                                        .flatFloorName ??
+                                                    "",
+                                                style: black11Bold),
                                           ],
                                         ),
                                       ),
@@ -100,11 +112,13 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                   ? SizedBox(
                                       height: h * 0.45,
                                       child: const Center(
-                                        child: Text('No activity checklist available!'),
+                                        child: Text(
+                                            'No activity checklist available!'),
                                       ),
                                     )
                                   : ListView.builder(
-                                      itemCount: controller.checklistData?.length,
+                                      itemCount:
+                                          controller.checklistData?.length,
                                       shrinkWrap: true,
                                       physics: const BouncingScrollPhysics(),
                                       itemBuilder: (context, index) {
@@ -112,10 +126,21 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                           onTap: () async {
                                             /// Maker
 
-                                            if (preferences.getString(SharedPreference.userType) == "maker") {
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) ==
+                                                "maker") {
                                               if (index + 1 > 1
-                                                  ? controller.checklistData![index - 1].activityStatus == "draft"
-                                                  : controller.checklistData?[index].activityStatus == "draft" &&
+                                                  ? controller
+                                                          .checklistData![
+                                                              index - 1]
+                                                          .activityStatus ==
+                                                      "draft"
+                                                  : controller
+                                                              .checklistData?[
+                                                                  index]
+                                                              .activityStatus ==
+                                                          "draft" &&
                                                       index > 0) {
                                                 errorSnackBar("Oops!",
                                                     'Please update ${controller.checklistData![index - 1].name?.toUpperCase()} activity first');
@@ -126,15 +151,28 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                             /// Checker
 
-                                            if (preferences.getString(SharedPreference.userType) == "checker") {
-                                              if (controller.checklistData![index].activityStatus == "draft") {
-                                                errorSnackBar(
-                                                    "Stay Connected", 'Please wait, until maker submit checklist!');
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) ==
+                                                "checker") {
+                                              if (controller
+                                                      .checklistData![index]
+                                                      .activityStatus ==
+                                                  "draft") {
+                                                errorSnackBar("Stay Connected",
+                                                    'Please wait, until maker submit checklist!');
                                                 return;
                                               } else if (index <= 0) {
                                               } else if (index + 1 > 1
-                                                  ? controller.checklistData![index - 1].activityStatus == "submit"
-                                                  : controller.checklistData?[index].activityStatus == "submit") {
+                                                  ? controller
+                                                          .checklistData![
+                                                              index - 1]
+                                                          .activityStatus ==
+                                                      "submit"
+                                                  : controller
+                                                          .checklistData?[index]
+                                                          .activityStatus ==
+                                                      "submit") {
                                                 errorSnackBar("Oops!",
                                                     'Please update ${controller.checklistData![index - 1].name?.toUpperCase()} activity first');
                                                 return;
@@ -143,68 +181,125 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                             /// Approver
 
-                                            if (preferences.getString(SharedPreference.userType) == "approver") {
-                                              if (controller.checklistData![index].activityStatus == "submit" ||
-                                                  controller.checklistData![index].activityStatus == "draft") {
+                                            if (preferences.getString(
+                                                    SharedPreference
+                                                        .userType) ==
+                                                "approver") {
+                                              if (controller
+                                                          .checklistData![index]
+                                                          .activityStatus ==
+                                                      "submit" ||
+                                                  controller
+                                                          .checklistData![index]
+                                                          .activityStatus ==
+                                                      "draft") {
                                                 errorSnackBar("Stay Connected",
                                                     'Please wait, until maker and checker submit checklist!');
                                                 return;
-                                              } else if (controller.checklistData![index].activityStatus == "submit") {
-                                                errorSnackBar(
-                                                    "Stay Connected", 'Please wait, until checker submit checklist!');
+                                              } else if (controller
+                                                      .checklistData![index]
+                                                      .activityStatus ==
+                                                  "submit") {
+                                                errorSnackBar("Stay Connected",
+                                                    'Please wait, until checker submit checklist!');
                                                 return;
                                               } else if (index <= 0) {
                                               } else if (index + 1 > 1
-                                                  ? controller.checklistData![index - 1].activityStatus == "checked"
-                                                  : controller.checklistData?[index].activityStatus == "checked") {
+                                                  ? controller
+                                                          .checklistData![
+                                                              index - 1]
+                                                          .activityStatus ==
+                                                      "checked"
+                                                  : controller
+                                                          .checklistData?[index]
+                                                          .activityStatus ==
+                                                      "checked") {
                                                 errorSnackBar("Oops!",
                                                     'Please update ${controller.checklistData![index - 1].name?.toUpperCase()} activity first');
                                                 return;
                                               }
                                             }
 
+                                            final isCommonOrDevelopmentTab =
+                                                controller.constData.screen ==
+                                                        "common" ||
+                                                    controller
+                                                            .constData.screen ==
+                                                        "development";
                                             final data = ActivityDataConstModel(
-                                              towerName: controller.constData.towerName ?? "",
-                                              activityId: controller.constData.activityId ?? "",
-                                              flatFloorName: controller.constData.flatFloorName ?? "",
-                                              activityName: controller.constData.activityName ?? "",
-                                              activityData: controller.checklistData?[index],
-                                              floorFlatData: controller.constData.screen == 'flat'
-                                                  ? controller.flatData
-                                                  : controller.floorData,
+                                              towerName: controller
+                                                      .constData.towerName ??
+                                                  "",
+                                              activityId: controller
+                                                      .constData.activityId ??
+                                                  "",
+                                              flatFloorName: controller
+                                                      .constData
+                                                      .flatFloorName ??
+                                                  "",
+                                              activityName: controller
+                                                      .constData.activityName ??
+                                                  "",
+                                              activityData: controller
+                                                  .checklistData?[index],
+                                              floorFlatData:
+                                                  controller.constData.screen ==
+                                                          'flat'
+                                                      ? controller.flatData
+                                                      : controller.floorData,
                                             );
 
-                                            await Get.toNamed(Routes.editActivityScreen,
-                                                arguments: {"model": data, "screen": "activity", "network": "no"});
+                                            await Get.toNamed(
+                                                Routes.editActivityScreen,
+                                                arguments: {
+                                                  "model": data,
+                                                  "screen": "activity",
+                                                  "network": "no",
+                                                  "isCommonOrDevelopmentTab":
+                                                      isCommonOrDevelopmentTab,
+                                                });
                                             controller.getActivityData();
                                           },
                                           child: Container(
-                                            margin: EdgeInsets.only(bottom: h * 0.028),
+                                            margin: EdgeInsets.only(
+                                                bottom: h * 0.028),
                                             decoration: BoxDecoration(
                                               color: containerColor,
                                               border: Border.all(
                                                 color: const Color(0xffE6E6E6),
                                               ),
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                             ),
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Padding(
-                                                  padding:
-                                                      EdgeInsets.symmetric(vertical: h * 0.02, horizontal: w * 0.06),
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: h * 0.02,
+                                                      horizontal: w * 0.06),
                                                   child: Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
                                                     children: [
                                                       Expanded(
                                                         flex: 1,
                                                         child: CircleAvatar(
-                                                          backgroundColor:
-                                                              controller.checklistData?[index].color == 'red'
-                                                                  ? redColor
-                                                                  : controller.checklistData?[index].color == 'green'
-                                                                      ? greenColor
-                                                                      : orangeColor,
+                                                          backgroundColor: controller
+                                                                      .checklistData?[
+                                                                          index]
+                                                                      .color ==
+                                                                  'red'
+                                                              ? redColor
+                                                              : controller
+                                                                          .checklistData?[
+                                                                              index]
+                                                                          .color ==
+                                                                      'green'
+                                                                  ? greenColor
+                                                                  : orangeColor,
                                                           radius: 12,
                                                         ),
                                                       ),
@@ -212,15 +307,23 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                       Expanded(
                                                         child: Row(
                                                           children: [
-                                                            controller.checklistData![index].name
+                                                            controller
+                                                                .checklistData![
+                                                                    index]
+                                                                .name
                                                                 .toString()
                                                                 .toUpperCase()
                                                                 .boldRobotoTextStyle(
-                                                                    textOverflow: TextOverflow.ellipsis,
+                                                                    textOverflow:
+                                                                        TextOverflow
+                                                                            .ellipsis,
                                                                     maxLine: 2,
-                                                                    fontSize: 15),
-                                                            (w * 0.01).addWSpace(),
-                                                            (preferences.getString(SharedPreference.userType) == "maker" &&
+                                                                    fontSize:
+                                                                        15),
+                                                            (w * 0.01)
+                                                                .addWSpace(),
+                                                            (preferences.getString(SharedPreference.userType) ==
+                                                                            "maker" &&
                                                                         controller.checklistData![index].activityStatus !=
                                                                             "draft") ||
                                                                     (preferences.getString(SharedPreference.userType) ==
@@ -233,13 +336,15 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                             "approver" &&
                                                                         (controller.checklistData![index].activityStatus !=
                                                                                 "draft" &&
-                                                                            controller.checklistData![index]
-                                                                                    .activityStatus !=
+                                                                            controller.checklistData![index].activityStatus !=
                                                                                 "submit" &&
-                                                                            controller.checklistData![index]
-                                                                                    .activityStatus !=
+                                                                            controller.checklistData![index].activityStatus !=
                                                                                 "checked"))
-                                                                ? Icon(Icons.done_all, color: greenColor)
+                                                                ? Icon(
+                                                                    Icons
+                                                                        .done_all,
+                                                                    color:
+                                                                        greenColor)
                                                                 : const SizedBox()
                                                           ],
                                                         ),
@@ -247,28 +352,42 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                       (w * 0.03).addWSpace(),
                                                       "(${controller.checklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${controller.checklistData![index].lineData?.length.toString()})"
                                                           .toString()
-                                                          .boldRobotoTextStyle(fontColor: Colors.black, fontSize: 18),
+                                                          .boldRobotoTextStyle(
+                                                              fontColor:
+                                                                  Colors.black,
+                                                              fontSize: 18),
                                                     ],
                                                   ),
                                                 ),
                                                 Container(
                                                   width: w,
-                                                  padding:
-                                                      EdgeInsets.symmetric(horizontal: w * 0.06, vertical: h * 0.0072),
+                                                  padding: EdgeInsets.symmetric(
+                                                      horizontal: w * 0.06,
+                                                      vertical: h * 0.0072),
                                                   decoration: BoxDecoration(
-                                                    borderRadius: const BorderRadius.only(
-                                                      bottomLeft: Radius.circular(10),
-                                                      bottomRight: Radius.circular(10),
+                                                    borderRadius:
+                                                        const BorderRadius.only(
+                                                      bottomLeft:
+                                                          Radius.circular(10),
+                                                      bottomRight:
+                                                          Radius.circular(10),
                                                     ),
                                                     border: Border.all(
-                                                      color: Colors.grey.shade300,
+                                                      color:
+                                                          Colors.grey.shade300,
                                                     ),
                                                   ),
-                                                  child: (controller.checklistData![index].activityStatus == "draft"
+                                                  child: (controller
+                                                                  .checklistData![
+                                                                      index]
+                                                                  .activityStatus ==
+                                                              "draft"
                                                           ? "Status : ${controller.checklistData![index].activityStatus.toString().capitalizeFirst}"
                                                           : "Last updated by ${controller.checklistData![index].activityStatus == "submit" ? "Maker" : (controller.checklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                       .toString()
-                                                      .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
+                                                      .boldRobotoTextStyle(
+                                                          fontColor: appColor,
+                                                          fontSize: 14),
                                                 )
                                               ],
                                             ),
@@ -286,7 +405,8 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                             children: [
                               (h * 0.03).addHSpace(),
                               Container(
-                                padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: w * 0.05),
                                 decoration: BoxDecoration(
                                   color: containerColor,
                                   borderRadius: BorderRadius.circular(10),
@@ -295,34 +415,36 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Padding(
-                                    //   padding: EdgeInsets.symmetric(
-                                    //       vertical: h * 0.02),
-                                    //   child: CircleAvatar(
-                                    //     backgroundColor: greenColor,
-                                    //     radius: 8,
-                                    //   ),
-                                    // ),
                                     (w * 0.04).addWSpace(),
                                     Padding(
-                                      padding: EdgeInsets.symmetric(vertical: h * 0.05),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.05),
                                       child: SizedBox(
                                         width: w * 0.63,
                                         child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                                controller.constData.screen == 'flat'
-                                                    ? controller.flatData?.name ?? ""
-                                                    : controller.floorData?.name ?? "",
-                                                style: black15Bold),
+                                              controller.constData.screen ==
+                                                      'flat'
+                                                  ? controller.flatData?.name ??
+                                                      ""
+                                                  : controller.constData
+                                                              .screen ==
+                                                          'tower_details'
+                                                      ? controller
+                                                              .activityTypeData
+                                                              ?.name ??
+                                                          ""
+                                                      : controller.floorData
+                                                              ?.name ??
+                                                          "",
+                                              style: black15Bold,
+                                            ),
                                             (h * 0.005).addHSpace(),
-                                            Text(
-                                                controller.constData.screen == 'flat'
-                                                    ? controller.flatData?.desc.toString() ?? ""
-                                                    : controller.floorData?.desc.toString() ?? "",
-                                                style: black11Bold),
                                           ],
                                         ),
                                       ),
@@ -330,57 +452,117 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                   ],
                                 ),
                               ),
-                              Padding(
-                                padding: EdgeInsets.only(top: h * 0.016, bottom: h * 0.017),
-                                child: Align(
-                                  alignment: Alignment.centerRight,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      AppString.lastUpdateTime.semiBoldBarlowTextStyle(fontSize: 11),
-                                      DateFormat('dd/MM/yyyy hh:mm')
-                                          .format(controller.constData.screen == 'flat'
-                                              ? controller.flatData?.writeDate ?? DateTime.now()
-                                              : controller.floorData?.writeDate ?? DateTime.now())
-                                          .regularRobotoTextStyle(fontSize: 11),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                              // Padding(
+                              //   padding: EdgeInsets.only(
+                              //       top: h * 0.016, bottom: h * 0.017),
+                              //   child: Align(
+                              //     alignment: Alignment.centerRight,
+                              //     child: Row(
+                              //       mainAxisAlignment: MainAxisAlignment.end,
+                              //       children: [
+                              //         AppString.lastUpdateTime
+                              //             .semiBoldBarlowTextStyle(
+                              //                 fontSize: 11),
+                              //         DateFormat('dd/MM/yyyy hh:mm')
+                              //             .format(controller.constData.screen ==
+                              //                     'flat'
+                              //                 ? controller
+                              //                         .flatData?.writeDate ??
+                              //                     DateTime.now()
+                              //                 : controller
+                              //                         .floorData?.writeDate ??
+                              //                     DateTime.now())
+                              //             .regularRobotoTextStyle(fontSize: 11),
+                              //       ],
+                              //     ),
+                              //   ),
+                              // ),
+
+
+
+Padding(
+  padding: EdgeInsets.only(top: h * 0.016, bottom: h * 0.017),
+  child: Align(
+    alignment: Alignment.centerRight,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        AppString.lastUpdateTime
+            .semiBoldBarlowTextStyle(fontSize: 11),
+     DateFormat('dd/MM/yyyy hh:mm').format(
+  controller.constData.screen == 'flat'
+      ? (controller.flatData?.writeDate as DateTime? ?? DateTime.now())
+      : controller.constData.screen == 'floor'
+          ? (controller.floorData?.writeDate as DateTime? ?? DateTime.now())
+          : controller.constData.screen == 'tower_details'
+              ? (controller.activityCommonData?.writeDate as DateTime? ?? DateTime.now())
+              : (controller.developmentActivityCommonData?.writeDate as DateTime? ?? DateTime.now()),
+
+        ).regularRobotoTextStyle(fontSize: 11),
+      ],
+    ),
+  ),
+),
+
+
+
+
                               (h * 0.015).addHSpace(),
                               Builder(
                                 builder: (context) {
-                                  if (controller.getActivityChecklistApiResponse.status == Status.LOADING) {
+                                  if (controller.getActivityChecklistApiResponse
+                                          .status ==
+                                      Status.LOADING) {
                                     return SizedBox(
                                       child: showCircular(),
                                       height: h * 0.425,
                                     );
-                                  } else if (controller.getActivityChecklistApiResponse.status == Status.COMPLETE) {
+                                  } else if (controller
+                                          .getActivityChecklistApiResponse
+                                          .status ==
+                                      Status.COMPLETE) {
                                     ChecklistByActivityResponseModel res =
-                                        controller.getActivityChecklistApiResponse.data;
+                                        controller
+                                            .getActivityChecklistApiResponse
+                                            .data;
 
-                                    return res.checklistData?.listChecklistData?.isEmpty ?? false
+                                    return res.checklistData?.listChecklistData
+                                                ?.isEmpty ??
+                                            false
                                         ? SizedBox(
                                             height: h * 0.45,
                                             child: const Center(
-                                              child: Text('No activity checklist available!'),
+                                              child: Text(
+                                                  'No activity checklist available!'),
                                             ),
                                           )
                                         : ListView.builder(
-                                            itemCount: res.checklistData?.listChecklistData?.length,
+                                            itemCount: res.checklistData
+                                                ?.listChecklistData?.length,
                                             shrinkWrap: true,
-                                            physics: const BouncingScrollPhysics(),
+                                            physics:
+                                                const BouncingScrollPhysics(),
                                             itemBuilder: (context, index) {
                                               return GestureDetector(
                                                 onTap: () async {
                                                   /// Maker
 
-                                                  if (preferences.getString(SharedPreference.userType) == "maker") {
+                                                  if (preferences.getString(
+                                                          SharedPreference
+                                                              .userType) ==
+                                                      "maker") {
                                                     if (index + 1 > 1
-                                                        ? res.checklistData?.listChecklistData![index - 1]
+                                                        ? res
+                                                                .checklistData
+                                                                ?.listChecklistData![
+                                                                    index - 1]
                                                                 .activityStatus ==
                                                             "draft"
-                                                        : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                                        : res
+                                                                    .checklistData
+                                                                    ?.listChecklistData?[
+                                                                        index]
+                                                                    .activityStatus ==
                                                                 "draft" &&
                                                             index > 0) {
                                                       errorSnackBar("Oops!",
@@ -392,18 +574,33 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                                   /// Checker
 
-                                                  if (preferences.getString(SharedPreference.userType) == "checker") {
-                                                    if (res.checklistData!.listChecklistData![index].activityStatus ==
+                                                  if (preferences.getString(
+                                                          SharedPreference
+                                                              .userType) ==
+                                                      "checker") {
+                                                    if (res
+                                                            .checklistData!
+                                                            .listChecklistData![
+                                                                index]
+                                                            .activityStatus ==
                                                         "draft") {
-                                                      errorSnackBar("Stay Connected",
+                                                      errorSnackBar(
+                                                          "Stay Connected",
                                                           'Please wait, until maker submit checklist!');
                                                       return;
                                                     } else if (index <= 0) {
                                                     } else if (index + 1 > 1
-                                                        ? res.checklistData?.listChecklistData![index - 1]
+                                                        ? res
+                                                                .checklistData
+                                                                ?.listChecklistData![
+                                                                    index - 1]
                                                                 .activityStatus ==
                                                             "submit"
-                                                        : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                                        : res
+                                                                .checklistData
+                                                                ?.listChecklistData?[
+                                                                    index]
+                                                                .activityStatus ==
                                                             "submit") {
                                                       errorSnackBar("Oops!",
                                                           'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
@@ -413,26 +610,49 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
 
                                                   /// Approver
 
-                                                  if (preferences.getString(SharedPreference.userType) == "approver") {
-                                                    if (res.checklistData!.listChecklistData![index].activityStatus ==
+                                                  if (preferences.getString(
+                                                          SharedPreference
+                                                              .userType) ==
+                                                      "approver") {
+                                                    if (res
+                                                                .checklistData!
+                                                                .listChecklistData![
+                                                                    index]
+                                                                .activityStatus ==
                                                             "submit" ||
-                                                        res.checklistData!.listChecklistData![index].activityStatus ==
+                                                        res
+                                                                .checklistData!
+                                                                .listChecklistData![
+                                                                    index]
+                                                                .activityStatus ==
                                                             "draft") {
-                                                      errorSnackBar("Stay Connected",
+                                                      errorSnackBar(
+                                                          "Stay Connected",
                                                           'Please wait, until maker and checker submit checklist!');
                                                       return;
                                                     } else if (res
-                                                            .checklistData!.listChecklistData![index].activityStatus ==
+                                                            .checklistData!
+                                                            .listChecklistData![
+                                                                index]
+                                                            .activityStatus ==
                                                         "submit") {
-                                                      errorSnackBar("Stay Connected",
+                                                      errorSnackBar(
+                                                          "Stay Connected",
                                                           'Please wait, until checker submit checklist!');
                                                       return;
                                                     } else if (index <= 0) {
                                                     } else if (index + 1 > 1
-                                                        ? res.checklistData?.listChecklistData![index - 1]
+                                                        ? res
+                                                                .checklistData
+                                                                ?.listChecklistData![
+                                                                    index - 1]
                                                                 .activityStatus ==
                                                             "checked"
-                                                        : res.checklistData?.listChecklistData?[index].activityStatus ==
+                                                        : res
+                                                                .checklistData
+                                                                ?.listChecklistData?[
+                                                                    index]
+                                                                .activityStatus ==
                                                             "checked") {
                                                       errorSnackBar("Oops!",
                                                           'Please update ${res.checklistData?.listChecklistData![index - 1].name?.toUpperCase()} activity first');
@@ -440,128 +660,179 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                     }
                                                   }
 
-                                                  final data = ActivityDataConstModel(
-                                                    towerName: controller.constData.towerName ?? "",
-                                                    flatFloorName: controller.constData.flatFloorName ?? "",
-                                                    activityName: controller.constData.screen == 'flat'
-                                                        ? controller.flatData?.name ?? ""
-                                                        : controller.floorData?.name ?? "",
-                                                    activityData: res.checklistData!.listChecklistData?[index],
-                                                    floorFlatData: controller.constData.screen == 'flat'
+                                                  final data =
+                                                      ActivityDataConstModel(
+                                                    towerName: controller
+                                                            .constData
+                                                            .towerName ??
+                                                        "",
+                                                    flatFloorName: controller
+                                                            .constData
+                                                            .flatFloorName ??
+                                                        "",
+                                                    activityName: controller
+                                                                .constData
+                                                                .screen ==
+                                                            'flat'
+                                                        ? controller.flatData
+                                                                ?.name ??
+                                                            ""
+                                                        : controller.constData
+                                                                    .screen ==
+                                                                'tower_details'
+                                                            ? controller
+                                                                    .activityTypeData
+                                                                    ?.name ??
+                                                                ""
+                                                            : controller
+                                                                    .floorData
+                                                                    ?.name ??
+                                                                "",
+                                                    activityData: res
+                                                            .checklistData!
+                                                            .listChecklistData?[
+                                                        index],
+                                                    floorFlatData: controller
+                                                                .constData
+                                                                .screen ==
+                                                            'flat'
                                                         ? controller.flatData
                                                         : controller.floorData,
                                                   );
 
-                                                  await Get.toNamed(Routes.editActivityScreen, arguments: {
-                                                    "model": data,
-                                                    "screen": "activity",
-                                                  });
+                                                  await Get.toNamed(
+                                                      Routes.editActivityScreen,
+                                                      arguments: {
+                                                        "model": data,
+                                                        "screen": "activity",
+                                                      });
                                                   controller.getActivityData();
                                                 },
                                                 child: Container(
-                                                  margin: EdgeInsets.only(bottom: h * 0.028),
+                                                  margin: EdgeInsets.only(
+                                                      bottom: h * 0.028),
                                                   decoration: BoxDecoration(
                                                     color: containerColor,
                                                     border: Border.all(
-                                                      color: const Color(0xffE6E6E6),
+                                                      color: const Color(
+                                                          0xffE6E6E6),
                                                     ),
-                                                    borderRadius: BorderRadius.circular(10),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
                                                   ),
                                                   child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
                                                       Padding(
-                                                        padding: EdgeInsets.symmetric(
-                                                            vertical: h * 0.02, horizontal: w * 0.06),
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                vertical:
+                                                                    h * 0.02,
+                                                                horizontal:
+                                                                    w * 0.06),
                                                         child: Row(
-                                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .spaceBetween,
                                                           children: [
                                                             Expanded(
                                                               child: Row(
                                                                 children: [
                                                                   CircleAvatar(
-                                                                    backgroundColor: res.checklistData
-                                                                                ?.listChecklistData?[index].color ==
+                                                                    backgroundColor: res.checklistData?.listChecklistData?[index].color ==
                                                                             'red'
                                                                         ? redColor
-                                                                        : res.checklistData?.listChecklistData?[index]
-                                                                                    .color ==
+                                                                        : res.checklistData?.listChecklistData?[index].color ==
                                                                                 'green'
                                                                             ? greenColor
                                                                             : orangeColor,
                                                                     radius: 7,
                                                                   ),
-                                                                  (w * 0.03).addWSpace(),
+                                                                  (w * 0.03)
+                                                                      .addWSpace(),
                                                                   Expanded(
                                                                     child: res
-                                                                        .checklistData!.listChecklistData![index].name
+                                                                        .checklistData!
+                                                                        .listChecklistData![
+                                                                            index]
+                                                                        .name
                                                                         .toString()
                                                                         .toUpperCase()
                                                                         .boldRobotoTextStyle(
-                                                                            textOverflow: TextOverflow.ellipsis,
-                                                                            maxLine: 2,
-                                                                            fontSize: 15),
+                                                                            textOverflow: TextOverflow
+                                                                                .ellipsis,
+                                                                            maxLine:
+                                                                                2,
+                                                                            fontSize:
+                                                                                15),
                                                                   ),
-                                                                  (w * 0.01).addWSpace(),
+                                                                  (w * 0.01)
+                                                                      .addWSpace(),
                                                                   (preferences.getString(SharedPreference.userType) == "maker" &&
-                                                                              res
-                                                                                      .checklistData!
-                                                                                      .listChecklistData![index]
-                                                                                      .activityStatus !=
+                                                                              res.checklistData!.listChecklistData![index].activityStatus !=
                                                                                   "draft") ||
                                                                           (preferences.getString(SharedPreference.userType) == "checker" &&
-                                                                              (res.checklistData!.listChecklistData![index].activityStatus != "draft" &&
-                                                                                  res
-                                                                                          .checklistData!
-                                                                                          .listChecklistData![index]
-                                                                                          .activityStatus !=
-                                                                                      "submit")) ||
-                                                                          (preferences.getString(SharedPreference.userType) ==
-                                                                                  "approver" &&
-                                                                              (res.checklistData!.listChecklistData![index].activityStatus != "draft" &&
-                                                                                  res
-                                                                                          .checklistData!
-                                                                                          .listChecklistData![index]
-                                                                                          .activityStatus !=
-                                                                                      "submit" &&
-                                                                                  res
-                                                                                          .checklistData!
-                                                                                          .listChecklistData![index]
-                                                                                          .activityStatus !=
-                                                                                      "checked"))
+                                                                              (res.checklistData!.listChecklistData![index].activityStatus != "draft" && res.checklistData!.listChecklistData![index].activityStatus != "submit")) ||
+                                                                          (preferences.getString(SharedPreference.userType) == "approver" && (res.checklistData!.listChecklistData![index].activityStatus != "draft" && res.checklistData!.listChecklistData![index].activityStatus != "submit" && res.checklistData!.listChecklistData![index].activityStatus != "checked"))
                                                                       ? Icon(Icons.done_all, color: greenColor)
                                                                       : const SizedBox()
                                                                 ],
                                                               ),
                                                             ),
-                                                            (w * 0.03).addWSpace(),
+                                                            (w * 0.03)
+                                                                .addWSpace(),
                                                             "(${res.checklistData!.listChecklistData![index].lineData?.where((element) => element.value.toLowerCase() != "no").length.toString()}/${res.checklistData!.listChecklistData![index].lineData?.length.toString()})"
                                                                 .toString()
                                                                 .boldRobotoTextStyle(
-                                                                    fontColor: Colors.black, fontSize: 18),
+                                                                    fontColor:
+                                                                        Colors
+                                                                            .black,
+                                                                    fontSize:
+                                                                        18),
                                                           ],
                                                         ),
                                                       ),
                                                       Container(
                                                         width: w,
-                                                        padding: EdgeInsets.symmetric(
-                                                            horizontal: w * 0.06, vertical: h * 0.0072),
-                                                        decoration: BoxDecoration(
-                                                          borderRadius: const BorderRadius.only(
-                                                            bottomLeft: Radius.circular(10),
-                                                            bottomRight: Radius.circular(10),
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                horizontal:
+                                                                    w * 0.06,
+                                                                vertical:
+                                                                    h * 0.0072),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              const BorderRadius
+                                                                  .only(
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    10),
+                                                            bottomRight:
+                                                                Radius.circular(
+                                                                    10),
                                                           ),
                                                           border: Border.all(
-                                                            color: Colors.grey.shade300,
+                                                            color: Colors
+                                                                .grey.shade300,
                                                           ),
                                                         ),
-                                                        child: (res.checklistData!.listChecklistData![index]
+                                                        child: (res
+                                                                        .checklistData!
+                                                                        .listChecklistData![
+                                                                            index]
                                                                         .activityStatus ==
                                                                     "draft"
                                                                 ? "Status : ${res.checklistData!.listChecklistData![index].activityStatus.toString().capitalizeFirst}"
                                                                 : "Last updated by ${res.checklistData!.listChecklistData![index].activityStatus == "submit" ? "Maker" : (res.checklistData!.listChecklistData![index].activityStatus == "approve" /*|| res.checklistData!.listChecklistData![index].activityStatus == "approver_reject"*/) ? "Approver" : "Checker"}")
                                                             .toString()
-                                                            .boldRobotoTextStyle(fontColor: appColor, fontSize: 14),
+                                                            .boldRobotoTextStyle(
+                                                                fontColor:
+                                                                    appColor,
+                                                                fontSize: 14),
                                                       )
                                                     ],
                                                   ),
@@ -569,7 +840,10 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                               );
                                             },
                                           );
-                                  } else if (controller.getActivityChecklistApiResponse.status == Status.ERROR) {
+                                  } else if (controller
+                                          .getActivityChecklistApiResponse
+                                          .status ==
+                                      Status.ERROR) {
                                     return const Center(
                                       child: Text('Server Error'),
                                     );

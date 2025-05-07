@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     getData();
     log('preferences.getString(SharedPreference.sessionId==========>>>>>${preferences.getString(SharedPreference.sessionId)}');
-        super.initState();
+    super.initState();
   }
 
   getData() async {
@@ -180,7 +180,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     Get.toNamed(Routes.projectChecklistScreen, arguments: {
                                                       "id": controller.searchDataList[index].projectId.toString(),
                                                       "name": controller.searchDataList[index].name.toString(),
-                                                      "count": count
+                                                      "count": count,
+
+                                                      "buId": controller.searchDataList[index].buId
                                                     });
                                                   },
                                                   child: Container(

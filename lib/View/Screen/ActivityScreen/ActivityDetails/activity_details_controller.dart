@@ -2,7 +2,10 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/common_activity_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/common_activity_type_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/development_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_data_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_floor_data_res_model.dart';
@@ -13,15 +16,32 @@ class ActivityDetailsController extends GetxController {
   String status1 = "";
   ListFloorData? floorData;
   ListFlatData? flatData;
+  ActivityItem? activityCommonData;
+  DevelopmentActivityItem? developmentActivityCommonData;
+
+  ActivityTypeItem? activityTypeData;
   List<ListChecklistDataByAc>? checklistData;
+  String activityId = '';
+  CommonActivityTypeResponseModel commonActivityTypeResponseModel =
+      CommonActivityTypeResponseModel();
+  List<ActivityTypeItem> activityTypeCommonData = [];
+
+  List<ActivityTypeItem> searchActivityTypeCommonData = [];
+
+  CommonActivityTypeResponseModel? commonActivityTypeResponse;
 
   Future<dynamic> getActivityData() async {
-    constData = Get.arguments["model"];
-    id = Get.arguments["id"].toString();
+    activityId = Get.arguments['activityId']?.toString() ?? '';
+    constData = Get.arguments["model"] as ConstDataModel;
+
     if (constData.screen == 'flat') {
       flatData = constData.data;
       await getActivityChecklistController(
           body: {"activity_id": '${flatData?.activityId ?? ""}'});
+    } else if (constData.screen == 'tower_details') {
+      activityTypeData = constData.data;
+      await getActivityChecklistController(
+          body: {"activity_id": '${activityTypeData?.activityId ?? ""}'});
     } else if (constData.screen == 'floor') {
       floorData = constData.data;
       await getActivityChecklistController(
@@ -56,5 +76,50 @@ class ActivityDetailsController extends GetxController {
       log("_getActivityChecklistApiResponse=ERROR=getActivityChecklistController>$e");
     }
     update();
+  }
+
+////////////// for common tab activity type
+  ApiResponse _getCommonActivityTypeChecklistApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get getCommonActivityTypeChecklistApiResponse =>
+      _getCommonActivityTypeChecklistApiResponse;
+
+  Future<dynamic> fetchCommonActivityTypeChecklist(
+      {Map<String, dynamic>? body}) async {
+    _getCommonActivityTypeChecklistApiResponse =
+        ApiResponse.loading(message: 'Loading');
+    log("Fetching checklist data for  activity_id: $activityId");
+
+    try {
+      final requestBody = {
+        "activity_id": int.tryParse(activityId) ?? activityId
+      };
+      commonActivityTypeResponse =
+          await ProjectRepo().getCommonActivityTypeDataRepo(body: requestBody);
+
+      if (commonActivityTypeResponse != null &&
+          commonActivityTypeResponse!.status == "SUCCESS") {
+        activityTypeCommonData =
+            commonActivityTypeResponse?.activityData?.listChecklistData ?? [];
+
+        activityTypeCommonData = List.from(activityTypeCommonData);
+        _getCommonActivityTypeChecklistApiResponse =
+            ApiResponse.complete(commonActivityTypeResponse);
+        log("Checklist Data Loaded Successfully: ${activityTypeCommonData.length} items");
+      } else {
+        log("Checklist data not found: ${commonActivityTypeResponse?.message}");
+        _getCommonActivityTypeChecklistApiResponse = ApiResponse.error(
+            message: commonActivityTypeResponse?.message ??
+                "Checklist not available");
+      }
+
+      update();
+    } catch (e) {
+      log("fetchCommonChecklist error: $e");
+      _getCommonActivityTypeChecklistApiResponse =
+          ApiResponse.error(message: e.toString());
+      update();
+    }
   }
 }

@@ -3,12 +3,16 @@ import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/document_no_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/material_description_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/supplier_name_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_material_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/material_inspection_response_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/success_data_res_model.dart';
@@ -20,17 +24,24 @@ class MaterialInspectionScreenController extends GetxController {
   List<MaterialInspection> searchMaterialInspectionResponseModel = [];
   MaterialInspectionResponseModel? materialInspectionResponseModel;
   MaterialInspectionPointsModel? getMaterialInspectionCheckListResponseModel;
-
-  ///-----
-
-  ///
+  List<LedgerDescription> ledgerList = [];
+  List<DocumentNumber> documentNumberList = [];
+  List<MaterialDescription> materialList = [];
   MaterialInspection? selectedReport;
   List<MiChecklist> selectedReportCheckListData = [];
+
   var towerId = Get.arguments["towerId"];
   var projectId = Get.arguments["projectId"];
   var projectName = Get.arguments["projectName"];
   var miId = Get.arguments["id"];
   var screen = Get.arguments["screen"];
+
+  int buId = int.tryParse(Get.arguments["buId"].toString()) ?? 0;
+  int poId = int.tryParse(Get.arguments["poId"].toString()) ?? 0;
+  int lineId = int.tryParse(Get.arguments["lineId"].toString()) ?? 0;
+  int poIds = int.tryParse(Get.arguments["poIds"].toString()) ?? 0;
+  int ledgerId = int.tryParse(Get.arguments["ledgerId"]?.toString() ?? '0') ?? 0;
+
 
   List<TextEditingController> textControllerList = [];
 
@@ -44,15 +55,15 @@ class MaterialInspectionScreenController extends GetxController {
   String? imgFile;
   List<String>? overAllImagesList = [];
 
-  /// Controllers
+  int? selectedProjectId;
 
+// Controllers
   TextEditingController inspectionDateController = TextEditingController(
       text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
   TextEditingController dateOfMaterialReciveController = TextEditingController(
       text: DateFormat("dd-MM-yyyy").format(DateTime.now()));
   TextEditingController mirNoController = TextEditingController();
   TextEditingController projectNameController = TextEditingController();
-  TextEditingController companyNameController = TextEditingController();
   TextEditingController supplierNameController = TextEditingController();
   TextEditingController materialDiscController = TextEditingController();
   TextEditingController invoiceNoController = TextEditingController();
@@ -60,6 +71,17 @@ class MaterialInspectionScreenController extends GetxController {
   TextEditingController vehicleNoController = TextEditingController();
   TextEditingController lotNoController = TextEditingController();
   TextEditingController overAllRemarkController = TextEditingController();
+  TextEditingController uomCodeController = TextEditingController();
+  TextEditingController docNumberController = TextEditingController();
+  TextEditingController enterQuantityController = TextEditingController();
+  TextEditingController pendingQuantityController = TextEditingController();
+  TextEditingController lineIdController = TextEditingController();
+
+  String? selectedBusinessUnit;
+  String? selectedLedgerDescription;
+  String? selectedMaterialDescription;
+  String? selectedMaterialQuantity;
+  String? selectedUomCode;
 
   String image = "";
   String seqNo = "";
@@ -70,6 +92,7 @@ class MaterialInspectionScreenController extends GetxController {
     if (screen != "notification") {
       getMaterialInspection();
     }
+
     projectNameController = TextEditingController(text: projectName.toString());
   }
 
@@ -91,7 +114,7 @@ class MaterialInspectionScreenController extends GetxController {
     update();
   }
 
-  /// Overall Image Capture
+  // Overall Image Capture
   captureOverallImage({required BuildContext context, String? screen}) async {
     final ImagePicker picker = ImagePicker();
     XFile? image = await picker
@@ -199,7 +222,116 @@ class MaterialInspectionScreenController extends GetxController {
     update();
   }
 
-  /// Create Material Inspection
+  ApiResponse _ledgerDescriptionResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get ledgerDescriptionResponse => _ledgerDescriptionResponse;
+
+  Future<void> getLedgerDescription({required int buId}) async {
+    _ledgerDescriptionResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    try {
+
+      LedgerDescriptionResponseModel response =
+          await ProjectRepo().getLedgerDescriptionRepo(body: {"bu_id": buId});
+
+      if (response.poData != null && response.poData!.isNotEmpty) {
+        ledgerList = response.poData!;
+        _ledgerDescriptionResponse = ApiResponse.complete(response);
+
+        ledgerList.sort(
+          (a, b) => "${a.name}".compareTo("${b.name}"),
+        );
+      } else {
+        ledgerList = [];
+        _ledgerDescriptionResponse =
+            ApiResponse.error(message: 'No suppliers found');
+      }
+    } catch (e, stacktrace) {
+      _ledgerDescriptionResponse = ApiResponse.error(message: e.toString());
+    }
+
+    update();
+  }
+
+///////document number
+
+  ApiResponse _documentNumberResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get documentNumberResponse => _documentNumberResponse;
+
+  Future<void> getDocumentNumber({required List<int> poId}) async {
+    _documentNumberResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    try {
+      print("Fetching document numbers for PO IDs: $poId...");
+
+      DocumnetNumberResponseModel response =
+          await ProjectRepo().getDocumentNumberRepo(body: {"po_ids": poId});
+
+      print("API Response: ${response.poData}");
+
+      if (response.poData != null && response.poData!.isNotEmpty) {
+        documentNumberList = response.poData!;
+        _documentNumberResponse = ApiResponse.complete(response);
+
+        documentNumberList.sort(
+          (a, b) => "${a.docNo}".compareTo("${b.docNo}"),
+        );
+      } else {
+        documentNumberList = [];
+        _documentNumberResponse =
+            ApiResponse.error(message: 'No document numbers found');
+      }
+    } catch (e, stacktrace) {
+      print("Error occurred: $e");
+      print("Stacktrace: $stacktrace");
+      _documentNumberResponse = ApiResponse.error(message: e.toString());
+    }
+    update();
+  }
+
+  // Material description
+  ApiResponse _materialDescriptionResponse =
+      ApiResponse.initial(message: 'Initialization');
+
+  ApiResponse get materialDescriptionResponse => _materialDescriptionResponse;
+
+  Future<void> getMaterialDescription(
+      {required List<int> poId, required int ledgerId}) async {
+    _materialDescriptionResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    try {
+      print("Fetching material descriptions for PO ID and  : $poId... ");
+
+      MaterialDescriptionResponseModel response = await ProjectRepo()
+          .getMaterialDescriptionRepo(
+              body: {"po_ids": poId, "ledger_id": ledgerId});
+
+      if (response.polineData != null && response.polineData!.isNotEmpty) {
+        materialList = response.polineData!;
+        _materialDescriptionResponse = ApiResponse.complete(response);
+
+        materialList.sort(
+          (a, b) => "${a.description}".compareTo("${b.description}"),
+        );
+      } else {
+        materialList = [];
+        _materialDescriptionResponse =
+            ApiResponse.error(message: 'No materials found');
+      }
+    } catch (e) {
+      print("Error occurred: $e");
+      _materialDescriptionResponse = ApiResponse.error(message: e.toString());
+    }
+    update();
+  }
+
+  // Create Material Inspection
   ApiResponse _createMiResponse =
       ApiResponse.initial(message: 'Initialization');
 
@@ -209,25 +341,45 @@ class MaterialInspectionScreenController extends GetxController {
     update();
     log(' requestBody(isDraft: isDraft)----------- ${requestBody(isDraft: isDraft)}');
 
-    // if(getMaterialInspectionCheckListResponseModel?.miChecklist?.any((element) => element.isPass.toLowerCase() == "no" && element.))
-    if (mirNoController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter Mir no');
-    } else if (companyNameController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter Company Name');
-    } else if (supplierNameController.text.isEmpty) {
+    // if (mirNoController.text.isEmpty) {
+    //  errorSnackBar("Required Field", 'Please enter Mir no');
+    // } else
+    if (supplierNameController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter Supplier Name');
     } else if (materialDiscController.text.isEmpty) {
-      errorSnackBar("Required Field", 'Please enter Material Discription');
+      errorSnackBar("Required Field", 'Please enter Material Description');
+    }
+
+// else if (selectedMaterialDescription == null || selectedMaterialDescription == "No Data Available") {
+//   errorSnackBar("Required Field", 'Please select a valid Supplier');
+// }
+
+    else if (uomCodeController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Uom Code');
     } else if (invoiceNoController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter Invoice No');
     } else if (quantityPerInvoiceController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter Quantity as Per Challan');
+    } else if (enterQuantityController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Quantity');
+    } else if (double.tryParse(enterQuantityController.text.trim()) == null ||
+        double.tryParse(pendingQuantityController.text.trim()) == null ||
+        double.tryParse(quantityPerInvoiceController.text.trim()) == null) {
+      errorSnackBar("Invalid Input", "Please enter valid numeric quantities.");
+    } else if (double.parse(enterQuantityController.text.trim()) >
+        double.parse(pendingQuantityController.text.trim())) {
+      errorSnackBar("Invalid Quantity",
+          "Entered quantity should be less than or equal to pending quantity.");
+    } else if (pendingQuantityController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter Pending Quantity');
     } else if (vehicleNoController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter vehicle no');
     } else if (lotNoController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter batch no');
     } else if (overAllRemarkController.text.isEmpty) {
       errorSnackBar("Required Field", 'Please enter overall remark');
+    } else if (docNumberController.text.isEmpty) {
+      errorSnackBar("Required Field", 'Please enter document number');
     } else if (getMaterialInspectionCheckListResponseModel!.miChecklist!
         .any((element) => element.controller.text.isEmpty)) {
       errorSnackBar("Required Field", 'Please enter Comment/Remark');
@@ -251,13 +403,13 @@ class MaterialInspectionScreenController extends GetxController {
         _createMiResponse = ApiResponse.complete(successDataResponseModel);
       } catch (e) {
         _createMiResponse = ApiResponse.error(message: e.toString());
-        log("Create Mi Response Erorr=>$e");
+        log("Create Mi Response Error=>$e");
       }
     }
     update();
   }
 
-  /// Update Material Inspection
+  // Update Material Inspection
   ApiResponse _updateMiResponse =
       ApiResponse.initial(message: 'Initialization');
 
@@ -306,7 +458,7 @@ class MaterialInspectionScreenController extends GetxController {
     }
   }
 
-  /// Reject Material Inspection
+  // Reject Material Inspection
   ApiResponse _rejectMiResponse =
       ApiResponse.initial(message: 'Initialization');
 
@@ -376,7 +528,6 @@ class MaterialInspectionScreenController extends GetxController {
         "user_id": int.parse(
             preferences.getString(SharedPreference.userId).toString()),
         "is_draft": isDraft,
-        "company_name": companyNameController.text.trim(),
         "mir_no": mirNoController.text.trim(),
         "tower_id": int.parse(towerId ?? "${selectedReport?.towerId}"),
         "project_info_id":
@@ -386,6 +537,11 @@ class MaterialInspectionScreenController extends GetxController {
         "material_description": materialDiscController.text.trim(),
         "invoice_no": invoiceNoController.text.trim(),
         "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
+        "submitted_qty": enterQuantityController.text.trim(),
+        "pending_qty": pendingQuantityController.text.trim(),
+        "uom_code": uomCodeController.text.trim(),
+        "doc_no": docNumberController.text.trim(),
+        "line_id": lineIdController.text.trim(),
         "vehicle_no": vehicleNoController.text.trim(),
         "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
         "date_of_material_received":
@@ -424,31 +580,6 @@ class MaterialInspectionScreenController extends GetxController {
       update();
     }
   }
-
-  // Future<void> rejectMi({required String isDraft}) async {
-  //   _rejectMiResponse = ApiResponse.loading(message: 'Loading');
-  //   update();
-  //   try {
-  //     SuccessDataResponseModel successDataResponseModel =
-  //         await ProjectRepo().rejectMakerRepo(body: requestUpdateBody(isDraft: isDraft));
-  //     if (successDataResponseModel.status == "SUCCESS") {
-  //       Get.back();
-  //       successSnackBar("Success", "Material Inspection Rejected");
-  //       if (screen == 'notification') {
-  //         getMaterialInspection(towerIds: false, miIds: miId);
-  //       } else {
-  //         getMaterialInspection();
-  //       }
-  //     } else {
-  //       errorSnackBar("Something Went Wrong", successDataResponseModel.message ?? "");
-  //     }
-  //     _rejectMiResponse = ApiResponse.complete(successDataResponseModel);
-  //   } catch (e) {
-  //     _rejectMiResponse = ApiResponse.error(message: e.toString());
-  //     log("Reject Mi Response Error=>$e");
-  //   }
-  //   update();
-  // }
 
   changeDropDownValue(
     int index,
@@ -498,16 +629,21 @@ class MaterialInspectionScreenController extends GetxController {
 
     final selectedReport = this.selectedReport;
     if (selectedReport != null) {
-      // titleController.text = selectedReport?.title ?? "";
       seqNo = selectedReport?.seqNo ?? "";
       mirNoController.text = selectedReport?.mirNo ?? "";
       projectNameController.text = selectedReport?.projectName ?? "";
-      companyNameController.text = selectedReport?.companyName ?? "";
       supplierNameController.text = selectedReport?.supplierName ?? "";
       materialDiscController.text = selectedReport?.materialDesc ?? "";
       invoiceNoController.text = selectedReport?.invoiceNo ?? "";
       quantityPerInvoiceController.text =
           selectedReport?.qualityAsPerChallanInv ?? "";
+      enterQuantityController.text =
+          selectedReport?.enterQuantity?.toString() ?? "";
+
+      pendingQuantityController.text = selectedReport?.pendingQuantity ?? "";
+      uomCodeController.text =
+          (selectedReport?.selectedUomCode ?? "").toString();
+      docNumberController.text = selectedReport?.docNo ?? "";
       vehicleNoController.text = selectedReport?.vehicleNo ?? "";
       lotNoController.text = selectedReport?.batchNo ?? "";
       overAllRemarkController.text = selectedReport?.remark ?? "";
@@ -529,13 +665,13 @@ class MaterialInspectionScreenController extends GetxController {
                 checklistId: element1.checklistId,
                 controller: TextEditingController.fromValue(
                     TextEditingValue(text: element1.remark ?? "")),
+                //  TextEditingValue(text: element1.remark?.toString() ?? "")),
                 isPass: element1.observation ?? ""));
           }
         });
       });
       log('selectedReportCheckListData==========>>>>>> ${selectedReportCheckListData.length}');
       log('selectedReportCheckListData==========>>>>>> ${selectedReport.imageUrlData?.length}');
-
       update();
     }
   }
@@ -579,16 +715,24 @@ class MaterialInspectionScreenController extends GetxController {
     });
 
     Map<String, dynamic> body = {
-      "isDraft": isDraft,
-      "company_name": companyNameController.text.trim(),
+      "is_draft": isDraft,
       "mir_no": mirNoController.text.trim(),
       "tower_id": int.parse(towerId.toString()),
-      "project_info_id": int.parse(projectId.toString()),
+      "project_info_id":
+          int.parse(projectId ?? "${selectedReport?.projectInfoId}"),
       "supplier_name": supplierNameController.text.trim(),
       "project_name": projectNameController.text.trim(),
       "material_description": materialDiscController.text.trim(),
       "invoice_no": invoiceNoController.text.trim(),
-      "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
+      "uom_code": uomCodeController.text.trim(),
+      "doc_no": docNumberController.text.trim(),
+      "line_id": lineIdController.text.trim(),
+      "quantity_as_invoice":
+          double.tryParse(quantityPerInvoiceController.text.trim()) ?? 0,
+      "submitted_qty":
+          double.tryParse(enterQuantityController.text.trim()) ?? 0,
+      "pending_qty":
+          double.tryParse(pendingQuantityController.text.trim()) ?? 0,
       "vehicle_no": vehicleNoController.text.trim(),
       "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
       "date_of_material_received":
@@ -598,7 +742,7 @@ class MaterialInspectionScreenController extends GetxController {
       "overall_remark": overAllRemarkController.text.trim(),
       "check_by":
           int.parse(preferences.getString(SharedPreference.userId).toString()),
-      "image": "", // base64String.isEmpty ? image : base64String
+      "image": "",
       if (overallImageListData.isNotEmpty) "image_data": overallImageListData,
     };
     log('body----------- ${body}');
@@ -648,7 +792,6 @@ class MaterialInspectionScreenController extends GetxController {
       "user_id":
           int.parse(preferences.getString(SharedPreference.userId).toString()),
       "is_draft": isDraft,
-      "company_name": companyNameController.text.trim(),
       "mir_no": mirNoController.text.trim(),
       "tower_id": int.parse(towerId ?? "${selectedReport?.towerId}"),
       "project_info_id":
@@ -656,8 +799,13 @@ class MaterialInspectionScreenController extends GetxController {
       "supplier_name": supplierNameController.text.trim(),
       "project_name": projectNameController.text.trim(),
       "material_description": materialDiscController.text.trim(),
+      "uom_code": uomCodeController.text.trim(),
+      "doc_no": docNumberController.text.trim(),
+      "line_id": lineIdController.text.trim(),
       "invoice_no": invoiceNoController.text.trim(),
       "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
+      "submitted_qty": enterQuantityController.text.trim(),
+      "pending_qty": pendingQuantityController.text.trim(),
       "vehicle_no": vehicleNoController.text.trim(),
       "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
       "date_of_material_received":
@@ -674,70 +822,19 @@ class MaterialInspectionScreenController extends GetxController {
     return body;
   }
 
-  // requestUpdateBody({required String isDraft}) {
-  //   List<Map<String, dynamic>> checkListResponse = [];
-  //   for (var element in selectedReportCheckListData) {
-  //     checkListResponse.add({
-  //       "mi_checklist_id": element.checklistId,
-  //       "is_pass": element.isPass.toLowerCase() == "yes"
-  //           ? 'yes'
-  //           : element.isPass.toLowerCase() == "no"
-  //               ? 'no'
-  //               : 'na',
-  //       "remark": element.controller.text.trim(),
-  //       "id": element.id
-  //     });
-  //   }
-  //   String base64String = "";
-  //
-  //   if (!image.contains("http://")) {
-  //     File path = File(image);
-  //     List<int> fileBytes = path.readAsBytesSync();
-  //     base64String = base64Encode(fileBytes);
-  //   }
-  //
-  //   Map<String, dynamic> body = {
-  //     "mi_id": selectedReport?.id,
-  //     "user_id":
-  //         int.parse(preferences.getString(SharedPreference.userId).toString()),
-  //     "isDraft": isDraft,
-  //     "checklist_line": {
-  //       "check_by": int.parse(
-  //           preferences.getString(SharedPreference.userId).toString()),
-  //       "company_name": companyNameController.text.trim(),
-  //       "mir_no": mirNoController.text.trim(),
-  //       "tower_id": int.parse(towerId),
-  //       "project_info_id": int.parse(projectId),
-  //       "supplier_name": supplierNameController.text.trim(),
-  //       "project_name": projectNameController.text.trim(),
-  //       "material_description": materialDiscController.text.trim(),
-  //       "invoice_no": invoiceNoController.text.trim(),
-  //       "quantity_as_invoice": quantityPerInvoiceController.text.trim(),
-  //       "vehicle_no": vehicleNoController.text.trim(),
-  //       "date_of_inspection": DateFormat("yyyy-MM-dd").format(inspectionDate),
-  //       "date_of_material_received":
-  //           DateFormat("yyyy-MM-dd").format(dateOfMaterialRecive),
-  //       "batch_no": lotNoController.text.trim(),
-  //       "checklist_data": checkListResponse,
-  //     },
-  //     "overall_remark": overAllRemarkController.text.trim(),
-  //     "image": base64String.isEmpty ? image : base64String
-  //   };
-  //
-  //   return body;
-  // }
-
   void disposeForm() {
-    // titleController.clear();
     mirNoController.clear();
     projectNameController.clear();
-    companyNameController.clear();
     supplierNameController.clear();
     materialDiscController.clear();
     invoiceNoController.clear();
     quantityPerInvoiceController.clear();
+    enterQuantityController.clear();
+    pendingQuantityController.clear();
     vehicleNoController.clear();
     lotNoController.clear();
+    uomCodeController.clear();
+    docNumberController.clear();
     selectedReport = null;
     selectedReportCheckListData.clear();
     overAllRemarkController.clear();
@@ -748,6 +845,7 @@ class MaterialInspectionScreenController extends GetxController {
     inspectionDate = DateTime.now();
     inspectionDateController.text =
         DateFormat("dd-MM-yyyy").format(DateTime.now());
+    overAllImagesList = [];
   }
 
   updateImage(String image) {
@@ -846,103 +944,6 @@ class MaterialInspectionScreenController extends GetxController {
         }
       },
     );
-
     update();
   }
-/*
-  ///------------------------
-
-  /// UPLOAD DATA
-
-  ApiResponse _uploadDataApiResponse =
-      ApiResponse.initial(message: 'Initialization');
-
-  ApiResponse get uploadDataApiResponse => _uploadDataApiResponse;
-
-  Future<dynamic> uploadMakerController({required String isDraft}) async {
-    // if (selectedReport?.lineData?.any((element) =>
-    //         element.controller.text.isEmpty &&
-    //         (element.value == "No" || element.value == "no")) ==
-    //     true) {
-    //   errorSnackBar("Required Field",
-    //       "Please enter description for 'No' selected checkpoints");
-    //   log('Hello description validation');
-    // } else if (selectedReport?.lineData?.any((element) =>
-    //         element.imageList.isEmpty &&
-    //         (element.value == "No" || element.value == "no")) ==
-    //     true) {
-    //   errorSnackBar("Required Field",
-    //       "Please enter at least one image for 'No' selected checkpoints");
-    // } else {
-    //   _uploadDataApiResponse = ApiResponse.loading(message: 'Loading');
-    //   update();
-    //   List<Map<String, dynamic>> checkListData = [];
-    //
-    //   selectedReport?.lineData?.forEach((element) {
-    //     element.imageData = [];
-    //     for (var element1 in element.imageList) {
-    //       if (!element1.contains('http://')) {
-    //         String base64String = '';
-    //         File path = File(element1);
-    //         if (path.existsSync()) {
-    //           List<int> fileBytes = path.readAsBytesSync();
-    //           base64String = base64Encode(fileBytes);
-    //         }
-    //         element.imageData.add(base64String);
-    //       }
-    //     }
-    //
-    //     checkListData.add(
-    //       {
-    //         "line_id": element.lineId,
-    //         "is_pass": element.value.toLowerCase() == "yes"
-    //             ? 'yes'
-    //             : element.value.toLowerCase() == "no"
-    //                 ? 'no'
-    //                 : 'nop',
-    //         if (element.value.toLowerCase() == "no")
-    //           "reason": element.controller.text,
-    //         if (element.value.toLowerCase() == "yes" &&
-    //             element.controller.text.isNotEmpty)
-    //           "reason": element.controller.text,
-    //         if (element.value.toLowerCase() == "no")
-    //           "image_data": element.imageData,
-    //         if (element.value.toLowerCase() == "yes" &&
-    //             element.imageData.isNotEmpty)
-    //           "image_data": element.imageData,
-    //       },
-    //     );
-    //   });
-    Map<String, dynamic> body = {
-      "user_id": userId,
-      "is_draft": isDraft,
-      "mi_id": selectedReport?.mirNo,
-      "checklist_line": checkListData,
-      "overall_remarks": activityData?.controller.text.toString().trim(),
-    };
-
-    try {
-      SuccessDataResponseModel response =
-          await ProjectRepo().updateMaterialRepo(body: body);
-      _uploadDataApiResponse = ApiResponse.complete(response);
-
-      if (response.status == "SUCCESS" || response.status == "Maker") {
-        Get.back();
-        await Future.delayed(const Duration(milliseconds: 500));
-        successSnackBar(
-            "Success",
-            isDraft == "yes"
-                ? 'Checklist data saved successfully'
-                : 'Checklist data updated successfully');
-      }
-      log("_makerUploadDataApiResponse==>$response");
-    } catch (e) {
-      _uploadDataApiResponse = ApiResponse.error(message: e.toString());
-      log("_makerUploadDataApiResponse=ERROR=>$e");
-    }
-    update();
-  }*/
 }
-
-///
-//}

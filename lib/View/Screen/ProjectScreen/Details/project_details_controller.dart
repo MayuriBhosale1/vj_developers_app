@@ -11,12 +11,25 @@ class ProjectDetailsController extends GetxController {
   var checkListId = Get.arguments['cId'];
   var projectId = Get.arguments['pId'];
   var projectName = Get.arguments['pName'];
+  int buId = Get.arguments['buId'];
+
   final searchController = TextEditingController();
   bool isFavorite = true;
   NetworkController networkController = Get.put(NetworkController());
   GetTowerInfoChecklistResponseModel? towerDataRes;
 
   bool loading = false;
+
+
+
+
+
+// String? type; 
+// bool get isDevelopment => type == 'development'; 
+
+
+
+  
 
   // fetchSqlData() async {
   //   loading = true;

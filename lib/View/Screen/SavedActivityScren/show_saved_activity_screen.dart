@@ -75,7 +75,7 @@ class _SaveActivityScreenState extends State<SaveActivityScreen> {
                 shrinkWrap: true,
                 itemCount: savedChecklist.length,
                 itemBuilder: (context, index) {
-                  log('savedChecklist----------- ${savedChecklist[index].toJson()}');
+                  log('savedChecklist----------- ${savedChecklist[1].toJson()}');
 
                   return GestureDetector(
                     onTap: () async {

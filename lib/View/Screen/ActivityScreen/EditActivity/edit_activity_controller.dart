@@ -38,10 +38,19 @@ class EditActivityController extends GetxController {
   int userId = int.parse(preferences.getString(SharedPreference.userId) ?? "0");
   List<History> history = [];
 
+  String towerName = Get.arguments?["towerName"] ?? ""; 
+
+  String activityTypeId = '';
+
+
+//DateTime? formSubmittedTime;
+
+ 
   // List overallImageList = [];
 
   ActivityDetailsController activityDetailsController =
       Get.put(ActivityDetailsController());
+      
 
   loader(bool value) {
     imageSaver = value;
@@ -63,21 +72,22 @@ class EditActivityController extends GetxController {
     activityData = constData?.activityData;
     String resData =
         preferences.getString(SharedPreference.savedActivityData).toString();
-
+    print('resData==============>>>${resData}');
     if (resData.isNotEmpty) {
       List existingData = jsonDecode(resData);
       final data1 = existingData
           .where((element) =>
               element["activity_type_id"] == activityData?.activityTypeId)
           .toList();
-
       if (data1.isNotEmpty) {
+        print('data1==============>>>${data1}');
         overallRemark = data1.first["overall_remarks"];
         activityData!.controller.text = overallRemark;
+        activityData!.overallImagesList = data1.first['overall_images'] ?? [];
         if (isNetwork == "no") {
           offlineStatus = data1.first["status"];
         }
-
+        log('offlineStatus==============>>>${offlineStatus}');
         savedLineData.addAll(
           List<LineData>.from(
             data1.first["checklist_line"].map((x) => LineData.fromJson(x)),
@@ -118,7 +128,7 @@ class EditActivityController extends GetxController {
                     ? 'checker'
                     : 'approver';
             if (activityData?.activityStatus == "approve") {
-              isEdit = false;
+              isEdit = false; 
             } else if (preferences.getString(SharedPreference.userType) ==
                 status) {
               isEdit = true;
@@ -140,13 +150,14 @@ class EditActivityController extends GetxController {
   }
 
   changeStatus() {
+    log('activityData?.activityStatus==============>>>${activityData?.activityStatus}');
     status = activityData?.activityStatus == "draft"
         ? 'maker'
         : activityData?.activityStatus == "submit"
             ? 'checker'
             : 'approver';
 
-    log('status----------- $status');
+    print('status----------- $status');
     if (activityData?.activityStatus == "approve") {
       isEdit = false;
     } else if (preferences.getString(SharedPreference.userType) == status) {
@@ -182,7 +193,18 @@ class EditActivityController extends GetxController {
             (value1) {
               if (value1 != true) {
                 imgFile = value1["image"];
-                activityData?.lineData?[index].imageList.add(imgFile);
+                print('imgFile==============>>>${imgFile}');
+                print(
+                    'isNetwork.isNotEmpty==============>>>${isNetwork.isNotEmpty}');
+                print(
+                    'savedLineData.isNotEmpty==============>>>${savedLineData.isNotEmpty}');
+                // activityData?.lineData?[index].imageList.add(imgFile);
+
+                (isNetwork.isNotEmpty && savedLineData.isNotEmpty)
+                    ? savedLineData[index].imageData.add(imgFile)
+                    : activityData?.lineData?[index].imageList.add(imgFile);
+
+                update();
               }
               return;
             },
@@ -197,7 +219,16 @@ class EditActivityController extends GetxController {
   }
 
   removeImage(int id, int index) {
-    activityData!.lineData?[index].imageList.removeAt(id);
+    log('id==============>>>${id}');
+    log('index==============>>>${index}');
+    log('isNetwork.isNotEmpty && savedLineData.isNotEmpty==============>>>${isNetwork.isNotEmpty && savedLineData.isNotEmpty}');
+    log('activityData!.lineData?[index].imageData==============>>>${activityData!.lineData?[index].imageData}');
+    log(' activityData!.lineData?[index].imageList==============>>>${activityData!.lineData?[index].imageList}');
+    if (isNetwork.isNotEmpty && savedLineData.isNotEmpty) {
+      savedLineData[index].imageData.removeAt(id);
+    } else {
+      activityData?.lineData?[index].imageList.removeAt(id);
+    }
     update();
   }
 
@@ -518,6 +549,11 @@ class EditActivityController extends GetxController {
   }
 
   saveData(bool isReject) async {
+    print(
+        'activityData?.overallImagesList.length==============>>>${activityData?.overallImagesList?.length}');
+    print(
+        'activityData?.overallImagesList==============>>>${activityData?.overallImagesList}');
+
     if (isReject == true) {
       int? con = activityData?.lineData
           ?.indexWhere((element) => (element.value.toLowerCase() == "no"));
@@ -545,13 +581,11 @@ class EditActivityController extends GetxController {
     } else
 
     /// Overall image
-    // if (preferences.getString(SharedPreference.userType) == "maker" &&
-    //     (activityData?.overallImagesList!.isEmpty)!) {
-    //   errorSnackBar(
-    //       "Required Field", "Please enter at least one Overall image");
-    // } else
-
-    {
+    if (preferences.getString(SharedPreference.userType) == "maker" &&
+        (activityData?.overallImagesList!.isEmpty)!) {
+      errorSnackBar(
+          "Required Field", "Please enter at least one Overall image");
+    } else {
       List<Map<String, dynamic>> checkListData = [];
 
       activityData?.lineData?.forEach((element) {
@@ -604,6 +638,7 @@ class EditActivityController extends GetxController {
                 ? 'checked'
                 : 'approve',
         "isReject": isReject,
+        "overall_images": activityData?.overallImagesList,
       };
       String resData =
           preferences.getString(SharedPreference.savedActivityData).toString();
@@ -642,4 +677,81 @@ class EditActivityController extends GetxController {
       successSnackBar("Success", "Data saved successfully");
     }
   }
+
+
+
+
+
+
+
+
+
+/////////////////////for commom tab activity type checklist details
+// ApiResponse _getCommonChecklistApiResponse =
+//       ApiResponse.initial(message: 'Initialization');
+//   ApiResponse get getCommonActivityChecklistApiResponse =>
+//       _getCommonChecklistApiResponse;
+
+//   Future<void> fetchCommonChecklist() async {
+//     _getCommonChecklistApiResponse = ApiResponse.loading(message: 'Loading');
+//     update();
+
+//     log("Fetching checklist data for activity_type_id: $activityTypeId");
+
+//     try {
+//       final requestBody = {
+//         "activity_type_id": int.tryParse(activityTypeId) ?? activityTypeId
+//       };
+//       commonResponse = await ProjectRepo().getCommonDataRepo(body: requestBody);
+
+//       if (commonResponse != null && commonResponse!.status == "SUCCESS") {
+//         listCommonData = commonResponse?.listCommonData ?? [];
+//         searchListCommonData = List.from(listCommonData);
+//         _getCommonChecklistApiResponse = ApiResponse.complete(commonResponse);
+//         log("Checklist Data Loaded Successfully: ${listCommonData.length} items");
+//       } else {
+//         log("Checklist data not found: ${commonResponse?.message}");
+//         _getCommonChecklistApiResponse = ApiResponse.error(
+//             message: commonResponse?.message ?? "Checklist not available");
+//       }
+
+//       update();
+//     } catch (e) {
+//       log("fetchCommonChecklist error: $e");
+//       _getCommonChecklistApiResponse = ApiResponse.error(message: e.toString());
+//       update();
+//     }
+//   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
