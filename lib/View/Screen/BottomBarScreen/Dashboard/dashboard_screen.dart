@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -37,6 +39,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   getData() async {
     networkController.checkConnectivity().then(
       (value) async {
+        log('networkController.isResult::::::::::::::::${networkController.isResult}');
         if (networkController.isResult == false) {
           await projectScreenController.getData();
         }
@@ -60,15 +63,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   appBar: AppBarWidget(
                     leading: false,
                     centerTitle: false,
-                    title:
-                        AppString.dashboard.boldRobotoTextStyle(fontSize: 20),
+                    title: AppString.dashboard.boldRobotoTextStyle(fontSize: 20),
                   ),
                   backgroundColor: backGroundColor,
                   body: KeyboardVisibilityBuilder(
                     builder: (p0, isKeyboardVisible) {
-                      return netController.isResult == true ||
-                              controller.getAssignedProjectResponse.status ==
-                                  Status.ERROR
+                      return netController.isResult == true || controller.getAssignedProjectResponse.status == Status.ERROR
                           ? NoInternetWidget(
                               h: h,
                               w: w,
@@ -80,135 +80,76 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               children: [
                                 (h * 0.03).addHSpace(),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: w * 0.06),
+                                  padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                   child: SearchAndFilterRow(
                                     onChanged: (p0) {
                                       projectScreenController.searchData();
                                     },
-                                    controller: projectScreenController
-                                        .searchController,
+                                    controller: projectScreenController.searchController,
                                     hintText: AppString.searchProject,
                                   ),
                                 ),
                                 Expanded(
                                   child: Builder(
                                     builder: (c) {
-                                      if (controller.getAssignedProjectResponse
-                                              .status ==
-                                          Status.LOADING) {
+                                      if (controller.getAssignedProjectResponse.status == Status.LOADING) {
                                         return showCircular();
-                                      } else if (controller
-                                                  .getAssignedProjectResponse
-                                                  .status ==
-                                              Status.COMPLETE ||
-                                          controller
-                                                  .networkController.isResult ==
-                                              true) {
+                                      } else if (controller.getAssignedProjectResponse.status == Status.COMPLETE ||
+                                          controller.networkController.isResult == true) {
                                         if (controller.searchDataList.isEmpty) {
                                           return const Center(
                                             child: Text('No Projects'),
                                           );
                                         }
                                         return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: w * 0.06),
+                                          padding: EdgeInsets.symmetric(horizontal: w * 0.06),
                                           child: SingleChildScrollView(
-                                            physics:
-                                                const BouncingScrollPhysics(),
+                                            physics: const BouncingScrollPhysics(),
                                             child: MasonryGridView.count(
-                                              crossAxisSpacing:
-                                                  Responsive.isDesktop(context)
-                                                      ? w * 0.03
-                                                      : w * 0.05,
-                                              mainAxisSpacing:
-                                                  Responsive.isDesktop(context)
-                                                      ? w * 0.03
-                                                      : w * 0.05,
-                                              crossAxisCount:
-                                                  Responsive.isDesktop(context)
-                                                      ? 3
-                                                      : 2,
-                                              padding: EdgeInsets.only(
-                                                  top: h * 0.02),
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: controller
-                                                  .searchDataList.length,
+                                              crossAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                              mainAxisSpacing: Responsive.isDesktop(context) ? w * 0.03 : w * 0.05,
+                                              crossAxisCount: Responsive.isDesktop(context) ? 3 : 2,
+                                              padding: EdgeInsets.only(top: h * 0.02),
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: controller.searchDataList.length,
                                               shrinkWrap: true,
                                               itemBuilder: (context, index) {
-                                                double per = double.parse(
-                                                    controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .progress ??
-                                                        "0.00");
+                                                double per = double.parse(controller.searchDataList[index].progress ?? "0.00");
 
                                                 return GestureDetector(
                                                   onTap: () {
                                                     Get.toNamed(
                                                       Routes.ncDetailsScreen,
                                                       arguments: {
-                                                        "id": controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .projectId
-                                                            .toString(),
-                                                        "name": controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .name
-                                                            .toString(),
-                                                        "image": controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .image
-                                                            .toString()
+                                                        "id": controller.searchDataList[index].projectId.toString(),
+                                                        "name": controller.searchDataList[index].name.toString(),
+                                                        "image": controller.searchDataList[index].image.toString()
                                                       },
                                                     );
                                                   },
                                                   child: Container(
-                                                    padding: EdgeInsets.all(
-                                                        w * 0.026),
+                                                    padding: EdgeInsets.all(w * 0.026),
                                                     decoration: BoxDecoration(
                                                       color: containerColor,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
+                                                      borderRadius: BorderRadius.circular(10),
                                                       border: Border.all(
-                                                        color: const Color(
-                                                            0xffE6E6E6),
+                                                        color: const Color(0xffE6E6E6),
                                                       ),
                                                     ),
                                                     child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
                                                         Stack(
                                                           children: [
                                                             Center(
                                                               child: Container(
-                                                                height: Responsive
-                                                                        .isDesktop(
-                                                                            context)
-                                                                    ? h * 0.2
-                                                                    : h * 0.12,
+                                                                height: Responsive.isDesktop(context) ? h * 0.2 : h * 0.12,
                                                                 width: w * 0.35,
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              10),
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.circular(10),
                                                                 ),
-                                                                child:
-                                                                    networkImageShimmer(
-                                                                  url: controller
-                                                                      .searchDataList[
-                                                                          index]
-                                                                      .image
-                                                                      .toString(),
+                                                                child: networkImageShimmer(
+                                                                  url: controller.searchDataList[index].image.toString(),
                                                                   w: w * 0.35,
                                                                   h: h * 0.12,
                                                                 ),
@@ -216,17 +157,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                             ),
                                                             Positioned(
                                                               child: Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(7),
+                                                                padding: const EdgeInsets.all(7),
                                                                 child: Align(
-                                                                  alignment:
-                                                                      Alignment
-                                                                          .topLeft,
-                                                                  child:
-                                                                      CircleAvatar(
-                                                                    backgroundColor:
-                                                                        greenColor,
+                                                                  alignment: Alignment.topLeft,
+                                                                  child: CircleAvatar(
+                                                                    backgroundColor: greenColor,
                                                                     radius: 8,
                                                                   ),
                                                                 ),
@@ -235,19 +170,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                           ],
                                                         ),
                                                         Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  vertical: h *
-                                                                      0.011),
-                                                          child:
-                                                              StepProgressIndicator(
+                                                          padding: EdgeInsets.symmetric(vertical: h * 0.011),
+                                                          child: StepProgressIndicator(
                                                             totalSteps: 5,
-                                                            roundedEdges:
-                                                                const Radius
-                                                                    .circular(
-                                                                    10),
-                                                            currentStep: per <
-                                                                    20
+                                                            roundedEdges: const Radius.circular(10),
+                                                            currentStep: per < 20
                                                                 ? 0
                                                                 : per < 40
                                                                     ? 1
@@ -258,33 +185,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                                             : per == 100
                                                                                 ? 5
                                                                                 : 4,
-                                                            unselectedSize:
-                                                                h * 0.007,
+                                                            unselectedSize: h * 0.007,
                                                             size: h * 0.007,
-                                                            selectedColor:
-                                                                greenColor,
-                                                            unselectedColor:
-                                                                lightGreyColor,
+                                                            selectedColor: greenColor,
+                                                            unselectedColor: lightGreyColor,
                                                           ),
                                                         ),
-                                                        controller
-                                                            .searchDataList[
-                                                                index]
-                                                            .name
+                                                        controller.searchDataList[index].name
                                                             .toString()
-                                                            .boldRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                fontSize: 14),
-                                                        AppString.locationName
-                                                            .regularRobotoTextStyle(
-                                                                textOverflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                fontSize: 13,
-                                                                fontColor:
-                                                                    greyTextColor)
+                                                            .boldRobotoTextStyle(textOverflow: TextOverflow.ellipsis, fontSize: 14),
+                                                        AppString.locationName.regularRobotoTextStyle(
+                                                            textOverflow: TextOverflow.ellipsis, fontSize: 13, fontColor: greyTextColor)
                                                       ],
                                                     ),
                                                   ),
@@ -309,9 +220,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     },
                                   ),
                                 ),
-                                isKeyboardVisible
-                                    ? const SizedBox()
-                                    : (h * 0.1).addHSpace(),
+                                isKeyboardVisible ? const SizedBox() : (h * 0.1).addHSpace(),
                               ],
                             );
                     },

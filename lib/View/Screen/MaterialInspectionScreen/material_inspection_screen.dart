@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/material_count_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
 import 'package:vj_developers_app/View/Constant/responsive.dart';
@@ -24,6 +27,15 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
   MaterialInspectionScreenController materialInspectionScreenController =
       Get.find();
 
+ String? name;
+  @override
+  void initState() {
+    super.initState();
+        name = Get.arguments['name'] ?? '';
+
+    materialInspectionScreenController.getMaterialInspectionCounts();
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
@@ -34,7 +46,9 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
           title:
               AppString.materialInspection.boldRobotoTextStyle(fontSize: 20)),
       floatingActionButton:
-          preferences.getString(SharedPreference.userType) == "maker"
+(preferences.getString(SharedPreference.userType)?.contains("maker") ?? false)
+
+       //  preferences.getString(SharedPreference.userType) == "maker"
               ? FloatingActionButton(
                   onPressed: () {
                     Get.toNamed(Routes.createMaterialInspectionScreen);
@@ -48,11 +62,81 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
               : const SizedBox(),
       body: GetBuilder<MaterialInspectionScreenController>(
         builder: (controller) {
+          final CountData = controller.miCountData;
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: w * 0.06),
             child: Column(
               children: [
                 (h * 0.02).addHSpace(),
+                Container(
+                  padding: EdgeInsets.only(
+                      left: w * 0.06,
+                      right: w * 0.06,
+                      top: h * 0.03,
+                      bottom: h * 0.025),
+                  decoration: BoxDecoration(
+                    color: containerColor,
+                    border: Border.all(
+                      color: const Color(0xffE6E6E6),
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+    name!.boldRobotoTextStyle(fontSize: 22),
+  
+
+
+                            ],
+                          ),
+                        ],
+                      ),
+                      (h * 0.01).addHSpace(),
+                      Column(
+                        children: [
+                          Divider(
+                            color: const Color(0xffE6E6E6),
+                            thickness: 2,
+                            height: h * 0.02,
+                          ),
+                          Row(
+                            children: [
+                              'Maker Submitted        :  '
+                                  .boldRobotoTextStyle(fontSize: 12),
+                              (controller.miCountData?.makerCompleted ?? 0)
+                                  .toString()
+                                  .regularRobotoTextStyle(fontSize: 10),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              'Checker Submitted    :  '
+                                  .boldRobotoTextStyle(fontSize: 12),
+                              (controller.miCountData?.checkerCompleted ?? 0)
+                                  .toString()
+                                  .regularRobotoTextStyle(fontSize: 10),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              'Approver Submitted  :  '
+                                  .boldRobotoTextStyle(fontSize: 12),
+                              (controller.miCountData?.approverCompleted ?? 0)
+                                  .toString()
+                                  .regularRobotoTextStyle(fontSize: 10),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
                 Padding(
                   padding: EdgeInsets.symmetric(
                       vertical: Responsive.isDesktop(context)
@@ -62,8 +146,7 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                     onChanged: (p0) {
                       controller.search(p0);
                     },
-                    // controller: controller.searchController,
-                    hintText: AppString.searchActivity,
+                    hintText: "Search MI Report",
                   ),
                 ),
                 (h * 0.02).addHSpace(),
@@ -215,7 +298,7 @@ class _MaterialInspectionScreenState extends State<MaterialInspectionScreen> {
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            "${controller.searchMaterialInspectionResponseModel[index].seqNo}"
+                                                            "${controller.searchMaterialInspectionResponseModel[index].mirNo}"
                                                                 .toString()
                                                                 .boldRobotoTextStyle(
                                                                     maxLine: 2,

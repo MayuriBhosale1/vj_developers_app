@@ -129,9 +129,12 @@ class EditActivityController extends GetxController {
                     : 'approver';
             if (activityData?.activityStatus == "approve") {
               isEdit = false; 
-            } else if (preferences.getString(SharedPreference.userType) ==
-                status) {
-              isEdit = true;
+            // } else if (preferences.getString(SharedPreference.userType) ==
+            //     status) {
+            //   isEdit = true;
+            } else if ((status == 'maker' && (preferences.getString(SharedPreference.userType)?.contains("maker") ?? false)) 
+             || (status != 'maker' && preferences.getString(SharedPreference.userType) == status)) {
+    isEdit = true;
             } else {
               isEdit = false;
             }
@@ -160,8 +163,17 @@ class EditActivityController extends GetxController {
     print('status----------- $status');
     if (activityData?.activityStatus == "approve") {
       isEdit = false;
-    } else if (preferences.getString(SharedPreference.userType) == status) {
-      isEdit = true;
+    // } else if (preferences.getString(SharedPreference.userType) == status) {
+    //   isEdit = true;
+
+
+  } else if ((status == 'maker' &&
+              (preferences.getString(SharedPreference.userType)?.contains("maker") ?? false)) ||
+             (status != 'maker' && preferences.getString(SharedPreference.userType) == status)) {
+    isEdit = true;
+
+
+
     } else {
       isEdit = false;
     }
@@ -385,8 +397,11 @@ class EditActivityController extends GetxController {
         "activity_type_id": activityData?.activityTypeId,
         "checklist_line": checkListData,
         "overall_remarks": activityData?.controller.text.toString().trim(),
-        if (preferences.getString(SharedPreference.userType) == "maker" &&
-            overallImageListData.isNotEmpty)
+        // if (preferences.getString(SharedPreference.userType) == "maker" &&
+        //     overallImageListData.isNotEmpty)
+        if ((preferences.getString(SharedPreference.userType)?.contains("maker") ?? false) &&
+    overallImageListData.isNotEmpty)
+
           "overall_images": overallImageListData,
       };
 
@@ -581,10 +596,19 @@ class EditActivityController extends GetxController {
     } else
 
     /// Overall image
-    if (preferences.getString(SharedPreference.userType) == "maker" &&
-        (activityData?.overallImagesList!.isEmpty)!) {
-      errorSnackBar(
-          "Required Field", "Please enter at least one Overall image");
+    // if (preferences.getString(SharedPreference.userType) == "maker" &&
+    //     (activityData?.overallImagesList!.isEmpty)!) {
+    //   errorSnackBar(
+    //       "Required Field", "Please enter at least one Overall image");
+
+
+
+if ((preferences.getString(SharedPreference.userType)?.contains("maker") ?? false) &&
+    (activityData?.overallImagesList?.isEmpty ?? true)) {
+  errorSnackBar("Required Field", "Please enter at least one Overall image");
+
+
+
     } else {
       List<Map<String, dynamic>> checkListData = [];
 

@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -43,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     networkController.checkConnectivity().then((value) async {
       if (networkController.isResult == false) {
         await projectScreenController.getData();
+        projectScreenController.fetchAndStoreIssueData();
       }
     });
   }
@@ -65,7 +67,27 @@ class _HomeScreenState extends State<HomeScreen> {
                     centerTitle: false,
                     title: AppString.projects.boldRobotoTextStyle(fontSize: 20),
                     action: [
-                      controller.sync
+                      /// TEMPORARY BUTTON - NAVIGATE TO OFFLINE VIEW
+                      Tooltip(
+                        message: 'Offline',
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.toNamed(Routes.showOfflineDataScreen);
+                          },
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 25),
+                            child: Center(
+                                child: Icon(
+                              Icons.wifi_off_outlined,
+                              color: Colors.grey,
+                              size: 28,
+                            )),
+                          ),
+                        ),
+                      ),
+
+                      /// Sync Button
+                      /*      controller.sync
                           ? Padding(
                               padding: EdgeInsets.all(h * 0.003),
                               child: MaterialButton(
@@ -88,14 +110,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ).paddingSymmetric(vertical: h * 0.005, horizontal: w * 0.015),
                             )
-                          : const SizedBox()
+                          : const SizedBox()*/
                     ],
                   ),
                   backgroundColor: backGroundColor,
                   body: KeyboardVisibilityBuilder(
                     builder: (p0, isKeyboardVisible) {
-                      return netController.isResult == true ||
-                              controller.getAssignedProjectResponse.status == Status.ERROR
+                      return netController.isResult == true || controller.getAssignedProjectResponse.status == Status.ERROR
                           ? Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -108,8 +129,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 MaterialButton(
                                   onPressed: () {
-                                    // Get.toNamed(Routes.showOfflineDataScreen);
-                                    Get.toNamed(Routes.saveActivityScreen);
+                                    Get.toNamed(Routes.showOfflineDataScreen);
+                                    // Get.toNamed(Routes.saveActivityScreen);
                                   },
                                   color: appColor,
                                   minWidth: w * 0.65,
@@ -117,8 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: AppString.showSavedActivity
-                                      .boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
+                                  child: AppString.showSavedActivity.boldRobotoTextStyle(fontSize: 16, fontColor: backGroundColor),
                                 ),
                                 (h * 0.12).addHSpace()
                               ],
@@ -161,8 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               itemCount: controller.searchDataList.length,
                                               shrinkWrap: true,
                                               itemBuilder: (context, index) {
-                                                double per =
-                                                    double.parse(controller.searchDataList[index].progress ?? "0.00");
+                                                double per = double.parse(controller.searchDataList[index].progress ?? "0.00");
                                                 final count = per < 20
                                                     ? 0
                                                     : per < 40
@@ -181,7 +200,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       "id": controller.searchDataList[index].projectId.toString(),
                                                       "name": controller.searchDataList[index].name.toString(),
                                                       "count": count,
-
                                                       "buId": controller.searchDataList[index].buId
                                                     });
                                                   },
@@ -201,15 +219,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           children: [
                                                             Center(
                                                               child: Container(
-                                                                height:
-                                                                    Responsive.isDesktop(context) ? h * 0.2 : h * 0.12,
+                                                                height: Responsive.isDesktop(context) ? h * 0.2 : h * 0.12,
                                                                 width: w * 0.35,
                                                                 decoration: BoxDecoration(
                                                                   borderRadius: BorderRadius.circular(10),
                                                                 ),
                                                                 child: networkImageShimmer(
-                                                                  url:
-                                                                      controller.searchDataList[index].image.toString(),
+                                                                  url: controller.searchDataList[index].image.toString(),
                                                                   w: w * 0.35,
                                                                   h: h * 0.12,
                                                                 ),
@@ -243,12 +259,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         ),
                                                         controller.searchDataList[index].name
                                                             .toString()
-                                                            .boldRobotoTextStyle(
-                                                                textOverflow: TextOverflow.ellipsis, fontSize: 14),
+                                                            .boldRobotoTextStyle(textOverflow: TextOverflow.ellipsis, fontSize: 14),
                                                         AppString.locationName.regularRobotoTextStyle(
-                                                            textOverflow: TextOverflow.ellipsis,
-                                                            fontSize: 13,
-                                                            fontColor: greyTextColor)
+                                                            textOverflow: TextOverflow.ellipsis, fontSize: 13, fontColor: greyTextColor)
                                                       ],
                                                     ),
                                                   ),

@@ -30,21 +30,20 @@ class _BottomBarState extends State<BottomBar> {
     super.dispose();
   }
 
-  final List<Widget> bottomBarPages =
-      preferences.getString(SharedPreference.userType) == "checker"
-          ? [
-              const HomeScreen(),
-              const DashboardScreen(),
-              const NotificationScreen(),
-              const ReportScreen(),
-              const ProfileScreen(),
-            ]
-          : [
-              const HomeScreen(),
-              const DashboardScreen(),
-              const NotificationScreen(),
-              const ProfileScreen(),
-            ];
+  final List<Widget> bottomBarPages = preferences.getString(SharedPreference.userType) == "checker"
+      ? [
+          const HomeScreen(),
+          const DashboardScreen(),
+          const NotificationScreen(),
+          const ReportScreen(),
+          const ProfileScreen(),
+        ]
+      : [
+          const HomeScreen(),
+          const DashboardScreen(),
+          const NotificationScreen(),
+          const ProfileScreen(),
+        ];
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +52,7 @@ class _BottomBarState extends State<BottomBar> {
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
-        children: List.generate(
-            bottomBarPages.length, (index) => bottomBarPages[index]),
+        children: List.generate(bottomBarPages.length, (index) => bottomBarPages[index]),
       ),
       extendBody: true,
       bottomNavigationBar: AnimatedNotchBottomBar(
@@ -65,8 +63,7 @@ class _BottomBarState extends State<BottomBar> {
         removeMargins: false,
         bottomBarWidth: MediaQuery.of(context).size.width,
         durationInMilliSeconds: 300,
-        bottomBarItems: preferences.getString(SharedPreference.userType) ==
-                "checker"
+        bottomBarItems: preferences.getString(SharedPreference.userType) == "checker"
             ? [
                 const BottomBarItem(
                   inActiveItem: Icon(
@@ -85,8 +82,7 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom2,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
                 BottomBarItem(
@@ -96,8 +92,7 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom3,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
                 const BottomBarItem(
@@ -117,8 +112,7 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom4,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 )
               ]
@@ -140,8 +134,7 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom2,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
                 BottomBarItem(
@@ -151,8 +144,7 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom3,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
                 BottomBarItem(
@@ -162,14 +154,15 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   activeItem: SvgPicture.asset(
                     AppAssets.bottom4,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
               ],
         onTap: (index) {
           _pageController.jumpToPage(index);
         },
+        kIconSize: 24,
+        kBottomRadius: 20,
       ),
     );
   }

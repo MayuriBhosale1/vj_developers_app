@@ -354,8 +354,12 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                                             .map((e) {
                                                           return DropdownMenuItem(
                                                               value: e,
-                                                              child:
-                                                                  Text("$e"));
+                                                              child: Center(
+                                                                  child: Text(
+                                                                      "$e")));
+
+                                                          // child:
+                                                          //     Text("$e"));
                                                         }).toList(),
                                                         onChanged: (value) {
                                                           controller
@@ -422,6 +426,16 @@ class _AddReportScreenState extends State<AddReportScreen> {
                                                                     .grey
                                                                     .shade200,
                                                                 width: 2),
+                                                          ),
+                                                        ),
+                                                        hint: Center(
+                                                          child: Text(
+                                                            AppString
+                                                                .organization,
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            style:
+                                                                textFieldTextStyle,
                                                           ),
                                                         ),
                                                       ),

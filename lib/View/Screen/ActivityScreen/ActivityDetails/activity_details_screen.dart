@@ -126,10 +126,15 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                           onTap: () async {
                                             /// Maker
 
-                                            if (preferences.getString(
-                                                    SharedPreference
-                                                        .userType) ==
-                                                "maker") {
+                                            // if (preferences.getString(
+                                            //         SharedPreference
+                                            //             .userType) ==
+                                            //     "maker")
+                                            if ((preferences
+                                                    .getString(SharedPreference
+                                                        .userType)
+                                                    ?.contains("maker") ??
+                                                false)) {
                                               if (index + 1 > 1
                                                   ? controller
                                                           .checklistData![
@@ -322,8 +327,13 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                                                                         15),
                                                             (w * 0.01)
                                                                 .addWSpace(),
-                                                            (preferences.getString(SharedPreference.userType) ==
-                                                                            "maker" &&
+                                                            // (preferences.getString(SharedPreference.userType) ==
+                                                            //                 "maker" &&
+                                                            //             controller.checklistData![index].activityStatus !=
+                                                            //                 "draft") ||
+
+                                                            (preferences.getString(SharedPreference.userType)?.contains("maker") ==
+                                                                            true &&
                                                                         controller.checklistData![index].activityStatus !=
                                                                             "draft") ||
                                                                     (preferences.getString(SharedPreference.userType) ==
@@ -478,34 +488,50 @@ class _ActivityDetailsScreenState extends State<ActivityDetailsScreen> {
                               //   ),
                               // ),
 
-
-
-Padding(
-  padding: EdgeInsets.only(top: h * 0.016, bottom: h * 0.017),
-  child: Align(
-    alignment: Alignment.centerRight,
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        AppString.lastUpdateTime
-            .semiBoldBarlowTextStyle(fontSize: 11),
-     DateFormat('dd/MM/yyyy hh:mm').format(
-  controller.constData.screen == 'flat'
-      ? (controller.flatData?.writeDate as DateTime? ?? DateTime.now())
-      : controller.constData.screen == 'floor'
-          ? (controller.floorData?.writeDate as DateTime? ?? DateTime.now())
-          : controller.constData.screen == 'tower_details'
-              ? (controller.activityCommonData?.writeDate as DateTime? ?? DateTime.now())
-              : (controller.developmentActivityCommonData?.writeDate as DateTime? ?? DateTime.now()),
-
-        ).regularRobotoTextStyle(fontSize: 11),
-      ],
-    ),
-  ),
-),
-
-
-
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    top: h * 0.016, bottom: h * 0.017),
+                                child: Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      AppString.lastUpdateTime
+                                          .semiBoldBarlowTextStyle(
+                                              fontSize: 11),
+                                      DateFormat('dd/MM/yyyy hh:mm')
+                                          .format(
+                                            controller.constData.screen ==
+                                                    'flat'
+                                                ? (controller
+                                                            .flatData?.writeDate
+                                                        as DateTime? ??
+                                                    DateTime.now())
+                                                : controller.constData.screen ==
+                                                        'floor'
+                                                    ? (controller.floorData
+                                                                ?.writeDate
+                                                            as DateTime? ??
+                                                        DateTime.now())
+                                                    : controller.constData
+                                                                .screen ==
+                                                            'tower_details'
+                                                        ? (controller
+                                                                    .activityCommonData
+                                                                    ?.writeDate
+                                                                as DateTime? ??
+                                                            DateTime.now())
+                                                        : (controller
+                                                                    .developmentActivityCommonData
+                                                                    ?.writeDate
+                                                                as DateTime? ??
+                                                            DateTime.now()),
+                                          )
+                                          .regularRobotoTextStyle(fontSize: 11),
+                                    ],
+                                  ),
+                                ),
+                              ),
 
                               (h * 0.015).addHSpace(),
                               Builder(
@@ -547,10 +573,14 @@ Padding(
                                                 onTap: () async {
                                                   /// Maker
 
-                                                  if (preferences.getString(
-                                                          SharedPreference
-                                                              .userType) ==
-                                                      "maker") {
+                                                  // if (preferences.getString(
+                                                  //         SharedPreference
+                                                  //             .userType) ==
+                                                  //     "maker") {
+
+
+                                                    if ((preferences.getString(SharedPreference.userType)?.contains("maker") ?? false)) {
+
                                                     if (index + 1 > 1
                                                         ? res
                                                                 .checklistData
@@ -771,9 +801,17 @@ Padding(
                                                                   ),
                                                                   (w * 0.01)
                                                                       .addWSpace(),
-                                                                  (preferences.getString(SharedPreference.userType) == "maker" &&
-                                                                              res.checklistData!.listChecklistData![index].activityStatus !=
-                                                                                  "draft") ||
+                                                                  // (preferences.getString(SharedPreference.userType) == "maker" &&
+                                                                  //             res.checklistData!.listChecklistData![index].activityStatus !=
+                                                                  //                 "draft") ||
+
+
+(preferences.getString(SharedPreference.userType)?.contains("maker") == true &&
+ res.checklistData!.listChecklistData![index].activityStatus != "draft") ||
+
+
+
+
                                                                           (preferences.getString(SharedPreference.userType) == "checker" &&
                                                                               (res.checklistData!.listChecklistData![index].activityStatus != "draft" && res.checklistData!.listChecklistData![index].activityStatus != "submit")) ||
                                                                           (preferences.getString(SharedPreference.userType) == "approver" && (res.checklistData!.listChecklistData![index].activityStatus != "draft" && res.checklistData!.listChecklistData![index].activityStatus != "submit" && res.checklistData!.listChecklistData![index].activityStatus != "checked"))

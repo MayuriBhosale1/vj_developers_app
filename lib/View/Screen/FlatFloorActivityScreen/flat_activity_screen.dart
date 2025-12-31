@@ -142,7 +142,7 @@ class _FlatActivityScreenState extends State<FlatActivityScreen> {
                                           ),
                                           Row(
                                             children: [
-                                              'Total Checklist             :  '
+                                              'Total Checklists           :  '
                                                   .boldRobotoTextStyle(
                                                       fontSize: 12),
                                               (flatFloorData?.totalCount ?? '0')

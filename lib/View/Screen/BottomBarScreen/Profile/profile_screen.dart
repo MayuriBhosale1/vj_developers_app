@@ -170,13 +170,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: AppString.userType
                                   .regularRobotoTextStyle(fontSize: 18, fontColor: Colors.grey.shade600),
                             ),
-                            trailing: SizedBox(
-                                width: w * 0.4,
-                                child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: (controller.profileData?.userType ?? "").boldRobotoTextStyle(fontSize: 18))),
-                          ),
-                          (h * 0.01).addHSpace(),
+                          //   trailing: SizedBox(
+                          //       width: w * 0.4,
+                          //       child: Align(
+                          //           alignment: Alignment.centerRight,
+                          //           child: (controller.profileData?.userType ?? "").boldRobotoTextStyle(fontSize: 18))),
+                          // ),
+               trailing: SizedBox(
+  width: w * 0.4,
+  child: Align(
+    alignment: Alignment.centerRight,
+    child: controller.profileData?.userType != null && controller.profileData!.userType!.isNotEmpty
+        ? controller.profileData!.userType!.join(", ").boldRobotoTextStyle(fontSize: 18)
+        : "".boldRobotoTextStyle(fontSize: 18),
+  ),
+),
+
+
+                         // (h * 0.01).addHSpace(),
 
                           /// logout
                           // Padding(
@@ -211,6 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           //   ),
                           // ),
                           // (h * 0.1).addHSpace(),
+                       )
                         ],
                       ),
                     ),

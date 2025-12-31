@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -20,16 +21,14 @@ class ImageCaptureScreen extends StatefulWidget {
   final File image;
   final String title;
 
-  const ImageCaptureScreen(
-      {super.key, required this.image, required this.title});
+  const ImageCaptureScreen({super.key, required this.image, required this.title});
 
   @override
   State<ImageCaptureScreen> createState() => _ImageCaptureScreenState();
 }
 
 class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
-  ImageCaptureScreenController imageCaptureScreenController =
-      Get.put(ImageCaptureScreenController());
+  ImageCaptureScreenController imageCaptureScreenController = Get.put(ImageCaptureScreenController());
   final _imageKey = GlobalKey<ImagePainterState>();
   bool isEdit = false;
   String imagePath = "";
@@ -58,8 +57,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
       final recorder = ui.PictureRecorder();
       final canvas = Canvas(
         recorder,
-        Rect.fromPoints(const Offset(0, 0),
-            Offset(newWidth.toDouble(), newHeight.toDouble())),
+        Rect.fromPoints(const Offset(0, 0), Offset(newWidth.toDouble(), newHeight.toDouble())),
       );
 
       canvas.drawImageRect(
@@ -70,28 +68,25 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
           newWidth.toDouble(),
           newHeight.toDouble(),
         ),
-        Rect.fromLTWH(0, 0, newWidth.toDouble(),
-            newHeight.toDouble()), // Destination rectangle
+        Rect.fromLTWH(0, 0, newWidth.toDouble(), newHeight.toDouble()), // Destination rectangle
         Paint(),
       );
 
-      final ui.Image croppedImage = await recorder
-          .endRecording()
-          .toImage(newWidth.toInt(), newHeight.toInt());
-      final byteData =
-          await croppedImage.toByteData(format: ui.ImageByteFormat.png);
+      final ui.Image croppedImage = await recorder.endRecording().toImage(newWidth.toInt(), newHeight.toInt());
+      final byteData = await croppedImage.toByteData(format: ui.ImageByteFormat.png);
       final Uint8List pngBytes = byteData!.buffer.asUint8List();
 
       final directory = (await getApplicationDocumentsDirectory()).path;
       await Directory(directory).create(recursive: true);
-      final fullPath =
-          '$directory/${DateTime.now().millisecondsSinceEpoch}.png';
+      final fullPath = '$directory/${DateTime.now().millisecondsSinceEpoch}.png';
       final imgFile = File(fullPath);
       imgFile.writeAsBytesSync(pngBytes);
       imagePath = fullPath;
       imageCaptureScreenController.loader(false);
+      log('imagePath::::::::::::::TRUE::${imagePath}');
       Navigator.pop(context, {"image": imagePath});
     } else {
+      log('widget.image.path:::::::::::FALSE:::::${widget.image.path}');
       imageCaptureScreenController.loader(false);
       Navigator.pop(context, {"image": widget.image.path});
     }
@@ -117,8 +112,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
               },
               icon: Padding(
                 padding: EdgeInsets.only(left: w * 0.03),
-                child: const Icon(Icons.arrow_back_ios,
-                    size: 22, color: Colors.black),
+                child: const Icon(Icons.arrow_back_ios, size: 22, color: Colors.black),
               ),
             ),
             centerTitle: true,
@@ -137,8 +131,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                   ),
                   Container(
                     height: isEdit ? h * 0.65 : h * 0.585,
-                    margin: EdgeInsets.symmetric(
-                        vertical: h * 0.03, horizontal: w * 0.04),
+                    margin: EdgeInsets.symmetric(vertical: h * 0.03, horizontal: w * 0.04),
                     decoration: BoxDecoration(
                       color: containerColor,
                     ),
@@ -158,17 +151,12 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                                 Align(
                                   alignment: Alignment.bottomLeft,
                                   child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, bottom: 30),
+                                    padding: const EdgeInsets.only(left: 20, bottom: 30),
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 6, horizontal: 10),
-                                      decoration: const BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10))),
-                                      child: Text(DateFormat('yyyy-MM-dd')
-                                          .format(DateTime.now())),
+                                      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+                                      decoration:
+                                          const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(10))),
+                                      child: Text(DateFormat('yyyy-MM-dd').format(DateTime.now())),
                                     ),
                                   ),
                                 ),
@@ -179,25 +167,18 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             controller: screenshotController,
                             child: Stack(
                               children: [
-                                Center(
-                                    child: Image.file(widget.image,
-                                        fit: BoxFit.cover)),
+                                Center(child: Image.file(widget.image, fit: BoxFit.cover)),
                                 Align(
                                   alignment: Alignment.bottomLeft,
                                   child: Padding(
                                     // padding:
                                     //     EdgeInsets.only(top: h * 0.52, left: 20),
-                                    padding: const EdgeInsets.only(
-                                        left: 20, bottom: 50),
+                                    padding: const EdgeInsets.only(left: 20, bottom: 50),
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 6, horizontal: 10),
-                                      decoration: const BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10))),
-                                      child: Text(DateFormat('yyyy-MM-dd')
-                                          .format(DateTime.now())),
+                                      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+                                      decoration:
+                                          const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(10))),
+                                      child: Text(DateFormat('yyyy-MM-dd').format(DateTime.now())),
                                     ),
                                   ),
                                 ),
@@ -217,11 +198,9 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             Container(
                               height: h * 0.075,
                               width: h * 0.075,
-                              decoration: const BoxDecoration(
-                                  color: appColor, shape: BoxShape.circle),
+                              decoration: const BoxDecoration(color: appColor, shape: BoxShape.circle),
                               child: Center(
-                                child:
-                                    assetImage(AppAssets.cameraIcon, scale: 2),
+                                child: assetImage(AppAssets.cameraIcon, scale: 2),
                               ),
                             ),
                             8.0.addHSpace(),
@@ -243,13 +222,11 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             Container(
                               height: h * 0.075,
                               width: h * 0.075,
-                              decoration: const BoxDecoration(
-                                  color: appColor, shape: BoxShape.circle),
+                              decoration: const BoxDecoration(color: appColor, shape: BoxShape.circle),
                               child: Center(
                                 child: !isEdit
                                     ? assetImage(AppAssets.editIcon, scale: 2)
-                                    : const Icon(Icons.cancel_outlined,
-                                        color: Colors.white),
+                                    : const Icon(Icons.cancel_outlined, color: Colors.white),
                               ),
                             ),
                             8.0.addHSpace(),

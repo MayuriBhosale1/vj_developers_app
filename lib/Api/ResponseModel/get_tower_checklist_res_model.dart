@@ -83,6 +83,7 @@ class TowerData {
   double? progress;
   String? type;
 
+
 TowerData({
     this.name,
     this.towerId,

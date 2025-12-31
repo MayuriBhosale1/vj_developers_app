@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/ResponseModel/common_activity_type_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/constructor_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
 import 'package:vj_developers_app/View/Constant/shared_prefs.dart';
+import 'package:vj_developers_app/View/Screen/HomeInscpection/hqi_tower_controller.dart';
 import 'package:vj_developers_app/View/Screen/TowerScreen/tower_controller.dart';
 import 'package:vj_developers_app/View/Constant/app_color.dart';
 import 'package:vj_developers_app/View/Constant/app_string.dart';
@@ -30,13 +32,6 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    getCommonData();
-
-    //towerController.fetchDevelopmentActivityChecklist();
-  }
-
-  Future<void> getCommonData() async {
-    await towerController.fetchCommonActivityChecklist();
   }
 
   @override
@@ -140,19 +135,31 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    'Total Checklist : '
+                                    'Total Checklists           : '
                                         .boldRobotoTextStyle(fontSize: 12),
-                                    ((controller.flatFloorRes?.towerData
-                                                    ?.towerTotalCount ??
-                                                0) +
+                                    ((controller.select == 0
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.flatTotalCount ??
+                                                    0)
+                                                : controller.select == 1
+                                                    ? (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.floorTotalCount ??
+                                                        0)
+                                                    : (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.comTotal ??
+                                                        0)) +
                                             (controller.flatFloorRes?.towerData
                                                         ?.towerName
                                                         ?.toLowerCase() ==
                                                     'development'
-                                                ? (controller
-                                                        .developmentActivityResponse
-                                                        ?.developmentactivityData
-                                                        ?.totalCount ??
+                                                ? (controller.flatFloorRes
+                                                        ?.towerData?.devTotal ??
                                                     0)
                                                 : 0))
                                         .toString()
@@ -163,9 +170,31 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   children: [
                                     'Maker Submitted        :  '
                                         .boldRobotoTextStyle(fontSize: 12),
-                                    (controller.flatFloorRes?.towerData
-                                                ?.towerMakerCount ??
-                                            '0')
+                                    ((controller.select == 0
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.flatMakerCount ??
+                                                    0)
+                                                : controller.select == 1
+                                                    ? (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.floorMakerCount ??
+                                                        0)
+                                                    : (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.comMaker ??
+                                                        0)) +
+                                            (controller.flatFloorRes?.towerData
+                                                        ?.towerName
+                                                        ?.toLowerCase() ==
+                                                    'development'
+                                                ? (controller.flatFloorRes
+                                                        ?.towerData?.devMaker ??
+                                                    0)
+                                                : 0))
                                         .toString()
                                         .regularRobotoTextStyle(fontSize: 10),
                                   ],
@@ -174,9 +203,33 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   children: [
                                     'Checker Submitted    :  '
                                         .boldRobotoTextStyle(fontSize: 12),
-                                    (controller.flatFloorRes?.towerData
-                                                ?.towerCheckerCount ??
-                                            '0')
+                                    ((controller.select == 0
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.flatCheckerCount ??
+                                                    0)
+                                                : controller.select == 1
+                                                    ? (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.floorCheckerCount ??
+                                                        0)
+                                                    : (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.comChecker ??
+                                                        0)) +
+                                            (controller.flatFloorRes?.towerData
+                                                        ?.towerName
+                                                        ?.toLowerCase() ==
+                                                    'development'
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.devChecker ??
+                                                    0)
+                                                : 0))
                                         .toString()
                                         .regularRobotoTextStyle(fontSize: 10),
                                   ],
@@ -185,9 +238,33 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                   children: [
                                     'Approver Submitted  :  '
                                         .boldRobotoTextStyle(fontSize: 12),
-                                    (controller.flatFloorRes?.towerData
-                                                ?.towerApproverCount ??
-                                            '0')
+                                    ((controller.select == 0
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.flatApproverCount ??
+                                                    0)
+                                                : controller.select == 1
+                                                    ? (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.floorApproverCount ??
+                                                        0)
+                                                    : (controller
+                                                            .flatFloorRes
+                                                            ?.towerData
+                                                            ?.comApprover ??
+                                                        0)) +
+                                            (controller.flatFloorRes?.towerData
+                                                        ?.towerName
+                                                        ?.toLowerCase() ==
+                                                    'development'
+                                                ? (controller
+                                                        .flatFloorRes
+                                                        ?.towerData
+                                                        ?.devApprover ??
+                                                    0)
+                                                : 0))
                                         .toString()
                                         .regularRobotoTextStyle(fontSize: 10),
                                   ],
@@ -198,15 +275,23 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(
-                              vertical: Responsive.isDesktop(context)
-                                  ? h * 0.028
-                                  : h * 0.014),
+                            vertical: Responsive.isDesktop(context)
+                                ? h * 0.028
+                                : h * 0.014,
+                          ),
                           child: SearchAndFilterRow(
-                              onChanged: (p0) {
-                                controller.searchData();
-                              },
-                              controller: controller.searchController,
-                              hintText: "Search Here"),
+                            onChanged: (p0) {
+                              controller.searchData();
+                            },
+                            controller: controller.searchController,
+                            hintText: isDevelopmentTower
+                                ? "Search Activity"
+                                : controller.select == 0
+                                    ? "Search Flat"
+                                    : controller.select == 1
+                                        ? "Search Floor"
+                                        : "Search Activity",
+                          ),
                         ),
                         if (!isDevelopmentTower) ...[
                           Row(
@@ -308,373 +393,50 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                               ),
                             ),
                           ] else ...[
-                            SizedBox(
-                              height: h * 0.6,
-                              child: ListView.builder(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: Responsive.isDesktop(context)
-                                        ? h * 0.03
-                                        : h * 0.017),
-                                physics: const AlwaysScrollableScrollPhysics(),
-                                itemCount: controller
-                                    .searchDevelopmentActivityCommonData.length,
-                                itemBuilder: (context, index) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(bottom: h * 0.02),
-                                    child: GestureDetector(
-                                      onTap: () async {
-                                        final data = ActivityTypeItem(
-                                          activityId: controller
-                                              .searchDevelopmentActivityCommonData[
-                                                  index]
-                                              .activityId,
-                                          name: controller
-                                              .searchDevelopmentActivityCommonData[
-                                                  index]
-                                              .name,
-                                          desc: controller
-                                              .searchDevelopmentActivityCommonData[
-                                                  index]
-                                              .desc,
-                                          activityTypeStatus: controller
-                                              .searchDevelopmentActivityCommonData[
-                                                  index]
-                                              .activityTypeStatus,
-                                          color: controller
-                                              .searchDevelopmentActivityCommonData[
-                                                  index]
-                                              .color,
-                                        );
-                                        await Get.toNamed(
-                                          Routes.activityDetailsScreen,
-                                          arguments: {
-                                            "activityId": data.activityId,
-                                            "model": ConstDataModel(
-                                              data: data,
-                                              screen: 'tower_details',
-                                            ),
-                                          },
-                                        );
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: h * 0.015,
-                                            horizontal: w * 0.035),
-                                        decoration: BoxDecoration(
-                                          color: containerColor,
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: Center(
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Expanded(
-                                                flex: 1,
-                                                child: CircleAvatar(
-                                                  backgroundColor: controller
-                                                              .searchDevelopmentActivityCommonData[
-                                                                  index]
-                                                              .color ==
-                                                          'red'
-                                                      ? redColor
-                                                      : controller
-                                                                  .searchDevelopmentActivityCommonData[
-                                                                      index]
-                                                                  .color ==
-                                                              'green'
-                                                          ? greenColor
-                                                          : orangeColor,
-                                                  radius: 12,
-                                                ),
-                                              ),
-                                              (w * 0.03).addWSpace(),
-                                              Expanded(
-                                                flex: 20,
-                                                child: Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    SizedBox(
-                                                      width: w * 0.62,
-                                                      child: Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .center,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          Row(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Flexible(
-                                                                child: "${controller.searchDevelopmentActivityCommonData[index].name}"
-                                                                    .toString()
-                                                                    .boldRobotoTextStyle(
-                                                                        maxLine:
-                                                                            2,
-                                                                        textOverflow:
-                                                                            TextOverflow
-                                                                                .ellipsis,
-                                                                        fontSize:
-                                                                            15),
-                                                              ),
-                                                              controller.searchDevelopmentActivityCommonData[index]
-                                                                          .activityTypeStatus ==
-                                                                      true
-                                                                  ? Row(
-                                                                      children: [
-                                                                        const SizedBox(
-                                                                            width:
-                                                                                5),
-                                                                        Icon(
-                                                                            Icons
-                                                                                .done_all,
-                                                                            color:
-                                                                                greenColor)
-                                                                      ],
-                                                                    )
-                                                                  : const SizedBox()
-                                                            ],
-                                                          ),
-                                                          (h * 0.005)
-                                                              .addHSpace(),
-                                                          controller
-                                                              .developmentActivityCommonData[
-                                                                  index]
-                                                              .desc!
-                                                              .toString()
-                                                              .regularBarlowTextStyle(
-                                                                  maxLine: 3,
-                                                                  textOverflow:
-                                                                      TextOverflow
-                                                                          .ellipsis,
-                                                                  fontSize: 11),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    const Spacer(),
-                                                    SizedBox(
-                                                      width: w * 0.075,
-                                                      child: PopupMenuButton(
-                                                        icon: const Icon(Icons
-                                                            .more_vert_rounded),
-                                                        itemBuilder: (context) {
-                                                          return [
-                                                            PopupMenuItem(
-                                                              onTap: () {
-                                                                Get.toNamed(
-                                                                  Routes
-                                                                      .viewPdf,
-                                                                  arguments:
-                                                                      "${controller.developmentActivityCommonData[index].name}"
-                                                                          .toString(),
-                                                                );
-                                                              },
-                                                              child: Row(
-                                                                children: [
-                                                                  const Icon(
-                                                                      Icons
-                                                                          .download,
-                                                                      color:
-                                                                          appColor),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  AppString
-                                                                      .downloadPdf
-                                                                      .regularRobotoTextStyle(
-                                                                          fontSize:
-                                                                              16),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            PopupMenuItem(
-                                                              onTap: () async {
-                                                                await Future.delayed(
-                                                                    const Duration(
-                                                                        milliseconds:
-                                                                            300));
-
-                                                                await controller
-                                                                    .getReplicateActivityForCommonAndDevelopmentController(
-                                                                  body: {
-                                                                    "activity_id":
-                                                                        "${controller.developmentActivityCommonData[index].activityId}"
-                                                                  },
-                                                                );
-
-                                                                await controller
-                                                                    .fetchCommonActivityChecklist(); // Make sure this updates the UI list
-                                                              },
-                                                              child: Row(
-                                                                children: [
-                                                                  const Icon(
-                                                                      Icons
-                                                                          .copy,
-                                                                      color:
-                                                                          appColor),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  AppString
-                                                                      .replicateAct
-                                                                      .regularRobotoTextStyle(
-                                                                          fontSize:
-                                                                              16),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            if (preferences.getBool(
-                                                                    SharedPreference
-                                                                        .del_activity_users) ==
-                                                                true)
-                                                              PopupMenuItem(
-                                                                onTap:
-                                                                    () async {
-                                                                  await Future.delayed(
-                                                                      const Duration(
-                                                                          milliseconds:
-                                                                              300));
-                                                                  await controller
-                                                                      .deleteActivityForCandDController(
-                                                                    body: {
-                                                                      "activity_id":
-                                                                          "${controller.developmentActivityCommonData[index].activityId}"
-                                                                              .toString()
-                                                                    },
-                                                                  );
-                                                                },
-                                                                child: Row(
-                                                                  children: [
-                                                                    const Icon(
-                                                                        Icons
-                                                                            .delete,
-                                                                        color:
-                                                                            appColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .deleteActivity
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                            PopupMenuItem(
-                                                              onTap: () {
-                                                                Future.delayed(const Duration(
-                                                                        milliseconds:
-                                                                            200))
-                                                                    .then(
-                                                                  (value) async {
-                                                                    await controller
-                                                                        .storeForOfflineUseCommonAndDevelopment(
-                                                                      w: w,
-                                                                      context:
-                                                                          context,
-                                                                      h: h,
-                                                                      index:
-                                                                          index,
-                                                                      activityType:
-                                                                          'tower',
-                                                                    );
-                                                                  },
-                                                                );
-                                                              },
-                                                              child: Row(
-                                                                children: [
-                                                                  const Icon(
-                                                                      Icons
-                                                                          .save,
-                                                                      color:
-                                                                          appColor),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  AppString
-                                                                      .saveAsOffline
-                                                                      .regularRobotoTextStyle(
-                                                                          fontSize:
-                                                                              16),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            PopupMenuItem(
-                                                              child: Row(
-                                                                children: [
-                                                                  Icon(
-                                                                      Icons
-                                                                          .cancel_outlined,
-                                                                      color:
-                                                                          redColor),
-                                                                  (w * 0.02)
-                                                                      .addWSpace(),
-                                                                  AppString
-                                                                      .close
-                                                                      .regularRobotoTextStyle(
-                                                                          fontSize:
-                                                                              16),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ];
-                                                        },
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ]
-                        ],
-                        if (controller.select == 2 &&
-                            controller.searchActivityCommonData.isEmpty)
-                          SizedBox(
-                            height: h * 0.4,
-                            child: const Center(
-                              child: Text('No checklist data available!'),
-                            ),
-                          )
-                        else if (controller.select == 2) ...[
-                          SizedBox(
-                            height: h * 0.6,
-                            child: ListView.builder(
+                            GridView.builder(
                               padding: EdgeInsets.symmetric(
                                   vertical: Responsive.isDesktop(context)
                                       ? h * 0.03
                                       : h * 0.017),
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              itemCount:
-                                  controller.searchActivityCommonData.length,
+                              physics: const NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 1,
+                                childAspectRatio: Responsive.isTablet(context)
+                                    ? w * 0.00322
+                                    : w * 0.01200,
+                                crossAxisSpacing: h * 0.02,
+                                mainAxisSpacing: h * 0.04,
+                              ),
+                              shrinkWrap: true,
+                              itemCount: controller
+                                  .searchDevelopmentActivityCommonData.length,
                               itemBuilder: (context, index) {
+                                controller
+                                    .searchDevelopmentActivityCommonData[index];
+
                                 return GestureDetector(
                                     onTap: () async {
                                       final data = ActivityTypeItem(
                                         activityId: controller
-                                            .searchActivityCommonData[index]
+                                            .searchDevelopmentActivityCommonData[
+                                                index]
                                             .activityId,
                                         name: controller
-                                            .searchActivityCommonData[index]
+                                            .searchDevelopmentActivityCommonData[
+                                                index]
                                             .name,
                                         desc: controller
-                                            .searchActivityCommonData[index]
+                                            .searchDevelopmentActivityCommonData[
+                                                index]
                                             .desc,
                                         activityTypeStatus: controller
-                                            .searchActivityCommonData[index]
+                                            .searchDevelopmentActivityCommonData[
+                                                index]
                                             .activityTypeStatus,
                                         color: controller
-                                            .searchActivityCommonData[index]
+                                            .searchDevelopmentActivityCommonData[
+                                                index]
                                             .color,
                                       );
                                       await Get.toNamed(
@@ -688,311 +450,652 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                         },
                                       );
                                     },
-                                    child: Padding(
-                                        padding:
-                                            EdgeInsets.only(bottom: h * 0.02),
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: h * 0.015,
-                                              horizontal: w * 0.035),
-                                          decoration: BoxDecoration(
-                                            color: containerColor,
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                          ),
-                                          child: Center(
-                                            child: Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  flex: 1,
-                                                  child: CircleAvatar(
-                                                    backgroundColor: controller
-                                                                .searchActivityCommonData[
-                                                                    index]
-                                                                .color ==
-                                                            'red'
-                                                        ? redColor
-                                                        : controller
-                                                                    .searchActivityCommonData[
-                                                                        index]
-                                                                    .color ==
-                                                                'green'
-                                                            ? greenColor
-                                                            : orangeColor,
-                                                    radius: 12,
-                                                  ),
+                                    child: Container(
+                                        margin: EdgeInsets.only(bottom: 12),
+                                        child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: h * 0.015,
+                                                    horizontal: w * 0.035),
+                                                decoration: BoxDecoration(
+                                                  color: containerColor,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
                                                 ),
-                                                (w * 0.03).addWSpace(),
-                                                Expanded(
-                                                  flex: 20,
+                                                child: Center(
                                                   child: Row(
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment
-                                                            .center,
+                                                            .start,
                                                     children: [
-                                                      SizedBox(
-                                                        width: w * 0.62,
-                                                        child: Column(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
+                                                      Expanded(
+                                                        flex: 1,
+                                                        child: CircleAvatar(
+                                                          backgroundColor: controller
+                                                                      .searchDevelopmentActivityCommonData[
+                                                                          index]
+                                                                      .color ==
+                                                                  'red'
+                                                              ? redColor
+                                                              : controller
+                                                                          .searchDevelopmentActivityCommonData[
+                                                                              index]
+                                                                          .color ==
+                                                                      'green'
+                                                                  ? greenColor
+                                                                  : orangeColor,
+                                                          radius: 12,
+                                                        ),
+                                                      ),
+                                                      (w * 0.03).addWSpace(),
+                                                      Expanded(
+                                                        flex: 20,
+                                                        child: Row(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
                                                                   .center,
+                                                          children: [
+                                                            SizedBox(
+                                                              width: w * 0.68,
+                                                              child: Column(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .center,
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  Row(
+                                                                    crossAxisAlignment:
+                                                                        CrossAxisAlignment
+                                                                            .start,
+                                                                    children: [
+                                                                      Flexible(
+                                                                        child: "${controller.searchDevelopmentActivityCommonData[index].name}".toString().boldRobotoTextStyle(
+                                                                            maxLine:
+                                                                                2,
+                                                                            textOverflow:
+                                                                                TextOverflow.ellipsis,
+                                                                            fontSize: 15),
+                                                                      ),
+                                                                      controller.searchDevelopmentActivityCommonData[index].activityTypeStatus ==
+                                                                              true
+                                                                          ? Row(
+                                                                              children: [
+                                                                                const SizedBox(width: 5),
+                                                                                Icon(Icons.done_all, color: greenColor)
+                                                                              ],
+                                                                            )
+                                                                          : const SizedBox()
+                                                                    ],
+                                                                  ),
+                                                                  (h * 0.005)
+                                                                      .addHSpace(),
+                                                                  controller
+                                                                      .developmentActivityCommonData[
+                                                                          index]
+                                                                      .desc!
+                                                                      .toString()
+                                                                      .regularBarlowTextStyle(
+                                                                          maxLine:
+                                                                              3,
+                                                                          textOverflow: TextOverflow
+                                                                              .ellipsis,
+                                                                          fontSize:
+                                                                              11),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            const Spacer(),
+                                                            SizedBox(
+                                                              width: w * 0.075,
+                                                              child:
+                                                                  PopupMenuButton(
+                                                                icon: const Icon(
+                                                                    Icons
+                                                                        .more_vert_rounded),
+                                                                itemBuilder:
+                                                                    (context) {
+                                                                  return [
+                                                                    PopupMenuItem(
+                                                                      onTap:
+                                                                          () {
+                                                                        Get.toNamed(
+                                                                          Routes
+                                                                              .viewPdf,
+                                                                          arguments:
+                                                                              "${controller.developmentActivityCommonData[index].name}".toString(),
+                                                                        );
+                                                                      },
+                                                                      child:
+                                                                          Row(
+                                                                        children: [
+                                                                          const Icon(
+                                                                              Icons.download,
+                                                                              color: appColor),
+                                                                          (w * 0.02)
+                                                                              .addWSpace(),
+                                                                          AppString
+                                                                              .downloadPdf
+                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                    PopupMenuItem(
+                                                                      onTap:
+                                                                          () async {
+                                                                        await Future.delayed(const Duration(
+                                                                            milliseconds:
+                                                                                300));
+
+                                                                        await controller
+                                                                            .getReplicateActivityForCommonAndDevelopmentController(
+                                                                          activityId:
+                                                                              "${controller.developmentActivityCommonData[index].activityId}",
+                                                                          type:
+                                                                              "development",
+                                                                        );
+
+                                                                        await controller
+                                                                            .fetchDevelopmentActivityChecklist();
+                                                                      },
+                                                                      child:
+                                                                          Row(
+                                                                        children: [
+                                                                          const Icon(
+                                                                              Icons.copy,
+                                                                              color: appColor),
+                                                                          (w * 0.02)
+                                                                              .addWSpace(),
+                                                                          AppString
+                                                                              .replicateAct
+                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                    if (preferences
+                                                                            .getBool(SharedPreference.del_activity_users) ==
+                                                                        true)
+                                                                      PopupMenuItem(
+                                                                        onTap:
+                                                                            () async {
+                                                                          await Future.delayed(
+                                                                              const Duration(milliseconds: 300));
+                                                                          await controller
+                                                                              .deleteActivityForCandDController(
+                                                                            body: {
+                                                                              "activity_id": "${controller.developmentActivityCommonData[index].activityId}".toString()
+                                                                            },
+                                                                          );
+                                                                        },
+                                                                        child:
+                                                                            Row(
+                                                                          children: [
+                                                                            const Icon(Icons.delete,
+                                                                                color: appColor),
+                                                                            (w * 0.02).addWSpace(),
+                                                                            AppString.deleteActivity.regularRobotoTextStyle(fontSize: 16),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    PopupMenuItem(
+                                                                      onTap:
+                                                                          () {
+                                                                        Future.delayed(const Duration(milliseconds: 200))
+                                                                            .then(
+                                                                          (value) async {
+                                                                            await controller.storeForOfflineUseCommonAndDevelopment(
+                                                                              w: w,
+                                                                              context: context,
+                                                                              h: h,
+                                                                              index: index,
+                                                                              activityType: 'tower',
+                                                                            );
+                                                                          },
+                                                                        );
+                                                                      },
+                                                                      child:
+                                                                          Row(
+                                                                        children: [
+                                                                          const Icon(
+                                                                              Icons.save,
+                                                                              color: appColor),
+                                                                          (w * 0.02)
+                                                                              .addWSpace(),
+                                                                          AppString
+                                                                              .saveAsOffline
+                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                    PopupMenuItem(
+                                                                      child:
+                                                                          Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                              Icons.cancel_outlined,
+                                                                              color: redColor),
+                                                                          (w * 0.02)
+                                                                              .addWSpace(),
+                                                                          AppString
+                                                                              .close
+                                                                              .regularRobotoTextStyle(fontSize: 16),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ];
+                                                                },
+                                                              ),
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding: EdgeInsets.only(
+                                                    top: h * 0.008,
+                                                    bottom: h * 0.017,
+                                                    left: w * 0.42),
+                                                child: Align(
+                                                  alignment:
+                                                      Alignment.centerLeft,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    children: [
+                                                      AppString.lastUpdateTime
+                                                          .semiBoldBarlowTextStyle(
+                                                              fontSize: 11),
+                                                      (w * 0.01).addWSpace(),
+                                                      DateFormat(
+                                                              'dd/MM/yyyy hh:mm')
+                                                          .format(
+                                                            DateTime.parse(
+                                                              controller
+                                                                  .developmentActivityResponse!
+                                                                  .developmentactivityData!
+                                                                  .developmentActivityCommonData![
+                                                                      index]
+                                                                  .writeDate!,
+                                                            ),
+                                                          )
+                                                          .regularRobotoTextStyle(
+                                                              fontSize: 11),
+                                                    ],
+                                                  ),
+                                                ),
+                                              )
+                                            ])));
+                              },
+                            ),
+                          ]
+                        ],
+                        if (controller.select == 2 &&
+                            controller.searchActivityCommonData.isEmpty)
+                          SizedBox(
+                            height: h * 0.4,
+                            child: const Center(
+                              child: Text('No checklist data available!'),
+                            ),
+                          )
+                        else if (controller.select == 2) ...[
+                          GridView.builder(
+                            padding: EdgeInsets.symmetric(
+                                vertical: Responsive.isDesktop(context)
+                                    ? h * 0.03
+                                    : h * 0.017),
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 1,
+                              childAspectRatio: Responsive.isTablet(context)
+                                  ? w * 0.00322
+                                  : w * 0.01200,
+                              crossAxisSpacing: 0.02,
+                              mainAxisSpacing: h * 0.04,
+                            ),
+                            shrinkWrap: true,
+                            itemCount:
+                                controller.searchActivityCommonData.length,
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                  onTap: () async {
+                                    final data = ActivityTypeItem(
+                                      activityId: controller
+                                          .searchActivityCommonData[index]
+                                          .activityId,
+                                      name: controller
+                                          .searchActivityCommonData[index].name,
+                                      desc: controller
+                                          .searchActivityCommonData[index].desc,
+                                      activityTypeStatus: controller
+                                          .searchActivityCommonData[index]
+                                          .activityTypeStatus,
+                                      color: controller
+                                          .searchActivityCommonData[index]
+                                          .color,
+                                    );
+                                    await Get.toNamed(
+                                      Routes.activityDetailsScreen,
+                                      arguments: {
+                                        "activityId": data.activityId,
+                                        "model": ConstDataModel(
+                                          data: data,
+                                          screen: 'tower_details',
+                                        ),
+                                      },
+                                    );
+                                  },
+                                  child: Column(children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: h * 0.015,
+                                          horizontal: w * 0.035),
+                                      decoration: BoxDecoration(
+                                        color: containerColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Center(
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Expanded(
+                                              flex: 1,
+                                              child: CircleAvatar(
+                                                backgroundColor: controller
+                                                            .searchActivityCommonData[
+                                                                index]
+                                                            .color ==
+                                                        'red'
+                                                    ? redColor
+                                                    : controller
+                                                                .searchActivityCommonData[
+                                                                    index]
+                                                                .color ==
+                                                            'green'
+                                                        ? greenColor
+                                                        : orangeColor,
+                                                radius: 12,
+                                              ),
+                                            ),
+                                            (w * 0.03).addWSpace(),
+                                            Expanded(
+                                              flex: 20,
+                                              child: Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  SizedBox(
+                                                    width: w * 0.68,
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Row(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Row(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Flexible(
-                                                                  child: "${controller.searchActivityCommonData[index].name}"
-                                                                      .toString()
-                                                                      .boldRobotoTextStyle(
-                                                                          maxLine:
-                                                                              2,
-                                                                          textOverflow: TextOverflow
+                                                            Flexible(
+                                                              child: "${controller.searchActivityCommonData[index].name}"
+                                                                  .toString()
+                                                                  .boldRobotoTextStyle(
+                                                                      maxLine:
+                                                                          2,
+                                                                      textOverflow:
+                                                                          TextOverflow
                                                                               .ellipsis,
-                                                                          fontSize:
-                                                                              15),
-                                                                ),
-                                                                controller.searchActivityCommonData[index]
-                                                                            .activityTypeStatus ==
-                                                                        true
-                                                                    ? Row(
-                                                                        children: [
-                                                                          const SizedBox(
-                                                                              width: 5),
-                                                                          Icon(
-                                                                              Icons.done_all,
-                                                                              color: greenColor)
-                                                                        ],
-                                                                      )
-                                                                    : const SizedBox()
-                                                              ],
+                                                                      fontSize:
+                                                                          15),
                                                             ),
-                                                            (h * 0.005)
-                                                                .addHSpace(),
                                                             controller
-                                                                .activityCommonData[
-                                                                    index]
-                                                                .desc!
-                                                                .toString()
-                                                                .regularBarlowTextStyle(
-                                                                    maxLine: 3,
-                                                                    textOverflow:
-                                                                        TextOverflow
-                                                                            .ellipsis,
-                                                                    fontSize:
-                                                                        11),
+                                                                        .searchActivityCommonData[
+                                                                            index]
+                                                                        .activityTypeStatus ==
+                                                                    true
+                                                                ? Row(
+                                                                    children: [
+                                                                      const SizedBox(
+                                                                          width:
+                                                                              5),
+                                                                      Icon(
+                                                                          Icons
+                                                                              .done_all,
+                                                                          color:
+                                                                              greenColor)
+                                                                    ],
+                                                                  )
+                                                                : const SizedBox()
                                                           ],
                                                         ),
-                                                      ),
-                                                      const Spacer(),
-                                                      SizedBox(
-                                                        width: w * 0.075,
-                                                        child: PopupMenuButton(
-                                                          icon: const Icon(Icons
-                                                              .more_vert_rounded),
-                                                          itemBuilder:
-                                                              (context) {
-                                                            return [
-                                                              PopupMenuItem(
-                                                                onTap: () {
-                                                                  Get.toNamed(
-                                                                    Routes
-                                                                        .viewPdf,
-                                                                    arguments:
-                                                                        "${controller.activityCommonData[index].name}"
-                                                                            .toString(),
-                                                                  );
-                                                                },
-                                                                child: Row(
-                                                                  children: [
-                                                                    const Icon(
-                                                                        Icons
-                                                                            .download,
-                                                                        color:
-                                                                            appColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .downloadPdf
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              PopupMenuItem(
-                                                                onTap:
-                                                                    () async {
-                                                                  await Future.delayed(
-                                                                      const Duration(
-                                                                          milliseconds:
-                                                                              300));
+                                                        (h * 0.005).addHSpace(),
+                                                        controller
+                                                            .activityCommonData[
+                                                                index]
+                                                            .desc!
+                                                            .toString()
+                                                            .regularBarlowTextStyle(
+                                                                maxLine: 3,
+                                                                textOverflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                                fontSize: 11),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const Spacer(),
+                                                  SizedBox(
+                                                    width: w * 0.075,
+                                                    child: PopupMenuButton(
+                                                      icon: const Icon(Icons
+                                                          .more_vert_rounded),
+                                                      itemBuilder: (context) {
+                                                        return [
+                                                          PopupMenuItem(
+                                                            onTap: () {
+                                                              Get.toNamed(
+                                                                Routes.viewPdf,
+                                                                arguments:
+                                                                    "${controller.activityCommonData[index].name}"
+                                                                        .toString(),
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              children: [
+                                                                const Icon(
+                                                                    Icons
+                                                                        .download,
+                                                                    color:
+                                                                        appColor),
+                                                                (w * 0.02)
+                                                                    .addWSpace(),
+                                                                AppString
+                                                                    .downloadPdf
+                                                                    .regularRobotoTextStyle(
+                                                                        fontSize:
+                                                                            16),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                          PopupMenuItem(
+                                                            onTap: () async {
+                                                              await Future.delayed(
+                                                                  const Duration(
+                                                                      milliseconds:
+                                                                          300));
 
-                                                                  await controller
-                                                                      .getReplicateActivityForCommonAndDevelopmentController(
-                                                                    body: {
-                                                                      "activity_id":
-                                                                          "${controller.activityCommonData[index].activityId}"
-                                                                    },
-                                                                  );
+                                                              await controller
+                                                                  .getReplicateActivityForCommonAndDevelopmentController(
+                                                                activityId:
+                                                                    "${controller.activityCommonData[index].activityId}",
+                                                                type: "common",
+                                                              );
 
-                                                                  await controller
-                                                                      .fetchCommonActivityChecklist();
-                                                                },
-                                                                child: Row(
-                                                                  children: [
-                                                                    const Icon(
-                                                                        Icons
-                                                                            .copy,
-                                                                        color:
-                                                                            appColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .replicateAct
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              if (preferences.getBool(
-                                                                      SharedPreference
-                                                                          .del_activity_users) ==
-                                                                  true)
-                                                                PopupMenuItem(
-                                                                  onTap:
-                                                                      () async {
-                                                                    await Future.delayed(const Duration(
+                                                              await controller
+                                                                  .fetchCommonActivityChecklist();
+                                                            },
+                                                            child: Row(
+                                                              children: [
+                                                                const Icon(
+                                                                    Icons.copy,
+                                                                    color:
+                                                                        appColor),
+                                                                (w * 0.02)
+                                                                    .addWSpace(),
+                                                                AppString
+                                                                    .replicateAct
+                                                                    .regularRobotoTextStyle(
+                                                                        fontSize:
+                                                                            16),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                          if (preferences.getBool(
+                                                                  SharedPreference
+                                                                      .del_activity_users) ==
+                                                              true)
+                                                            PopupMenuItem(
+                                                              onTap: () async {
+                                                                await Future.delayed(
+                                                                    const Duration(
                                                                         milliseconds:
                                                                             300));
-                                                                    await controller
-                                                                        .deleteActivityForCandDController(
-                                                                      body: {
-                                                                        "activity_id":
-                                                                            "${controller.activityCommonData[index].activityId}".toString()
-                                                                      },
-                                                                    );
+                                                                await controller
+                                                                    .deleteActivityForCandDController(
+                                                                  body: {
+                                                                    "activity_id":
+                                                                        "${controller.activityCommonData[index].activityId}"
+                                                                            .toString()
                                                                   },
-                                                                  child: Row(
-                                                                    children: [
-                                                                      const Icon(
-                                                                          Icons
-                                                                              .delete,
-                                                                          color:
-                                                                              appColor),
-                                                                      (w * 0.02)
-                                                                          .addWSpace(),
-                                                                      AppString
-                                                                          .deleteActivity
-                                                                          .regularRobotoTextStyle(
-                                                                              fontSize: 16),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              PopupMenuItem(
-                                                                onTap: () {
-                                                                  Future.delayed(const Duration(
-                                                                          milliseconds:
-                                                                              200))
-                                                                      .then(
-                                                                    (value) async {
-                                                                      await controller
-                                                                          .storeForOfflineUseCommonAndDevelopment(
-                                                                        w: w,
-                                                                        context:
-                                                                            context,
-                                                                        h: h,
-                                                                        index:
-                                                                            index,
-                                                                        activityType:
-                                                                            'tower',
-                                                                      );
-                                                                    },
+                                                                );
+                                                              },
+                                                              child: Row(
+                                                                children: [
+                                                                  const Icon(
+                                                                      Icons
+                                                                          .delete,
+                                                                      color:
+                                                                          appColor),
+                                                                  (w * 0.02)
+                                                                      .addWSpace(),
+                                                                  AppString
+                                                                      .deleteActivity
+                                                                      .regularRobotoTextStyle(
+                                                                          fontSize:
+                                                                              16),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          PopupMenuItem(
+                                                            onTap: () {
+                                                              Future.delayed(const Duration(
+                                                                      milliseconds:
+                                                                          200))
+                                                                  .then(
+                                                                (value) async {
+                                                                  await controller
+                                                                      .storeForOfflineUseCommonAndDevelopment(
+                                                                    w: w,
+                                                                    context:
+                                                                        context,
+                                                                    h: h,
+                                                                    index:
+                                                                        index,
+                                                                    activityType:
+                                                                        'tower',
                                                                   );
                                                                 },
-                                                                child: Row(
-                                                                  children: [
-                                                                    const Icon(
-                                                                        Icons
-                                                                            .save,
-                                                                        color:
-                                                                            appColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .saveAsOffline
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              PopupMenuItem(
-                                                                child: Row(
-                                                                  children: [
-                                                                    Icon(
-                                                                        Icons
-                                                                            .cancel_outlined,
-                                                                        color:
-                                                                            redColor),
-                                                                    (w * 0.02)
-                                                                        .addWSpace(),
-                                                                    AppString
-                                                                        .close
-                                                                        .regularRobotoTextStyle(
-                                                                            fontSize:
-                                                                                16),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                            ];
-                                                          },
-                                                        ),
-                                                      )
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              children: [
+                                                                const Icon(
+                                                                    Icons.save,
+                                                                    color:
+                                                                        appColor),
+                                                                (w * 0.02)
+                                                                    .addWSpace(),
+                                                                AppString
+                                                                    .saveAsOffline
+                                                                    .regularRobotoTextStyle(
+                                                                        fontSize:
+                                                                            16),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                          PopupMenuItem(
+                                                            child: Row(
+                                                              children: [
+                                                                Icon(
+                                                                    Icons
+                                                                        .cancel_outlined,
+                                                                    color:
+                                                                        redColor),
+                                                                (w * 0.02)
+                                                                    .addWSpace(),
+                                                                AppString.close
+                                                                    .regularRobotoTextStyle(
+                                                                        fontSize:
+                                                                            16),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ];
+                                                      },
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        )));
-                              },
-                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.only(
+                                          top: h * 0.008,
+                                          bottom: h * 0.017,
+                                          left: w * 0.42),
+                                      child: Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            AppString.lastUpdateTime
+                                                .semiBoldBarlowTextStyle(
+                                                    fontSize: 11),
+                                            (w * 0.01).addWSpace(),
+                                            DateFormat('dd/MM/yyyy hh:mm')
+                                                .format(
+                                                  controller
+                                                      .commonActivityResponse!
+                                                      .activityData!
+                                                      .activityCommonData![
+                                                          index]
+                                                      .writeDate!,
+                                                )
+                                                .regularRobotoTextStyle(
+                                                    fontSize: 11),
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                  ]));
+                            },
                           ),
-                        ] else if (controller.select == 0 &&
-                            controller.listFlatData.isEmpty)
-                          Center(
-                            child: controller.load
-                                ? showCircular()
-                                : TextButton(
-                                    onPressed: () {
-                                      controller.setFlatLength(false);
-                                    },
-                                    child: "Load more".semiBoldBarlowTextStyle(
-                                        fontColor: appColor),
-                                  ),
-                          )
-                        else if (controller.select == 1 &&
-                            controller.listFloorData.isEmpty)
-                          Center(
-                            child: controller.load
-                                ? showCircular()
-                                : TextButton(
-                                    onPressed: () {
-                                      controller.setFloorLength(false);
-                                    },
-                                    child: "Load more".semiBoldBarlowTextStyle(
-                                        fontColor: appColor),
-                                  ),
-                          )
-                        else
+                        ] else
                           GridView.builder(
                             padding: EdgeInsets.symmetric(
                                 vertical: Responsive.isDesktop(context)
@@ -1070,34 +1173,103 @@ class _TowerDetailsScreenState extends State<TowerDetailsScreen> {
                                     color: containerColor,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: Center(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        (h * 0.015).addHSpace(),
-                                        const Spacer(),
-                                        '${responseData.name}'
-                                            .toString()
-                                            .boldRobotoTextStyle(fontSize: 14),
-                                        const Spacer(),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                                  horizontal: h * 0.012)
-                                              .copyWith(bottom: h * 0.015),
-                                          child: StepProgressIndicator(
-                                            totalSteps: 5,
-                                            roundedEdges:
-                                                const Radius.circular(10),
-                                            currentStep: count,
-                                            unselectedSize: h * 0.007,
-                                            size: h * 0.007,
-                                            selectedColor: greenColor,
-                                            unselectedColor: lightGreyColor,
+                                  child: Stack(
+                                    children: [
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          (h * 0.015).addHSpace(),
+                                          const Spacer(),
+                                          '${responseData.name}'
+                                              .toString()
+                                              .boldRobotoTextStyle(
+                                                  fontSize: 14),
+                                          const Spacer(),
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                    horizontal: h * 0.012)
+                                                .copyWith(bottom: h * 0.015),
+                                            child: StepProgressIndicator(
+                                              totalSteps: 5,
+                                              roundedEdges:
+                                                  const Radius.circular(10),
+                                              currentStep: count,
+                                              unselectedSize: h * 0.007,
+                                              size: h * 0.007,
+                                              selectedColor: greenColor,
+                                              unselectedColor: lightGreyColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      // if (preferences.getString(
+                                      //             SharedPreference.userType) ==
+                                      //         "hqi_maker" &&
+                                      //     controller.select == 0)
+
+
+if ((preferences.getString(SharedPreference.userType)?.contains("hqi_maker") == true ) &&
+// ||
+    // preferences.getString(SharedPreference.userType)?.contains("maker") == true) &&
+    controller.select == 0)
+                                        Positioned(
+                                          top: h * 0.01,
+                                          right: h * 0.01,
+                                          child: PopupMenuButton<int>(
+                                            icon: const Icon(Icons.more_vert,
+                                                size: 20),
+                                            itemBuilder: (context) => [
+                                              PopupMenuItem(
+                                                value: 0,
+                                                child: Row(
+                                                  children: [
+                                                    Icon(Icons.send,
+                                                        color: greenColor,
+                                                        size: 20),
+                                                    SizedBox(width: 8),
+                                                    Text("Call for HQI"),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                            onSelected: (value) async {
+                                              if (value == 0) {
+                                                int flatId =
+                                                    responseData.floorId ?? 0;
+
+                                                if (flatId == 0) {
+                                                  errorSnackBar("Error",
+                                                      "Invalid flat ID");
+                                                  return;
+                                                }
+
+                                                HQITowerController
+                                                    hqitowerController =
+                                                    Get.put(
+                                                        HQITowerController());
+                                                await hqitowerController
+                                                    .submitFlatForHQI(
+                                                        flatId: flatId);
+
+                                                if (hqitowerController
+                                                        .submitFlatResponse
+                                                        .status ==
+                                                    Status.COMPLETE) {
+                                                  successSnackBar("Success",
+                                                      "Flat submitted for HQI");
+                                                } else if (hqitowerController
+                                                        .submitFlatResponse
+                                                        .status ==
+                                                    Status.ERROR) {
+                                                  errorSnackBar("Error",
+                                                      "Already Submitted");
+                                                }
+                                              }
+                                            },
                                           ),
                                         ),
-                                      ],
-                                    ),
+                                    ],
                                   ),
                                 ),
                               );

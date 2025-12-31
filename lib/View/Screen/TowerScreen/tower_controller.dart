@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/common_activity_res_model.dart';
-import 'package:vj_developers_app/Api/ResponseModel/common_activity_type_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/development_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_checklist_by_activity_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_flat_floor_res_model.dart';
@@ -18,28 +17,27 @@ import 'package:vj_developers_app/View/Utils/extension.dart';
 class TowerController extends GetxController {
   String towerId = Get.arguments['towerId'];
 
+  var name = Get.arguments['name'];
+
   GetFlatFloorDataResponseModel? flatFloorRes;
   CommonActivityResponseModel? commonActivityResponse;
-  CommonActivityTypeResponseModel? commonActivityTypeResponse;
   final searchController = TextEditingController();
   bool loading = false;
   bool get isDevelopmentTower {
     return flatFloorRes?.towerData?.towerName?.toUpperCase() == 'DEVELOPMENT';
   }
 
-  ActivityTypeItem? activityTypeData;
+
   DevelopmentResponseModel? developmentActivityResponse;
 
   List<ListFloor> listFloorData = [];
   List<ListFloor> listFlatData = [];
   List<ActivityItem> activityCommonData = [];
-  List<ActivityTypeItem> activityTypeCommonData = [];
   List<DevelopmentActivityItem> developmentActivityCommonData = [];
 
   List<ListFloor> searchListFloorData = [];
   List<ListFloor> searchListFlatData = [];
   List<ActivityItem> searchActivityCommonData = [];
-  List<ActivityTypeItem> searchActivityTypeCommonData = [];
   List<DevelopmentActivityItem> searchDevelopmentActivityCommonData = [];
 
   int flatLength = 0;
@@ -109,29 +107,19 @@ class TowerController extends GetxController {
       update();
       await Future.delayed(const Duration(seconds: 1));
     }
-    if (searchDevelopmentActivityCommonData.isEmpty) {
-      load = false;
-      update();
-      return;
-    }
-    if (isFirst) {
-      developmentLength = searchDevelopmentActivityCommonData.length > 20
-          ? 20
-          : searchDevelopmentActivityCommonData.length;
-    } else {
-      if (developmentLength + 20 >=
-          searchDevelopmentActivityCommonData.length) {
-        developmentLength = searchDevelopmentActivityCommonData.length;
-      } else {
-        developmentLength += 20;
-      }
-    }
 
+    if (developmentLength > searchDevelopmentActivityCommonData.length) {
+      developmentLength = searchDevelopmentActivityCommonData.length;
+    } else if (developmentLength + 20 > searchDevelopmentActivityCommonData.length) {
+      developmentLength = searchDevelopmentActivityCommonData.length;
+    } else {
+      developmentLength += 20;
+    }
     load = false;
     update();
   }
 
-  setLength(bool isFirst) async {
+setLength(bool isFirst) async {
     if (!isFirst) {
       load = true;
       update();
@@ -142,11 +130,9 @@ class TowerController extends GetxController {
     } else if (select == 1) {
       floorLength = _calculateLength(floorLength, searchListFloorData.length);
     } else if (select == 2) {
-      commonLength =
-          _calculateLength(commonLength, searchActivityCommonData.length);
-    } else if (select == 3) {
-      developmentLength = _calculateLength(
-          developmentLength, searchDevelopmentActivityCommonData.length);
+      commonLength = _calculateLength(commonLength, searchActivityCommonData.length);
+    } else if (select == 3) { 
+      developmentLength = _calculateLength(developmentLength, searchDevelopmentActivityCommonData.length);
     }
 
     load = false;
@@ -162,23 +148,7 @@ class TowerController extends GetxController {
       return currentLength + 20;
     }
   }
-
-  // searchData() {
-  //   if (select == 0) {
-  //     _filterData(searchController.text, listFlatData, searchListFlatData);
-  //   } else if (select == 1) {
-  //     _filterData(searchController.text, listFloorData, searchListFloorData);
-  //   } else if (select == 2) {
-  //     _filterCommonData(
-  //         searchController.text, activityCommonData, searchActivityCommonData);
-  //   } else {
-  //     _filterDevelopmentData(searchController.text,
-  //         developmentActivityCommonData, searchDevelopmentActivityCommonData);
-  //   }
-
-  //   setLength(true);
-  //   update();
-  // }
+  
 
   searchData() {
     if (isDevelopmentTower) {
@@ -211,18 +181,6 @@ class TowerController extends GetxController {
       targetList.addAll(sourceList);
     }
   }
-
-  // void _filterCommonData(String query, List<ActivityItem> sourceList,
-  //     List<ActivityItem> targetList) {
-  //   targetList.clear();
-  //   if (query.isNotEmpty) {
-  //     targetList.addAll(sourceList.where((element) =>
-  //         element.name != null &&
-  //         element.name.toString().toLowerCase().contains(query.toLowerCase())));
-  //   } else {
-  //     targetList.addAll(sourceList);
-  //   }
-  // }
 
   void _filterCommonData(String query, List<ActivityItem> sourceList,
       List<ActivityItem> targetList) {
@@ -285,7 +243,6 @@ class TowerController extends GetxController {
     select = index;
     searchController.clear();
     searchData();
-    // fetchDevelopmentActivityChecklist();
     update();
   }
 
@@ -323,17 +280,62 @@ class TowerController extends GetxController {
   }
 
   /// **Fetch Common Checklist**
+  // ApiResponse _getCommonActivityChecklistApiResponse =
+  //     ApiResponse.initial(message: 'Initialization');
+  // ApiResponse get getCommonActivityChecklistApiResponse =>
+  //     _getCommonActivityChecklistApiResponse;
+
+  // Future<void> fetchCommonActivityChecklist() async {
+  //   _getCommonActivityChecklistApiResponse =
+  //       ApiResponse.loading(message: 'Loading');
+  //   update();
+
+  //   log("Fetching checklist data for tower_id: $towerId");
+
+  //   try {
+  //     final requestBody = {
+  //       "tower_id": int.tryParse(towerId) ?? towerId,
+  //     };
+  //     commonActivityResponse =
+  //         await ProjectRepo().getCommonActivityDataRepo(body: requestBody);
+
+  //     if (commonActivityResponse != null &&
+  //         commonActivityResponse!.status == "SUCCESS") {
+  //       activityCommonData =
+  //           commonActivityResponse?.activityData?.activityCommonData ?? [];
+  //       searchActivityCommonData = List.from(activityCommonData);
+  //       activityCommonData.sort(
+  //         (a, b) => "${a.name}".compareTo("${b.name}"),
+  //       );
+
+  //       setLength(true);
+  //       _getCommonActivityChecklistApiResponse =
+  //           ApiResponse.complete(commonActivityResponse);
+  //       log("Checklist Data Loaded Successfully: ${activityCommonData.length} items");
+  //     } else {
+  //       log("Activity not found: ${commonActivityResponse?.message}");
+  //       _getCommonActivityChecklistApiResponse = ApiResponse.error(
+  //           message:
+  //               commonActivityResponse?.message ?? "Activity not available");
+  //     }
+
+  //     update();
+  //   } catch (e) {
+  //     log("fetchCommonChecklist error: $e");
+  //     _getCommonActivityChecklistApiResponse =
+  //         ApiResponse.error(message: e.toString());
+  //     update();
+  //   }
+  // }
+
   ApiResponse _getCommonActivityChecklistApiResponse =
       ApiResponse.initial(message: 'Initialization');
   ApiResponse get getCommonActivityChecklistApiResponse =>
       _getCommonActivityChecklistApiResponse;
 
   Future<void> fetchCommonActivityChecklist() async {
-    _getCommonActivityChecklistApiResponse =
-        ApiResponse.loading(message: 'Loading');
+    loading = true;
     update();
-
-    log("Fetching checklist data for tower_id: $towerId");
 
     try {
       final requestBody = {
@@ -346,29 +348,21 @@ class TowerController extends GetxController {
           commonActivityResponse!.status == "SUCCESS") {
         activityCommonData =
             commonActivityResponse?.activityData?.activityCommonData ?? [];
-        searchActivityCommonData = List.from(activityCommonData);
         activityCommonData.sort(
           (a, b) => "${a.name}".compareTo("${b.name}"),
         );
-
+    searchActivityCommonData = List.from(activityCommonData);
         setLength(true);
-        _getCommonActivityChecklistApiResponse =
-            ApiResponse.complete(commonActivityResponse);
-        log("Checklist Data Loaded Successfully: ${activityCommonData.length} items");
+        update();
       } else {
         log("Activity not found: ${commonActivityResponse?.message}");
-        _getCommonActivityChecklistApiResponse = ApiResponse.error(
-            message:
-                commonActivityResponse?.message ?? "Activity not available");
       }
-
       update();
     } catch (e) {
       log("fetchCommonChecklist error: $e");
-      _getCommonActivityChecklistApiResponse =
-          ApiResponse.error(message: e.toString());
+    } 
       update();
-    }
+    
   }
 
   //////// fetch development activity
@@ -396,9 +390,9 @@ class TowerController extends GetxController {
         searchDevelopmentActivityCommonData =
             List.from(developmentActivityCommonData);
 
-        developmentLength = searchDevelopmentActivityCommonData.length > 20
-            ? 20
-            : searchDevelopmentActivityCommonData.length;
+        setLength(true);
+
+
         update();
       } else {
         log("Development activity not found: ${developmentActivityResponse?.message}");
@@ -417,23 +411,52 @@ class TowerController extends GetxController {
   ApiResponse get getReplicateActivityForCommonApiResponse =>
       _getReplicateActivityForCommonApiResponse;
 
-  Future<dynamic> getReplicateActivityForCommonAndDevelopmentController(
-      {Map<String, dynamic>? body}) async {
+  // Future<dynamic> getReplicateActivityForCommonAndDevelopmentController(
+  //     {Map<String, dynamic>? body}) async {
+  //   _getReplicateActivityForCommonApiResponse =
+  //       ApiResponse.loading(message: 'Loading');
+
+  //   update();
+  //   try {
+  //     SuccessDataResponseModel successDataResponseModel =
+  //         await ProjectRepo().duplicateActivityForCommonRepo(body: body);
+  //     _getReplicateActivityForCommonApiResponse =
+  //         ApiResponse.complete(successDataResponseModel);
+
+  //     log("successDataResponseModel==>$successDataResponseModel");
+  //   } catch (e) {
+  //     _getReplicateActivityForCommonApiResponse =
+  //         ApiResponse.error(message: e.toString());
+  //     log("successDataResponseModel=ERROR=>$e");
+  //   }
+  //   update();
+  // }
+
+  Future<void> getReplicateActivityForCommonAndDevelopmentController({
+    required String activityId,
+    required String type,
+  }) async {
     _getReplicateActivityForCommonApiResponse =
         ApiResponse.loading(message: 'Loading');
-
     update();
+
     try {
+      Map<String, dynamic> body = {
+        "activity_id": activityId,
+        "type": type,
+      };
+
       SuccessDataResponseModel successDataResponseModel =
           await ProjectRepo().duplicateActivityForCommonRepo(body: body);
+
       _getReplicateActivityForCommonApiResponse =
           ApiResponse.complete(successDataResponseModel);
 
-      log("successDataResponseModel==>$successDataResponseModel");
+      log("Replicate Success => $successDataResponseModel");
     } catch (e) {
       _getReplicateActivityForCommonApiResponse =
           ApiResponse.error(message: e.toString());
-      log("successDataResponseModel=ERROR=>$e");
+      log("Replicate ERROR => $e");
     }
     update();
   }

@@ -675,17 +675,22 @@ class _UpdateMaterialInspectionScreenState
                                     Row(
                                       children: [
                                         /// REJECT (SENT BACK)
-                                        if (preferences.getString(
-                                                SharedPreference.userType) !=
-                                            "maker") ...[
+                                        // if (preferences.getString(
+                                        //         SharedPreference.userType) !=
+                                        //     "maker") ...[
+                                          if (!(preferences.getString(SharedPreference.userType)?.contains("maker") ?? false)) ...[
+
                                           rejectButton(controller, h, context),
                                           (w * 0.03).addWSpace()
                                         ],
 
                                         /// SUBMIT
-                                        preferences.getString(SharedPreference
-                                                        .userType) ==
-                                                    "maker" &&
+                                        // preferences.getString(SharedPreference
+                                        //                 .userType) ==
+                                        //             "maker" &&
+
+                                        (preferences.getString(SharedPreference.userType)?.contains("maker") ?? false) &&
+
                                                 controller
                                                         .selectedReportCheckListData
                                                         .any((element) {

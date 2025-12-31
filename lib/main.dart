@@ -11,30 +11,18 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await preferences.init();
   OneSignal.initialize("3dbd7654-0443-42a0-b8f1-10f0b4770d8d");
-  // SystemChrome.setPreferredOrientations([
-  //   DeviceOrientation.portraitUp,
-  //   DeviceOrientation.portraitDown,
-  // ]);
 
   OneSignal.Notifications.addClickListener((event) {
-    // Get.to(() => const HomeScreen());
-    print('event----------- ${event}'); //
+    print('event----------- ${event}');
 
-    debugPrint(
-        "NOTIFICATION :::::::::: ${event.notification.notificationId}"); //
+    debugPrint("NOTIFICATION :::::::::: ${event.notification.notificationId}");
     debugPrint("TITLE :::::::::: ${event.notification.title}");
     debugPrint("BODY :::::::::: ${event.notification.body}");
   });
 
   OneSignal.Notifications.addForegroundWillDisplayListener((event) {
     print(
-        'NOTIFICATION WILL DISPLAY LISTENER CALLED WITH: ${event.notification.jsonRepresentation()}'); //
-
-    /// Display Notification, preventDefault to not display
-    // event.preventDefault();
-
-    /// notification.display() to display after preventing default
-    // event.notification.display();
+        'NOTIFICATION WILL DISPLAY LISTENER CALLED WITH: ${event.notification.jsonRepresentation()}');
   });
 
   OneSignal.InAppMessages.addClickListener((event) {
@@ -51,6 +39,99 @@ class MyApp extends StatefulWidget {
   @override
   State<MyApp> createState() => _MyAppState();
 }
+
+
+
+
+
+
+
+  // Future<void> checkForUpdate() async {
+  //   try {
+  //     AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
+  //     if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+    
+  //       showUpdateDialog();
+  //     }
+  //   } catch (e) {
+  //     print("Update check failed: $e");
+  //   }
+  // }
+
+// Future<void> checkForUpdate() async {
+//   if (const bool.fromEnvironment('dart.vm.product')) {
+//     try {
+//       AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
+//       if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+//         showUpdateDialog();
+//       }
+//     } catch (e) {
+//       print("Update check failed: $e");
+//     }
+//   } else {
+//     showUpdateDialog();
+//   }
+// }
+
+
+// void showUpdateDialog() {
+//   Get.dialog(
+//     AlertDialog(
+//       title: const Text("Update Required"),
+//       content: const Text("A new version of the app is available. Please update to continue."),
+//       actions: [
+//         TextButton(
+//           onPressed: () async {
+//             const url = "https://play.google.com/store/apps/details?id=com.dreamwarez.vjdevlopers";
+//             if (await canLaunchUrl(Uri.parse(url))) {
+//               await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+//             }
+//           },
+//           child: const Text("Update Now"),
+//         ),
+//       ],
+//     ),
+//     barrierDismissible: false,
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class _MyAppState extends State<MyApp> {
   @override

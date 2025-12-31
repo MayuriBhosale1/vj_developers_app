@@ -41,6 +41,8 @@ class AppString {
   static const searchProject = "Search Project";
   static const searchTower = "Search Tower";
   static const searchActivity = "Search Activity";
+    static const searchLocation = "Search Locations";
+
   static const projectNameTitle = "Project Name - 1";
   static const projectName = "Project Name";
   static const locationName = "Location";
@@ -60,11 +62,14 @@ class AppString {
   static const trainingGiven = "Training Given to";
 
   static const flat = "FLAT";
+  static const flats = "FLATS";
   static const floor = "FLOOR";
   static const common = "COMMON";
   static const development = "DEVELOPMENT";
   static const towerName = "Tower A";
   static const activities = "Activities";
+    static const locations = "Locations";
+
   static const lastUpdateTime = "Last Updated : ";
   static const createdAt = "Created At : ";
   static const dummyActivityName = "Activity Name Here";
@@ -109,6 +114,7 @@ class AppString {
   static const workInspection = "Work Inspection";
   static const materialInspectionReport = "Material Inspection Report";
   static const flatActivity = "Flat Activity";
+  static const sitevisit = "Site Visit 1";
   static const viewPdf = "View Pdf";
   static const floorActivity = "Floor Activity";
   static const commonActivity = "Common Activity";
@@ -145,7 +151,7 @@ class AppString {
   static const pleaseSelectTrainingDate = "Please Select Training Date";
   static const topicOfTraining = "Topic of Training :";
   static const pleaseEnterTopicOfTraining = "Please Enter Topic of Training";
-  static const location = "Location :";
+  static const location = "Location";
   static const pleaseEnterLocation = "Please Enter Location";
   static const trainerName = "Trainer Name :";
   static const pleaseEnterTrainerName = "Please Enter Trainer Name";
@@ -163,6 +169,13 @@ class AppString {
   static const editReport = "Edit Report";
   static const noTrainingDataFound = "No Training Data Found";
   static const pleaseEnterTrainingGivenTag = "Please Enter Training Given Tag";
+  static const observation ="Observations";
+    static const addobservation ="Add Observation";
+ static const attachment = "Attachment";
+ static const sitevisits = "Site Visits";
+ static const sitevisit2 = "Site Visit 2";
+ static const history = "Observation History";
+  
 }
 
 List<String> onBoardTitle = [

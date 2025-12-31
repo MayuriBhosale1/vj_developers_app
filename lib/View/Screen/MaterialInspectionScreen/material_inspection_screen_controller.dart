@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:vj_developers_app/Api/Apis/api_response.dart';
 import 'package:vj_developers_app/Api/Repo/project_repo.dart';
 import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/document_no_res_model.dart';
+import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/material_count_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/material_description_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/Material_Inspection_model/supplier_name_res_model.dart';
 import 'package:vj_developers_app/Api/ResponseModel/get_material_res_model.dart';
@@ -30,18 +31,24 @@ class MaterialInspectionScreenController extends GetxController {
   MaterialInspection? selectedReport;
   List<MiChecklist> selectedReportCheckListData = [];
 
+  MaterialCountResModel? materialCountRes;
+
   var towerId = Get.arguments["towerId"];
+  var towerName = Get.arguments["towerName"];
+
   var projectId = Get.arguments["projectId"];
   var projectName = Get.arguments["projectName"];
   var miId = Get.arguments["id"];
   var screen = Get.arguments["screen"];
 
+  CountData? miCountData;
+
   int buId = int.tryParse(Get.arguments["buId"].toString()) ?? 0;
   int poId = int.tryParse(Get.arguments["poId"].toString()) ?? 0;
   int lineId = int.tryParse(Get.arguments["lineId"].toString()) ?? 0;
   int poIds = int.tryParse(Get.arguments["poIds"].toString()) ?? 0;
-  int ledgerId = int.tryParse(Get.arguments["ledgerId"]?.toString() ?? '0') ?? 0;
-
+  int ledgerId =
+      int.tryParse(Get.arguments["ledgerId"]?.toString() ?? '0') ?? 0;
 
   List<TextEditingController> textControllerList = [];
 
@@ -91,6 +98,7 @@ class MaterialInspectionScreenController extends GetxController {
     super.onInit();
     if (screen != "notification") {
       getMaterialInspection();
+      getMaterialInspectionCounts();
     }
 
     projectNameController = TextEditingController(text: projectName.toString());
@@ -104,13 +112,21 @@ class MaterialInspectionScreenController extends GetxController {
         : selectedReport?.status == "submit"
             ? 'checker'
             : 'approver';
-    if (selectedReport?.status == "approve") {
-      isEdit = false;
-    } else if (preferences.getString(SharedPreference.userType) == status) {
-      isEdit = true;
-    } else {
-      isEdit = false;
-    }
+    // if (selectedReport?.status == "approve") {
+    //   isEdit = false;
+    // } else if (preferences.getString(SharedPreference.userType) == status) {
+    //   isEdit = true;
+    // } else {
+    //   isEdit = false;
+    // }
+
+      if (selectedReport?.status == "approve") {
+    isEdit = false;
+  } else if ((preferences.getString(SharedPreference.userType)?.contains(status) ?? false)) {
+    isEdit = true;
+  } else {
+    isEdit = false;
+  }
     update();
   }
 
@@ -184,11 +200,55 @@ class MaterialInspectionScreenController extends GetxController {
           materialInspectionResponseModel?.miData?.materialInspection ?? [];
       log('materialInspectionResponseModel::::::::::::::::${materialInspectionResponseModel?.toJson()}');
 
-      materialInspectionResponseModel?.miData?.materialInspection?.sort(
-        (b, a) => DateFormat('yyyy-MM-dd')
-            .parse(a.dateOfInsp ?? "")
-            .compareTo(DateFormat('yyyy-MM-dd').parse(b.dateOfInsp ?? "")),
-      );
+      // materialInspectionResponseModel?.miData?.materialInspection?.sort(
+      //   (a, b) => "${b.mirNo}".compareTo("${a.mirNo}"),
+      // );
+
+      materialInspectionResponseModel?.miData?.materialInspection?.sort((a, b) {
+        String getMonth(String mirNo) {
+          final RegExp monthRegex = RegExp(r'MI Report/([A-Za-z]+)');
+          final match = monthRegex.firstMatch(mirNo);
+          return match?.group(1) ?? '';
+        }
+
+        int monthToNumber(String month) {
+          const monthMap = {
+            'Jan': 1,
+            'Feb': 2,
+            'Mar': 3,
+            'Apr': 4,
+            'May': 5,
+            'Jun': 6,
+            'Jul': 7,
+            'Aug': 8,
+            'Sep': 9,
+            'Oct': 10,
+            'Nov': 11,
+            'Dec': 12,
+          };
+          return monthMap[month.substring(0, 3)] ?? 0;
+        }
+
+        final String monthA = getMonth(a.mirNo ?? '');
+        final String monthB = getMonth(b.mirNo ?? '');
+
+        final int monthNumA = monthToNumber(monthA);
+        final int monthNumB = monthToNumber(monthB);
+
+        // sort month descending
+        int monthCompare = monthNumB.compareTo(monthNumA);
+        if (monthCompare != 0) return monthCompare;
+
+        // sort mir_no number descending
+        final RegExp numRegex = RegExp(r'/(\d{4})$');
+        int extractNumber(String? mirNo) {
+          final match = numRegex.firstMatch(mirNo ?? '');
+          return int.tryParse(match?.group(1) ?? '0') ?? 0;
+        }
+
+        return extractNumber(b.mirNo).compareTo(extractNumber(a.mirNo));
+      });
+
       _getMaterialInspectionResponse =
           ApiResponse.complete(materialInspectionResponseModel);
     } catch (e) {
@@ -232,7 +292,6 @@ class MaterialInspectionScreenController extends GetxController {
     update();
 
     try {
-
       LedgerDescriptionResponseModel response =
           await ProjectRepo().getLedgerDescriptionRepo(body: {"bu_id": buId});
 
@@ -328,6 +387,37 @@ class MaterialInspectionScreenController extends GetxController {
       print("Error occurred: $e");
       _materialDescriptionResponse = ApiResponse.error(message: e.toString());
     }
+    update();
+  }
+
+////////////////////// MI count api
+
+  ApiResponse _materialCountApiResponse =
+      ApiResponse.initial(message: 'Initialization');
+  ApiResponse get materialCountApiResponse => _materialCountApiResponse;
+  Future<void> getMaterialInspectionCounts() async {
+    _materialCountApiResponse = ApiResponse.loading(message: 'Loading');
+    update();
+
+    try {
+      final body = {
+        "project_id": projectId,
+        "tower_id": towerId,
+      };
+
+      final response = await ProjectRepo().getmaterialcountRepo(body: body);
+
+      if (response.result != null) {
+        miCountData = response.result;
+        _materialCountApiResponse = ApiResponse.complete(response);
+      } else {
+        _materialCountApiResponse =
+            ApiResponse.error(message: 'No data received');
+      }
+    } catch (e) {
+      _materialCountApiResponse = ApiResponse.error(message: e.toString());
+    }
+
     update();
   }
 
